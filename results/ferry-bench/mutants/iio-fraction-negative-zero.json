@@ -1,0 +1,77 @@
+{
+ "id": "iio-fraction-negative-zero",
+ "what": "IIO prints a FRACTIONAL value between -1 and 0 without its minus sign",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "ad5272-020": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "cat5140-503": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "dps310": {
+   "counts": {
+    "timing": 2,
+    "same": 8
+   },
+   "first": null
+  },
+  "ds1803-010": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hdc1000": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hdc2010": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "jsa1212": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max44009": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mcp4531-502": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "noa1305": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "si7020": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  }
+ },
+ "caught_by": []
+}

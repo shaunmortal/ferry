@@ -1,0 +1,277 @@
+{
+ "id": "sign-extend-off-by-one",
+ "what": "sign_extend32 takes the sign from the wrong bit",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "ad7291": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/events/in_temp0_thresh_falling_value: linux '-368\\\\n' qnx '3728\\\\n'",
+     "after/iio/events/in_temp0_thresh_rising_value: linux '43\\\\n' qnx '-4053\\\\n'",
+     "after/iio/in_temp0_mean_raw: linux '718\\\\n' qnx '-3378\\\\n'"
+    ]
+   }
+  },
+  "adc128d818": {
+   "counts": {
+    "same": 4,
+    "differ": 6
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '-120000\\\\n' qnx '127000\\\\n'",
+     "after/hwmon/temp1_max_hyst: linux '-79000\\\\n' qnx '127000\\\\n'",
+     "hwmon/temp1_max: linux '-120000\\\\n' qnx '136000\\\\n'"
+    ]
+   }
+  },
+  "dmard05": {
+   "counts": {
+    "differ": 9,
+    "same": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_y_raw: linux '-79\\\\n' qnx '177\\\\n'",
+     "after/iio/in_accel_z_raw: linux '-96\\\\n' qnx '160\\\\n'",
+     "after/iio/in_temp_raw: linux '-15\\\\n' qnx '113\\\\n'"
+    ]
+   }
+  },
+  "dmard10": {
+   "counts": {
+    "same": 1,
+    "differ": 9
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/iio/in_accel_x_raw: linux '-3763\\\\n' qnx '4429\\\\n'",
+     "after/iio/in_accel_y_raw: linux '-1026\\\\n' qnx '7166\\\\n'",
+     "after/iio/in_accel_z_raw: linux '-293\\\\n' qnx '7899\\\\n'"
+    ]
+   }
+  },
+  "dps310": {
+   "counts": {
+    "timing": 2,
+    "differ": 4,
+    "same": 4
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '1811.696000000\\\\n' qnx '3124.461000000\\\\n'",
+     "after/iio/in_temp_input: linux '!E6429487' qnx '10074520\\\\n'",
+     "iio/in_pressure_input: linux '1811.696000000\\\\n' qnx '3124.461000000\\\\n'"
+    ]
+   }
+  },
+  "hp206c": {
+   "counts": {
+    "differ": 4,
+    "same": 6
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_temp_raw: linux '-45904\\\\n' qnx '1002672\\\\n'",
+     "iio/in_temp_raw: linux '-45904\\\\n' qnx '1002672\\\\n'"
+    ]
+   }
+  },
+  "jc42": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_crit: linux '-173687\\\\n' qnx '338312\\\\n'",
+     "after/hwmon/temp1_crit_hyst: linux '-176687\\\\n' qnx '335312\\\\n'",
+     "after/hwmon/temp1_input: linux '-131937\\\\n' qnx '380062\\\\n'"
+    ]
+   }
+  },
+  "ltc2485": {
+   "counts": {
+    "differ": 7,
+    "same": 3
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "iio/in_voltage_raw: linux '15938380\\\\n' qnx '-17616052\\\\n'"
+    ]
+   }
+  },
+  "mag3110": {
+   "counts": {
+    "same": 8,
+    "differ": 2
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/iio/in_magn_y_calibbias: linux '-952\\\\n' qnx '31816\\\\n'",
+     "after/iio/in_magn_z_calibbias: linux '-4443\\\\n' qnx '28325\\\\n'",
+     "iio/in_magn_y_calibbias: linux '-952\\\\n' qnx '31816\\\\n'"
+    ]
+   }
+  },
+  "max30208": {
+   "counts": {
+    "differ": 3,
+    "same": 7
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_temp_raw: linux '-26703\\\\n' qnx '38833\\\\n'",
+     "iio/in_temp_raw: linux '-26703\\\\n' qnx '38833\\\\n'"
+    ]
+   }
+  },
+  "mc3230": {
+   "counts": {
+    "differ": 8,
+    "same": 2
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_x_raw: linux '-22\\\\n' qnx '234\\\\n'",
+     "after/iio/in_accel_z_raw: linux '-88\\\\n' qnx '168\\\\n'",
+     "iio/in_accel_x_raw: linux '-22\\\\n' qnx '234\\\\n'"
+    ]
+   }
+  },
+  "mcp3421": {
+   "counts": {
+    "same": 3,
+    "differ": 7
+   },
+   "first": {
+    "state": 2,
+    "diffs": [
+     "after/iio/in_voltage0_raw: linux '1772\\\\n' qnx '-2324\\\\n'",
+     "iio/in_voltage0_raw: linux '1772\\\\n' qnx '-2324\\\\n'"
+    ]
+   }
+  },
+  "mma7660": {
+   "counts": {
+    "differ": 8,
+    "same": 2
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_y_raw: linux '-16\\\\n' qnx '48\\\\n'",
+     "iio/in_accel_y_raw: linux '-16\\\\n' qnx '48\\\\n'"
+    ]
+   }
+  },
+  "mpl3115": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mxc4005": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_x_raw: linux '-1587\\\\n' qnx '2509\\\\n'",
+     "after/iio/in_accel_y_raw: linux '-1791\\\\n' qnx '2305\\\\n'",
+     "iio/in_accel_x_raw: linux '-1587\\\\n' qnx '2509\\\\n'"
+    ]
+   }
+  },
+  "stk8ba50": {
+   "counts": {
+    "differ": 9,
+    "same": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_y_raw: linux '-362\\\\n' qnx '662\\\\n'",
+     "after/iio/in_accel_z_raw: linux '-438\\\\n' qnx '586\\\\n'",
+     "iio/in_accel_y_raw: linux '-362\\\\n' qnx '662\\\\n'"
+    ]
+   }
+  },
+  "t5403": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-19.068000\\\\n'",
+     "iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-19.068000\\\\n'"
+    ]
+   }
+  },
+  "tmp006": {
+   "counts": {
+    "undefined": 3,
+    "same": 6,
+    "differ": 1
+   },
+   "first": {
+    "state": 9,
+    "diffs": [
+     "after/iio/in_voltage_raw: linux '-15980\\\\n' qnx '49556\\\\n'",
+     "iio/in_voltage_raw: linux '-15980\\\\n' qnx '49556\\\\n'"
+    ]
+   }
+  },
+  "tmp007": {
+   "counts": {
+    "differ": 9,
+    "undefined": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/events/in_temp_ambient_thresh_rising_value: linux '-157\\\\n' qnx '355\\\\n'",
+     "iio/events/in_temp_ambient_thresh_rising_value: linux '-157\\\\n' qnx '355\\\\n'",
+     "write/iio/events/in_temp_ambient_thresh_rising_value: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  }
+ },
+ "caught_by": [
+  "ad7291",
+  "adc128d818",
+  "dmard05",
+  "dmard10",
+  "dps310",
+  "hp206c",
+  "jc42",
+  "ltc2485",
+  "mag3110",
+  "max30208",
+  "mc3230",
+  "mcp3421",
+  "mma7660",
+  "mxc4005",
+  "stk8ba50",
+  "t5403",
+  "tmp006",
+  "tmp007"
+ ]
+}

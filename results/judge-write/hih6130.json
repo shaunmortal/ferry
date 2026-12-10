@@ -1,0 +1,603 @@
+{
+ "driver": "hih6130",
+ "seed": "1",
+ "states": 10,
+ "same": 0,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 10,
+ "results": [
+  {
+   "state": 0,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 2 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "4865dd62392293d2d645381f03d956f0a81259e0dc2117fb64b6dab97f41cf411e614d0fc24f8157877fd8926b2de1234e8300177aeef62faa0a6906a8c7e04956b3aae5dbea9f8f853161a4010d9bdd9dcbcaa92216f934ac08658cf1efb7e2e0b1d186c2d94e0514ef9e84c9d4e1b06af9c739445df6a432e167ed459300894364f8daf12acb645daa77c054c7d1162b1a372fefad42853afa4045ca9e87b409966f98d99f94346467090c6804474f8addb8c33dec1d5380972754025cd0b4b7a1e554cc4dcf43f0cc2f5809222083cba23479d5999fadb1fb0c6f6e34e8580100f8e98447984bc54a3e067782d1cfbc2fdb9dd74f15f84ae3281d5470f53f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "55300\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "89300\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "55300\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 48 65 dd 62",
+    "w 27",
+    "r 27 39 22 93 d2"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "55300\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "89300\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "55300\\n"
+   },
+   "qnx_bus": [
+    "r 27 48 65 dd 62",
+    "r 27 39 22 93 d2"
+   ]
+  },
+  {
+   "state": 1,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 3 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "d870b42cfbf49a480cab5205501795115e6c6dabf51deb87f52805b8a7e6b56d32b32a82075099978f212f471621b77b5a9c2f429788eb92d0574582d60643c226f5bd9426cc4dd4be2eec529882752b132681b78ec8d675abc6ab8d58827793136bde3a32ecd0458b27862d62e482152b7751b2100167cc2c107aab5a7996903405c09ad731004dd50238e1630305503b3e124980bf25cc1c718f8d91b03125d17754720e457d2690f8b1bb031ac2619133822fba9e44c19eb6f5b96a4609d1f614b67de364f61addbab47c77b6e91167f62933c193fe623339378b02c63aa50420e2a9c1635631b107300bc3a35df404f09eee98872978e7eb3e4833e8a998"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "19800\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "12900\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 d8 70 b4 2c",
+    "w 27",
+    "r 27 fb f4 9a 48",
+    "w 27",
+    "r 27 0c ab 52 05"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "19800\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "12900\\n"
+   },
+   "qnx_bus": [
+    "r 27 d8 70 b4 2c",
+    "r 27 fb f4 9a 48",
+    "r 27 0c ab 52 05"
+   ]
+  },
+  {
+   "state": 2,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 1 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "248d55b2b624621b7e923332c442e50e677a535d9aba51f810f062a21f9c03979852b507e9f646ff3686b1e1cbde5e2faafb5d9dc04db5e7289847f96c4189cdee8cbf4eef44269c2aaa09f09584bca3fd231d419893dc958a5230ea44784ad140b2ea7e6cff9afda37fd426c749c538681d8971bd43da48d3609889be7ce0181c31cf32f2f352053360479a5479c70c0376c2eb46c50e263fd645a7b45cd3762c2ec9f2dca12a3fcd04fdf36f4cad6d7b6201c720924e213ab6b4f5da88f2f4769d4895bdca474bdf8186624d21ef98c434011dbf361920a445ce697b13a4409a5d7175ecb0cc05416629f3eaaf60e03bf0ab0f14c1ffb25183f059c5cfb0c4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "57100\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "15200\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "57100\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "15200\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 24 8d 55 b2"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "57100\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "15200\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "57100\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "15200\\n"
+   },
+   "qnx_bus": [
+    "r 27 24 8d 55 b2"
+   ]
+  },
+  {
+   "state": 3,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 1 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "360d91615d6b9b2fcafd67f28caba1d61ae55238182dc0f6a144a0863f3e75aa2fbcdb146feba53b19b61de6b77e591a680cdcc96e7e632813055ffee9130abe4182a7628c6949ae14499e3de9a33aff02e46fd5e4a17f8d739a6c931cce18d7e4697e0210da8008de6bed190b3f9e1aa36844efe2254416fefb0c5aeb4fc58c8d589cbacb1dfe5f7518b80dc47e02fd591b7d9e0ca6b99a985652d96602fe3cb209d906f7a2a73bac65a636968d141194d35abfd4ef63884d11d0297173f9af2abe075a08fd78996e9404cc87ec5251cd26188f80c3f311e098829f07c75282939185a7aebf6c42897aa46ec82c8ae676a401fd6d741c66158292c204e54f43"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "84500\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "53700\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "84500\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "53700\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 36 0d 91 61"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "84500\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "53700\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "84500\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "53700\\n"
+   },
+   "qnx_bus": [
+    "r 27 36 0d 91 61"
+   ]
+  },
+  {
+   "state": 4,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 3 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "c78fbbfefebf6bd0158748c5167e5556c91133d0f06e2d50c75751566a95906a952bbae87bea9563d7b062275624d3aee0e5bbbce4ff83e1fdc1cda92e74e057b4782fd2c08d0ee0ade6c2965f54b0c50d14a12aeba4b30f1de635ec60cbaab6b7b6a0dae3bd24ac3c05aae49cb1ffb7b1ac068094b2aa4ab8086fdc78763ee2b16b7b33f5a0840a93cafbd17d44fda6b859380e087c0d727d350d8d3cd92e0ef037df8a8a92356e8a0a536d760ca598533d789ae42fd9d7fcf0c5912d196c0d9c14c0aecb7124349a9b9c5a5ebd70ec4d4f764091322a7242808304ce316fd73aa811e04bd197182dd70327af8c4176e47cc6ca2693f2e9350792a3b9310734"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "33600\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "6900\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 c7 8f bb fe",
+    "w 27",
+    "r 27 fe bf 6b d0",
+    "w 27",
+    "r 27 15 87 48 c5"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "33600\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "6900\\n"
+   },
+   "qnx_bus": [
+    "r 27 c7 8f bb fe",
+    "r 27 fe bf 6b d0",
+    "r 27 15 87 48 c5"
+   ]
+  },
+  {
+   "state": 5,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 2 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "7b50451b2df434c1c42b32e59545e10f680337c6d4fe78a88e80350b7f9516fea963d78902b365dde289a22b9a2dc574be01e0acb71a0360854bdf1adc81527ec27f20f06b4c6e5e3299dc34fb1352ffb74833633f2675bd140cf6fae181709b073cc2446ae2c7ac0a4ee2e1ffe3b6e2bca6d6dfcdc9a2110fa73b15ea4df6be88e06c3f46d06916e57532c1a0baf372068b28d35f245aa73002e9be374200d179d85f062b4b14ee45a877d2d0f47197cc3031bc45f348e91c295cb783f206992430fbc80cfec6d8deb2f1cf35165c7f7cc1cdfe1fc3508c0fb5a5fdd47a8aeb71d18b32986ae9188d6568f95f82db4f1c09466588c49d5c338c723ec67bea5c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "-6000\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "71800\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "-6000\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 7b 50 45 1b",
+    "w 27",
+    "r 27 2d f4 34 c1"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "-6000\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "71800\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "-6000\\n"
+   },
+   "qnx_bus": [
+    "r 27 7b 50 45 1b",
+    "r 27 2d f4 34 c1"
+   ]
+  },
+  {
+   "state": 6,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 4 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "792d2c56a666b272c2f44f9ebe23688aedaeb7e3317c01255ad8da02163c17794b2aa0bc5f535ee693ee33632d34447a24e9af3b7ecab6e550097952110e0b5b4907dd2c1c14b808275afcfa78393ca041b1bbdf54152017494e477f7e57559d11fc7f46a086f9d4f99b4b1d3fe421e3266b84e1b584cb9ed23f38724eb7d1c966aec9b4adbc6e9e457203701a8781de4e78e22705eb4be407e9fcf93ad749dcb1c8c4d541bcad386cd8ab5965b9bcb473e8f3b2fe1a4603c08a97a7195fea97b09022e69e2565ddb6eed78983fbb1f8f39b63847e5923b5fc3ae176ed6b5fa42fa1a47b0da9b3db66dbf5d9b7101bb0ab395c8a6e8ffb50d7da518517b89af9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "!EIO",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "!EIO"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 79 2d 2c 56",
+    "w 27",
+    "r 27 a6 66 b2 72",
+    "w 27",
+    "r 27 c2 f4 4f 9e",
+    "w 27",
+    "r 27 be 23 68 8a"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "!EIO",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "!EIO"
+   },
+   "qnx_bus": [
+    "r 27 79 2d 2c 56",
+    "r 27 a6 66 b2 72",
+    "r 27 c2 f4 4f 9e",
+    "r 27 be 23 68 8a"
+   ]
+  },
+  {
+   "state": 7,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 3 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "ca7126ee892532642ccc0a3dcd1977ee02d9507d86dd3a4ba63ed332fde5930bb2e4771469ed011278110c864f8499c3e3faa388c367b0af68938233e8328ee8230b1ba23c032cd086b72dd7c11923488ffdefb2c086e495b3380f6fb4a179351dd393e41a23771f0e4d82b2d66c1cc4148687f69279961a631b96709d267820e6417edcec69de982a4086cb4a2376b2f9e7c8939773910c66b87af81b378c3f57a71100ba2de7201b713bcedcfcf23a937aaa2a1356a2d44acc4edb827043124eae95ce3e5f62a861dd8a7fb2b5236683b088a0e65ef8bfb0e4ccb461d39ce701355e05268a188828c747076e8a1e38182f5d03dfab9f5f458f443df4ae0245"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "70000\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "-33400\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 ca 71 26 ee",
+    "w 27",
+    "r 27 89 25 32 64",
+    "w 27",
+    "r 27 2c cc 0a 3d"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "70000\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "-33400\\n"
+   },
+   "qnx_bus": [
+    "r 27 ca 71 26 ee",
+    "r 27 89 25 32 64",
+    "r 27 2c cc 0a 3d"
+   ]
+  },
+  {
+   "state": 8,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 1 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "3881b4c495899931560fd79bfc6f6be6372e780c18cdc70e6102180c1ac07c93c2a1b840d6468a9649dc3502a9eda6c63ab4e47d74f74ab81c5be3a6d697090828b163f476408b6d597eb35ef6bc29ed80768a50fc8a93d5410d015ed52f9620b5dc23d90b0ec49f2006ae9c324f54f5032aaaa1c231cd949d02ff570c6ef3cb936f593ff47d9c0478f5a8fb0dcf33c628cd55e57b3784db701595875534ba0aefeffd686217fa5b5d921b0a8d08f01738b1477d63d9c3e5065845a3dd71785ccd15b9c534f1623790d7ad7c87e0aeae7add7f272d70390f10bc599243dbaf1c921f10afd86cae1944d38ed3510ff7cd5902792f33939906b94941102ac2fb86"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "88300\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "76500\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "88300\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "76500\\n"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 38 81 b4 c4"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "88300\\n",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "76500\\n",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "88300\\n",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "76500\\n"
+   },
+   "qnx_bus": [
+    "r 27 38 81 b4 c4"
+   ]
+  },
+  {
+   "state": 9,
+   "same": false,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "zero-length",
+   "diffs": [
+    "bus: the same but for 4 zero-length writes, which QNX's I2C framework does not pass on"
+   ],
+   "probe": "bound\\n",
+   "files": 10,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "27": "88535cf8a1f38723a0c6104f6df51390d55d5b9f4b5d0d6175c15aaf7b29085617f00a8417900dabb524700de8e719c41c7b9f399cda126f25a3578d766ff1053a0c6c8d6ea6935feee8788bedb160b1fd9792dd4af10dab8325ec452b25e757e0d6d6ddd9632244f64a6f2a55b81993324bcb2534a8d1f7122f610667e0c376cb66758507535ad5d2a6d28ca6260580f8767a832ed593b3a315f179c5105ba9394df747f58ff3e7cf33f8263333bc0aa80e244160459ad637c731ee2a2a88d307989824a0f8aba1097a2d0e90919ba152f6516337b1003244d1c31bbdb50b7edc636e973168d4375f9b1bbe9ac8ac87f4ad8b76ccbad92e72cca60172ca41b4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "!EIO",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "!EIO"
+   },
+   "linux_bus": [
+    "w 27",
+    "r 27 88 53 5c f8",
+    "w 27",
+    "r 27 a1 f3 87 23",
+    "w 27",
+    "r 27 a0 c6 10 4f",
+    "w 27",
+    "r 27 6d f5 13 90"
+   ],
+   "qnx": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hih6130\\n",
+    "client/name": "hih6130\\n",
+    "hwmon/humidity1_input": "!EIO",
+    "hwmon/name": "hih6130\\n",
+    "hwmon/temp1_input": "!EIO",
+    "after/client/modalias": "i2c:hih6130\\n",
+    "after/client/name": "hih6130\\n",
+    "after/hwmon/humidity1_input": "!EIO",
+    "after/hwmon/name": "hih6130\\n",
+    "after/hwmon/temp1_input": "!EIO"
+   },
+   "qnx_bus": [
+    "r 27 88 53 5c f8",
+    "r 27 a1 f3 87 23",
+    "r 27 a0 c6 10 4f",
+    "r 27 6d f5 13 90"
+   ]
+  }
+ ]
+}

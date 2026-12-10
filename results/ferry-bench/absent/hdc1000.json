@@ -1,0 +1,56 @@
+{
+ "driver": "hdc1000",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hdc1000\\n",
+  "client/name": "hdc1000\\n",
+  "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+  "iio/in_humidityrelative_integration_time": "0.000000\\n",
+  "iio/in_humidityrelative_raw": "!ENXIO",
+  "iio/in_humidityrelative_scale": "1.525878906\\n",
+  "iio/in_temp_integration_time": "0.000000\\n",
+  "iio/in_temp_offset": "-15887.515151\\n",
+  "iio/in_temp_raw": "!ENXIO",
+  "iio/in_temp_scale": "2.517700195\\n",
+  "iio/name": "1-0040\\n",
+  "iio/out_current_heater_label": "heater\\n",
+  "iio/out_current_heater_raw": "0\\n",
+  "iio/out_current_heater_raw_available": "0 1\\n",
+  "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+ },
+ "linux_bus": [
+  "n 40",
+  "n 40",
+  "n 40",
+  "n 40",
+  "n 40"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hdc1000\\n",
+  "client/name": "hdc1000\\n",
+  "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+  "iio/in_humidityrelative_integration_time": "0.000000\\n",
+  "iio/in_humidityrelative_raw": "!ENXIO",
+  "iio/in_humidityrelative_scale": "1.525878906\\n",
+  "iio/in_temp_integration_time": "0.000000\\n",
+  "iio/in_temp_offset": "-15887.515151\\n",
+  "iio/in_temp_raw": "!ENXIO",
+  "iio/in_temp_scale": "2.517700195\\n",
+  "iio/name": "1-0040\\n",
+  "iio/out_current_heater_label": "heater\\n",
+  "iio/out_current_heater_raw": "0\\n",
+  "iio/out_current_heater_raw_available": "0 1\\n",
+  "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+ },
+ "qnx_bus": [
+  "n 40",
+  "n 40",
+  "n 40",
+  "n 40",
+  "n 40"
+ ]
+}

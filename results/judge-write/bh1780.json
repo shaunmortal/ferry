@@ -1,0 +1,511 @@
+{
+ "driver": "bh1780",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "a18f2000b76425ddb4688f671fb99aca12406f6502251a79de5fa98a6f375308d32902008985a4c80f9de1a4b66c9b685ce91deffb32b0011b562c2c6d97745b7113d46e13796c181c5750adeced1a402009292abdc9023597c6074014f701b67e889c78ffdadb245be2e19a9dda2f905df7358d6aa33842fca09bf837b4b48c68d1a5e93fcfa064be7df2e2d289b71500ad49f1eb5c2887a79c73dd76cd52f35e7ca0ecb8f977cd46e63d9f4db47885d5fb513e0db733e8e3c3cf36670a8449852e21a6abf4d010bc60e103cc58bcf54be29cf65ee8ffc02fe3c46efc17a1b04ef062ce4449129c218fb109f48d61a7aef0edb46992f14be362c20a8c97f8a7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "35282\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "35282\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 f2",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 d2 89",
+    "w 29 8c",
+    "r 29 d2 89",
+    "w 29 8c",
+    "r 29 d2 89"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "5f35f675ce9aab5aa930643dc893a36fa031064e5db53b3e9403fb8d63e029193fd47697d5ab6ac6ba622f17029c275f27eee98d953b1871171ccde666ac6b49a6ccf2e5ea2b68882c2606bb2fd26135279264647fe9f4b10cf340617863ad4cbcee6a1d3f7e8b1fa00cf649ce75301f03878bbe2db928988b8b0377eb267c8595dcac33a50673db734a406a8de722f099d6b5f32741e9efb641f33cde1c32a00319094046f6a38cd34d2491b119149a48aedbcc13924bdc60fa9134348712e19225f97dce500ac2c0f5c68bfbf860ac50d28e0a8fc625e2045b0e6efdd42ec52141057cc265c62ff2167da36830c9480bebad8ff6161d4856b373fef95cfeca"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "59277\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "59277\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 40",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 8d e7",
+    "w 29 8c",
+    "r 29 8d e7",
+    "w 29 8c",
+    "r 29 8d e7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "612fe69331e9d44779cb82dc74607807f4355f0b96367052bd9bae60f6f9089094e28ad3eed3ccb526fe2d63fc953694a0995c6b0dd278ef44e73f04e49560bac3384c3adb039f7f8c50d90917d2e3b110c5aa708f23a4f0cfd11c0360d698c01d69bc2cfd53285fbe1ba2e18405f18375687310c843ab0ba6073e2cecbb548cdcdd41765a8e1c568e44e5f43e3c3c668cea45f5ca60e5674832c40288f333430f5ae6332d5763ba0d3f0c14f275afceadd21264ffc96b0a54f46f7be688a963c4f2883af5ad125ab1ad4f3c70fb919e669fcb8f26fb65d6f2c29a2a4536e74a2b391278d9fcc91f92031b0e934f7423af0ca858c5f260d82579d2108a84e4fe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "15422\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "15422\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 e5",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 3e 3c",
+    "w 29 8c",
+    "r 29 3e 3c",
+    "w 29 8c",
+    "r 29 3e 3c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "aacd6006ff150e9893e5f82480b5bdbec87a6f33f6fb4d7d414e98dc1097721cc374b312513f98ca16ad5631528571ff70efd51e35a4f85bc0bf60b180a828faaa2dd25c83f7ea484651dbd5de9b87c6c84fa7c8a005676d2432be822d82370d14333c80812cd0095695de60979d2daf8e7e13a4932b1f27cee62a2b416f29b25a7e697fa7c04d2621f60fb7394600c82d1c082c7a3c4764c4d7b89ff3af3aadeefbbe81c9785ec8362b799fa9f1ea0b4bfb1375fc98ae4f8c8be34d28a28b86c205549faf2fe43050b2dfbd1f4bacf6dd7a7d33d4603c54fcf76d61e56a05d5637f729f4748c7b7aceabba56aa6dd420130da9558a8722bb9b47cdd6e691f95"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "17977\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "17977\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 0f",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 39 46",
+    "w 29 8c",
+    "r 29 39 46",
+    "w 29 8c",
+    "r 29 39 46"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "898c580f8aa270b8fd85aa083634203f2ca86fb41820c13133df8554a26af31fe2a70539128b0f4912b3a927913e25cf617daf2beadf38658829131c2b4ce1cf50318ca1eae21997692439374f8a8a082d9365bd223120b11cb5cf3aecb92cd929d3f0fa2e73925165703232601e4013078d01fb6218b548b8000cb6f403bd37938162d81446100d8867d6e8ee4ff66539523538d641975bcd539a4fbbb6adbaffcacf73416449b1f5837ddd35b4efa30b625c825ccc7cc4ba98d8efc4de11d909545133ed660daa3e7bd23d2ac5b8a675f4451be6b1dfc909fcdf4e141de11189650702918bf163fb6ea64a5d6f4c1b08e066c15e377e41cfb78f81c5b32eaf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "20462\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "20462\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 d6",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 ee 4f",
+    "w 29 8c",
+    "r 29 ee 4f",
+    "w 29 8c",
+    "r 29 ee 4f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "95adf35ff8178d226c1513e009a8de9d688ffca75d567b41bb567d5c3efd233259415ed0b07b1a2f9c9757a0bb7c9abc8c24772a3813359106deef1a0245c6b466094d81d10d65ad6f901427f5780b7cd172b3506901108bfdd0ffd0ee2614d3e2a3ea352c4363f5d4840e0301687465b28674a52a5099401dd1b16fae348fdeefaaade2524fc2f37d24c6ffe19462ef9925faa276acd0ae66a29e8aad38ab18cd5f6183c4df6f5d58826d57ce668e3884ab4904423ca7e8781338cc93aed67ac5d6a1f2135d37511918de750b482b2cd57d445a73b587e3925fec757348d9a4cdc36942e7bea913a8fab2eaa22641ab3aa24ad4a8f588bc1edd7a43f5897c08"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "38113\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "38113\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 c6",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 e1 94",
+    "w 29 8c",
+    "r 29 e1 94",
+    "w 29 8c",
+    "r 29 e1 94"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "12ef64b0a4547210722d4fe9260d6c654622721e8667dbec31c114a3a975a01b5ef4d6990ee46abebaddb2850d37478d0a040029a9a8eae186d3302d400628e338e9886cfacea859eb306342cded33038065b955296785a9ef1189c9f92924187abf588880a79aa38eecece107c4d4b1a9269a58e0c0cc80e0d75be06995a2f753eec343a79d4da95bc9dabab8cbc01796193810a1b8e752430560cc4fb85b62b301b0d3ab082d0e68e0e4b26bab95bf0cc759cc413b75488911be7f6391efa63520cb5d89b02941068357f3adb876ad6cc8443c2718e6f86fedc30c960a4caca0d476f04763b3920f0de1b1c2675a1d2c85fa2ba2ed638a4c29a7368f4257e4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "52152\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "52152\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 da",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 b8 cb",
+    "w 29 8c",
+    "r 29 b8 cb",
+    "w 29 8c",
+    "r 29 b8 cb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "f53d3d6300e6bf6d229d3aeaf54ef72bd1c8a22243887758362287ee6f9d2bea12fc6c7acf33db2dd3fdab99981c56708e7fb557a7eb1e60217876a0df22ee6b9a4dbf59c6423e47a3b64d65b917180190659e446b30003d555e05638e18e160d381ae2a6d537d444c9c07408fee90c33435a9dcdf1e631d548e2f6aafb7ed9f7a0c4236b5d21ab3ac96106782e22763575f77b308ba91bc084b04aa95b335e15d42b1f85acf5f3a1973c481868dbbd30d17bd1c729689af0b8ab6bffe86a7c74d3a62def88e4c392e0e85891b84d3f9b1e3c90c10d050888aba3d6bfce7e2e81079b4519ac6678708728d9d7a9a4d6c6fc77e29421cbd4a4a67f13426c4abff"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "57986\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "57986\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 10",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 82 e2",
+    "w 29 8c",
+    "r 29 82 e2",
+    "w 29 8c",
+    "r 29 82 e2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "11fb27089bc12a284adf9112a9bfe669caa42cac6dd0f33ad0bc15a2b131c50a2518444cc62565433579915e7653fd4982cc947a04824101f9dedb0a7f673e8b440a02836f60037396963e468821a089896d2ef0edde346d2894f52192f4292cf55b8cec47ac1e5e47a9e4c6698a6333f4658db59b7ce0d16ef1bf8d3eab85c69caafaf62abc7fbc0000d8ba571e275a9f124dcde969c862905166737acf4c6b52006448845721b953e56556391069111e4b367e2d8c9cbe935fa67bc2b824e8d15d08f2a66fd0b9b7bc2775301107a70e83e2d2557053def28a15a98adf9e8f462eb988112bc7da6fc35ffc4952909ac91362e6505654e3fce9812a02cd49f8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "7767\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "7767\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 d8",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 57 1e",
+    "w 29 8c",
+    "r 29 57 1e",
+    "w 29 8c",
+    "r 29 57 1e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 11,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "29": "0321418a808abc3d65e1743065fa23d7cc296bdfa3457cfea933889adc9add4f9b625d675016b0ab794e1007e01fefe5bba41057ce1d5a1508f1b79a7f32fd860c114e7cecf0d39240910cc40907c627474b4bb13a231ac6d0f86e869e9aca6142c72a5d9cca959ab15b7c4d2e2c57771f906272f52d09577283b7dd7799d39b0679ab3a0517004344e654e7a4bd377aaf4e0a50aa997e8f7327769226315cf1e257a7e77f274bdeae637995e3a9f58ebb3946f100051ea1872f4f80cf5340cf4e4d93d1558cb0f032b4866b631ce2ed11fdbec4b60d8b021238a3c44f47713305cbcff0fc28596eb9a7a211bcb61eed5690f7a964f88a2868fb93836bae3397"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:bh1780\\n",
+    "client/name": "bh1780\\n",
+    "iio/in_illuminance_integration_time": "0.250000\\n",
+    "iio/in_illuminance_raw": "48548\\n",
+    "iio/name": "bh1780\\n",
+    "write/iio/in_illuminance_integration_time": "!EINVAL",
+    "write/iio/in_illuminance_raw": "!EINVAL",
+    "after/client/modalias": "i2c:bh1780\\n",
+    "after/client/name": "bh1780\\n",
+    "after/iio/in_illuminance_integration_time": "0.250000\\n",
+    "after/iio/in_illuminance_raw": "48548\\n",
+    "after/iio/name": "bh1780\\n"
+   },
+   "linux_bus": [
+    "w 29 80 03",
+    "w 29 8a",
+    "r 29 54",
+    "w 29 80 00",
+    "w 29 80 03",
+    "w 29 8c",
+    "r 29 a4 bd",
+    "w 29 8c",
+    "r 29 a4 bd",
+    "w 29 8c",
+    "r 29 a4 bd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

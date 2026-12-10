@@ -1,0 +1,138 @@
+{
+ "id": "hwmon-ignores-is-visible",
+ "what": "hwmon shows attributes the driver's is_visible hides",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "aht10": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "ina238": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "jc42": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm75": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_alarm: linux '(absent)' qnx '!EINVAL'",
+     "hwmon/temp1_alarm: linux '(absent)' qnx '!EINVAL'",
+     "bus: linux ['w 48 01', 'r 48 c3', 'w 48 01 c2', 'w 48 00', 'r 48 aa 47', 'w 48 03', 'r 48 7f d1', 'w 48 02', 'r 48 1d 16', 'w 48 03 7d 00', 'w 48 02 1d 00', 'w 48 00', 'r 48 aa 47'] qnx ['w 48 01', 'r 48 c3', 'w 48 01 c2', 'w 48 01', 'r 48 c3 9c', 'w 48 00', 'r 48 aa 47', 'w 48 03', 'r 48 7f d1', 'w 48 02', 'r 48 1d 16', 'w 48 03 7d 00', 'w 48 02 1d 00', 'w 48 01', 'r 48 c3 9c', 'w 48 00', 'r 48 aa 47']"
+    ]
+   }
+  },
+  "lm83": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm95231": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm95235": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max6650": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_fault: linux '(absent)' qnx '1\\\\n'",
+     "after/hwmon/fan1_min_alarm: linux '(absent)' qnx '1\\\\n'",
+     "after/hwmon/fan2_input: linux '(absent)' qnx '0\\\\n'"
+    ]
+   }
+  },
+  "mcp3021": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "sht3x": {
+   "counts": {
+    "same": 8,
+    "timing": 2
+   },
+   "first": null
+  },
+  "sht4x": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp102": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp103": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp108": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp401": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp421": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp464": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/client/modalias: linux 'i2c:tmp464\\\\n' qnx '(absent)'",
+     "after/client/name: linux 'tmp464\\\\n' qnx '(absent)'",
+     "after/hwmon/name: linux 'tmp464\\\\n' qnx '(absent)'"
+    ]
+   }
+  }
+ },
+ "caught_by": [
+  "lm75",
+  "max6650",
+  "tmp464"
+ ]
+}

@@ -1,0 +1,531 @@
+{
+ "driver": "ds1803-010",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "0f6b7915792e6a08669c1b46603abced25aa075778f1272e2d6a0b9c76a563392bb85cdad56a62d591855b3917f32f2a7cf18e58dc83bf5064b74d5134061eabf36144a7e7acb559753716ddb736aaf13604183a3712d90255f8398c6eb996e0920f8814a5639af26a944ddf65ef4548e856e9765b59d2fb957518178fd2be1bff2f1d250bd92ae8c5aede2b8a204fe1fdc8661601b7f20520bc2f4340376a8d21041452f9d5c623462ad321f8421e08b8a6c165ab46057f829de8b17df3be949450da5fb1cb4199e96679f1de6587972dcb1fe7214941f8f28391c29db258e1935586d9a0d941188e1d0b110a59a81f188817cb6ca9e724b197596460c87e2e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "15\\n",
+    "iio/out_resistance1_raw": "21\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "33\\n",
+    "after/iio/out_resistance1_raw": "30\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 0f 6b",
+    "r 28 79 15",
+    "r 28 79 2e",
+    "w 28 a9 79",
+    "r 28 d3 21",
+    "w 28 aa 21",
+    "r 28 21 f8",
+    "r 28 42 1e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "68e8581594be37c861357c43bb0eb98d9872ca33133eb86cf52596b8d6cd2f7e1de65b78dfa006c883d1c3cd188e974b2d01551ac9479f16cb146886e836c0515dd520e3a1b564c76c4c5d46bb600abf668381848b0257048f730046ec96a785e86e5346c1ee43d7dbb0e20834a0240a43e0a1f9becc46b6cf8f7109823b36c4151e2136b1453f1c766f56d789b50796b514be6643fbc81fe7319238a67e14e50224287864ab60b27c25862ed402fd2a5753af9a675ad9fc9f5e300a2b2611ce724720dab92edc8649b41998b36704df6e6e9b08ff43043a49cdcfcc751788acfa318cd87d05bf9bbc6e06c4d37cb2fe5f74f2a18a095fc549b3413ee6ee457c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "104\\n",
+    "iio/out_resistance1_raw": "21\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "46\\n",
+    "after/iio/out_resistance1_raw": "253\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 68 e8",
+    "r 28 58 15",
+    "r 28 94 be",
+    "w 28 a9 94",
+    "r 28 86 2e",
+    "w 28 aa 2e",
+    "r 28 2e d4",
+    "r 28 02 fd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "7f086ef1564e1a2d31815e3b920ee967a90bd51bae8eb2959ca9f4617372cd7054653c75c841823cc3731972c836fff1d3128a4bfb57ca13407aeff5a5940c42928266cddf4e0c5398e1532bd25c4deff73e170efd41352f78e418afa1689baaef789b76837064393a5d5d21f7589ab786a08e5d8ce09ff27e37489454f4f70e1c18fa8012e4f7b06388629d250ce5912e6c41294219223c024f61577d9e768fed197f27e7bc631f94e5be27a483d1a6e446dcfd8b6c0a2baeb45c3af6360afc2d734997cd216c981aa4e0d2cb5930cd95a6fbc21dfc8cd440f0a07af842bbc34c4abb8fd3e5430e2441749a15e20509be6f569bd08d56ca0aedd4139480c3c1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "127\\n",
+    "iio/out_resistance1_raw": "241\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "39\\n",
+    "after/iio/out_resistance1_raw": "209\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 7f 08",
+    "r 28 6e f1",
+    "r 28 56 4e",
+    "w 28 a9 56",
+    "r 28 be 27",
+    "w 28 aa 27",
+    "r 28 27 a4",
+    "r 28 83 d1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "bb4e5ea59cc17491ebde827ffe3b3dc854e9237a45334e406d9f6137ced3fbbdec231a5165a24a9a4cf29ec931d0afa138825c4e6e6f22d6bf11088b0bf55d183ee1712ba5b0428a9c854ea261dab2d2163ca6d5e52e8ce0f72e251ed7bb289ad8a4378e6624c9c4953eb5d55feb06ccb790888e7292b137286a4f11140a3b1bb5dba59b8276cbff32e3eef192d8414b6914ff7563ece7e7804a420104c493950698bba46246b89496c4c45940773f46229de78084a1fb402064e58f4984d35407cd354fc3ca412f1c04053941f04292cf33dcecc6e1509726638011e087f0c445284f3f79254473a4b1a4fccccdbd0d29cc4aa2c4e835429508f6c5a9853892"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "187\\n",
+    "iio/out_resistance1_raw": "165\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "89\\n",
+    "after/iio/out_resistance1_raw": "63\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 bb 4e",
+    "r 28 5e a5",
+    "r 28 9c c1",
+    "w 28 a9 9c",
+    "r 28 c4 59",
+    "w 28 aa 59",
+    "r 28 59 40",
+    "r 28 77 3f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "156114efc0b4bd3f6b513cb2db55bfc3ff2eb580d77172aa331ae54cb1d2d783053025746523489f8dcef0f32d32dff3d6469d4ee496a7c978bea3a1a4545cbfb0b861a10172cd6b45902604e17aa71ae1fe4fb955cb9dbc47328816b0214b1de002914ad44246b227bb55aa8f6a3b098f9a5b1715a9271c59759ff1a9c8ab2bcc80f0748673aa2975acbf5247e961f4cdb5d99fddaf42068f4ba6332e8556b40ddb31f6c7cb9ab51dd29d2b7ae51a17c07ce2cb21b01cac531d44c5e9611f41a2ceb9ef0aacef301058c065030470b56ebbf214450a3c6c3cd2374379e083f14626762c6d6b9e1c2f98e8abd044f0ad924ceb4956daac2b2ef23db7b4a35730"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "21\\n",
+    "iio/out_resistance1_raw": "239\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "43\\n",
+    "after/iio/out_resistance1_raw": "26\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 15 61",
+    "r 28 14 ef",
+    "r 28 c0 b4",
+    "w 28 a9 c0",
+    "r 28 9d 2b",
+    "w 28 aa 2b",
+    "r 28 2b 7a",
+    "r 28 e5 1a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "6aa16e6c00880b781a2ca73e86dec1983d769dd05cb6fc1931e8c4d3e58f8bcdbef889e521c6009d71bba8398ad9d5f451c7dec8000ee23cbb8c1272daf677f574276538f2e33ce6381f75c584d1f61054029a3698fb0f1ce40a54c416d9eb9aa80c467f6ccabb7acf984d38fc6dfd29fc158d1e932c42d0aaaa6b031e6785a8ad98565f2e8a84a8c3b818b295b447ecd2c05160385ad13e60d319e1f6f328af0cdf3083c58e06c58426273ee7e492f1b4b5b652e9f6290f6d7df0ccd8ecd8ac921113824454762a0f2986a7af5f7f04fcfad5e5f6bee1c28b493762164c1b042011194eb3f429606b6ec380d348a334be270f00f5ddc1270d3f3a37335d395d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "106\\n",
+    "iio/out_resistance1_raw": "108\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "62\\n",
+    "after/iio/out_resistance1_raw": "146\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 6a a1",
+    "r 28 6e 6c",
+    "r 28 00 88",
+    "w 28 a9 00",
+    "r 28 27 3e",
+    "w 28 aa 3e",
+    "r 28 3e e7",
+    "r 28 e4 92"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "b662f723eb192d082bb0c691608653b3a6a3ce26f63dcefcef97a1ef26b8797a4f6828b494bbde920d11341bfb04cc817740bc4d927188666b5b9a6cda76e54daa9c198a10bd98faa74917dd25c33bdf0895528ec04b49eb16d5b4f84c6605c3755469ad445b78bf1f7d8af230e7e72ff80a27c0991cc5a754e0795884359c0ca6144be17240fcd9258e124cfaf9e9d0c72686f6f86626607afe971a288a7b61df0f1d2f31f5b87387d270eb1d59ceb7f901e8aad9912faa76a73fad0a737804b8ab4a7e1f351e2ee61df13f6176fc03b139611bddeed39bc2f200d6a8664b30f48de4e9d044950f5ea5844cc26eae8caa36ee65de2061d0d169da7b82907e81"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "182\\n",
+    "iio/out_resistance1_raw": "35\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "235\\n",
+    "after/iio/out_resistance1_raw": "206\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 b6 62",
+    "r 28 f7 23",
+    "r 28 eb 19",
+    "w 28 a9 eb",
+    "r 28 70 eb",
+    "w 28 aa eb",
+    "r 28 eb 1d",
+    "r 28 59 ce"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "c848578770dc9840cfb46dc82a40b3832688c866d6d1fa3f35df910b02640bfff614a703af3ca0dd0f3bc080dbe6d9351580d590da2572841477408db6704172d458c9b2ab1073fb800dbf137c2d1077b8960219b5f28b7de6312f5703edfdb48f37ff09fbc8c4fc59522f63ffb5ec183fe80cf159d099fa6e71f3802c8104e65a198197d98a32c2f9b516f0d3cf84504e0ebb9d1e9ef3229cd084308fdb5d104d50b629c54643bf1421072f396165d2931e0023147074cf729b59fd5db337d40e1970a74181e91bfd4e79b4f2a58370a04073e57b42bf32e9d13bf7dcd65bc934b83b45ff1b72636f447b6273e8388b8abeab2fef571753e3a0d7afa2b458bd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "200\\n",
+    "iio/out_resistance1_raw": "135\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "47\\n",
+    "after/iio/out_resistance1_raw": "101\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 c8 48",
+    "r 28 57 87",
+    "r 28 70 dc",
+    "w 28 a9 70",
+    "r 28 07 2f",
+    "w 28 aa 2f",
+    "r 28 2f 39",
+    "r 28 61 65"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "bbd82bb2968a4515551266d1ffefb7b9b0d309094232d9b2ace5e8324c430c9962f4f091055dd841f039a4fa42e252dc07b0eea3a467722aa537b640d68bccbeeac1d44d60024b1e57e0f9ea19d6080b2cf400e18936057c43157b8c980d841bcc9de9693bec2c7747b6bb9ca0d3c2dedb2c812a0aa103e611513d74269af31c6df92abb8d89cc76bfa7c34914ab17e13dd3ede8fb58ab05362c2d414d8b18e6ff1159acfd93cfba3b33a65b569d824c9b3171a2c161d5273145a8125d0546f3fbc932fda85f6001dafaa6909bb1a06fc432a0d360ae7a4a600ec7640ff64ba9ac1b11df489d25784f3de1307925aeffb9128d3c6a30b6f6290afc25e7bdb60a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "187\\n",
+    "iio/out_resistance1_raw": "178\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "91\\n",
+    "after/iio/out_resistance1_raw": "130\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 bb d8",
+    "r 28 2b b2",
+    "r 28 96 8a",
+    "w 28 a9 96",
+    "r 28 a6 5b",
+    "w 28 aa 5b",
+    "r 28 5b 56",
+    "r 28 9d 82"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 17,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "28": "14c9e3165f75f94af552e1e645f2358879f4c7a74987178d9aaae70a5bf1a116e33f8168070345cd214e94ccecbf2f7c9284ca588966c48ecc5946e1c5f85b615d41214944bc94da8ecc204211d275c145b097d070f53b6e50bae18e216c40abbf8076916d09b264a264636db4c1c2aa4f637b64eb56de2891af96c18b9858eaa3baf25cb17c1fe68ec0f59781e0c8256ed9da9173159e46f8605038465dc3d1e34237da5353f0e56a34aaf8702bbdb31e172a8fc187d9cebe1c82b3bc6bf1439fb6dbbce8b533dfb59deb3c4d6dd9092db9339f51baa6977b65a12753aa7ab2a0bffa4d5a213bc9d8f189871030cb8beab53c5710463fade6bf7eeac1b86b50"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ds1803-010\\n",
+    "client/name": "ds1803-010\\n",
+    "iio/name": "ds1803-010\\n",
+    "iio/out_resistance0_raw": "20\\n",
+    "iio/out_resistance1_raw": "22\\n",
+    "iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "iio/out_resistance_scale": "39.215686274\\n",
+    "write/iio/out_resistance0_raw": "ok",
+    "write/iio/out_resistance1_raw": "ok",
+    "write/iio/out_resistance_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ds1803-010\\n",
+    "after/client/name": "ds1803-010\\n",
+    "after/iio/name": "ds1803-010\\n",
+    "after/iio/out_resistance0_raw": "248\\n",
+    "after/iio/out_resistance1_raw": "189\\n",
+    "after/iio/out_resistance_raw_available": "[0 1 255]\\n",
+    "after/iio/out_resistance_scale": "39.215686274\\n"
+   },
+   "linux_bus": [
+    "r 28 14 c9",
+    "r 28 e3 16",
+    "r 28 5f 75",
+    "w 28 a9 5f",
+    "r 28 aa f8",
+    "w 28 aa f8",
+    "r 28 f8 70",
+    "r 28 2b bd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

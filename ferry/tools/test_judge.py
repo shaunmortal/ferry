@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Checks for the judge's classes, the benchmark's verdicts and the report's rebuilt QNX side:
+python3 ferry/tools/test_judge.py"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bench import verdict  # noqa: E402
+from judge import collapse, compare  # noqa: E402
+from report import qnx_side  # noqa: E402
+
+DRV = dict(file="tmp006")
+POLL = ["w 40 02", "r 40 00 80"]          # a status poll: pointer write, then the read
+
+
+def side(files, log, san=()):
+    return (dict(files), list(log), list(san))
+
+
+def test_collapse_drops_repeats_but_keeps_writes():
+    assert collapse(POLL * 3 + ["w 40 01 05"]) == ["w 40 02 | r 40 00 80", "w 40 01 05"]
+    writes = ["w 40 01 05", "w 40 03 00", "w 40 01 05"]          # a write repeated, not in a row
+    assert collapse(writes) == writes
+    assert collapse(["w 40 01 05", "w 40 01 05"]) == ["w 40 01 05"]
+
+
+def test_compare_classes():
+    f = {"iio/in_temp_raw": "42"}
+    assert compare(side(f, POLL), side(f, POLL)) == ([], "same")
+    assert compare(side(f, POLL * 3), side(f, POLL))[1] == "timing"
+    assert compare(side(f, POLL), side(f, POLL + ["w 40 01 05"]))[1] == "differ"
+    assert compare(side(f, POLL), side({"iio/in_temp_raw": "43"}, POLL))[1] == "differ"
+    assert compare(side(f, POLL * 2), side({"iio/in_temp_raw": "43"}, POLL))[1] == "differ"
+    assert compare(side(f, ["w 40"] + POLL), side(f, POLL))[1] == "zero-length"
+    assert compare(side(f, POLL), side(f, ["w 40"] + POLL))[1] == "differ"     # QNX sending one is not that
+
+
+def test_verdict_undefined_needs_both_sides_and_the_drivers_own_code():
+    site = "UBSAN: array-index-out-of-bounds in tmp006.c:114:13"
+    qsan = ["tmp006.c:114:13: runtime error: index 7 out of bounds for type 'int [5][2]'"]
+    a, b = side({"x": "1"}, POLL), side({"x": "2"}, POLL, qsan)
+    from judge import san_sites
+    lsan = set(san_sites([site]))
+    assert lsan and set(san_sites(qsan)) == lsan, (san_sites([site]), san_sites(qsan))
+    assert verdict(DRV, a, b, lsan)[0] == "undefined"
+    assert verdict(DRV, a, b, set())[0] == "differ"
+    assert verdict(DRV, a, None, lsan)[0] == "incomplete"
+
+
+def test_report_rebuilds_qnx_side_from_diff_lines():
+    r = dict(same=False, linux={"a": "1\\n", "b": "2"}, linux_bus=["w 40 01"],
+             diffs=["a: linux '1\\\\n' qnx '7\\\\n'", "b: linux '2' qnx '(absent)'",
+                    "bus: linux ['w 40 01'] qnx ['w 40 02']"])
+    files, bus = qnx_side(r)
+    assert files == {"a": "7\\n", "b": None} and bus == ["w 40 02"], (files, bus)
+    r = dict(same=False, linux={"a": "1"}, linux_bus=["w 40 01"] * 2,
+             diffs=["bus: the same but for repeats: linux 2 messages, qnx 1"])
+    assert qnx_side(r) == ({"a": "1"}, None)
+
+
+if __name__ == "__main__":
+    tests = [(k, v) for k, v in globals().items() if k.startswith("test_")]
+    for name, t in tests:
+        t()
+        print(f"ok  {name}")
+    print(f"{len(tests)} checks passed")

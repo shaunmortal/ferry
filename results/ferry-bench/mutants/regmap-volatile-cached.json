@@ -1,0 +1,110 @@
+{
+ "id": "regmap-volatile-cached",
+ "what": "regmap serves volatile registers from its cache",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "STK3310": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "dps310": {
+   "counts": {
+    "timing": 2,
+    "same": 8
+   },
+   "first": null
+  },
+  "emc1402": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "jc42": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "jsa1212": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm75": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm83": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm95235": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max44000": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mmc35240": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_magn_x_raw: linux '-13618\\\\n' qnx '!EIO'",
+     "after/iio/in_magn_y_raw: linux '-16363\\\\n' qnx '!EIO'",
+     "after/iio/in_magn_z_raw: linux '-11557\\\\n' qnx '!EIO'"
+    ]
+   }
+  },
+  "tmp102": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp103": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp108": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp401": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp464": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  }
+ },
+ "caught_by": [
+  "mmc35240"
+ ]
+}

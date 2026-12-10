@@ -1,0 +1,162 @@
+{
+ "id": "msleep-returns-at-once",
+ "what": "msleep does not sleep",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "bh1780": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hih6130": {
+   "counts": {
+    "zero-length": 10
+   },
+   "first": null
+  },
+  "icp10100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "ina219": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl29125": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "jsa1212": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "ltc2485": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mag3110": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max30208": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mcp3421": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mcp4725": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mlx90614": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mpl3115": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "opt3001": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "si7005": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "si7020": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "t5403": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tcs3414": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tcs3472": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp006": {
+   "counts": {
+    "undefined": 3,
+    "same": 7
+   },
+   "first": null
+  },
+  "tmp007": {
+   "counts": {
+    "same": 9,
+    "undefined": 1
+   },
+   "first": null
+  },
+  "usd5182": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "veml6070": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "w83l785ts": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "zopt2201": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  }
+ },
+ "caught_by": []
+}

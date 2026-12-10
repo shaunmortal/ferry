@@ -1,0 +1,47 @@
+{
+ "id": "pm-no-parent-resume",
+ "what": "registering an IIO device does not resume its parent (a bug Ferry had)",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "bh1780": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "icp10100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mlx90614": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tsl2580": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "bus: linux ['w 39 92', 'r 39 9a', 'w 39 80 01', 'w 39 82 00', 'w 39 81 ff', 'w 39 87 00', 'w 39 80 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 87 00', 'w 39 80', 'r 39 03', 'w 39 81 db', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03'] qnx ['w 39 92', 'r 39 9a', 'w 39 80 01', 'w 39 82 00', 'w 39 81 db', 'w 39 87 00', 'w 39 80 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 87 00', 'w 39 80', 'r 39 03', 'w 39 81 db', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03', 'w 39 80', 'r 39 03']"
+    ]
+   }
+  },
+  "usd5182": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  }
+ },
+ "caught_by": [
+  "tsl2580"
+ ]
+}

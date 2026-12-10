@@ -1,0 +1,56 @@
+{
+ "driver": "lm77",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:lm77\\n",
+  "client/name": "lm77\\n",
+  "hwmon/name": "lm77\\n",
+  "hwmon/temp1_crit": "0\\n",
+  "hwmon/temp1_crit_alarm": "0\\n",
+  "hwmon/temp1_crit_hyst": "0\\n",
+  "hwmon/temp1_input": "0\\n",
+  "hwmon/temp1_max": "0\\n",
+  "hwmon/temp1_max_alarm": "1\\n",
+  "hwmon/temp1_max_hyst": "0\\n",
+  "hwmon/temp1_min": "0\\n",
+  "hwmon/temp1_min_alarm": "0\\n",
+  "hwmon/temp1_min_hyst": "0\\n"
+ },
+ "linux_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:lm77\\n",
+  "client/name": "lm77\\n",
+  "hwmon/name": "lm77\\n",
+  "hwmon/temp1_crit": "0\\n",
+  "hwmon/temp1_crit_alarm": "0\\n",
+  "hwmon/temp1_crit_hyst": "0\\n",
+  "hwmon/temp1_input": "0\\n",
+  "hwmon/temp1_max": "0\\n",
+  "hwmon/temp1_max_alarm": "1\\n",
+  "hwmon/temp1_max_hyst": "0\\n",
+  "hwmon/temp1_min": "0\\n",
+  "hwmon/temp1_min_alarm": "0\\n",
+  "hwmon/temp1_min_hyst": "0\\n"
+ },
+ "qnx_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ]
+}

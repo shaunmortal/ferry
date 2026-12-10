@@ -1,0 +1,381 @@
+{
+ "driver": "mcp3021",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "2cff5602b87e8983f9923886efe4a7090c73d98b7fc9fb8a7c1f93adbd5e856ff9cc026a9785b9ad5ca068323c1cdfb37ab4a2980517753d2a9c6d7637ba22726197301abed2630fa83472e2cd3e202f0b593e31781331777bf65d965739f69874842bab29804a0e49b06887b0fec3117b6dec305e3e1135b04c37956a0011b7e809f96760293d5f0064f4a8606b4b878213d4909986f22538fe4a5689bbefed5cd05b1710f72eed6276192e148824ada69100b3f2e129a55b144e93df0fb86a624ba860020d181282220697b8bd8dcb2cabff6bff57202d3d210d642955b0aca8548b0b4989832fbcab2831bf7e5eab0847b68d58a37156da52a32cd50989f9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "2678\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "1238\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 2c ff",
+    "r 4d 56 02"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "390c4d7fad1d173e6d40025cb92e90015529b5274d8785b74350e5cdb785b748df9001f4c4c8414eaf19a13114dc2489e48f49598ed00c8832f667c36d980447d86bd153d5fe95a0df17bc52df5acc3201b0d2a9b86dca392b488213450bbe5e66bc60149bb7ab432b6478c31d39e7f617102513f682413d0bd6f59e1a1d8d3a2d86b9201c012b1ebc683e222f9dc06927c7230a7d4269cb77413eadf996288117022a2b7ada1fe02f8c1d7a9cdc0f69e7e0de4a79af28460b80ffec15c0f8703972fcf9b27e65d11390ae3bee34079897decd642322e959b21dee6f4e0ddd509b1fbff863b60223515ac885e26af9727b627dd64ed05fa06148f7961b7579e1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "1866\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "2781\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 39 0c",
+    "r 4d 4d 7f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "0db334a18327a1e0811d7f028684efc64ba6aec7c129856b424b148c11000b60dffb8db9cd81b979906d5c13cee3d7d932f217ac6602eb8a005eb7995747f9fbda8ba1f7df7086f26e197e049c49fe947556170845bc660fe87ae4978cf75f1042e55c4815031a5564948a634f1d1342007729b5fd49de41d93144c42ff6164a504ca14baf41f83d1628ba1dbd53e75a26ed3915d9888a33e6cf79648ef0f45170c246c8ffd84b32142b6c89d2719461ddd89d37d27180d99100f3e2d3978ab83ecd11d0494070d91f2951c211c3ce5fa81648b1ea17ee8820a07c848091c0dc2869060902f941c7b6958236bef2577e9eafd8296aae1913ec2b9241a3353730"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "2823\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "954\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 0d b3",
+    "r 4d 34 a1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "f67fb459002835a9ace2f7b923134de9ac5ec24294484ae71c1e96e16c5a3c7624e44792010034ad6ebd008d2c2f1c2efe4b8cc9108767254ef90d14602b0b386b011e06aace2f5ee8a3be3bd7a8dca6dd8796040d3810c7856ba84157200bc644ae2a2e9b9aa73c11ec1fc70206f6f952e9fa64b8333c616532151da1c684c8661deb8d3cd1dfe045faeb9a8a2bde3d4811cb72009f58dc40b5695206d745d8171ba17d39d1b6afbcdf12d6dc25d7eba110718f8e159c6637e9df4a5f330436aad4a8923fffa14a622260550af6b52add7471bce870fac69894328174952838e6bde297b16689a5d5266289cc8a8077b8e879e5d62c6fd30d2b6b9929c8d74c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "1337\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "896\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d f6 7f",
+    "r 4d b4 59"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "65fc186a879282b0c186abcc7831167afe04e66029e7f898ef6de72cd2cfd56beabfaeb6a35a7c748bc1742a84cfad976a0bc79c572504eb056b403f6875f1c0d931e4721ec6e27c8bad28d50a8cf5370877cfa3991db233508c45018ecaa3ff0dd8ba95a4fc411fb647c93958747ba3e7e5dd60acc311b991d2995b39bdfca5e3e304991b35fb831bab13882159c14a48f4ef05dba97a5983c493cd82d9dac35b5c70097340b246a75dfd5e6b703d43ac8cfeb9b5187b1d4af0e90227a8898eca0ea30fbedd9e757edd2d31f2dfe9f17b518b45c349f203fc5d25f1547f237be34a4b47b1d21a51b553516d290857689ad1cb5c85a9628cca6a5dbcee10512b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "1234\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "1734\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 65 fc",
+    "r 4d 18 6a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "516058212ff4518251ee923204404457cdb3156149ca3c4072a3d9e0d7290054e37c58acb7e61afb7c635eecb8e493011af63f0200a681557ef06b5999951a7c0566f83507f8e2e61ba1f829c323f59c7dcff1b952160cb75b2fdb1a9fdd11cbc9e945d4802b3d7adc71ace7d7c427a112c06b9ef060f05b98a0b1a74b98fd10a584455ea2ad1cc3dd4c40d2a458a5e7394e746bcd049c4dd8e135ae9072e81c6882f503cdeec64c73786dfeba5f2da7590d10c6469873aa269fc79cba0aac925e78621cbab54bfa9858f8eb46b0f0629e8747da0d4f43ed748c12e461cc36a577b895028273033f4db68292c2d1a60d94d225b5ff8166ddbec13cac7c8c4d5d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "284\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "1676\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 51 60",
+    "r 4d 58 21"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "b15f3b182e88edab3a447596d667ad42305170b20603f951e05ca605aaad5b9803a1d50db9bc6b5c9f5953ee00d13ca866cf83c0a212eb9033509554e2ea5d581fe2a633fce2fb8423584e254ba9c41815ba40c23d492d19e27e9db990d73fc7cf120692df3236d4d297d10d94f771bad022af501ea8510c7d28e8c2e08ef59a1cfd98389ddd4d2da2e81ed0f44881e1b634e3d4aa0259a991ca5bf48204d9b132f7a3bc192981163e33f43e78e666a967daba1089ed6b2b3403c2520bbb1fe32aeff3068867786152bae8e9e6c17ff6be7482d88a8feb59bc4f60708f30461dfd573b54397ac3b9ef0b2b34d30b23bd38d507c8760f3946341b89eaa1f93421"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "280\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "2288\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d b1 5f",
+    "r 4d 3b 18"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "5a454187f8278efe4f77e855e435ce648c02d33a1d017404e49994df3fbb40565f076afd3d38e09fc50dbd65dd379b9ccd15762a71850cfe83d29d21f891128ee23dd85663c6ce47040bc29420cdf8eb6962447634813bccea8e1b8b24933d4a53765004b43a6e42723de979e3332c0dc2b5bfade1ae0daf93adc4842cb9ba94e6a9c5497fe1ff83f53fffe0eb67f1588dde1ee5806ff9376f96ff56f0fefeaaf0e52cd381de0393867901b8dea7430613a94a422042c7f8ec8c428eb5cc33336f6e01eb3ebbe54bc26adf8689602bf63f3fdf2036db1360166f68129b69a04d699f6b418b19dd5690fd215cc573a4ca4a069463ab105867f86c61ac154d71db"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "2117\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "313\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d 5a 45",
+    "r 4d 41 87"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "df88254733664b1199d152ff1e4f64b2bc1f7194f5c2e8e2e2bd5bd21d0c2867c136cd8dbc259c806893d9869f9c65642e555cd2a79d3233dba0dad67c0316e3e3e72996d95551f6ca739a1ea287ae525c1d8717dd5015f39519024a91c893fdb6d2d8f41a98571887e14efb16cf04f614656faeb0f55ec7e19bd74dac85e011f9c8d89cd58ffac2fbb44a2940ca0ba05ca73e34df11c789035396e45d7cd6d87ee9606179d09774739bdca8030e1d85b151e8ddb2583dcd468873ecccf9c71f8d5b41833ed09d772504fff9428df48af650ced25a86efbbeaa0bb6747937e3fe5e445ddace28c116ffae050ae1e93d556637de58415d8d710d2357d81c09667"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "3203\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "1086\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d df 88",
+    "r 4d 25 47"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "bd9fa263c15c384f3bf0a3d68bd4dd64ba05f71de152a4c2a3cb3aa715a6a96b05f0436c50a8cbac33c598ca696ceae43bf95c7ff4056b4c33e3d2ded7f92eb465fb8798a9d756b5296b4aa6ff0d9b43c8d6a7d2135015181cdf71fee098c260bc2d97a3fff251496b5ac5a8df4de8b220f4a9e64dc5013c60746a60673450616a87ec073af5707b5facad1cc30de79bde683008b18dd405b9e1674c134892c5eefe98d8db7b38be8a69f2bcc64ed659f3b28be7f7fbcacb3260ea0750f89a2429c73a2538f99f6dc91e749e22ebc39ff4b4840d71bbfc8c8e1f6fe5f19c74aa2e42f9784e39f319a5fda07c9b24ca5cbde84709e59234ed57883e96b403bde6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3021\\n",
+    "client/name": "mcp3021\\n",
+    "hwmon/in0_input": "2807\\n",
+    "hwmon/name": "mcp3021\\n",
+    "after/client/modalias": "i2c:mcp3021\\n",
+    "after/client/name": "mcp3021\\n",
+    "after/hwmon/in0_input": "490\\n",
+    "after/hwmon/name": "mcp3021\\n"
+   },
+   "linux_bus": [
+    "r 4d bd 9f",
+    "r 4d a2 63"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "driver": "sht21",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sht21\\n",
+  "client/name": "sht21\\n",
+  "hwmon/eic": "!ENXIO",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "sht21\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 40",
+  "n 40",
+  "n 40"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sht21\\n",
+  "client/name": "sht21\\n",
+  "hwmon/eic": "!ENXIO",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "sht21\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 40",
+  "n 40",
+  "n 40"
+ ]
+}

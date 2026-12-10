@@ -1,0 +1,26 @@
+{
+ "driver": "mcp3021",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp3021\\n",
+  "client/name": "mcp3021\\n",
+  "hwmon/in0_input": "!ENXIO",
+  "hwmon/name": "mcp3021\\n"
+ },
+ "linux_bus": [
+  "n 4d"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp3021\\n",
+  "client/name": "mcp3021\\n",
+  "hwmon/in0_input": "!ENXIO",
+  "hwmon/name": "mcp3021\\n"
+ },
+ "qnx_bus": [
+  "n 4d"
+ ]
+}

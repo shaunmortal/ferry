@@ -1,0 +1,15 @@
+# Parole's QNX 8.0 security policy, compiled into the image by env/build-image.sh (--policy).
+# The image runs secpolgenerate in "open" mode: every type is unrestricted unless
+# /data/var/secpol/config marks it restricted; env/secpol-enforce.sh marks candidate_t.
+
+type paroled_t;     # the supervisor:  on -T paroled_t /tmp/parole/paroled ...
+type candidate_t;   # the driver on parole; paroled spawns it with this type
+
+# The candidate may serve its own path and nothing else (not /dev/pressure0, not /dev/i2c1) ...
+allow candidate_t self:ability { pathspace };
+allow_attach candidate_t /dev/parole/cand;
+# ... and may talk to paroled, whose bus gate is its only way to the chip. No rule lets it
+# connect to the I2C driver, so opening /dev/i2c1 directly fails.
+# ponytail: paroled serves all its paths on one channel, so the candidate can also read
+# /dev/pressure0 and /dev/parole/status; give the gate its own channel if that ever matters.
+allow candidate_t paroled_t:channel connect;

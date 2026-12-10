@@ -1,0 +1,531 @@
+{
+ "driver": "mcp3421",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "399756627b2e01fdce042179f95c14237b3d75aca4ad21347b55db5e76736f401bc5070a3d832da718bdb920056e283cebdde5e8a9ee08c2fb416462ca6fbbe034a6c3701da7e351b3361975350f3d83874d7516f5de5a98192221f7cfb94b7602e8a8ba7194dc7151f5f8226763644f8dc0017753c645badf66e9193a402b7e7f1fb0319b7162dcb75105416a20c232914fe6c5e6634ec0bcf854f45c8247817439d43d9da5c51ea27945e6a3f3c08b09386cb4b2c8afd0723c37d1a3bca93244961a0bfd108e47e332757108503d353e5b66710aa2822bd6840598a5bab1923a2016872ee0e93b1068dab6e433b17ad6c365efebe6d4fe40ee4160cdd8a171"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "-1219\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "-1219\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 7b 3d 75",
+    "r 68 ac a4 ad",
+    "w 68 10",
+    "w 68 10",
+    "r 68 7b 3d 75"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "cd303ef4a4846ddeca8b4979efc47c41a5c1d2ad1fe01733c0941b18f035eefe435a4fea854358be21b7e30d34f966a1942484bceaa4134034a0ba3dafd15f6b1351bdd361ce2cee3eb5827b87079eb97ba0834286ddd565d9195426cd730386c34c4c43173e20f1272aaa13cbb966bc787f4ffd68333c4745925e282a5026b3e2d82d62500d105f356ff72d0ef370bc262087be3b9acc3fb9796c33b32927ccc407d9cd0ddc2853fa010c0770011ad42136f2b90ad1ca9fb303b93ba327bb880e1da6ac29bee63d2ecdbd0116442415a8eac935c6331de274324d2d5ab3f4d56d8b8187d8b3fb4417058676ab1406e014295f7b1600fa4fd340f7255da80058"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "1473\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "1473\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 a5 c1 d2",
+    "r 68 ad 1f e0",
+    "w 68 10",
+    "w 68 10",
+    "r 68 a5 c1 d2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "d73b3633070d1c850f212f6ae3c02d7d16ecff7c9b1e5dccf553eac52f7d888883ab15035a1a18394005d20c2da48376896d72c3dc277f41f6100b180e1e68c92ad163b34b7f0adb9cd7835076d6f2c365e96a911fc7ec5689b241642f2fb0c980ba9f9204953050f1ff1bc607e03909443bbb05cdb33c0f5752649c155b955ac092ae97fcff60b3b98f364c5c082edebe3925b4eada75e202a2aefa9ba0e7d1b3fb00ed8d7936f29153a07e9d5c749235b534230380fe847487808fc993465c1630b41b64dbc29dd7ac47c7ac5631477d3775cf9d92c64578ccb1a3f5216088029e77e55eaed6a27a13cc63da9681ffc0e76a15debbf27847b9a1525b20dd8a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "1772\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "1772\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 16 ec ff",
+    "r 68 7c 9b 1e",
+    "w 68 10",
+    "w 68 10",
+    "r 68 16 ec ff"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "465f0101444c28085ce035e5327af36a292080ae26e2d9c2263cde5aaa2e66ae7222a9185a4e1c99bbd98372b8e5cf7499cc3c356938a880193a11ae3f6e915d5d775a03ea82235200ae253319ff6894c61fcf4037bbc32796afcea2f5f2bcaaff58e56973bfdd9f70a22e38dd45750df12c4588c2e7f4e0c6ce8691536ceae9b7a70a1570b78dc51e31e030adeb844126ea021c67569384cc91d35a9b009399b0d25e1950fdd67a089608fb3bf8637b580aa5e4699defd5bedbc3d96082cde73457778b151ad4c4f568554e5e243fbb170649f440eec771af98790e754eb4338e85c0554d898f9376c4fe64a3337c8d58aca8cd6de9800fd61e8ca11bb1a678"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "-1760\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "-1760\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 29 20 80",
+    "r 68 ae 26 e2",
+    "w 68 10",
+    "w 68 10",
+    "r 68 29 20 80"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "16330411828e6bba0f3da2439f4f4c25fdd26da82c9f155aac574d101f7acbf0d165c5bc4b42fcc7142a0c7fbcdf2eb0c28c390b2910609b97a695d7bd38a1d59008984162ee04d7628708cef15131a50c22c5a8b248d31332a6d76cfd7ab285b7162d348f04cca7c7f1a4056457ed17dbcf47eefd5a62635a9d31876cf5cfbc584545fc970b9b3c79a8162094c698823b774f40f49c2ba3b8005c74ef8c3ebd0a98318c8dbd4ccc97f4ebd9979ff60751d08a4ad3c8ffab1bb2b25909ec369b7b60817c314c6f1da77e65f71f326d017565a14583445cd04f193b2b45197d5f5865c57fc52fcd1b8d28a41b3443d2d22d51178c7c5c97ba107a111bcea3f9f3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "-558\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "-558\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 fd d2 6d",
+    "r 68 a8 2c 9f",
+    "w 68 10",
+    "w 68 10",
+    "r 68 fd d2 6d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "673dbbc898b8f27df8a672199483a8f1e83b2883e6d9d66cae3516142938563315e9c2138efe8675d398068042c61114d1582e46ec454f21bf190b2f1ddf9dc8450c25b5247cc361e2a7f57c35858d4979786afabc2c80e4bcd639b050ad37a423257c76816c25f293db6d3571a74dd350f023cdf8b70e39e2c005bcf52da9695f076d84e94e51a2cc4e22c5c073e909f6931e14eca4fee95c4b88183067330444ac3b53ca97e8d0b44bdd1bec3f7fd3f78cc6f4386ef9490c949f6c88b0b8286a95fc4c34a131ca644ec954f1e6779392aa3557249bdcba9e0f41ec55740d890d3153c2318ecbe7e936100c964a778e19037c5fdc56ac29e45125c86f45370f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "-1989\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "-1989\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 e8 3b 28",
+    "r 68 83 e6 d9",
+    "w 68 10",
+    "w 68 10",
+    "r 68 e8 3b 28"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "eb010c693e6ea2c38b63b465ded2231d898390625697ae561ac37df7182c444408681b57ac3b5b96884aa6d3055ff944a306e567beb85bbc0f539cc18a1320b30b83bd0ac175f120c39a47e0afcef376a8d9286556b2048634825556bc807fb643a554aa84c9126b82ddd5bb47f5014a3876b04e6f29a21c3394a428270253aa0cbacd04d776f673c64f30d82cd70568022c3c9170519182e5075b3b9399ddd2ae940b48b5979774e306a654a9064fbe9613fc893e17837a2ad38030c01eb850452dec9a810d22d2169948da5f86592abdfeba9d573cd377d91b204057d0596455f30fce9b6a6c604392043867ce582ac895f892197877e8d183f14e820984a6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "-1661\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "-1661\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 89 83 90",
+    "r 68 62 56 97",
+    "w 68 10",
+    "w 68 10",
+    "r 68 89 83 90"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "74e74f70fe6c915a60491066b66325ed11011f86e49f238cd5c4e49516abc99f368097b2234d6871e53bae3983ab4ae555ab5ef626489160efb4862c06a234a12915e67727b163387cdd6c0d08897361e56d085a735595bdbc2dd58976999d831086c875c6aff800a1f91d2473e8685b1645a2e7ca72ea4b999858b360509a34b8cec0fa7bd40ec88c020e1d9ebb8344357408e8eecb6f2f23f2f0460162724f00e960beb40f77f1ab7b4a9efe92cc4be88a562a766aea55e99022e8eb7609c9cd5b370e0e7b22ce591c8cad06866c4a7fad80c1a67450fa4d27cf4005502fe388c5dbb5693a983c17c204c49726f914d8bb0cd43e3cf3a189be191d302811a6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "257\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "257\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 11 01 1f",
+    "r 68 86 e4 9f",
+    "w 68 10",
+    "w 68 10",
+    "r 68 11 01 1f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "926f6a8a32de602452bf45634138b972f09fab7427a6f2264d591c664947b4b15483966b25a01f724f4a70c80dfc3c9c18e57876730df7b142311ab1449214ba28af44607c3a2721eac5887b1b6fdc9da4e9e141c76eb9f1be077cae9e5d6c0b701d2bf1a8117c2089010f25c44808e469b1f09e4c1e00613a6b580d319994f6554aa78297f58ad89b7a2f924ca88ba73c3561b391c7c107f179db487add1528c99e76fc23c9ef15d3bb0284023402708b68401925b1abb6f542a33632d7e643763af389c9fb81f83ace1f1474b00a1d419622b0dc6fac6adc642d4bb61b2389c29a7192460d4d988c346f1eb7cda29e1b3d384980022971dfe6e9c13d9aa3a1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "159\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "159\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 f0 9f ab",
+    "r 68 74 27 a6",
+    "w 68 10",
+    "w 68 10",
+    "r 68 f0 9f ab"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "68": "8962958e6e1bc8827574179ca8e60f08151ca12a1271fe493c2bb7a8d310221cd76f32fd4c24cb51d63c32e0e6cadd675f0930fc23861ce9c2bdf22af193f25d629c0b9fca7157c9f5ca80b288c05a41f89b2b6c78ad519647564aa3dab79c27c8b4db8815bcd829e5faafd1ee2a9feddc6536710a02abe4ff1ef7dbfe7190177c7ecc78d8fdbf5e315c0970f43676443b1ee0b5b8642093075bf28c18bbe21723360af4137e547e3927153ce50549de9e49ebdcd3b87a68241c95b9d4be0118df740b21c267773078ebb1dce298400dbf791e3c51ba2b326d9a83894054a108d148f60eaecea91dfe11c4277f4cd922d7ee0b1c65ce73b631b4c638818a0f26"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp3421\\n",
+    "client/name": "mcp3421\\n",
+    "iio/in_voltage0_raw": "1308\\n",
+    "iio/in_voltage0_scale": "0.001000000\\n",
+    "iio/in_voltage_sampling_frequency": "240\\n",
+    "iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "iio/name": "1-0068\\n",
+    "iio/sampling_frequency_available": "240 60 15 3\\n",
+    "write/iio/in_voltage0_raw": "!EINVAL",
+    "write/iio/in_voltage0_scale": "ok",
+    "write/iio/in_voltage_sampling_frequency": "ok",
+    "after/client/modalias": "i2c:mcp3421\\n",
+    "after/client/name": "mcp3421\\n",
+    "after/iio/in_voltage0_raw": "1308\\n",
+    "after/iio/in_voltage0_scale": "0.001000000\\n",
+    "after/iio/in_voltage_sampling_frequency": "240\\n",
+    "after/iio/in_voltage_scale_available": "0.001000000 0.000500000 0.000250000 0.000125000\\n",
+    "after/iio/name": "1-0068\\n",
+    "after/iio/sampling_frequency_available": "240 60 15 3\\n"
+   },
+   "linux_bus": [
+    "w 68 10",
+    "r 68 15 1c a1",
+    "r 68 2a 12 71",
+    "w 68 10",
+    "w 68 10",
+    "r 68 15 1c a1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

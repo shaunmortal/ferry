@@ -1,0 +1,1911 @@
+{
+ "driver": "tsl4531",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "f394e77765650b87a308eed889ed85a5ee3ece769480d5e821c3f436ef3aa0503d5236a24e68696c75edd539ca86ef05f1cff7979c6d8150fa4ca511d44650c3641f76635e7b3e101595bf140facc912905acaeba6c306cc2bdb5104a5658be57587e1b4f4b4e0b50ed71ea77c22110fb21ee19335360fb2dd90efe05c133ea51ba5d15d703aacd723fd8408e9d2ba71baf0db73011ec52d28809f316d23ed1c4d108dd00159fc6b0645ad40a06a7198880f64835d74c6617f097c031cb0ce3311fc722d56da28ce318d2079472c4e438c99629e19e6da6565d0efcdacb37b58ebe8ae973df6987595686662e36e9d4a5929472d2f47cb0be2c8387488bf4f89"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "14960\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 84",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 70 3a"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "ec051697a9add5e9d790bea6ad7e2e8e80e3cdbdba8c4ce7e94bab96fd2efb50d6875fee39831367ba2996ffffb71657e2bd182e459c1f967863373faeef80361c848fa62e423b7e4068eb3c627cb664ce6a1da840d9396140a7dd49326f0c6b42eabac08baab66522afb34a3c37937c0f06347f7f38b8964943203e7de0adf2b09a21dd400b5f16a854889b050573d3b4e6f8777aa0f405dce30e22ddc1a12023f7e67f99741374a37139786ae7c5146738bd5d03168ef74585049722b3ce3f43de3c7dac8b826ef590a79f718222bcd4a0e84c0e9023e9b518883fc60bb265a6bf0974ba62d5db4205d73e77bccb1b287947ea1bc8c992aa4a9108e093f95f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "2880\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 40 0b"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "1a2bb4a3144ae4398034ce71d789def09a86f3b2a6481350144eb98ca992c4cfec8b17dda01b739e671250703a78301357e9e825d83bb56a440d75df0eba62971f3870e50e1eb93b81fd5dad6764e09eb869bc273cb2096ddcdef57f7eb0fdaa4ac38239e17275c5599f045261feb4d1ef491d9143cb7bda02ed6b4493f3f705172ef5cfa96fcca5c75f8fc09d9857a45fcb46152c3fe039de5ca7ffa3dca3df6073ba1c518da03150c2dec59d32fd93f268034db24389e147d5331fbcaa443dfbe6430d0f1f3174698754c360f10c6b242d4dc041364f372c9f0a1be24ebdf8e07b8e616e103630ecb8988fec0bc820bb017f39bd5be90f88856f34ea1749bd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "28585\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8f",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 a9 6f"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "bd5d72ba727c25a1021b3f9f4370816b1bbe2012a95a05e7309e7c48392c1edd90479d4a3fa3dda2c59a45f443d1a505bfdc6a27938e8d3b2592c5221c2ed8571b85bd7bd4fced3de98fa7f42c891983386187fb546741bd16af3ad598897d5bef42f918a8dccc114bb338c1f284bb956a09623e5d3c82f67f74f80055a1ab65402231f16daa77d524c88974c8862faa38730d380c5ef1cd60057aacb1fd21adfd5a79da9f942bce2b1e2316dca5155baf75e9c2b60b0dae5869a0a531fcf2a0f606e546e330340d0479c4329f1be9a1b32d733e5d64e73e3ebd6b2d1a728aca1682efd7b50b6bc715fceb6983497957caaa2972f50cbed8824ec8f6e2f49e5e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "43629\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 89",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 6d aa"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "1b2fec3a2b687296a1cb7b2ca6c094a6d68f49fb0132aeaf06d1e9c1d8d5244c91e519956f98f6edeb77c831450c71417d0f17cb734e8e44c54606d9aef9e0a8bb14b5f73f47996c238d399de8f586d923d7f44d7da931da4ce85751eb2d40211a3ab98c5a3c64e6f0313178a2ef55a62ed7b399ef8ecedc11c67c4faedea00bd96116d218e61f7e50388c1d1f61348943af2d5a2098e63a2f8bc86b70c65ec10b6555db0baee86e547539f1575316b180ed3153b5edc10e7add8927345ea36af22d5bbe80d5a7df4da729be314d5dacd47d30538748fe28439e301d53e6395d713febd9a50d696d847fe0b3c85c0b636ed4e96d70e0a5ca1cfe4567d7ae3cf2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "58904\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8c",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 18 e6"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "a6dde8a8ea1b86f1c0f390a852b1db34b1a6043ed2057d73dbab81ecb653b07d105d7fc4f8c85d63eb855a92d8a4297b6aaa62973e4f821f21cb37c9af541b82a9bb8bac9f2e759dcb9e26ba8227de3acfe2b0012a30f08226b28c946f77e4413c08cc4a0e1aff1f0419d0920326081ab021b9df0a7c3ca583c1db6aa8e64decf75ef4a1ca46c2d4bf6b8f7175075b5d69923a5707ab9ca94800ca067b59e684cf90867f7c08585c685a391db109e6bebe16d89951fa26b6cecca30efdc81c50bd9f5057252b14f738a51308dab908b299a9495d4b4a633314dc712fbda03c77e89cec6e3d0c61033e314a7eb98e395928bae8791ea73a80b4c86469fa38847e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "18122\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8f",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 ca 46"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "8d9acd6a9a608a839ddb03a7c14fbc37997f3cce6fa90b2dc824a11b0aaa29db114c6c823d70057f49ef4035827b4034d81aac96dce9a9af4c8b623467cc1d45af3c1d1134f80014f7617346b78c21186c05f63fd7c226c9c9bd1d3e2b24a9e0c2ca61ca0ad6ab622d16b35050e9fce8fbac7c66ce5ad0636f91ab3d50088118395012b3b7c10a12d8c3809c3c13539bc95b870ce9bd11b17e618d37f2fe9ef1e1d1d7d88a186706bf82d6e8d35467b4f0f19e11972e4f4a7973d3db2cdc4aa50c44f5dcb60cb5168e89d66318f81cf932ebb6467aeecc515431489d97d8a0f5cd5001501675387104c87588eec9e2084a6e69e3dd905fb10013fa174b501752"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "49591\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 80",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 b7 c1"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "a19513dba76cdaebdbdb8d1ae763d247a97df7bd9d456b5fbed19047a7895ddc18ad3c94677fd3a4af8c3eab52975c4f8d3da965913e49ec0d2b062bef458653d62c41ae4ed27c05f01c2c14fe97322fe22ada9d320665716e2626dcce935e23190acdcdd8512f6a3ae39a6511b0a8b203111619606aa8569d8d2dd668e046a49ee05f5ad76e814670898222f56b80497adfa4613159e08bbf8d38e07e692ef2fc7af6ec16cfb83810f2ed5e900a678a4db4ef586255399689cb96258f4dfba72465262ae016f4d21f584f38968cd82c8a203a90b0e5fa80a48238b94295b98380e103b9d1f01e2b8ec5722504229cdf66af6297e448f608b9b2d548c52fb8b7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "28375\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 82",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 d7 6e"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "b5eaaac93a5b78e9ae3e1456dc85388d924dae2f985094775c7b72b08d4aab9d207072dd49129fbce992c739286bd4bfd97e20c637d03bc9d5488868ab1726298f28c11016f7bd2c94c9a349af941b52ed6674cb36279419dafb3985313c66238e23f3e6099cd9f213fecfb19f62dc013d5b328168ab60a59c4447570ddacff6ecde6b173b196402355982ec8dd2772fb3238b80b2e969a9dd5f7f23f315063f2da13e21561520ae469eb386078d322e7ef22d1cabf13120714f5ac0baf9b07afa7d0ea53ad11a1d7a24d8fe2571780d3f1520e04a25ab8c24482b5dd2f12e9cd1c0ba495d9186387ffa68646e7a2c4f9a1360088461d881d2bdba4eda9750a3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "6459\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 82",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 3b 19"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "358b0e3cf06f97cf405ff605b2942bcb952716e2083c4355fee0f82859a91996f2076e85900e1f8f5621d1513e14333e220668d1c035d53dc85ca3fba705d5e8f44650a12675921bc1e8302ff9d5a616c2d8e328bdd7180e4d7876ca0f2f28e0f999e5459e43062b5187d0e14aa6fa019ae911eeafc7ffcefa30c17038a10ddec874a7542f0d4f8ac64984071449d323bdbf0ffb382f578fcbbf345800d189b814b3690eff0ccac2e262f302bd9cf98c3b6080349c716d08475604836eae908dc5dd54bc5778566df3876df676b4913f1b92cf8316ea0d1dd74f67b2f19008790f2cf1c0e0fceda47b58f4068a2bf2296b833a293850dae70754417279a74f5b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "3375\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 84",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 2f 0d"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "d4bbae9d0e5d8fde73804ca760bee2caebc7d7a01d054f07fffe9849dd4815a3aeab80aebe81e371d809f9c0e92ef4d4223cbe83dc5db71102b6181036f9275cd5742c93dce1d8e66b5327fb37116bbb30dd8e356cdfdc306150202b4ad662951a61c14104a2eacb686549b4535a0a07a5c620c75a5c398711229f885a91ae5c6f8c60c37039b0d142b68a0c5bf842a174c88bb6f3b44aacf0b4b23c67b6beb1b6b24e8946f2215941b075baed3c4c9229f3b63f27627ea2401096e66574077577f016bc29605427cd0522544180b6b8982055b6e5d198974cecddc77afd5538ac80ad9b365af76a81060bb08a64b0eed4ff0fd39c1d36b75f018f8707717ee8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "14704\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8a",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 70 39"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "8c3fac6c3da3154f07986834296ff4312f30a00402fb260529a7de3d2f196ea84e567939eaeb2fd05143b1c12627b56afed1121c7fee6631f6455913b322880fe96a03711e92274859bf606a68fef887bdbe3a2a8dff1e04003b8666c1a0a809465ab0a0986795b4ca0c535364dea73682e6cd24002aed74f4d2aefe5d299cb3a59a752e254c78d9dec0849c590a1ddd65f4d85d348006a529792c80ebd2e516e665b34e89dd37feb62357db6b8a9120ab2151e09ce25632019d2a72b8181609fe157b9b7298e9e1729e2166ba9c9dfe7254660717e8e9c2c1596ddb82ab7ad56bfc9e4c9bea807a5f835ada10a43ec1490cc4a81c4675e7ea1c87e9516a37d0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "19493\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 84",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 25 4c"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "504fa22940c13ac8925670a4244ff157c6c6dd41c59472e99a2e6186e9fba42157b48989a5f2f4e9264631c9eadba5367375a45805b03c697122c4caa380e5484f6ffd88b76065fe069e12e29f40715e7e28d260e3651b9acd93b267cfc567e6fa378f75fd525dbcbc9a9e8c6ad8852a391b547e2804392ea1677ff09d9855db0dec88cdea3d221c81c38e7d1e4f17de7e79c13b5c68872a5d709337182b87f664867583e54aa2b6a717ce431686f37b55ef9de151b16dfa9f7f46ddf21fc20d9a335d51980fd19f68b3054d3bbb19fbc23d6f528b4c1312477116a1441707854ff7230568f1cd5f1d636b32f1bc94f57783694821096c710f28f387d1fe5cb4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "15850\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8e",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 ea 3d"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "2e365b9bea0f3210646c915ea284e3010aa8fbf2fd17f5d7ce940687c00e7cca90ff27c55776a7ee58834803275cc34090f0c8e7d95dcb68a07c649e32caf4b618daca98bb449b83dbb6b9e06544dcfdc0fcd7aaadd7296ae6baa5cb611f597203f464ba2ad830da926b17627b1f8c62f862684d7011a0a3c8c37e5caab4c0ee24a031cf9d4f226f48c0870f0385c1d9ba335ff6abcdd019f8e50129454c3a3f5c0736b03cb7c73b6698a13d563da19ed5851e973d53e406fb7e857027bbd7a7abf35a607e56010a16112e9be1609d21aa8b01b85e41ffe55384e691645d8e4c4b42bb55623d7433d3d7d852aeb4beac8fcc0aea1a9397838184ea350680bf7c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "20381\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 87",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 9d 4f"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "3e27da31291af8311562d66209e63f23327fe1c2f817ec361eb0c22a95d8a5a40bf963db7d8ece91b4b9651161231ad6ab07571e7aed9445fa677e13bea412ee5e072a415a65b17e8a0cb5a59dc36e5c39f2132f05f3b1e0d1e16ef1f9c956cd1887fac9b2c9c7f9d4d3f8ad7c3e137ec3212075622c9084139378020e5091d287eb460a4bd16e01343488027a86a7d46913f68fe954fb390c0a3d0175069b9b451af6cd2b1430bb16bce6f93594f9a1564d16a01efb3ca76800fc5267061f44f00c8f5290188fbc97ec9558f7225e999a5d7afc917d8ff476ce32ca03e8c441674b56d2c78d6cd3231e3ec28bcdbce1c5e4a87440fd809683683f04ae3a96e4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "53579\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 4b d1"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "483c6bdb2158c3fc0082a5ef6b619b604efc42e475a79da4d8ea79b70a39dfd8b62d9098493338457820a6d014d7dfe9da028bd54c62739d173d5cdbd242230e9c875d7a84983dac478247a98366b60170f7fb4aae75a62a4c1ac3b6891529038f504d0f41feace29fe765661cf6468bed68da4c5e776de63edc8e2182f1af332f4762e82ff7049ec06f8c282015bff578f71bc4a8aed88c09278534ba7ef1264d29f8b6186c62c727c8b52b7d6ed7ed787c0a0dc4c1ffe18f0c308da4e43fd44973553f88f826a524f6a90d4ff485e23faa1c40b8246cc11cb7982be5c5e7712029a17ef128172f694d6272a805f05185611da23ad9159d947a6d4184b622b2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "63279\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8c",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 2f f7"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "7aef50ba8e09c12593bdef9f1d5dbd7be35d9c34c6d19ab079dcbb323a97765f5d18ec0cdcb247872b3339b58b8ccfe1edb3b934175c6dde75a303d53dc7e438eb75c62f5fe15dbce663ab8bbd5d4f0aee07404db597e92ad69c06187af325ef00865382c3b9581abdfdd69ec682593165b1252c277e2aff5e5dad8a8fbcd566d3f772d81b879da4b2ea8598a65a5cb82a46585f473dbcff247896bd6d909392a7f529da1a630e5ab22eb014a47dbbf5fe096653d269d2e36e8249e6cba2c3a10b750e099c13a372a24869f69f4d2b6a47b8dc73f4925213abe905932b27c5d9579230c1a9b47997ca52801e8375c72b4d55c568317d7d0dcb0d54261290e103"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "34587\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 85",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 1b 87"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "2091af007bb3ab34989dbedf7a789aee86912424fb0174716ebb0c4b0188f54546649f3c32d54d99f0dcd9199ddb245853fb7019aa0d20709f553f42afbc80d4016f884ed6fddb24afa3ae3282b8bad253928f0c1f0d73fed511c360737ed64ebcf7e9e43ce1bc14fdde45181104e9778a785a3915a062af54aeb5954de8cb5d1c593811fa367d9f30c880fce5b7ad64b4e20d518d7b52e0e17444d15d800582f28c6f1ff5b8a707dde1f2a365ec05e86aa474af7ec7592be017d5a8373b6445824f6ab268a2b2b4db8de82d71df18b5d87b7f5850257902f22724a804d328a170e5df2703fda005cd25a8b1fe3718b8a299485d2128403d3e65951c474b886f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "14074\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 80",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 fa 36"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "e00c25cd35b2323592efe9d7502c29163a9326811504fcc9936d859b5b4453c9d5616839c2f28558e5e72d55a58da7d915ac0c42127fe593090c67dbe0c4c75b3a395b23756822d1702350e267e420713a4daa8b6751be7e0e4ce27488ba9af2abd623c5df33dba07f85abf363a35d26d403454596079c02b33725a7f09135ff287e752cbac7383954478065134b2dcce9a5516611bc7fe8fe185b7ab74ab884b4802a5f438fadcbe7dccffbefba8bb458eb53e0b1aa0d2923de9b4a8b68affe252edd58db16f041fd5bff9e6e611d6635a5d38fc70ddcd53713f99b7fd5cd20af8ba31c4a19c17a7e2e4a56c48a526c8fea5598fc031c1c2d35c335c747fbf2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "51130\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 80",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 ba c7"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "30289c9da503f005f19aa617e19eba8628f5165a01de540fb815d335979d83e63e1c19b5628e7c7773a666758b3a8c58915eac5ddf57932f516d2156a4ff4a97c9f0c592b7d7d79baac9f19e077755b26a7ec0b13feda78931ada95f20038dcc3e779081682511c70b486867889f9c6cb1f4f84600440216ccfb262d5d6d17b4f5fff2080aa5b4b681388064bd90fdb378f09011d0212546f224beab83580625a57dbd59262d18f4a5e9773aa65fe6c34f239f586dfe412a693107850b49496b4d85e4bb1f5947ddd4e456ef7084e907b12ad9089c5bc0dbd80c65a7b4175422c1e84bef13ad432cd6cfe1eccd29bba0108278d427a0f2e266deeebe74e1d004"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "42250\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 80",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 0a a5"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "c6db23c7b7d4f65853b9c30d8847f16e6ad29d597aabb24304dc6699cf0b74a72521ad2b982474d415fafe47bcc933d25045b1b4b891039e39ee661667f0b46047b624db532003f82da74b3100aad0ae3bfa1b3f0d918eea3cd18c70062e77a58abeb67dab5096605149430fa8f345d8cb3f36fd1c2df2ae03a0bd76bedd36d3dfd324154d1f09cae5ce8d1f184c143bbb539773863034b800e1e2f2664168653a5cfd8e60599a947a0941c6f16fd42baa010ce4c74260c78a2515a022662c0540c070b9c6783c1807da055f3313145ad0ef57a841d55890d0c967d4accf58edcb29d1ac6524edb47b9c1645feddd4c53d97a188490eaad81d35829c90ccb3fa"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "8013\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8d",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 4d 1f"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "e939fe1259acafad1868bf3dde0b4895d5791e806a2faa1241316a2ee71a85068f284ef56c1a8848a7420455199b9796b7f2b2aa9f9530ab81a9b1cbbfb7ce5f9bd998df0f5e95295501ed89b72603aef988caadd97b83b146deb0dcd14d49670151399cf4a36e26d8fdaefe05eb39ee8d563aafffebeb62804ad40c2078362d1678456823c7283d3784824b9f34f551695eb8b5907dbe7a7d24b2539582b05af5bdafa9c3acba9a99e1ac12a1e4657ee42db9c47c879107f2b2ddd06a80f7637954f46af5a02a1f87498224c3f801ef462a34c293c32980e771416381478c2af077189fc79fd15a6db9be99f6a197b1ad6a86cc4039d45086ebdefdb2d22c60"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "50979\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 82",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 23 c7"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "7148e0b024e5965f4d916019d8e7ce13a57ef161c8b08953f4ece6b1373ef4e56a6eb3f2164586d84f98023780a0d312c50881f2f15b1958f121136881904a4398c0cc765363f8907e6aa263420006251d0d7237f189f1201b713fa338b6b5879030703da7627ae853e0f1b3016e9bdb68c5249ecf3b86f4d16ba99889b28716d043e43de8397e8d9c0786a3e16c734fb1f2cf83e4fdbf3e80e5f03cba53313d3673f7be55021f0cec05a941871b3294769cc271f644fd4296b0b4bcc118b9029366709c8363c7f47abac8014f50c27ee755f0ce1f4945c75ef122dfdf0039c7c16dd2267e523f2260ad65ed9e640b3de0b7c59ae55ea422d5b288e8ca9abc0e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "14824\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 86",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 e8 39"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "ebdfe0abd2b3c39fb258064f6e88b830196ddfe3a973286e5d8185f6976c36773989da6dcdc7bb1dbe99287e8a683867c7e362541363238afecd81c4814e16450c2ed3656506f10f58476760a601ade154e8e58075d10be06025b40f3dcf9a66c8681ca140fd4afcaf016332629c9e892a5e6b220e2c5ba75887006bd80c66b0b0ad13d77e9ddc17531b88569094b261855e9bc424b7393bfd9143a730dcc6ce386657c43d3385d96a45118f80df213fe3fbf6a7f94fca0e2fdd8c4a32222570aea23b8c893c810297334625edbd60576acb73a554f98873ef65348e34796a8d244435ca83562e10935f61fe421deb100b4e893be2d1350639aa63ab2131aaf7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "40318\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 7e 9d"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "57cbcdf41fd886632618355f8683b58a85c95890567882ec545a13635ced08b759952b5096997e779cde3182a3650c42b9ebe34da80e1f071338633defefa7e10f2e490c196a15243d51781372936013a7ff5360d4123718d4d94308370e7e55fa3ef476154ed7ac282f276b3905b08aa6dd04041499edaddd176513af837b6d3251309c94405d65ea178478913c228ff6acb2e683ca963c8d2f8f13668f0befbb83fc878839f6156116ef57d7d1934ed8576767061b8b0419d3752805cc194151fb7d51aa526d438965fb43dd6b79137cb614407a89ac983e575f8d5e4fc1d42ddeca36a02a7137791bfbaef3884bedaa895d3b32bcdde4dadb29bf902114bd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "16532\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 84",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 94 40"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "3c6c678c631637be2d8eccde737c39dcebdcb2b390d07c2c179d80ec044e34b1476d17fbfdca544b515cad2f187059002558dfab44b1f554149389a451f597333f4cebb596ac07364a6d9b8b9ba81ef1a391d7534fd0631c02aa4513c7d42973dd310c202d037e0ddc9bffbceec946aa02d7554bda97f248cf7f0ab062d7aa5fcb46092345d8d02cc50f8afdfd0820d79456b60baaca08e81811d7179dd948e19930734b3e52c3d6d255c80d4657e44ac8dd2b84198ebf3f38472c5b504bde71cc80429d06ecefc8b2740921e97238fb501559e7ba8e329494b1c7a296fab468505bfbf28b320c3c32580599ba9a31e9714e92afff781f4db9f34a1a896945e2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "55365\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8a",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 45 d8"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "1be7f4fa24e50f7fcb0b911854964835cfbc4eff95c71212f52966ef66999ce521799640d921cc45f28845f36801596b5f1a446c885ca9828e54a15be64ec443e91315aa4ff634b22de8b9c5fccb6a64d469e7872c9a16a70bb8312808dde37454e2dc5465a9c7d95b3091b1c60d097b23ceb8744d5beae4fd77a758b2492117080ffc30b8a4272b472387bd007d3b0ec0736b425d15c646e9c003f8866c77cdd0e071545351096fac9865ea9e87a503f806c1255f28bb9415edde590e9e7d4bbc8eefb2f122c66b3a9743c66adda1d3a8e607ab9b9062acb90672176638855813d1c487068e0232496e9d2ba40d0f78a3080f38f125a319ef7ac4f1c4c41e37"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "42168\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 87",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 b8 a4"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "20d1c929bb64f617ff7cc34f27f5e97e11b434c385f43a8d090470da354755c847df259cad90c16198872d4c8bf92f85a78c8daa9d2e4285061c33151a72a367a23d14efe99cfb072c7c88322516ec48c702bd03b169539e00cb96cbece397658bea8f35bfaaa51deee695c92139354cf65cd20de6b488e5ad47e0bc8ea67e0b0a638557ccdfacc333418db03246e498aececb61722ee945d15ced0d954ac6858dfe272e81f0e5021e3eab2f09ce345e7ce2b23f52a08369e9a9a8150e8bb36d23681260dfd4dc6c6d475d3b66174a02e4eaf256dc4640961ec8f7ee1560105d9cc40b4e37e7c7416c83395f0614299d710473e6e8e5b7fd56316f786a622dc0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "57292\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8d",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 cc df"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "0fa45737909dc4cfbbcf880c758771f9b13f7aead38758a3d3ae090c7e6d52826fd06ea459ce6d59478f946d565c8f081039944a30e36fbf350662c12917cf20c0cd6a4bb34995e0a304a9ea870a05d25f2292e9ea367c7d713e777b1f520e6065e6149c7d02a7424ab3558684b26888148044d48b71b3ad84ec155652f38a4b7c2113ff91f43e24d320872640cb644615b9f1c843d46e80f1b4674e9bedf645369ddfe82e116021369d71d8d05c480724231c52ff5a014f28f8f9097fc1ff7baccc91e041b77e8fe40442db4df4ed7f7908b85633f24b48d5a76cdb5a835bb5c3b86f629726125cb83de431bcffa19c9c1e18665672320257a4d436b3a26556"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "62609\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 87",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 91 f4"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "320c7189c7cee92c41ba5ffb41be0a8892dbadb0dadc01c79726b07b0eef43c072271c384c4bad6237297d3087353633424bd0d377048d04dacecfe122ddcc070bda700fff880b7130aead5839f6084600ccaa6f3b3bffab5c2b98240b98dc6a65f351ce23f625513d58b4ad3d6ef451b97f8a5ff80952af9fa323fe645a0007a726ad53276872b3d35b8504b5859f6b105892131659416e5dac9cab2f24fd19de24b77d56a7b06988f56579e6b8d26759b16934d0fb876aed25a608c800376f07b110b49f9c77dfae540aa6951d812139e0ab8d7e4fbd013a64c855dd3377b096f03540a458c903c34f796a3e368b819c9c15ef2b6c6a971a861a26d0bfc3cc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "26663\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 85",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 27 68"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "a7abc84bef27b55f71b54e4c14e02051be3535d8f29b03cbdcfde84a83c665b0517c6aa9517305f3fb5614dc0252fd50d80e9c22e43ce6d418e1a7fc933642019a956fc932241925c052f25bc42e05a045fd7d515791ec594ceaa7aa47d12db9d7a2b1b711119463d2e9d29932e98ddab6093ccb053ed4defb35a38179090a5edeba5a2a7136a3a98ecc8ed9957eaa2cfb48f9481c09cb73a093dd5d668da153cce12f665ea4abe60ee2b61ae0269b6b3733e15ab1c8e4f2014400316e63c4426b00dbe575ffd27a79cdc13da1a694c9a6b1924839f194e2b0b550b64d7cc56ae18c048a933f033504668439a14cad59b65ef41d413eb6c42f2bb0191e43128e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "13937\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8e",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 71 36"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "f556205216d2cd6233fc6b774f431fd6cdc376aabf7e9120e8d7d0863bbebf7e1f0bbb0b378e9fd338a135b11525cdbe86e9bba3492fb0036bb87ed3b1431c0fc5fe8c14608bc25ce3d443f52f7ac057f21919af307ba1cd69a6b6d4e77731f2652795bd1e5d3e8e4fe25d08f79ac4d798ba942c1e2c15980647f1aeb6ae56ec019ce050653758663a508676b4a0045c9f4f78b415a36298da80a6aafc6784d98bf1a8061aee0ebe3bd85f0df620e8171f63dd72e6716fdddece2e51089edc0fc82c128b450a79cbbdc3de8ddacaef219f3fff6c32c5c63d305a206e84c375639a73f8d2825edd51ed9b8b69f3f3d10829aba2b3bae44973a77fd392e9ce2867"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "14181\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 86",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 65 37"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "c37b24f633535cde6ef197f3c1e79abc0abd7a32d487017d1a8dd811e134790bb73d5a08e3bf0be2f1cf3cdd0093f3372bdefdc1b95e7d1f3ebb64cd67b7af898e726738a399ea6324900374d43e977a16b30a80d0f7f2f68b463f6acc1778696385e7d29a0c7a999639fea1b4163696f62eea274d9abcd9cbe3a30c86844cf8c27f1858e83d6751e20f88bd3de8d378c0b6f816c19e1c96e6dea7417bce2371dc82b718fdf6ee5a2f02ba238719d8d016807aef28cdc0f8d283597adcc91ae65929a79700e5397f369ec4a5553d2e06e39e9135cc331d6fc059f6441472a0665bc2641c74c39450aa97118866edb8f151473abc88744d776cf0654edca843ed"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "15848\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 e8 3d"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "33bded44009f46570b88cbad1dfc18da315ee331fee2991b527bf6ce8f5f7fa8605f4b81ff3dd786aecca6839b2014eaf350c322c656307e2342dbcf568a9eaf0b08005bc9fe208dde5835e805f266dc38c4aa7d3c2253c6ec8642b229afed1972d87590d95033dfc44b2a68f08d351ff9ba1168f68492b6309e2083c4df6fe9b7ac87f01c19af4ff5c68fdf08445ba274a3ba45de40fb26a364467a9aa82219b827fb4ac23cc00abc42e2cf85288f7dbdbf86f2c1a3fb7d999e831a78838a329edba158148a9551b5d377291004f8458854c832ac7283c633e92420e82505f17bba13870e9d0efadfce4d68526d682e29b9760ad2ea1a349cb35736c8ab1dcc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "6428\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8f",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 1c 19"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "cb24d29b541a4a41b181b2d0291be15c0f4862752afcf82aa88233b3446cfefb0fb3bfaa44fce2890448f01d1ee6e7da8ce474307921de6814e163ecdd950aa2e1e3e4b92d47eb2f063a7be8b7b1906d16b3d6bb701262a3c8f1a04e15473265a39fcb818ffa7a418a7bff280b69224f240d1b8d027851b7510bfbf7fd3aafedf23560537f50ee0594478812fd71e0454282badde9a608d74bb5a98a5e0211f7a221181681eeae336a2d756e78d5a97c6b3a877f159c5dd2b240644ea04b9152c3d936e785eb3846bf6e4e47af662bc3b6d5f0ef2c9a4d574b2dbf5421ab78ca79716327bebf4aaad1f419268f3dfb3d59d626d85be5543bb54e20f9e75b5d58"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "20607\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 7f 50"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "789db27a6f5c4ee9c15e95c35922fe3f07e02186612b977c45cb9d773776002d6273807ced252dd2baccc1f8bf91a4d634546975de9f975da85e1c57fc85658926cd8dcaa011e29c327b048f24e29cc64b8be3e75eea4ddaf7f50654ceb49ca1825b804bb9b9e75cd559e391caa42d08d5c76cb402887265197c168ce2fb90ffc699b0859e94f52810518581ac8f8f6b6f00d665afcac3513cd2532a6325c3b62683e3a76665546f213f37aae20e8dcf684d26542a4269f4a292bf6392fb6befbc638648cfbdc89a17d23bf86362db5c74532f00f7f874d1d1b23193fbac682218b06076f24905eb9c8154942dd7ddbdd8228ec57a9caecc3185d38085630cd8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "38046\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 85",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 9e 94"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "527429c9e9bbf0febbc109a1a4f96c4159a312643cbf41c4c43aacefaf6218a1ebe6c132fb270efaf987257326ce6ac1220bed5cb46393f8e31c90a561c1765af0876684035d29ce5dc7f007f006cf13ca49a5bfb925588092649fb2460cc8343409290c5c320fce4fd41c98701b83cd7c4adb05e7a80a2c1b08f454dc394710f7753e7df70bd40fd2338ad1395c17a79ff6d4b11e731519b43517eb181e7421361b8d7813484695ba83cb879d1623b206a4562101c4a0a47661183f32b27c74fe748d68f985084213626458ffe12ca32e7e14a9e98ad301b953f671743043b4ebd5df757ab149c11861efb70c11e2f8e6a6d6b8ecf64ad72fffef27d3131924"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "3063\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8a",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 f7 0b"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "5ed2dfe2236d60d76900759001cf7b249d711c3dc9db63a3e299205cff5848ac88fbd7991a0fadeae984caf7ecf68d7edf3b2761ba7a51467f7facaaf58b7d994793cdd2b30741240f4027210cee6dd3090083d5c6ba1bc365fb49099f9d92d1885d5d6b21359e168b9e3e459437524e1c702fc0e05de9ce0bbc8c1d65af490c4b4812888fffeae6f9258511235f43164be3ef068bd1325e11567fecbeeabc8fc9361d1afb3b8470a460ed768cb8f177b08752a67aaa18248f5b92f3a3793ecbf60077f2fe9162b173c794b354619d828f3ecc8b648d93968af5fbcaaf9e777d14f2235e46ded709a02c9720ddb6fd40894169710ed2995888e0299ac2ee9488"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "65423\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 85",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 8f ff"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "79a63921ce9d3315fece1281729895be5e81eeaaa14b6b308dc32c51b431431e989319e5847c9478257e398a2f49c7793b2a094ad8992b9126a7a6cd1446bdd145934e3893fe03a9d9bab188bca782bfe8f1cb073782930c8bbd679a2b9356ec50ea246503fd5382416aa39aa6c4b9fde64d5f0f010269c9c24888652816b0f0e7e99074d10144d45a0c8f659fc274c43dbf343078e1a2d2f1819b35f407097e0b959bf4ce4e614c4c0c037d0ffc7ceec23eeb652e0425f424ae3a7e407fcfae969277292c3011a45dc7d65f765bb9ef1beff1a1ae402e792ecef4d496087211ef977912e35e4b047f9ee2ea64a8555763bade026e52b591f7b68171428ac065"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "465\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8f",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 d1 01"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "aa0d97abb262ec51eb08d97a19a4be54edb4f58810716cc27b065366a3afc3955b4eee0c98a54e2ee46737bc0827b6a662388d599114bb3432c18a12c90dd5fcec34ea75506f7e1f8bee816c01462415e5db14d6b7f3e9e929b4d986694e20e756025afc43d3c4e50f205e7a86c3da4840a1d1c5222f3b1143c3c2d437d655a5a15e33026567d1c24f788d812325b0d6bba94e99501138aa996c45173265c0510475a9763917083c46977734795a9b4923db4260d07ff4cf84af183616cad85fedbfbf22134a1268e3ed340bd384ae70bec0feabb31f03bae81f45de526d74e3f2ce19a4461435b49b241f0e87eaf54b538c0c10aecd503ee1f6f407150592a5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "26469\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8d",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 65 67"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "721c70fca417e746a6abd2493972a561714815cb582013002f8dee24d81b94f8d3b15a7ea17f2621c1b5ec2f1e38f48175c49bbb661bc6456d3650cb9612afde36976715d82dd39a557ceb8ee08405a1bf47d0696b9ca949c9a4e42b8456faf90b04a020e7c22a090ef41e367140a2128477961e78cc8385bc08fcee6b76560566fa1544f24d58c1bc62872c6afd2d0dac797e9c5d1f3596183330b04a001bd31d80835a74f779e85c3ea10aa9cacafc84b88298ccab5e36146c3638da04289e5191c05d140fa904ca866f4b12cfc50574c7fa6d5bb715db5f5cfcadecf93597338fdcc68c516da7fa3467dff9bcf7cfe64158d3b4fa89e8ea3ad8430a518f0a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "19954\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 87",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 f2 4d"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "c90cca3af4a2445a13a2f596ead8367a9dac348285d073fb875f71835280e90abb443b8386bf664d09b0dfbdde11c9db9bb11ed2805720d37faa997a2576b7ff31837ff277b36876786eee0144fd57835e8f123254cfc7daa07d907549f619d66b2494fbf58dec2a605e65cec8a149818e589ed8578be00d7a57f0119ef5c8d5c171693fc703406dc8ea82ff9e4c2d062902cb0c846d0a8ec570baa9e0daa9aa6f8130c2592f4ccd28d4a66353cf8410948996b575300eef2d93da1301bb514027c74e0acf277277d3f6f13a07c81b45f2cb3fca49bf8ecd3f1c89ad928a1eb2a07b37a3fdfed987be6a9ecc9f89ff16c9d44e32eaf42182f98e6f51d052cdf1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "967\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 82",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 c7 03"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "ceac7654a033d08ee88dfecbddfd371e6fddb5a1d5bca65203b3f2c19b9328e429c5e78a5a56b4816edc7d4d3b62947f4a9c277b1f6de969145dc33f15d59bc35c2e7e13fdf334c893c10b8fad37ba45dec5b52928f7da3b42f549c2c4baf2cdc0bcf952dfc04eb55c110cec7909a20f0c6a844ebfbd60bf5a8e97a852a661e94b0f6770a7c0665dace4826f7bf60782d1a15a5f201b055711165157f7d4a4bf88b5f740f3bb958f421ff8550f45094fcb0de571fe8278f6cd61e0c273ebf3a195d96133913c16cf5135844fc49ce7bfede14613a9435c3b8de57a8577840fa7cebb70de209082ad4b0aa344a9f522677776fbd3ff9f9ce38df38b629bab5423"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "49319\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 82",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 a7 c0"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "b491e79b6bf2ddb8445230b87469ec3364095702eda0c321804e9065a9130690ff8099c054e95f3c253b8baa576fb4ca7b6c0ec07f3797031d66d20b6260cb151edd64809bce51736e28d476a9bbce150ae155dc244f2ff081ef461de3cc34318ef9f003fe698a41a781f30aeb7182e156aa572ea36ebb3d9b3fd87da77c74f07b955cec39e979b620b083aef54f091decf691c0909b3815b71f601561796651c9002f6a5ed549bdcdcc9a990fe3ca54071670d830f8bb511ac7b90ff3df34350d52f6ed81acc48e88a5f343a2c3fe3bf43ab1641899d1fe918c95702901df2e9d4542da0ecfaee1a08aa4ffc13c374013811bac09c87b8fabac8cf844d25862"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "59705\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 83",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 39 e9"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "acffdf8e3509b0145048cca03ffb63f4302550cd6bcda22f3f8f4ae8996e2906f2996b61ecb6d33be73985524c2d7f79ba3061221477be6880691c24bd4d46e618eb18e1b572b1a365c6d7618e36b99542015362b0f9ed88068e2b062241432e665c1a74d0b3545c91b54298465f0a1592d48fdb447c0aec2740aa51af595e394096d14a961df41da7598c442c1001ddb2c8c8c2fb91ffa0bf963d6613357c2cb402caccac5c2f2335304fce356564f3df21d20883045248c3a32e79c1eadb59c3662c9eea6323c69eff1a83fb0279924dab9d806a38a6196cf03ce81be3a7e1c6181d459334104205299660530704a2d8b5e3418c9b4a7bd50124d69be4af81"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "7574\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8c",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 96 1d"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "9fc55c9da9ac4548700cbf29ee86959749734be5797ff4069b9f0671dd84a214edf6be5d02281cb176024262a0b44f2317de52f485c9520939bdfa5e67dac0aa025ed71648e871ef78a377769ae253d5f2e149fceece0486d6b9d7a8c8901d776803a937fc6cdc177ade3171b6066d2de0e3cae841ff63e22936429fcb86530a5fc83c57459f5c9985868a823c56e9827e3d862bf63bf0b718acd84e829c89b82ad58df426378a54c56b2eed65c4a71596e410818e24f8c7e58515bcd44a4ba0d1b035af7fd00f41cb2d2297f6c3806206e0aa1ce85c30eede6ac541ac51a99fc4c0f3ec9da81a96fdaebbb379a27df09c005ecce1bbe563990be37072e486a9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "40773\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8a",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 45 9f"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "31918cd23b82181eb9695b0bde69eeda22861cc9a252bf4ac1e4849194578ba6b4775b7256935f65007f0d6683e64cdb4dec4a10e0fff5849786f53d8a9d041002eb468d81bb10e13e71c54fd1fe13c667f85a1d3478b0f6220c37f4f920b59ae581fb2a49bce294673626d75b9f3d0fffbab1b677d1fec52f6aa59bcd762290a6ce58d98e3f66dff5578af89d75431a42d01945af9f07b5948a97e066668bcf6e1f90ddf1a8ca2dd2e46091d3c85a8a29717f2cabcad3452522fe2af4d3187718358b8cd536cd917efcbc484f60b2f8b7c0afa42dd299b2dbf8bb69a76fa0e704f911d3dac7517d256cbeb0e5aa164b3fb07405f821869ea99c17db2dd36117"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "16270\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 8a",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 8e 3f"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "0c3a893a18e1d77ac2822ae5387695f3b098e2e180619d800346f7102131ce8ee03950515f19b4aa779a8790789935cb93591cdea97ca221352f528e9e29a7613fafdf30b57ee14355adf2c586a7b4eff2620f2600edbae0c416f7f6d47dcaa76e86a7b83316b81be6c6b0e5daa2d1f7da4055faa3b655f9f88714494188bff17a8b0908a7a52a6b708985ef82ac42f66219ed89be214c0c82d8cf7bdbf9b48a655869da08b32dc36be44d49e0d4b12a7c1e035245cfa1db6125a24ce4e860f4d131776de519ca34d4a179b8b8ab452a2a69973c04ae154691b3409ec213bf50cadbebd12001db97260a0fffa95a01a9d34d196c2ff29fbaab8727db0df73afc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "42407\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 85",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 a7 a5"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "e63b622d4940ddb27d636de292297f9cda7cc7c4994ad77ac6139256ade0f7fdf0603b884636fcab7dd8eca6c069303b29d0db1579cd9bcabc3d251400418b4d50026bbb9d6c03b90a37aec95da86ed183fc8ea305607e1e291b4b1b9d4bcef2eec2387a70fcc2e029094c1d6ea77368d0fd07810b7a692926b0559210a55265a8c3b7797c804542185687fe733007c91ea14b0a807312a218c9c5fc3f435c03931d4eb9058864d47f06385ca82900a16ac8404a8a8696d6ee4964708058c0403b9537a97dd327486aff62d60c60bbb3e6f85562c47701df8a2550cc3116f9c845b0843f382b7182f1fee96b01c198e178499bb5f85260f2992254527fba7de1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "32892\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 87",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 7c 80"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "39": "78c1a707944da22af0ca20e760b4b75a9ca4d0c975441f1552245da6716483202be529237ebae953515bf2253f776455f2c78b1fdf1cef68a4df9b3127fbf6b18e80eb464733a03146b49ddbfe5db881c6164bfc67ed059d73fbe1e50ba46cd4e6529e9679a148bdd08bc2c3f1373a85afe3bf001b7639b525343230d874279ef31edebbec6e7e97529a88ce67c9e543ab1999b8533726e395c34806a206353a6ba58b8d24456c683fec2dd4e76750f48d17e828191bc799bcd83c9cd4393251d799c667361c99b5a3fb2d75596e956eb76f897d822c1145fd446144bf5ffd58b182133b91244a55dc5ecd5193a1848d0164a8ec08d81bee515b827846ea326f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tsl4531\\n",
+    "client/name": "tsl4531\\n",
+    "iio/in_illuminance_integration_time": "0.400000\\n",
+    "iio/in_illuminance_raw": "28396\\n",
+    "iio/in_illuminance_scale": "1\\n",
+    "iio/integration_time_available": "0.1 0.2 0.4\\n",
+    "iio/name": "tsl4531\\n"
+   },
+   "linux_bus": [
+    "w 39 8a",
+    "r 39 88",
+    "w 39 80 03",
+    "w 39 81 00",
+    "w 39 84",
+    "r 39 ec 6e"
+   ]
+  }
+ ]
+}

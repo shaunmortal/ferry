@@ -1,0 +1,22 @@
+{
+ "driver": "max517",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max517\\n",
+  "client/name": "max517\\n",
+  "iio/out_voltage0_raw": "!EINVAL",
+  "iio/out_voltage0_scale": "19.531250000\\n"
+ },
+ "linux_bus": [],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max517\\n",
+  "client/name": "max517\\n",
+  "iio/out_voltage0_raw": "!EINVAL",
+  "iio/out_voltage0_scale": "19.531250000\\n"
+ },
+ "qnx_bus": []
+}

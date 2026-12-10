@@ -1,0 +1,219 @@
+{
+ "id": "iio-negative-micro",
+ "what": "IIO prints negative INT_PLUS_MICRO values without their sign handling",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "STK3310": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "al3010": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "al3320a": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "bh1750": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "bh1780": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "cm3232": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "dmard05": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hdc1000": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hdc2010": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "hp206c": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "icp10100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl29125": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mag3110": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max44000": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mcp3421": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mcp9600": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mlx90614": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mmc35240": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mpl3115": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mxc4005": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "opt3001": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "si7005": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "stk8ba50": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "t5403": {
+   "counts": {
+    "differ": 3,
+    "same": 7
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-18.4294430296\\\\n'",
+     "iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-18.4294430296\\\\n'"
+    ]
+   }
+  },
+  "tcs3414": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tcs3472": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tmp006": {
+   "counts": {
+    "undefined": 3,
+    "same": 7
+   },
+   "first": null
+  },
+  "tmp007": {
+   "counts": {
+    "same": 9,
+    "undefined": 1
+   },
+   "first": null
+  },
+  "tsl2580": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tsl4531": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "usd5182": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "veml6030": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "zopt2201": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  }
+ },
+ "caught_by": [
+  "t5403"
+ ]
+}

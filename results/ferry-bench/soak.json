@@ -1,0 +1,49 @@
+{
+ "drivers": [
+  "STK3310",
+  "adc128d818",
+  "ad5272-020",
+  "adm1021",
+  "ad7291",
+  "aht10"
+ ],
+ "readers": 4,
+ "passes": 25,
+ "restarts": 10,
+ "first_read_as_linux": {
+  "STK3310": true,
+  "adc128d818": true,
+  "ad5272-020": true,
+  "adm1021": true,
+  "ad7291": true,
+  "aht10": true
+ },
+ "qnx": {
+  "reads": 12400,
+  "changed": {
+   "adc128d818: hwmon/in0_alarm": 86,
+   "adc128d818: hwmon/in2_alarm": 86,
+   "adc128d818: hwmon/in3_alarm": 86,
+   "adc128d818: hwmon/in5_alarm": 86,
+   "adc128d818: hwmon/temp1_max_alarm": 86
+  },
+  "restart_reads": 1240,
+  "changed_after_restart": {},
+  "died": [],
+  "sanitizer": 0
+ },
+ "linux": {
+  "reads": 12400,
+  "changed": {
+   "adc128d818: hwmon/in5_alarm": 99,
+   "adc128d818: hwmon/in0_alarm": 99,
+   "adc128d818: hwmon/in2_alarm": 99,
+   "adc128d818: hwmon/in3_alarm": 99,
+   "adc128d818: hwmon/temp1_max_alarm": 99
+  },
+  "restart_reads": 1240,
+  "changed_after_restart": {},
+  "died": [],
+  "sanitizer": 0
+ }
+}

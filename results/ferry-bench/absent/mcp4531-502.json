@@ -1,0 +1,30 @@
+{
+ "driver": "mcp4531-502",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp4531-502\\n",
+  "client/name": "mcp4531-502\\n",
+  "iio/name": "mcp4531-502\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance_raw_available": "[0 1 128]\\n",
+  "iio/out_resistance_scale": "39.062500000\\n"
+ },
+ "linux_bus": [
+  "n 2e"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp4531-502\\n",
+  "client/name": "mcp4531-502\\n",
+  "iio/name": "mcp4531-502\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance_raw_available": "[0 1 128]\\n",
+  "iio/out_resistance_scale": "39.062500000\\n"
+ },
+ "qnx_bus": [
+  "n 2e"
+ ]
+}

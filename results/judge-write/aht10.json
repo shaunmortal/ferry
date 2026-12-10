@@ -1,0 +1,396 @@
+{
+ "driver": "aht10",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 13,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "ee190e2fecbd5a37505a16de7860ee625d2fc3603195d15e2776c0784b360fa9fb8c981c34f2f796759281c76217d3b2bc048c681b28d7f7ae3d965fd0cb279e1ba063d418f0e76f6b9d805c33d6f6aad1b44809b07ba56d19af1bb3e297be84592123367c37fd1c837c9a995bb10e4eb2426d55639175a7e2f75dd22ab4f99523ae73128aeaf4c1dcaabbbe22369219a46696a9d946c3f1a2ab54800d52c4e6781c31f6375c9458d7bb9697a6e0c2591c4cb66543be3e8ef8a2f67482519c4c19669b55228c359cf9613fea977e2344b1c358c865c24a8f7949108af17f1f872714620410fabc884efc724f4005421dda7053b46085f3de4a3fb1d9a5015046"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "hwmon/humidity1_input": "34800\\n",
+    "hwmon/name": "aht10\\n",
+    "hwmon/temp1_input": "108900\\n",
+    "hwmon/update_interval": "2000\\n",
+    "write/hwmon/update_interval": "ok",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n",
+    "after/hwmon/humidity1_input": "34800\\n",
+    "after/hwmon/name": "aht10\\n",
+    "after/hwmon/temp1_input": "108900\\n",
+    "after/hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 04",
+    "w 38 ac 33 00",
+    "r 38 c2 59 1c 4c b6 65"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 13,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "00e8c0ed2e715260aae487355700d84d41a50a324be6d914a3644f9698e4e11ae458ed3f297ebf6094fc69eb7edbbdb90c66129563a2601ac82472bc7cf01e26ebefecd51af74ab371c540179fa63d355009973a33acc31f58a4bc67b6dd959a26d52b3498a5d8f816f2cdf830ede23cb9ad1b3cafe6650c819fab2d375cb7e1c5fd5477d3c47978b13ce7a31a8908823b850284f4ea45d6caa0e0b03eea6c37f9b0f31d9e394db08dcde53e0c8255361433f12983a31a62f35055f7be5765d016335ac08d488c3cf487c5d2fc762eeb952aab50b73c99f4d2871009c1fb05cbf01a1260e98ff403c87e05faf22b60d080551703eb7d62b089c4aa7363b01f8a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "hwmon/humidity1_input": "21120\\n",
+    "hwmon/name": "aht10\\n",
+    "hwmon/temp1_input": "-730\\n",
+    "hwmon/update_interval": "2000\\n",
+    "write/hwmon/update_interval": "ok",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n",
+    "after/hwmon/humidity1_input": "21120\\n",
+    "after/hwmon/name": "aht10\\n",
+    "after/hwmon/temp1_input": "-730\\n",
+    "after/hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 60",
+    "w 38 ac 33 00",
+    "r 38 55 36 14 33 f1 29"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "failed\\n",
+   "files": 4,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "9e4b52155d024c43f6483c239aaf623c559c99822460a07b0a2b24dcde63db838f1ea6a693aa1a1ec3796456a7ee1db31e95c7fd942778108c7a5f99e985fa51b332e32d7f0c6efe496d4247f9e9d3020bb94a3496bf7dcbecf6b94690b5d0a5b4508e0aa43b369324baebb3eb105e3343c5f3a2c7024297023e02d00ac89a6d958cc607ca51b8541c1db7b9c42d00569669efdf46f398a3acc023deeb7d13b9ed09c195b858360be0094c133cacf54a9dd22c544068ed5444f8fbc5d1106a88b8a0e486ebc58377026acc032e10a4555676bf7d6d20e199185fe3c8624dc46cae61b8c515cc000f772ba7014854e25d8ee506ee850f6187d12b9d7821802393"
+   },
+   "linux": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 c5"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 13,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "067f48dc2b29f0494d1e5a097066aa7419e3dd15ad6d86f1e4df5cf4437633ab60f18189346fe457c9c33aade80feda34651a24bc47d619b47849238e16b571cfaf24d2e4e93ddef77b60762a1bd77f2b6010f25be1b70924564956400af5e88456e562393584b5545492f33800771fa76c637cb5219463abe97628de9156b6a68f55f7b33145cbb8f35f88d80bcada29375ce4eacd34ccf5a8cf05867574ca25f23ffb1e3d83825bdc00e5504320cb5e2734501cac5c9af5b8df3e216fd060a2cb7532da58e582df3f610ef923a2dc4546335387a8d99eb8736588ce037f66a36d13a72eae85c8c0b0312dfdbe29e258438bf4a024a3cfa7f007e0febd10074"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "hwmon/humidity1_input": "71040\\n",
+    "hwmon/name": "aht10\\n",
+    "hwmon/temp1_input": "-9140\\n",
+    "hwmon/update_interval": "2000\\n",
+    "write/hwmon/update_interval": "ok",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n",
+    "after/hwmon/humidity1_input": "71040\\n",
+    "after/hwmon/name": "aht10\\n",
+    "after/hwmon/temp1_input": "-9140\\n",
+    "after/hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 72",
+    "w 38 ac 33 00",
+    "r 38 0c b5 e2 73 45 01"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "failed\\n",
+   "files": 4,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "93705662f2130ed24fd539df4ba12f55d3749b06fda0f4ba2686e2191725ca3b5cbf4b8778ceec5fc37d6e3b31b9323a480dcc5a6e0879e985505588ad0d62394728db55865bb1e1f47d600a7ccc3d3e5396b8f4412976c5a5393034561ad7b50bd5106469a9584df47352fea4706c95e86b5e49e48dc0e528753003e41b9c779cf2fe1f0e55031a56de5a619819bbcec91a3f30955540925d047b46e2dfb0efbf489d63bfa257fb434c5a94d1b7142e184a8ecf09840cdbc7c21c30f8c2d6cb3520fbd39e5c668b16d4b130dc578ab1cbe74971055e32cc525db365f9945cbc5565ab9b13caabaddbf76823ecf41c35ffec1b672816bd48053e6b6f0ef1835d"
+   },
+   "linux": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 9b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 13,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "bb999012afceabddbfd8032cf7295114250454c8e57b306c78347a53522ddc04de2f0661d1580a6b563098ce15d1ce27244ceb3b76bc2f638d8a17f3bfd21d4427fd050f56c4d73e8a184edb00cf7dd8717c04026eed540a9985966c3191a34bb1ad5708ac0db1b45f264851751bcb2fcd9a8aab5191a6e36a387b163be65f625d105ada24c8596d09ce483d7c02cb6dee4f32f44cab3ea87056684dd6deab6c81e4513685719e69fdaa56bb47d39a151b6d156836a49242d047728914f74801e29b2b35919efd3b6cf77a51abdc4998b6fa4bfa85ec3cebd84baba62ee31ca664a32c752f161728d2b5215d1d7f87d5a2680ffd573d1d09e828420fedef0efe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "hwmon/humidity1_input": "8240\\n",
+    "hwmon/name": "aht10\\n",
+    "hwmon/temp1_input": "113540\\n",
+    "hwmon/update_interval": "2000\\n",
+    "write/hwmon/update_interval": "ok",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n",
+    "after/hwmon/humidity1_input": "8240\\n",
+    "after/hwmon/name": "aht10\\n",
+    "after/hwmon/temp1_input": "113540\\n",
+    "after/hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 75",
+    "w 38 ac 33 00",
+    "r 38 9a 15 1b 6d 15 68"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 13,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "42d7fa9a54e9defa9a34c3f0b98250c3cfffe64dc22a3fe07ad59ec15a55dcae2efe9f5e950caaefbb299baa93f42a25cf0487fa40c32c292b44e8e99cc6bb16d2c84ec1fc0fc2173cea45ec3b1479aded4471736cbb21d85f0e28ae920364065b7698a6a1f0972350ce7b9f956c122707f3aadeee31ef1b5eeb5bb2630ca606bb51431a312c72282aa775f92f0c7db1fa1a6f115fd839dcab1262e1690b88106388539aa7c975e2eacc358f3046f46a010a6d2d3080608d0376b92ad3101b669b578dbc87a8a2c3d73a8b03a1623c8b9f7cf5d59bf01380bf44346aade68d84b44ca17072f9278db4538815ce9b08a5f6ac177abfdb21bca9dacff80cd83d74"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "hwmon/humidity1_input": "41400\\n",
+    "hwmon/name": "aht10\\n",
+    "hwmon/temp1_input": "80330\\n",
+    "hwmon/update_interval": "2000\\n",
+    "write/hwmon/update_interval": "ok",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n",
+    "after/hwmon/humidity1_input": "41400\\n",
+    "after/hwmon/name": "aht10\\n",
+    "after/hwmon/temp1_input": "80330\\n",
+    "after/hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 70",
+    "w 38 ac 33 00",
+    "r 38 f4 6a 01 0a 6d 2d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "failed\\n",
+   "files": 4,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "deabcf8cd83e57d429d5c5fd4a4bc06d22c78766c88c2c621d4687e92eb0a8b5a81b13ef577b64c9e8016505f1a7ae671c6858190f8c5d30f10e6b79e93796225d2d56ffdf8482c77bdb41a502596ea465da255fec88791201417955f3c59b16063008d16cdc9ed48047c43d97f7097bda12bfa27ea4ce138ec362eaa9d59762aa1e2831e7f808e6f566d04e1b81824048a71c26ab33b3452e50dfb366625c3b113ecb74e2f16a363da10f2272e58563d2b0ff9a3a7570ae1f59851c0ae1f42ef1cdffd45813ce86d77bf5fc077525b25d9d1256b68286889bba4630785f0ec40d266fb3756210517c41d2258b2f71370fa77087ab200e91c7b47523072bf2c2"
+   },
+   "linux": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 b3"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "failed\\n",
+   "files": 4,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "1a2d99625d888583cbe9d688125fb42f873ed45f3712add58f5d9469420d03ae55605028ef4d6f51a4ead4476e3cf3f00e15ca0391f62003ff4117562a488b2a33fa98dd0027ed2baa3255d8918d84b312efd011fd4ab15463932484883420f8c0dda36d33a712545fd648e7153abf0424d3b1306175edbc1a4810ecef98b871b69ac077f5ea1d5085667e6134090e1d64f8d5142a6a6d640d51aac9877b54c97889057b8fc0ed95418ee8a117fdaa49274490476bf8861bb98ed072693440a10d9aee64ffa5b64226cd20a3e11549fa0976325a41d81787115711256fea472049418bbc5795ee4574850bebcc22d04fd4dcab70e85d041f66b0ed3c3699b1e1"
+   },
+   "linux": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 bc"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "failed\\n",
+   "files": 4,
+   "bus": 2,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "38": "cf16f76462a5d03791288c2fe254718a5ed4b55b795a632230ef371a719f00b3971ff7deb7cb44a14450df0da324ce32ec016757bb67a4e4f150a630faff31e1bea79bd3f58a2dbe6434b5bc03435eaccd5d092245fbdcc8fdcf1533cb8b60ececd38b9957e7dbb57ba3b2f0e4a894dc5f28bba7a7205d4e867f169a430273a6e407dfdaa0df9860c86f99f2855d1f5b909193d1156075833b4ee465617e46ee87478f7e7a2ec819a45b17357dc28494eedb1307d2e8ff33abd443ffaa19e164c5945fab3cc0251f5a152ec5f0c44f1602a33b3afd8a3b4952a82f33f452e74321dcb5da044992f7a009a4344c73a32d9d1ce1d775dc44425c507210cabad56f"
+   },
+   "linux": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:aht10\\n",
+    "client/name": "aht10\\n",
+    "after/client/modalias": "i2c:aht10\\n",
+    "after/client/name": "aht10\\n"
+   },
+   "linux_bus": [
+    "w 38 e1 28 00",
+    "r 38 da"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

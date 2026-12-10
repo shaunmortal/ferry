@@ -1,0 +1,30 @@
+{
+ "driver": "cat5140-503",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:cat5140-503\\n",
+  "client/name": "cat5140-503\\n",
+  "iio/name": "cat5140-503\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance0_raw_available": "[0 1 255]\\n",
+  "iio/out_resistance_scale": "195.312500000\\n"
+ },
+ "linux_bus": [
+  "n 28"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:cat5140-503\\n",
+  "client/name": "cat5140-503\\n",
+  "iio/name": "cat5140-503\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance0_raw_available": "[0 1 255]\\n",
+  "iio/out_resistance_scale": "195.312500000\\n"
+ },
+ "qnx_bus": [
+  "n 28"
+ ]
+}

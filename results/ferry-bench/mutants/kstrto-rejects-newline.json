@@ -1,0 +1,237 @@
+{
+ "id": "kstrto-rejects-newline",
+ "what": "kstrto* refuses the newline echo leaves on a value",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "adc128d818": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/in0_max: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/in0_min: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/in1_max: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "adm1021": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/low_power: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_max: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_min: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "adm1022": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/pwm1: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_max: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_min: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "ds1621": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '34500\\\\n' qnx '34438\\\\n'",
+     "after/hwmon/temp1_min: linux '-26000\\\\n' qnx '-25938\\\\n'",
+     "write/hwmon/temp1_max: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "ds620": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '97250\\\\n' qnx '97312\\\\n'",
+     "after/hwmon/temp1_min: linux '76625\\\\n' qnx '76687\\\\n'",
+     "write/hwmon/temp1_max: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "emc1402": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/power_state: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_crit: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_crit_hyst: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "ina219": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/shunt_resistor: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "lm73": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '-197250\\\\n' qnx '-197304\\\\n'",
+     "after/hwmon/temp1_min: linux '-247000\\\\n' qnx '-247101\\\\n'",
+     "write/hwmon/temp1_max: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "lm77": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_crit: linux '125000\\\\n' qnx '1551000\\\\n'",
+     "after/hwmon/temp1_crit_hyst: linux '180000\\\\n' qnx '2216000\\\\n'",
+     "after/hwmon/temp1_max: linux '-55000\\\\n' qnx '-512000\\\\n'"
+    ]
+   }
+  },
+  "lm80": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/fan1_div: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/fan1_min: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/fan2_div: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "lm92": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_crit: linux '160000\\\\n' qnx '170062\\\\n'",
+     "after/hwmon/temp1_crit_hyst: linux '220000\\\\n' qnx '270249\\\\n'",
+     "after/hwmon/temp1_max: linux '-60000\\\\n' qnx '-104500\\\\n'"
+    ]
+   }
+  },
+  "max1619": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/temp2_crit: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp2_crit_hyst: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp2_max: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "max6639": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/pwm1: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/pwm2: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_crit: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "mcp4725": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "sht3x": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/humidity1_max: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/humidity1_max_hyst: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/humidity1_min: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "stts751": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_crit_hyst: linux '109000\\\\n' qnx '114000\\\\n'",
+     "write/hwmon/temp1_crit: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/temp1_crit_hyst: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "tsl2580": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/iio/in_illuminance_input_target: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  }
+ },
+ "caught_by": [
+  "adc128d818",
+  "adm1021",
+  "adm1022",
+  "ds1621",
+  "ds620",
+  "emc1402",
+  "ina219",
+  "lm73",
+  "lm77",
+  "lm80",
+  "lm92",
+  "max1619",
+  "max6639",
+  "sht3x",
+  "stts751",
+  "tsl2580"
+ ]
+}

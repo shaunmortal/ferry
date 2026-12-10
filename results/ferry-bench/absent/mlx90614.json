@@ -1,0 +1,44 @@
+{
+ "driver": "mlx90614",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mlx90614\\n",
+  "client/name": "mlx90614\\n",
+  "iio/in_temp_ambient_raw": "!ENXIO",
+  "iio/in_temp_object_calibemissivity": "!ENXIO",
+  "iio/in_temp_object_filter_low_pass_3db_frequency": "!ENXIO",
+  "iio/in_temp_object_filter_low_pass_3db_frequency_available": "0.150000 0.200000 0.310000 0.770000 0.860000 1.100000 1.530000 7.230000\\n",
+  "iio/in_temp_object_raw": "!ENXIO",
+  "iio/in_temp_offset": "-13657.500000\\n",
+  "iio/in_temp_scale": "20\\n",
+  "iio/name": "mlx90614\\n"
+ },
+ "linux_bus": [
+  "n 5a",
+  "n 5a",
+  "n 5a",
+  "n 5a"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mlx90614\\n",
+  "client/name": "mlx90614\\n",
+  "iio/in_temp_ambient_raw": "!ENXIO",
+  "iio/in_temp_object_calibemissivity": "!ENXIO",
+  "iio/in_temp_object_filter_low_pass_3db_frequency": "!ENXIO",
+  "iio/in_temp_object_filter_low_pass_3db_frequency_available": "0.150000 0.200000 0.310000 0.770000 0.860000 1.100000 1.530000 7.230000\\n",
+  "iio/in_temp_object_raw": "!ENXIO",
+  "iio/in_temp_offset": "-13657.500000\\n",
+  "iio/in_temp_scale": "20\\n",
+  "iio/name": "mlx90614\\n"
+ },
+ "qnx_bus": [
+  "n 5a",
+  "n 5a",
+  "n 5a",
+  "n 5a"
+ ]
+}

@@ -1,0 +1,2361 @@
+{
+ "driver": "hdc1000",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "7dccc7de152fef187ea46faf259221a8656c5b7315ca48232afe5c3bc337ed2fcc55a38e6d506a0c68c56ec9aaf278e8b7195e3274801e1e20234f3793250468d48eb34ef7943c36ffa8f25a0538a619a6c094fda946e9c17bae65ba4f20ee4f4bf038f4894823267c7bdb51a69e8412c5375820de33c1e4ed4e00b8827084daae2617d71513fee2f0a5e9415724445c18c3d0c1e4e345ee56d913c056646a8537b9a52140c64742f51bc0a18dbc68e40d5f641ab90694c0e5424bb377a85a7f9985d7294eeb5259a72c13100640b581afa173cf50bec761cc2146eedcab28f06c2da80d73a08168ea95e0fc4a25f11e238396e237d7ed5a4812ed8dac13bd68"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "52224\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "32204\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 cc 00",
+    "w 40 00",
+    "r 40 7d cc"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "bb5daf15a6579aa6adeb9f8b16e3132dac59ca74e3f8afdcfaf3efc89d3267489f10a2d08a91e2001370bf72ff2e3102a1c46167006cb2401360a068e35ed8f5cfe58369810da640b0a3c85494b3b9a341fc3a2cf5afc95cd4d09c9a8ee04f6ca48b98192dacadeea88358e32d8b7e0444e9cd82b2e38df1e56d920f507f91eb8f282609dee552f1628632fd4bd6b270d006ffef4603d9186ba3a81faaa847d7c61bd06ea15d9b889188ab07b75554dd59766edd785d6ff469b3f0dd9abc9c5374ec87f93e641d44b6e17f2abcd573ea22f55008c0b2b72778b511a66647aac33cde54ea4ec467f3f8304f8cc23088ba93f81cb6d91503e21c656d4ef1e1687e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "23808\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "47965\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 5d 00",
+    "w 40 00",
+    "r 40 bb 5d"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "14a4c2d58f364afd61ebeb6daaadb4a40c76d9cc7d0af519739486210f60c36c0a59e56ca6a14c277b6d23deb3dff39337807d610b9ac2af02e6c5abdd73468d0e5fa57aba0cb2d166474e7af8b388de3a0e880f7892264a2f3b9a32a581a35da9af1cea7e50e00c2affd2e99cde7fd0a96673643e350363c11155249df00d20c3a1d8c3843a70758d48fcaf4c32f9a2715606790f9336fdd32e0c61025ecdbda0f1d69eca1c3676fa6090785d0669d92755af4df7a7f1bf31deeaff2b3a20bbb0693331551c3cca96804889c1e8bc414386299995f11a35a41ec8cacfe49502e81722ec42fc734641061213dd752df46ba1dacda4eee29f59ef39964e5fa0e3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "41984\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "5284\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 a4 00",
+    "w 40 00",
+    "r 40 14 a4"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "c9a19edd46f77b9f05f73de85d52fc70268c3805b10387bf128d32649c610c430804ee31dedbd085d077e3ae5714827c2816a35930825f21891a0f1cf6e6762c0071bb295abdddd682c63514524e6f24f7b6b08b5ebc9b0d00495c9a7bc1732c1344a31cdb408a2f2dd15cafd494fc3f56974cf421876c22e913f651cf2d9e9256d5e7488c537de90e976a2afa80234aad4dd45a496a8df5a6f7ad024138ef3cda772d636ed0b8057eb9ff168fb9720267201a0992eeb50657660d289e541ca48853d0e0786e70be34ea30e017832653ac8f650a033611a05244366bc7171a976f621693298e2e063b63940c1a2792f16189248db38487792389eb143e913603"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "41216\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "51617\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 a1 00",
+    "w 40 00",
+    "r 40 c9 a1"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "4d8248652f159528741af2ac44499c650445ef6732779e76eff1877e6c3c8d0a405fa11709851497cfd5a04014c0c7a24bbd41c8f283645d367e659c4b4126cfeb3fe3d453bd3cfe4d3eed08d18cdebf64d92dac9e3c2771e410c4f349142c635d7145efdab3fa51e29c3073e8497e24c512f4a2f5fc0bc1b14474e66ec99cefc442b42489744beae3ba78aca4fbd503c14f98864e717285126eae59172e6c46b13e3ab065c760b8cb0bb5742e19aab25d48111044cf4cdf8613111c4b02a0f68097643b4938eef4f6c387f2751017d814556aba73b6017fa8910d962f02bcfc860af6bc2fa6b52e054c6682b9dcc5766e5f91409f91eedde0799d172c1c310a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "33280\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "19842\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 82 00",
+    "w 40 00",
+    "r 40 4d 82"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "d8c3426ba69c7b48385dfbff5284ef85447b8f0c72322dea8d8f12e0d1872cf19bdfd157081e448a324e3c4e9a8bd891423faf4d5335437b3e3a9c01b9e8ee621fab7aac5191d6752b01c65e895f61032fc7eb0db83c62f088939779815212d3a1368a024c7ad839d175d9e9f5146f27d7a3dbb7ebe9304d4aac30909b7ccd64b24ea38399fe0c5d801bdc3823dae3b209c476262131081f1eee6b8014dd25eda36ed33d8d21f92543e763b04f65a68cb88ab9231334ac0efb707e01b761f907f77eaec9fc6c0cd0c21bb3d603287814f959f786f28170c7abb1a61b06b9834b09df2053ab4028bd44d0815ad8d309fadb6c635d04c67b5b76c9e808cc931bdb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "49920\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "55491\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 c3 00",
+    "w 40 00",
+    "r 40 d8 c3"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "e06788dd77a7e5dc0368176965f1a59ff2e1298596a1146d3d3ee8b5ab1a50def693535276760cbb7959ee092b11510f22f038bcf89a467364707a9c393824be3bbb1065ec8f23578abbc9ebc4595db47e4215c5b1f71fc816d83d68fb760d6def1693be8a919a8cf34d3dd621efc7bdfdc78bd10a26a27181402c32d12fab530613c7277ba00dc7608761dafb54a1f0ad70b3f9b772d2c60565b969e642ef37f05763b0dffb48bb10fc70e22c06210eece760f3bca92e457643e2d7871e547191c76aab1c44f74c00e9e0843972f58d3e074332b3d9d12f0efea78da5bf8cc58537ce13efb9ab0f13459d54c5d2d98c5c562b16cfd31cc718408270b299a464"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "26368\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "57447\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 67 00",
+    "w 40 00",
+    "r 40 e0 67"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "68f9329b0b8bbcf0629d2887400a9975e7dc318dda129c68bdba98616ab8ac1898006a750edc1f68564b232b0774e40a1abd1e161091ad2560e752c034b5f8505f4fd025418c923891d6fa3b1c9dc72dd8e033d67225a875b4e5573e174cb3ffbc99b2712721896fc8092d50cc7a30469b393f8934a01d9b0a4f48e39c184718a6d23fc0de1161c69bffc9eeacc148999c6bc348d88ba342da163cb299d4265781f9a5539b223e76b031c27e18934e4b2cbdf0b9912d7a1b00e079a80cf4dd7d25049abc4ace73a40a0886130298a827bb1466530f5af79f3782d41d21fb1d4aa41f16d83a5ea5f168fb4148eb5af16a629fa43f5ffaae681a4e049b00aaa531"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "63744\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "26873\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 f9 00",
+    "w 40 00",
+    "r 40 68 f9"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "e6a0a0e202020b79ef430fb332a1cee5b0d4020dcbf285c6a5efc5edb13a5ced4857a02bf8e30bab9a41d7c6d1535ca94252c6ee6546d85fd7832125f6cd3ff678a0bd8ffa5c12846ca17ad176f2cf5a39f565e72e06ef16540772d38930baea2714ca75b5d82339839f22ebe6e9171cf7b0675998db641bf6d6761f42490580d4508cbea7d0b5558678a6849d1d37d1164679ca338c957c62848378a22b67f48b2110536f2c803a28109f31bf1ff87483995f01d388c2ab242b24a6152ebc3f42b685b68b7ccb1135c314b98c7a5ec8956f30e8483160c9063e8fb38502db0ccb3906e90e446ac24b1e25ee09313815f0829b8098a7aff6acb62a2f17bdb1fe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "40960\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "59040\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 a0 00",
+    "w 40 00",
+    "r 40 e6 a0"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "7d8a8edf72c88eca114f03a282e9b4f3a0b1520a15380d1d848dd4d07f2ec0ccc176e915fd5e70c0c1276bd4d3c1becb6ad5ddd3c7d777bd412ddbf984a1c124ee894749850fe7b170f14971be06dbae085c7152b63e87889529d520d01322979a6e0340c7808398408925c34a117a403e4a1fb3f957c720e7009bf0bdfc5f6075e9c369343e91a16390a18d3882ca55efd6316ff249ea7435ddd4959a90cde5433ad5843636f78f6ee6a454dd52521adffd2737c6a2a08d50940df2631f68b5a0b1969fa416d14ca2eef277a86cf885cd0cc3ea75a51c16f8f6391d36e8c35bf03d34ae208f36c7c8485d5d4da37c551337140a6dbfa4cc0886fb37f90f3384"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "35328\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "32138\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 8a 00",
+    "w 40 00",
+    "r 40 7d 8a"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "455c30dcd7763172e389eee1492b9be867a2c25283036c33e9063ce1ae37ca4100bf1312b6c747ef6d346b4656e7fd22fdda838c5967e1d32cf93c786148545dce51f9ca1c4b46366a7c3fb94e02572ec8026b6b46f7e94616b1de720d71b110113592f3e64194c650e2c4bcc7a5baf63bae787b9da503f65c1a81fa7747c3277740fdbcf34dafca2250f8eef267185561db6547462192ccdf4255951e2b7d056d696c8a8acd72f204ec5e6a03087206560e302c4784672f106d7fa9a311c7774a42b9e966005056d14789c2d28e565e9320e631c020f9fccdae9ec735d6f66d8912bbd620ca56c72e5b70a90aac9164da10b90dd9ceaaf85b220307beda33a5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "23552\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "17756\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 5c 00",
+    "w 40 00",
+    "r 40 45 5c"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "caafedea3c183fbfe8462f19809a7a16f9e91b5e88072b8a15fe2c269e1a7fe37dce39b029a293182c0176202291033210357b86965c60262e9a97d456c76bee3e827fa6d1160b4521528d5ec07c46d97a043cf05ccef71e90b0a59b7a14a1937012a867ff97af2d2cbdb2d6bec734e94de5e8daedd9af9aa5c6260dc22a30a3d595f2bd63c9b0643acb13b084b51be6ca792e936a2a225994388a1958820e3d26ef66731913ada664e5490edfbe7a6282779ced08044d2d89a15ab98a9d3afca046c4fc92f7753865dd55f8cb4901c3c4a38bdcd4c48c1efa8a43f89c1771c99c69213822a28dc556a1f4f40736343f705052962c9e9f1e20704253c8d6a137"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "44800\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "51887\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 af 00",
+    "w 40 00",
+    "r 40 ca af"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "151e042f84f734a04e240ef00add410be038bfd8d49e3327fb6b3a53b4c3953bc6ff582ef4bc7c3a8639046990ab4d677e89951c35582cf3a126f5f19ce0c920bf54c2caee89c7a75516bd50b79da5cee6540c82b9a6f05784a963231acd30ad3ca34f1936fafbc23f7782b6cbd648af670e0576d77522143a49e624b892edce3f104bd38138073dfa175737f500ed7764d88c7b370e0da76b3c2ab45a3e49adcdf66a7df837e96472ecee76367306ad6d9d86c33360acca3c4dcf37f7840b718f12626a353dd34d77c51f7b57f64ffef4517682e8c76625c22c32daf9f872f2c612026dda4ba291cbc9362902022848e7ef0f7f076ce1f335f01e589c7ce176"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "7680\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "5406\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 1e 00",
+    "w 40 00",
+    "r 40 15 1e"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "5763718cbe147da1c9ea695558c50da8f16d65da9a5a387b58de89f45427dac7fa4ea6bb799e374c997805e959044ae6704d366c6861c8cf83056b8dcae49d0346f4cca6e073918961206a762b62aa653b74378d819ee3253b788fa3a5d972483ce92f0866a36d5d77a63337682a41a11c96a23b2e89caae273aa8e0203444f743974d3a7b95260d0afd3a9f97966273f809352a1839ccdf48c787140ed35d9f007535c42717bb67229e3fe99ab54d53dab2667b0f5c39b891b8539865bfdfd1aac6f2ff8cbd5caba7b71b4040c876feae1d08800d70b0ed496be61b314a48d7ebcb8c0a4db1ab6890f9bb209c7c1ac7adce98e6e99d728335ddf60a83648f5a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "25344\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "22371\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 63 00",
+    "w 40 00",
+    "r 40 57 63"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "a6e7ecda37142c647ce25aebc0dcf8c61d329b4527d7c331faa328688d50b1ebb9c556d5a847ab0f63e8199b6df6e3df39606a9db69a9a14d97940e7cd81d509acfddc082703942e4387e2bce9479eff39a576f044224adb875456cb4c344b42ee77afa5116aa5de7914fe717070c5a9ab9576a39945827050176712437171883769a71e6b071b669b47659cb1644256410c93530113375b4d06084ca4e007c0df8aa54c3fecefc225683714c664e82a8a41067e9d75fe10c20ee5fe02d135d01f8af6f2a30f57db3f957a3ca2ffc51d742a4e8af99b6b5d6b3a6c2ec7ead11f20a871b89cb3f8a1e56233bd8ef4c4cec10fd249e1ddf36a783263503d66eadf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "59136\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "42727\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 e7 00",
+    "w 40 00",
+    "r 40 a6 e7"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "8cfdd02e01d228d80fe045bded2b83c148261f664a283702d6716e0cf1f8dec5b309165a8b7cc662790c0ad2634ee3a2f0a925d1ce6f9beef171ff757d6db434ece42a4af1c4035651ebfb2b296e85f2dec815582d855a9e6d5dbd12c53b43b7d978cf5dd3f9ab94dedef2990bafdbf16457fa83f09a7a8ed29f50d47de6295790b02971780de16711822dcefdd4e83d9cc1f1d66e9f689ee5f3b3b0d31b6b94939d7f269c2d1ecd1a67dd939e0f39ea50e79482c1427a78ba1d129d40ce69c8da2f56cf5b2269d26c7c3311bbb1f8e9146ab461d25d2ff85310a01f13546268c473fe1a3b62301b99e90bf8b1623f89825095c455dd73f30e9d4f748be1781e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "64768\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "36093\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 fd 00",
+    "w 40 00",
+    "r 40 8c fd"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "5be8c5c7b39f8ca69e9f20f5629973a335ca0aca0d126e8e104a365fadfbf71bb234d1c6bd1d1e86fb9d158d9e7be4717ea47ead8ee4d85784654130c7acbd59f016b6a84a854df8285a4bcd456817ddfb61719186459d5c8991a9d445ef708088189a71cae0c351bc4371a50ac1e4d19f00cc8492b3d1bd1617044ab7b3ec09a5804af1272d66f19e20cf54f2a216fde2d067c5f2930aa5915900fce6846912fa7cf39bd3ab431f184ecbe78a10aca006cef3b6a9dc5d0cef6f075c9b46f843941927b83b23b3aa8dc8b26cea9712ba62213d6f29d524867e73a2a266d5bda75df61cfbcb9c0fe1c3787a8b4c3926bc173bfc607ac4a2859c570b91dfcf5bdf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "59392\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "23528\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 e8 00",
+    "w 40 00",
+    "r 40 5b e8"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "7fbacd12045d3801d4a3ba3d370f02d53c1d0f740831f14f69045245ad1ffd54a36439ed3b21affb9540aef62e7ee17f8009dcc8fe726ee1c3ed28ed374f67785a17ca909e96899a9d0ff0dcf4f055604f63ae43255b400ba261012f7b99134b971d55960c0670f3e929cdc191d60cee86e5215bfac32d37bd80036621787a8a758275f405e2571f1691fdf028ddcd9df234d04baccb1d7ec3149d4fa0485ee94c7a648fec268fc07b0c155eb5cb4489e5e747188a6081aa3b3f89a21dbce7c19eb3382b05e33e7d4bc6d74a7c7292d042630fa97867a3e339a3b5ab1dda2d6fbeaa7f9cef43582ca4f62e66cdb5f14b7a7fd0368ff5b2b42e06f1802f75e53b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "47616\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "32698\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 ba 00",
+    "w 40 00",
+    "r 40 7f ba"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "de8e41f5939f78f2d86480fa25372d42494df8ab1ac41f5174dd919e7f15a09fbdcf8b4355004414640af550fe024656e599496980b2b7c3ad1827f68dc09a9b2ccb1c074ce86ceea076ec56318e818f8e93318c028b9829ca5fd7e86c6b1270b3070b625de7d8c0d4e57199db52b820072bf88fcc8f30304dcc3a97f8781538f0e7bff93713b91b1ac0b3d6ab3c5cdf96eaf45de649474e84223694981cb017f36e5ef4643965f9b7754a05e1aa1dd3252ee77597a7ecee1f845a63f012de710ee15d263a8a84bd08a43d14fc307136181335b189dbd606e1c6ef6b204862e4ca6a43912111be468006712151702836672fc157de39cfc055822a759a26d743"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "36352\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "56974\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 8e 00",
+    "w 40 00",
+    "r 40 de 8e"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "1ec37f20cdb503591b1c1bcb5fc128770bff29bde80fca4fe7099e70321b4ba8a086691753c65417ac06ad8de3b072e82ee5671a518abc6117d7123d0634aa5209fc4ce45ad689de7a3fe6f0791147a1edbda4521603cee9577fca0c37b26c5793dc8a68c8995be9b216c0d34a700ecb9834ce867d9f0c75104d6136209a9f82bd608c602d829644f19c90d2244d9c14e42a42f5f1b41e8fc550e18dd581d19ed19ff788c841a6a3718a0751c848732627cfcb1a5add437a0b53ee8a9473a53a1d704324f2a8c11f4267f4a22f37e31fc3dc551b4794b97a57a4afbff98561109e4257d53120625dd619447eb8e4424336ca9500a8d293942174327a4cca346c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "49920\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "7875\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 c3 00",
+    "w 40 00",
+    "r 40 1e c3"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "04608acc4d1f7d24e2e8432bf1c214190dbc8e90b8669a07df980e3c43744bc9985913429386409c7a215b09a2ead935538075b92d46a1b48d3741ff761ab146ccfe4e6a18f86cc63426c61203e6505968f01d51bf9e5a76be8315547e53ec9753abe8a8541ee883f84cf0caf6e093de807bc54fb12b08bbfe02e605b0ef52b06d924f8812c7538d1f551ae004055f2310cc9c2966e62b3d7454116f46084d009af100a31004ddf98e81f9d5a2d463c8ae824eb055a9949dd4a727ef92622f4d897d4ee3232c91bcad7bbb261023f26b11e51bb3679c78ce3b628f25c14de702594b5c733d4dc5d360955a0397d6eb0ed3b53814427c59dc2812d06565155420"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "24576\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "1120\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 60 00",
+    "w 40 00",
+    "r 40 04 60"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "be1d6081e97d47da1c942af4be9066cac34ed523ffda214e9c5bad940ed08068084f0cfcda2864343ab718b48cecae7a740e60e4ab35f782931ae0a58e11de6382b6809d293fcf67a6e67a32620debb70aee2d049ab3c309dd18745e1ae8ffabe97631da2c904d4f8c5c680a9f6e6be37c2d3c9fc9073c5234d810eeecdc9f7eef7e9dfe1b71c15a14f30824056071e89e1b69f367895b51514eb50d2ec148ea7555e3672d74daea822422d4c39c758c149dfb588e8dbcfe297d100309a6f1f45211e34028bea160f1a011d4e3082f9e54c82c289f0aaeba5a1f66dacbb9a05a7da178c4cfc1dc9a94ccc571229048245293abf02599323c8fa8248bd833e308"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "7424\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "48669\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 1d 00",
+    "w 40 00",
+    "r 40 be 1d"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "3a50ac9b32366126111a255abbbce85675f36bb03956d29b5ea63474b4594d7e0b026690e949e5d259530b50285f528fa0be85233eb30eb5b67a636cdb123e27e53e335f6decc4b81df796276ad3cdc078ec88dcb4502111f7b633bc646b6cb7309f04423d441c32276b2e32841ab950e557bf5870b654bb6783ad77b5159e150a8010043cc500eba04c001933b7dfc228136fd08af41be8e9aebfd1450411b677fe4243dc6de6b6627f95d2db5a96f42a0ed5ba54bb76750788aa943f5147c312c62985a39e977d40f9ed7760fa00ed089e76ee4af9f096627e6976ebfba4d3bf685631e9a3d9cb431a675c6d0263a170696bf2a46ef89684da3b81f7dcca24"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "20480\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "14928\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 50 00",
+    "w 40 00",
+    "r 40 3a 50"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "eeed7d765099b83b82a162e9ac189f70a02ec14b51b21f61909d6b227d076c898d95e8983c9419f081d3d512764732106468a5c5030ea512a2dd4ad4f231d903750c2238f801829345e4507898ecc12190df1ce43c4fffa932e0f1408af41b965ac90e58825601ed568832f86fbc4c666ff9aa3cd0dbdb90653ebab6011a8db97f294b342af8adb3d980f7bfe17b05a07aff5ad78095a2f85f5e1f02681683dbfeb5a3d45b4bed1135693f0ea8636a6b718e06662cf19bc1a769e1ed811525c0f751d304f576fed085f2dae4e6343fc872e8f42f3b5fab0c0a414cb10b43386f77d01dc1ba80eabba4d293a431cdcf316c6e0b72188db9c43c8d72260a94ab40"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "60672\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "61165\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 ed 00",
+    "w 40 00",
+    "r 40 ee ed"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "ae6d6d2089eaa1468768959b2caafcdb806f6b94504b50817f07201de08f4f80f2003369e072c80138dd825d4eea4b207e5b5d7f9192f6e2cf4ee7c01e22b113eae24cf1bb451ff8692445e636ac7ee3260ae7922704dec35c866b26a60b78eae52afc13ce702a6f656a008080459a49906e2446013fe90e3776ef93a93f465edfa6c60c6eaccd9323af2c285e789a26a533cfd255a40c3c62c9a40e42f6d536f09a55513de24dccda66d84cfe0f03c1def66def7f006adb2ce8947164db207bea670063524a5c23adc5af5d15e4e71a2c3d4a019f1b671bf0f789003c2d4c715a07127eecf0522e6e290be1688328135572ec5299f5539901fe42bdd94e9219"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "27904\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "44653\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 6d 00",
+    "w 40 00",
+    "r 40 ae 6d"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "786f90c28f52353792b31234926942a906fc0906301a86ec8393821da8210fedb65c7795f3c4648b9c453d60740ff528c9e6aa6d22e09b9381378dc680cd757ca99fc5f39e255ddf9d19783e41f6116ecf4732d3eb68ec6f9b8d1ea115cf5e64a2c0fc856b0235086192bed5af6ec30913e220444870c3b7668bb09a30003250107bf9837222930526c6f571c08d00608c45b6f50c88aa0e96ce185a0d8865cbd050f64dba6b94d64871b7f8cb59fa1c56fe2faa2cee89191d05a304dd03f608ad4c42f826d5fd86319d82344d8f0177a6644838a4be094beb11371f80cc6ac443e5224cb970b12e14b48c6bc91af6224bc59e2de334fcca4b0cf65b7ea56b56"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "28416\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "30831\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 6f 00",
+    "w 40 00",
+    "r 40 78 6f"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "aa9dbe74611fe18e6881d6f34442699bf319bd637af9d78c065b8671c824853899a67772201e4dea282dee447cc815fcd6c9532af6b8da22579fb27780bd1e05e6c9ae9fda5cfcb32457707b1c1f9cd67d48944edabbb5d9e9035c64a46b07c2e14a976ef7aa353cf7ea1ebbf14ad9968e499094f4284812bdfb8d378d746f53bd5def8d8f77b9480b5aa1fbda08f07bbcfd5f71bd9299c795cc314bc977e1a4c56fa8924f0084388f20703fe81acb101a208ac4bb00473baf7f4a6c2adfcbf26e436dc7c8b4db894de02ef06145554bfc44cdd9c0ea005b2b5eb07402f64da623d1b2290cbc19091d10a3975fd2d14b9eebcda284cd62aa5d672c7ca54a0110"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "40192\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "43677\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 9d 00",
+    "w 40 00",
+    "r 40 aa 9d"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "7b9db84152f746391fae164a463960a38495980d027df0c6094b857d42aebd55c42a49624f1ebb2c487b834a93a1e23a1d6d351f9ba582ddfdf1befd203e76e280d0ddd68d7877c7ec6611caf3df51cc84cc97ba9faab29750639f5df8ab1a67f991f88b8cd100cb4b813f96159724e2b21010c9fd402c03667917dbf7ff57dba8146f35bece74570022fd4e02499791faa715c0d49d1ea917a56b8259e8544fa3222c8538963e93fa00a5729fe64a05a0b7a1f7c21b912193a8c25b8b84a96fdcf421b0b7a7ebc6e1f719bcf3c58810a54b312830f92be6716ebe8d5d6ab4b30204253b87108a2deb85324140e9f60c16819b18692439d41a7c7d478a7ae3b4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "40192\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "31645\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 9d 00",
+    "w 40 00",
+    "r 40 7b 9d"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "688c3cd18172f8180cd91c16d941f7b8c2d75ac9bb22be8a60f06814108524a731fb318b332e844ae118cfe7d7cf6926430f0f12bf9aa89e18be926199f9bf30571572920f0904a105654192a302ff37e4fa01c18bc57fc52f5ca72dea4d166e1068dc011a8e1f519f68ab12db0be23410fe79496b91864a952cb4777c4b9e605069d8ffb1297a69d5cdf41c292e6b127fad82f60add22ea7de77628dceafcc1e99e4b854032999ac3710b5ec70b6040189a91364611b96173f3420a5d0c1f900e081fde47ebb84a08f23951dc5072416f36516b813ab9a623bc986a224200f5fca19be235d73a0a70602c36e2f0a8efd06214aa95e1c44a680b1b224ff76287"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "35840\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "26764\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 8c 00",
+    "w 40 00",
+    "r 40 68 8c"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "b3f43093266923e2f633f654dd77a77e300c15c4ec97fee12bb608c628e908e32e1d3af18cb9c1c6c2a8cca8d9cc53c902f204c9b285f468279adde484fbf0e89efa4f00444ddd5ba9afccd223c5abde8f62537b1e65fa07cc98709f3026d3eb762f8851f272d668590b262af8351e7de2f843109a6ddadf97a9cefb3f365ca14d9302768847db7a239ccb697d5735c3f51bdaa5d00f16e9ef0637a719faa53459eec7156e90ed99b2d6e758a2dff65902a920c22d60ff2e70229b0b1fb5188d93bd96fd1034ade092da6b7a3f04000316994cbd0b6bde00171faa5a11cfa6d0a410ad788b533b2d47dec85f8a0515e40563b957947fbcb5292cf35a82a14bfd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "62464\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "46068\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 f4 00",
+    "w 40 00",
+    "r 40 b3 f4"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "044dc7dc6e7fa52db9cdaf3fbf97349aa4c6bf03df6116e129ccd68ab2141dabd515427c575c72ab3e09fb2bfccd6523089113785d7f003b3313fdc6325fc9e6c22ba9539462c4f8b0423e89f0144018242def04321e31c64d60d259568b07b5a923ea4b5b5f4c9e7b125de7b17d0e2680aef0062d0ebeae9e54c7736a7acb766e8c29320237010170f453bb7d1d6cd8f29a9bb6cc87d8d3a7645ee02ec5b4007ebd79626b090074a8024b80a1fd5d759fb557b095d83ed1c87f398c48d69ae7fcda8db99052ee3b858994db756023511911411a586d228920653fc3efeffd0f0d4cf4ad7e56e27c2a57e3b15e4dc9fcefbc24f7188d567cf1716301c8facf83"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "19712\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "1101\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 4d 00",
+    "w 40 00",
+    "r 40 04 4d"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "4a4e5cd601da27754d1840b25cf8469a37ddbd32c9cb66cec7b2f09378a614a142359c5732ad50c243b29b8b6f048232f8ce75bbc3267bbcc11610927a01e4a31cb7119c9349a57b299bcdcb8f1cb1c2fddd5e2d065e19505b55fa85a63ccdd997888c47201e9b3309be8bf6ef2068f4d34f98c73a5ba821ea3391618c4c94f039a9a256a2262f9319a0b2ff0090bcbb777bbe6e45db641a3f0fffce06c469de3a214bbc827c1ed90a19404cff0bdd3db866019c9ff8d235965b9daccfa232fc81e6d370b388b243291f433076185d9937ec10940294b463f99ec54f3a4f5ea43a946726d4166eddce302b43ea15dc99b8c0202c43fd8034e616e5be07f7a0d0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "19968\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "19022\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 4e 00",
+    "w 40 00",
+    "r 40 4a 4e"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "a6905917a5553b64b00317dba650dab51228d0e437f8d66025193bd1adba4f23a0cb05afebea14be6fc68ee64434bf6294c0062e53cfa3fc605eb192b506fcec7ac70dd3422011b4f2a7db4d6495f1c358b9c530aa9540845c5da9b7e36e2481e2f09d794faf2e75c9793d04ac2f626f5d298a53077a7498ce39244e4bef428fc11e3b801845b73c27deaa7d0fe021a121a530ebcc2e129eab1da374a4aabc97ec1353685b7b7c27d3a0735bcc320f79f5ff51e10dc19fe5b5f063f298c16331cb0c0558bb50e24debe88debd1609bfd5d4fadce080b242ea0cb7ab0e0a5b65096c74bdd1cc1deb368db946659020603ea7c746db49171805f564950e8332048"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "36864\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "42640\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 90 00",
+    "w 40 00",
+    "r 40 a6 90"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "5b24ddf49058223bed1f2309c02203866f9728cc0233b735a549ebb65be19c93fda8bea4683b874361f153ccd09653c6753f617d9224ef9bdb7214a999fd01a00a2567223cf9aaddb78248e1454b2fb852e4380dbfbbe9ee1431ea424c2cecb49c23a577bb38168711a14621fcdcd96f3fed414b3012dc5e364596f05e59184220069babf01b538c200ee6a1973d55e43592e1c9f0fcf5dd75bea743d845233d774a6fe61aee2cf78cb948dbd5ef46090e1dfa3823df708a0f2cd82172f4b365e709ad6f096e3ea2f73a7f65ccaace863da145d225ee62438aa6de4168dae6673cd4cc846362c71dd90a11403943844b6a45531c43eebc04ed17fdd49bbfdba2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "9216\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "23332\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 24 00",
+    "w 40 00",
+    "r 40 5b 24"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "6f858a88cc378a8c9c7668cbaf52cd9888741088e5340aa532cad797b74798ed1792dbcdbb6d847f6c68305c499a614e28ade10de439db6e63e5fc0b67182a7e115bbfe501b1145570d82e6184d8bd0970ad335333aec77b2fe4fa36992a0f29b5af17c10540d5efc8abaa9d826522dc51dadeacb9e5d968a8a0cbc8a6addf7c12a405075d9e99e71c58bac463f84cb0187f06839536a647f0f052828bcbbd192e48dc79fb4f8761daffb58119e2ca69e10694c7e8d88265815348fa58c335486c324d95144b62a50ef8da6c3a69b72f3f87582ac94da955c90386928e8f3b4806c6dafeaee4b4da89516e4cc1dee5953d255e90ffef86c3c76cccaaf61e2006"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "34048\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "28549\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 85 00",
+    "w 40 00",
+    "r 40 6f 85"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "62f0b296107f8b6091f8cb6085ac76e05a6f61987b7890b9dea39a5f9c84b18b87172f6e47942fe1666d29e8ab8ef6ce19e4d916b4e508b260a36b5bcd3809e91c588f9355b3b1d960c00f00bcd94893bc86359f08f997cf4f60c109fc251122a76fc0b8cb222bac9e9234d1996485bc9bb829e2c201e6c40d05585dfde7f437e579707cfd0e0cf140757c1a2666e887e84aefe13a0820abcee6884f28d0e5eeaa55a32e31e14430e104f60ed171c84104d639e719dec5dcd0a137c909e197573aed82d2080caaf9cfecb4d176a477df9f2f691de0fd2975c545185a9ab883d5860cee4e4b39266582c0365877fe2a7f2c25c70b26935b1e77d1db7d1764d13a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "61440\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "25328\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 f0 00",
+    "w 40 00",
+    "r 40 62 f0"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "ca8beb450ec58d5db7889156bbefc4585dd2613f0698f5ff9610e0e15398507c9596391bedde707dec43d7b799363888193db5969ff362514c67a455040236aa7f0913ddc7960db34453c1c64f01d2c8cd9b2e724a3a5b66e43f79cbd211a417cda96ead290533eaf39f2604f6b9ab208328396e9da724dec48f5e2219f058dfd84fb1d7b13c26c86640c94f5ece5fc116db0d76d8e0822af4985d1ee2e13cb4e6398d5bc05f6e876303434574606cb77533259da480407ebe95443b577aa80a21da526f8111ba80844d469e65c492acab15bce42e190f1dd2c8ff428fba946f632bb611dd262c7f3df697c227bff493cefb7b0626c3c95be0ace0c45e7d846b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "35584\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "51851\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 8b 00",
+    "w 40 00",
+    "r 40 ca 8b"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "bef8ab08b10fb748d0c81215b74c83acea1ec80198ea4f79aa48a6e46fcf45ec7d329b4d532ad133c9d1d13e853ee01002f8f98a8d17b3fb5c0fc1cb455ee3372ffa017c2877938220acc44abc032819ae483c9c51247d37c2065ae7ce7f87987404f53b658d47e889b2a70ad73fd7e67ccfb03883be757bbd57dd2985068039da7a63a73a19bf8f6f611a8fa0ca0b7546cfc6892c3a7e7c7cf40df128abe99d80b2e7f7ae0e7ee154e753e901e48a702bfe8900d45ba3f26504f6451d8dc4bdd85139d4df81e6b2854b8ec771c433e9a41295306267b64f1f057fa1648b4f2a0142503b4000858d42688d3506e3ba343d571c76b83bb7f7d01fe083b71f4d6e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "63488\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "48888\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 f8 00",
+    "w 40 00",
+    "r 40 be f8"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "c3231cc60c9d29c71b9b41c203b83aa636a4fb4733ce78608533eb24a312c0685c1ecc70b59c4e20cdbe3b3e27a8c27e0d64ccb1e320777816f81d0e8f2d20af51175851a2df40cd6aceb0b24b8ac6d85f846b9517c05353f09c1dd5cf588d6450b0ce1d5776325d94ef5159f2f3afd23549479beb0fc2b555cce4127bf277b3e0d99016582110e71073ee225d0cefed6c0f81c73e65dfa21617eb9cea2b59a584a8e439248d29e4b12bb027eac94e69ddb8e3a94e1e4ad0540cb078384d0bdfa5d969bd030bac3e12c4c305772498c7bdcc9f63f9aeab3c412110b0cd99f932195b4b7b1eb4524709ea298f8802bb0d334a6f9dcde0f50ffdc71d8453a90221"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "8960\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "49955\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 23 00",
+    "w 40 00",
+    "r 40 c3 23"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "02de93dff0e3b979fd0f781117b69118110887e7ed41b69347f4c28fa7004ba8047f1d3355ee84799ed09873b8382a3852ebe5b26e06d1aa87953325e08a85a8d733118084e93b1aad2ff905206beb350f9fb06e31f3dde9f71c1498e6263533bd1c56221c2d66302351b0391c4bc7868cd395b17b466f7acc8a7a478e14f146f9061dc6df2019815c2f99ab0ce482778a396c7fa2a3ec00ff0a35d0ff82a00d89d517c7aef2cd0e2097b28b485485885400fa08ea4129d4f8e973b761c05d45f5804ee0a5fd9cacc76fff5a7cea2a3559b69f3710029e4ea01116ebe967ffa56e8e63711afe726128515fcc2bd2c02d4e9d8c14ff8cf5ee6defdc4bee489ab5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "56832\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "734\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 de 00",
+    "w 40 00",
+    "r 40 02 de"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "980e2ca94a60071111eddfbb85d5f723e1cd7d26a50c0cdce2b780f526767f79c04235f5dc87662c55735c5541f3836337effd42de18c0593ce96c03f2810188c9b7eef124aabf3d4a961a12415f25f6f8071f177ea535fdba29fdf6ef8ff5c0ee778813c72eeb6001517822a1182e678679de2deb9a88fb048b37a493bf7150a14e23c12035b369ab254ec5d164cf15c7d124360633a24e0644e3cf81f199615254c6941fbcab723ffae8d45f6f3f46a1b74bf3d14bb1fb2b9fd567c94bed128dafbdc9a73590d79bf443dec8515a95c222397388359971e89a115e5bc503fe72fc52d41494c93a5bc523038857947055a01b2b4f14247df0f2aaf22f5b46fd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "3584\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "38926\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 0e 00",
+    "w 40 00",
+    "r 40 98 0e"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "0903f04d869ffa0019bd49d52b25c60d592fe06c24a8907149efae9c37765d3e0375f0b80f53fd502b2404bf8edf02e6f1f73b722b9c3b38b8c2410809d1f28175333ceb7e6dbbf546718948f211fbba2e0780ca0798b32c52cd9f5455fa0926a18ff18a8ff5945f06bfb690b21fcd865b26ce566ee9983a012118fe6815d95677682f9f373bd204e9ae5238d6baa88e5b23b7126cfbf15bcf42490217b41afdffa4003543d88e6c09ecd0fea467d442b03bffce0263459904c017ec4c7b029356cc93ea642e265fb18f5f91275214720d40c746cd7ea2907b0328baf93b8de3dc88777f5501ad8e73c62b6b0b90e9f3b5dfb35847b5fd8f611615c6468e3e0e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "768\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "2307\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 03 00",
+    "w 40 00",
+    "r 40 09 03"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "3ada404709fbaaa6cf10e50a1a0c2afff2452767f835ef3a03974c128e20d41c597a603781a375fe0e60e602394a5245bd66c429c0f667eaa9d2f986ffbbd4b49e891a5d74905ed4ddd2bd119924dcb1a152bd7ff5f9509e1a182d6df348ba2f493aa68003350bce20cdd50076005945a9edd9e3500505e823f0fc05e516803a22291274bdecc66eab7d440e5e1cdc90f68d726b505c9d532fcae9cb23b1f57e9c929b6b3aff50e7bb02ecbc8d9d796f79d3e7ccfea4d7f792eb88874ca4243494c76d92bc87072b3a2e467a23bad1aa761b7be06142faada443646e7b43e143efe846c7b51850ae24a01237eb24694f3c0083d2568951ca4759589bff48d30f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "55808\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "15066\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 da 00",
+    "w 40 00",
+    "r 40 3a da"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "8c3d0c7d749c15c9a83f0e2ad2de35f2da9f43c0d1335704a777a0d86508d20f62039fa36717a55ad2d1a2d7088743daf36a290d759709fa1ebb47cdbde7b0c207771176ecdf494cf6ec88aad294e3c848079e7982a5076981d9b866eb640cb8e4ec8e5b9d887ccbe0b014414f7d7d3df4f8a721299ca7c2b0a6c3549d2750a4ed45e2e6f178b200f8907e0286a54f91d7dae8b334b5b1651fae236b0f1ec338d2099d64ee2654886b4089fd0f7d2205ae3fa854baa43b46f4eac531a4221a94f78662836da8952b983dacfa588c3870927574a83f10166283765470cd633e9f10664fd0bda721509329b1d3782d18e735638867edff12e0abd75980d50484ca"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "15616\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "35901\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 3d 00",
+    "w 40 00",
+    "r 40 8c 3d"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "4fd025dace5d7029c944b9aaa0c0d26231cbc7a6448a1a8a029330c471ee86b7a72d996b41253fa671780ec339f49981a378346fffdbb1d80901e417019a9fa7bc4af5c3d15aea8f5bc1638c3d196d4a299597d260948d3b51c3ca5f456319d87a77f166079332b468c92f2568d85ef9e0390763bb9da9f0fc029d056d3d588600acac321bf1cb2042d55c52990966e15a857808352dcf9074e0ad6e72df213a2d2d123b279226dcb42aae4a29542077c86a7816b178681c8f6e2e95e1b7818734c6a0e7e3e928c0ec97927149540ca238d2153635996e5afee63716ea4c27e0fe85d506fad2ab15155660f2d4a24348778aab9cf5c7674340ecf337cef092f4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "53248\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "20432\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 d0 00",
+    "w 40 00",
+    "r 40 4f d0"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "ef0d144d29a9abb7f395adaa93fd5686dfd44fb68bc53f492545638a6da0cc1501b8e93e6ca61b5c6267c8a1120660773658c86327fc1af952aadde08b876b170c2fd1852bc32d31bd614999d38499d0ffb55875b9fdd52c7f6fcd8565b9b34ba3cdde19dcf48df2f8144a8712ee4a73d98943349d5b0fd5d439a1dd0d49b851c52a28d19bef13a90a8f1f8114d7bba5a69d32925967672c884892a3ef81c7bd44edf3900f24406abc5ca175173e1484502b5907ae08b58868b32ae65808f31795e61dd277d45929152962efa7aeed0d7dcedd5d84adb136a00751eb5de4a2908b0f92f17cf9e1d38e857c10579e49b51c1c2fbbca78eb645d92d6c2403998bf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "3328\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "61197\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 0d 00",
+    "w 40 00",
+    "r 40 ef 0d"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "2eea3c71ecf78668ff04ff8fbcc4badd9025dd8adc4c274dceb87bb0bcbe8a5f3febebd4bb9ddfe1d42754b21650780c902a64e7b464500363bdd7940707b4a2f16f0691d87165c41c2627c46e96f8c1473fbf810366f9c2c50974c6807d1e590bf00459171946502f05233850e475aefe8b1f6881b720c6c54973115f3aba76dafae53bf36516b70a6dd06fa86f84f29b946f9f5d947b70e18bc2348968967519eab69ee7a30edf2200785bc8f3f1e15f88a9f271c2c9ba5ba1722ef2c8f0fcdc5d9b6d9e347367a7b4c644705211d622fdc81fb7f88d618ad09201998138adf6b37ee2b3a14c6add0bfe8fc18c63a2588eb54b52cbb0506e7fcce5e83bd7c8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "59904\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "12010\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 ea 00",
+    "w 40 00",
+    "r 40 2e ea"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "732730586d653a75daae5d9de29aa497f1ca74e82c8ea66171a342aee01f3e4c087fd9a8134a193a24c66be558e7bdff283001ee44fd757a6a33cdae5313f351089b02be036507888955d13129c868c3bda9bd7ea539cb4becb495b5b80adf2f78a3a76830d1ad5776f601350b3b3cd06a4c580b15c06705733ab0b553203bde4a4de1fedf392136133a7e91c174eb8892bf2ea197b39eb685d6fc7a5f47456c2422156d70cf8b676248385a439034894d734e822d28ee16796e2af83d2b8ebc27be8fba498b1e2994d2b6e3b0facf0296c0796d8d94e8664d93b45782ca57393dc6cf43167eea9533d29c0c756a06993e88128170fa0cbdea56bcbe0a3c71eb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "9984\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "29479\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 27 00",
+    "w 40 00",
+    "r 40 73 27"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "b12b0dc80f0cb8645895c096f3b610f1a0d1669999286ebc6ab51387cd535802b66f6b87a8444f96860e7533191fed9d0886dc173a12958eadf45d3557ba98ea51f213f9a5e4d906b637c571451ff2069abc92f19ef7f03f3d6559df79999c4ad1b73baf77587e63cd57d012852718863ad8c6cfe33e28536d691407736ad5a7f55d19aa75a73277b626689550ca529b0e8c50b051e94f269ddf1377a5af98610fcfca2285df742311c1341a79cb0d9ce01c47795f47d8db0b97ad970471e608c4c330a67cc38b88dbf9b3510a2d5d0528b0f813d936572e5d37f4d0a1b0143397c7d090a09430a31c736ae755805b436003ff5d5e7e2f11dcaa0dc943e8573f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "11008\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "45355\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 2b 00",
+    "w 40 00",
+    "r 40 b1 2b"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 15,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "40": "e3f88b60c49b6f0e40ab33beacac12686db6e0691db74a7daef34675015abe00e2e58615d812f0f7ee36866e3e049e6cd6af58c1bc615b645d9b8ec904fe73e6dae794829486a2019a742ede2fdae753e9e5fca7ba2734318d995cee203db6c92e6eaafb3a7ac41f7003522e4444a4fe0000978bf779106fa856b9f6747fa49cf95ad27a40182406e31e28f5de0a672da03d2d920398e048d4080a589ec368332cbc849280440bd0ef23e6676bda0f34ad3e6d41b2dc342c93f8e96484cb6bb780776f50d0cdbff221b7c31798208c6e1f112a794c191e1de0e281a8111fe523412d825837e443ee56b70a8272fb00f52284da1c8cb1f18cf555d23094f5b874"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:hdc1000\\n",
+    "client/name": "hdc1000\\n",
+    "iio/humidityrelative_integration_time_available": "0.0025 0.00385 0.0065\\n",
+    "iio/in_humidityrelative_integration_time": "0.006500\\n",
+    "iio/in_humidityrelative_raw": "63488\\n",
+    "iio/in_humidityrelative_scale": "1.525878906\\n",
+    "iio/in_temp_integration_time": "0.006350\\n",
+    "iio/in_temp_offset": "-15887.515151\\n",
+    "iio/in_temp_raw": "58360\\n",
+    "iio/in_temp_scale": "2.517700195\\n",
+    "iio/name": "1-0040\\n",
+    "iio/out_current_heater_label": "heater\\n",
+    "iio/out_current_heater_raw": "0\\n",
+    "iio/out_current_heater_raw_available": "0 1\\n",
+    "iio/temp_integration_time_available": "0.00365 0.00635\\n"
+   },
+   "linux_bus": [
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 02 00 00",
+    "w 40 01",
+    "r 40 f8 00",
+    "w 40 00",
+    "r 40 e3 f8"
+   ]
+  }
+ ]
+}

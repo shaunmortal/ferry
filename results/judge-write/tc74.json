@@ -1,0 +1,427 @@
+{
+ "driver": "tc74",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "3880825b4c8c8f53fec69fbfe2155114eac0e1ba5fdbfcee24a4f0872b94da5539706f85c992ceebae8ac913ea73eb2516815fa172d1f2d290bd0526572250696a392329169cde5aa3666b06fec5cdce55aa49058f5eb65176589a811b07221368128263eae2a4198ec386c59478d9bed2da453ebc06c82d8aea57e061ed328e2e7cf45e7fa6209269919323f2b2f3877008988a3b13c9028a4444aa1b472375c79662f730611796e288afbfe8a505f6e12b8c39e8cb9e97a050287c56417c55ef992ea56a21fb945e1646c19d3a411e9767769dd02da62359c15ca70ebf264d2009a96522f8f4dd85ec9ff6eafe8a330e4de58bfc3e6a2748700de10f44b13b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "!EAGAIN",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "!EAGAIN"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 80",
+    "w 4d 01 00",
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "864042297d1c022231b5958d2ba82fc6ce4f32245d4da8cc3a043ffc4481add718a507e4da7577b4142ff2690526c1d6269d18bff6be4c6ae57ec2bfe0a24008c6f8403664e75f0b8cf8f106acedaa9bc640ee91a2e5f4132a4edd4f9d0d2b9cd358ea122605f1f1cd85255b84afaeaf2f339a1d878c61ff2588fd2d8b4b9f094989e212484bbee1b61e3ba31ca93027bde6d3e5f1735a9eb4250961f416fa26182eb173a8a8ce28de98a02fb0f5e1c2b6a9b58ced6ed622a020c845041e91c2a97effdc91aaeff203dd571f435a45c193d4ed0f599ea122efe561b4b6d6cee86466cb3b2d6aa513f718a10b2165caa82415f52f222ef2eda68f6591f144e10a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "-122000\\n",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "-122000\\n"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 00",
+    "r 4d 86"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "cdc03b68753716c10169ff73d2d1d30ab00b5db87e37764f7a971b61d88389b986f529cb454f5a38f1139f3f023675fba5cc69036c90f2ffcc369fb45676e8d81992fdd10266093476140c5185371045572fcc6f4930aecfa0f9baad288b84655bb811e94f33a9f5a870ac383f50ec9914a1fce81120a66d974c04dc07268db6e7995a53e33edde3889adef48a1e5a8ea40f8adbd885ac32a19385329f162e8d054ce18c93c4b18380c3ecf5b853c0d071fa6fe3c0a9cf36bf5b447fe019c53e86a232e665e9e4a10dbc15bdd2c10bd97137f7969876de2d22d7f7fd759e129d471f4ff3a81c0a31eefe82b147e9fe5aa15910f1cbea0eadc58a714e396dd1bd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "-51000\\n",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "-51000\\n"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d c0",
+    "w 4d 01 40",
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 00",
+    "r 4d cd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "52007fb5ab84366e955c464f42d0a034949febbac18b220e7be9b115a55178bbabcce1d19dfd2e1b8f3e944951ea942a6edc0c97a996b269bbb9c722e77c56687255aa82718b715fcd18eda5cba52be5ca8a17b3319b6a74bc562b1ddb1f08b9b4ac0ae41895acb0e9817b89fa0938ae16a6d921a4600f5c984edf5f67b30469bdd034e0c317a6a830e63234fa6dd6cfae6a9e67ae28d880b46d4fa012e7221c47aec30f1e5cb9ef846203258ce59d62d93190ac34b367ac5ac12d2b807eee2654aa13eeeb9b68282001effe5ffe4576e83a517ee6afd74db7b4a95a928edefdccffa4d499e2a9fd37f0fff944da14b3a93613982a8051f6d4f960c4f0005018"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "!EAGAIN",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "!EAGAIN"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "06c0a52a1c922eec712cfc179e556e52e0dbea63f1d6047213fbfb61a745c053cdcb659d16f6954eaee36dd831d385357909ab472e0be796b5b116f19b57800ba4fe295c71d856a376ef14a5baa5d01b6d57ce864e50837be3dd455c7396f6675c0fd6bfb0f0bf84afb28b4c72f60d5b46935e513a47922713848262a63dc0c5d71ee9c6a0027e21e0e0fee58236fad3ee232a589905f22600d09eb3053abb0ed47b68b9cfdffd885161eb0fb283c2d2267d3a8852221ba953699b455708788265668e5f780298f2e87b9c89731dcade450db90872db207e1121583222880a913d0471021b4e13932b67631cafa9e96bbc1f15c8838351810362c8e95652309e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "6000\\n",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "6000\\n"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d c0",
+    "w 4d 01 40",
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 00",
+    "r 4d 06"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "c48014ca799767cadd117b75eb6bb3a06f3677fb184227bdb3c42e866e2a1624ec9d44df7cb160ec3d1931ae190b5bec188bd327e3dd9cb755ea852042d404da5b9650cfba7d7d7e76d0043507711f238d53933187ea9508307f96d73987493ce86fea8f7c8c89e09dc55b5f99e913a5ddabbc464583d7d004ae6623a1bfde9319a53058755525127cd8dc091fb0690701882d480d49a8f011cf8f49919b5d60ba6cbf6b685b359ba4e9803bbb503cd492bcb40989ae70abcea4a04defc2e4e5d7936fa0ef3551ea87dd3a56f9bec51e64056f8e1f9b942c11a36f31981400225ddc990be26a28d187228c2ad4d50d28beee0640ead549a9eda9d844aa02513c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "!EAGAIN",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "!EAGAIN"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 80",
+    "w 4d 01 00",
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "85808d113197a9be6a526e16ed9f8913cd50168c8d8b50478bdf9c59619630cbe12451b4a8d3cc84bd21d89f4fd5139dc75c6e663e83ea5353f11a1486f864b3852c00a7c38b8c5d63172872394d645bc69b91d9c57cd3f05cae6dc1b3e82d5ae05ab81423a4ae9326d792cd881fdb9686c7cef04687917ffa8a2e4b92d66e58e5394794e76001eaedd6bf095b8ff86e0733cf8b78394866e0d6d48e7bb912a42356114dd6bcfa7dbf302162c0bb7a94f018d29eacd8fa0f2231f496e9017f3b5800607589c53950b8d0678db16928d382ec78ed3e8c0479c04caa2c9646be08b7bea734623999d24f9335836effb88a7d4232b0e8e109077a2ac8bcdf14d945"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "!EAGAIN",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "!EAGAIN"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 80",
+    "w 4d 01 00",
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "204055cc4fc4e27afbe75f7eeb39df95dbbbc532fd5e0acc836576f69b1bf532afcd572fcb70463497037fb5190249650f525f609db5cd556fd209c66cc07b1c5c1b486617f45e0d445639ddfbe92f001aad022917b20a16db7b2657b6bdedb212581df5c12c9523a4a53c64fe84827f1d44a9afd407bd03f369539b734db57a6f82b84cd5408f7e4d2d26b076c2ac4169174b8d5484db64ddf412999006f8fd2e5e2f776cc9b571e307088c28decefc532687217d7b9a0ca91442db5b8fba14a5262db27ebf298c478c2240b333d907de8ee848ffa9ee5e08f73a174e361a28314ac67fe9a8b729aceed63abd5cf9eb031ff098f0f9d8ceaa04d5be3e471a65"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "32000\\n",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "32000\\n"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 00",
+    "r 4d 20"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "3d0039d71ee8d2d7d10255fd8523de1234e8336f63f8d8bfb1b653263bc46f1910289a4349db32b1c54311128266cd2b75e6b09309bea318de7b60d80d43c96e65eb3b9b32d9b85161455b3ec0054524611381da35dd02c4a3f612822fe765fe9925d1fca505c3e26d2433b44a56d5c371cd78dc6a38fd8ff5b26610a34e0a73e3b0175ec7b11a479104929984e2ce01e3bd8e9030173e04190561e77383cf7fb36af3208e4a0f6132562ca94521257382c4e778a8bfc0496d425a6d3c60cfe7fd7a3a070942c61228c9d092558b36c7c31de0f809854e49f82332cee10b56799ad6cefe2e3a16c878f28967c2c6b36a40778e700da51a849dcf4a71996d65c8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "!EAGAIN",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "!EAGAIN"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00",
+    "w 4d 01",
+    "r 4d 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 8,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4d": "9fc044b931ee864cb531191da4cd1f6323c83797617603e4448e6c3560a7b391e1c1a61319bc4a52022af57723d7b831e49f8f18601a6d50844e66e501ec19723839c2633da5592562c5e663e8a1014a91daf6c631834295ad00d9ba51a6dea3ead5eab22d9512f08358b0f523c48f536bb0a77947c8f00bb78848d4ea57cb1a18dbe45f2ebef33e7fb925f63abed0cfa6ec135f295eede4012ad17fe54de1cacacd54b74fd75b3fb69e7284b6091d7809f9e3f111566fc9d12d60acf1d1bf501445fca143faaa548cf92e2bda819c3aa33977b25dd299c26e60aae61997a97ea125cc38704febe5d85cf46c97bc6a0426bc6b9e2edd1d4070254b5936a25e76"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:tc74\\n",
+    "client/name": "tc74\\n",
+    "hwmon/name": "tc74\\n",
+    "hwmon/temp1_input": "-97000\\n",
+    "after/client/modalias": "i2c:tc74\\n",
+    "after/client/name": "tc74\\n",
+    "after/hwmon/name": "tc74\\n",
+    "after/hwmon/temp1_input": "-97000\\n"
+   },
+   "linux_bus": [
+    "w 4d 01",
+    "r 4d c0",
+    "w 4d 01 40",
+    "w 4d 01",
+    "r 4d 40",
+    "w 4d 00",
+    "r 4d 9f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "driver": "hih6130",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hih6130\\n",
+  "client/name": "hih6130\\n",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "hih6130\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 27",
+  "n 27"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hih6130\\n",
+  "client/name": "hih6130\\n",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "hih6130\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 27",
+  "n 27"
+ ]
+}

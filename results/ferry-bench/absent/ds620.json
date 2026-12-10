@@ -1,0 +1,48 @@
+{
+ "driver": "ds620",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ds620\\n",
+  "client/name": "ds620\\n",
+  "hwmon/name": "ds620\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_max_alarm": "!ENXIO",
+  "hwmon/temp1_min": "!ENXIO",
+  "hwmon/temp1_min_alarm": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ds620\\n",
+  "client/name": "ds620\\n",
+  "hwmon/name": "ds620\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_max_alarm": "!ENXIO",
+  "hwmon/temp1_min": "!ENXIO",
+  "hwmon/temp1_min_alarm": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ]
+}

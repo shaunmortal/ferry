@@ -1,0 +1,2311 @@
+{
+ "driver": "lm73",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "e497c99d9d59847372d5fc11801285ceaca29d7729fd1e5b44bc144446073239f0977e827e3a89b34254b5760f86bab13577354cc1de193118d94f56c42da2c577ad1b481f95423dd01ef32e431deef5f6d9f183a7915649e2216180d13e5369b8ffa5eed7a8baa610b2348c268617361cbde6a16ea7a4dcce335add8367880132a242ee5f625f626beea2653c16d1f7da33594871e455302917330b90dc1b8e0eb0237e9140c76bd3a1065f8c16b8c6e0f0e777ae1cb4b939b8a47400f514a938c98384859fe7f77a03581e3acc0b89d13850f64971f0016eaa0e52c8b11296b70050e851c42741455cf47a4169710c1b214521310a785e00f23cf8a73eb9d1bf8c730d775411c5a37187b34b93c55c8ba06ac2478d1e353f84edefb6fb2c4adb64d5b956a0c97cd497232a31224dd6e1cd696567740dd92359d0dd592b5e1d0e3173bd3ab3d124fa80969fb60b7f35cb8af10de65f455ee0d6636162494769cd90353fb440e8f320a19f02bcb1cdad4ab1d72c09af4d2beb04adb8239095e6547336b041c878de29e0f668b249845fe25852c353eeee5b627962b65c7d854fb5ba662c9c81963696b95cff9075019cd5dc8447da77060868d7d47d5576a5dede9c31b06c99a76a8e32568877071de2ff8981438fdf5df352f0cbaa1aca7c1522b721812ca712d4cc8437296349a73eb851543eec042ec56647a6f146b9fa8c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-54820\\n",
+    "hwmon/temp1_max": "-197304\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-247101\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 72",
+    "w 48 00",
+    "r 48 e4 97",
+    "w 48 02",
+    "r 48 9d 59",
+    "w 48 04",
+    "r 48 72",
+    "w 48 03",
+    "r 48 84 73",
+    "w 48 04",
+    "r 48 72"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "14349fcd22f4070b90aad386a39a1f0fc6446b5f0ee4f9171472312d2877071106d7151f6cd33a12baab25364fe75bac9a37567b187aaa49bb34c7dfdc316fde968a3e718456fe39e7a1ba620c03be1de7b9ce8a0f3fa35beb13b02ec39f0ba07422715bd11fe02c936d2f6a17f4ea981b02c6fd5259fc04daf1e18fca44b08f4aedd6ad77b4ca2dc1d12aa068d0cf49eb17e01ac769512587bf976e054d9dc448646b5488bc9c17c6326df9a8a15287a17fcb7ce932c0d727a6a9275ec039f9b5bc0b58467a9c7ed4d9159abc2a678eaae1681d574787395ac218ea8dc77a35c65980aeb00711e39e8684205fc91041ca3a1da03cccb4759804b5b6de818565f68d0f6cbc1c6cbbaf29a64604998109b05ab5e6ab0c64b787e19cc1458a6aedcca4f8cb8f29ebaaaf7f22a6320ead734d7e7bae51b72f6d6d07840756c14baf180fcc6290719e3305bf56d855128bda9d79d83f6a856641b06732d4a787e463ec5efcacfbdfdedb87a62fd26e0783a4dafd2bac65e30748f6f957129552941666a4a51ad11d280f94a4214e7e26b74433e70651d2a51e6fda52b91d630a776150f262cbc846c24cd4421ea555efaa916922ba93cac5eb6d5e8f8c7c812a15c37d6f35a559a3411ac855e989b35bd8b0cbe630c786963866158be87c21fe95028ddd041ee3613acdef32aa9dff88444155e96fffa57d624f1ccd06c168f605c3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "40406\\n",
+    "hwmon/temp1_max": "69906\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "14085\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 90",
+    "w 48 00",
+    "r 48 14 34",
+    "w 48 02",
+    "r 48 22 f4",
+    "w 48 04",
+    "r 48 90",
+    "w 48 03",
+    "r 48 07 0b",
+    "w 48 04",
+    "r 48 90"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "92c90f0d0f1cd0eaba5dacfed13c351e254f64649738951995102f758ed6957510d6b45c3c8594d4bb25d4663a89dbd11354b61468d1370664ac7ec01ff8682aa82d93e1541e3527e1582e405cec05670b617469b88b825b17b9a6f33fca3826b5b86f17b4d5177c449c9e8f4ccf99f28fbaa7cd1d3804ad35f99f703eaef962faeb5159401341d6ee6d864166d171f44837639309c6cd205541508c8e3f0d8f7558fb63650efb9538c2653aa6bbc0e360e95854dc6707518a499cd336077e5478199f8ca3547f22d5cc8d297387d0ff215bf5a3203e2c10718aeea32d0ee4a3becc219308258785ac99b01ee13cb1b948c07bd13f94d230ffa56099b21402120108a9ac3e9b22191058284eb2cd39d4184e340ee7523dc8297df0eedc1371563da3734075960f2592b1770b78bb4b1673a2939578da7210cb3a604f0c240106496d9e8ef13648b1433e48a03ded98b169099fb52e6dbdb4e76972b55463e88677e7e2c1373fd378f5b04c1d9dfc408b458135d858be18b5e62b55ff8b0cab97dbfd54c7ada51921521cb86bc20f28aa581b6d70973d9b30d8cf02141d98ba7f71152a06c40810f344d0a5846d57830e7375bebf599ecae519fbd79d7ded94399c6dcd120890a4586a6f75102528d6eb27b132aa7df17b042dfc29b4c887a5dcad766f422bbd5eb9e3044ff5fcfc00f8c05405ec069cb9b76d85dfb9a8ac4e34"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-218429\\n",
+    "hwmon/temp1_max": "30218\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-94171\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 ba",
+    "w 48 00",
+    "r 48 92 c9",
+    "w 48 02",
+    "r 48 0f 1c",
+    "w 48 04",
+    "r 48 ba",
+    "w 48 03",
+    "r 48 d0 ea",
+    "w 48 04",
+    "r 48 ba"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "446110e42fd351698bc76fef4ac1780c2f8446c7242b3e76ceacfc4f0a2b07f3304729faf1a2a8834f996110862d46bfa397cafcac3671ad4350e5a5962a7319b87da8468edd42d2e1a6b43dc41d5771e9c6674e5406fa92581b175726cb4f71c1d4f5194339c99704c4fd62814b53356b8de09de66ef616708f8759c12e532a2db9d8e7d72c4cc9d38741e8e879810503eb57c3538f84869b35c93a110f59019dd185efbc213d5b23ce09d93a2939c8f0bcdbe7be7228c72481d3ac785765dc94b005a30f53ebcd4ed9659a1bf90f48061a2f6edae275586450d712375ec7d5c02af15e6c0142381c1439da289e8f348de826dde52c58d1214bb048f6aea98f95ba7ca9dbd1a6cdb95b16ca4a0bdc2c2d270e212c006fcc2244b69518a3a4992fe03ca10255ef4185a3bfa6f099bd5c5ced1bb9ea34aaea96b2ae2777109cd507a764b3af22827b9a64de3b8c17e57d1a5017d688061fbd7bc07e7b67f09d7335eb5595b8cf2c8af8b4ccbf64a73ed52e33ef0143bd0d788880389ef3b406921f2a631c22a0c944bbd475ef15505c75055e95b0da3df9a942e50d1f02b9c9bbe73da754f2e4126f33bafe99fdffe1392e1b7d7558be237e8f81008808b509d6dbba1a04b8667315aebcab905e27329940d0e8d237599f12f6afe62ace826cfeb65eb6386ebd6a2542cd24b5edb79cf76afce8b21ef3e4a3b90695422c08a8c0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "136757\\n",
+    "hwmon/temp1_max": "95648\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "162820\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 8b",
+    "w 48 00",
+    "r 48 44 61",
+    "w 48 02",
+    "r 48 2f d3",
+    "w 48 04",
+    "r 48 8b",
+    "w 48 03",
+    "r 48 51 69",
+    "w 48 04",
+    "r 48 8b"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "ac11728cc3e1c3d38b1117ca24c6ed8d547fb7dd7fa9a48cffebda94594639b1963733c0c60eb33c169ffac6c577db2969d9e4bade2c7ef5eed685dc4f2270252c88fdea6da0abd7a4740510aa2d86806b12f595418c33a6c435f5f93b2ebb1a42e8df6d709f2976a2b819642c91ea7fd2177136005a7b87bc31c454015a47897118e3a8387967cd0d27f232bf6b19d1fb9399d2b70e89592709ba4a4474fef58796e12e779202e210f64c8e291cde8387b72fd0fa3b3d0c878be75ce28bd0ba60582368031261be8563ffa3a2ce84fc0b63bee59dc49468507471714d83629eecdb02000da535aea17733a89221d04d65d58002b28a813f110d8c4ab88b5b8b5a37bfac65018e2b4ac761b3ed6bd54fb37dc59b5df68407b73fc1901b0965849e28a347a1f9f122e0fe66b3552e7c59169282103a8e06ab156daede6c1903b12f3307f27e8a4f79ef05ad7c8104d7d161833e6bcecd592f3332132f91dad33921eea6fbfbbba939be0021b9ba793ef1bb9bdea806d0b4d253189960a54fab88dc0d678859964f8f7a5c15918184e9adcead10519f29f43ba5dc87e9053ef1ba405421e49d55e29c9ecd10fff8b37a9f239dcc6f60a87ba61d857ccc3cf3b93257d6eec763b35cab173d81f4897176fdf4d13e92e1bb22ec38f5df106932b62bc2ef91ac08d36a39700aac6af585ba2bebf2dac56b4329f84a6ecf8aeabd5ec8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-167867\\n",
+    "hwmon/temp1_max": "-120242\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-120351\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 8b",
+    "w 48 00",
+    "r 48 ac 11",
+    "w 48 02",
+    "r 48 c3 e1",
+    "w 48 04",
+    "r 48 8b",
+    "w 48 03",
+    "r 48 c3 d3",
+    "w 48 04",
+    "r 48 8b"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "1baa5801f5407510d4e937401a7f14b287b0f99eb10ecbb112c5751671721f5f09eebc68be0786da14411e4c37086a8e5d0b692d833a15119ce1aad0171f8310c345290acc916e8b05a8699c733f31229b1a5d830fd382b20c3b919a1657e102979114a8a35320e45893d57ef543ff7fb9256c01e895ece9f31b7a1af9075325ab258a5c27e2a30be4bd90af0c54eefed15c99f05f3d6a6f03650a24e9a0b8580edc0804cadf849997742f40b74f071a0436f9c0f6d93ba3404bb0584307fbd55c8479b9c05ab90edb1c5fd1ed54b158fab8cf3bb4573443aa4009efb21d36e30bb33a9d5f46ea72a1f52e311ad9f06ff266295c7d34b4b13f799fe60104cd7c52089c1c29cbb7c8bbdffbd539e78dc95a830640a788aa3cc49b805a448cbe12af110aafe2bc758097cab385f1620429790c14a1d6eb96e5c49285d339d5457b9c1f8e285c4d87bfbd7a1b311ab8f0dc1c03a33ff6e374466953cffd083019adca9432ac7613e4d8251244929ca6a98ae16586a12fa6cfcc91a96181531f4b2369f40f368e5576ac96fb5246bff576f240c15cc4f8a2fe728fc1ba55d78b326c3b50d500b4589ffd5d6a9ece98e0c1156c69e09c5c6e7151e13878910de9a8463f9b3419b459916a15d2434ca184c90b57573ae37d8566dc22099b7a69f29001025f927566f21664843a3705d06b40eb7f7562a6774ce12169ba83f076aa9080"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "55328\\n",
+    "hwmon/temp1_max": "-21500\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "234125\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 d4",
+    "w 48 00",
+    "r 48 1b aa",
+    "w 48 02",
+    "r 48 f5 40",
+    "w 48 04",
+    "r 48 d4",
+    "w 48 03",
+    "r 48 75 10",
+    "w 48 04",
+    "r 48 d4"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "989cfea09668c02d0348a704089ee960bc71e6b7e469a46dc22f1c2ff60165e0f98085fa7481a971295881314475383aa3b5c8ab822b7bc28a44fbe5d54aff6b90ec65c57b66f700ecec836fb5ac02c375c5d8011e4f127229dd04bc0a7f6bd26773e87a215a2900d13ad69422e762907c1545826124e737bf1345e63de9b67a48ad906f6736b11ab2dcc5863f7123e81c11715e10cf69c938a3b59f9b550c33ab6dc22538879858dfcf953cee9d2d6be56272cda5bf68eb46cb5bedf29bbbada3057d7130225fe5f806995cd042a8183649c4777473d77344d396495c1e70782d8b029525f668881d6a19045fa00b729304c1fc3709ba375abf182ba2ce45210e7a619f351743f08a9ad0574520957fc86f73094f9306fa289dc02b7c69e4730164ecd574b02b1f6efce5ed105126d56d59b9066f9924d1bc21a08c75a6627d2c332cf39da9b6ad38300d9948e157d59723782152ad228e0c488a3461912def99a2ca02a34569404d171d5c126d9f277d3a64b15efbdee17d565f7d737f003d90d55e26a3845a256c555bae9b4a802a030d9fc3d510c4e852ad74099b699f27a21f697ef883bdfccb24e92d91207793fb3bb4560af4b963776fc551447780becb35dbdd5c5defae764f1795070d126489e9045ccda6af3eba2bcc2f4ae930dfef2d4bcd96fd6fb770cd484cbb48ea467635ee18e8e8f1eaf2d6a7d0f669e096"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-206781\\n",
+    "hwmon/temp1_max": "-211187\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-127648\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 03",
+    "w 48 00",
+    "r 48 98 9c",
+    "w 48 02",
+    "r 48 96 68",
+    "w 48 04",
+    "r 48 03",
+    "w 48 03",
+    "r 48 c0 2d",
+    "w 48 04",
+    "r 48 03"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "00647d8808cabb2f052e37264e4b81e278ae70e7a9a0ab34d2296706eaea305d60091fc51886873cefde73f8985882c063373b36654c006355c2c61d7f2885c5cba3a9caa2c8971fe72dc4214786c7e64d86d4734c24b4ab309e6062663d7028272bd713520897ff639edbe8e8b538b106cc1656c26556950c7573480a43890e9e227e66a3cded03845b745b1c30ef4ffcc1e9c45e8fc7f7b569f91beeca6a4832b2ae0387d822999cdf091441b5c5869d90f89745e1ebce64f30fd24d23bc754e5675768567d926191d18652b927101e4e2c3cefef4c189a4438b7f5269b5403b85186fa0f7d1c3fc2d4989bc5b8b031cef017a7db7a68b2f838d66dde51442427e6a1f9bcf81aac6f8ad252d83124a80e04b82f213bc087b1e330bdb5754715acff51c2f3485a5a94adb3c6032503cac8263c2bd3bb7cef7ff22577e44475ddfe143a741d145dc8997bd546b525fa9f01041cbcdde65b6598e8813c236036cec5d0a3a5f5e0335235f3c5545babac4bca3db86dfb274e9226c2ccd6e9893c471b92efb0f920ad047884ef6cde0aae5e49bdf0a7effd27f8e80f99f8e6877f77c80f26d75586b0c571ceb5d92f6cd30e2f522479e9b73e8270de6a2093ad2beb4d4e3bf0df40ce1549dd1425b88446b4516759a44d801cbae50ee80dbaf3026397310275bf7d88c55eae3b2df0a61f44e9e18860049bf0398240561c6543f0b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "781\\n",
+    "hwmon/temp1_max": "17578\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-137632\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 05",
+    "w 48 00",
+    "r 48 00 64",
+    "w 48 02",
+    "r 48 08 ca",
+    "w 48 04",
+    "r 48 05",
+    "w 48 03",
+    "r 48 bb 2f",
+    "w 48 04",
+    "r 48 05"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "607819a055ca5ee21b043410faf834ee46251bd36956ad6a3bb5c32eb8f910b5ed767cb935da86d7e6c885b8cb5d60d821efc496586d20545ce2863f663d187008c1b1eba42c5cd4635ad8f4618f59f7d1980e36f6061e0f4c12fdbbc4160ae01ab6dacca20cdaaf3e27383961e5f38384a14d21c7a4967fcd674b947932ab3e8445e21162976c2ec63dfb27a7dd1aefbbd518f177fe9c0c685bb1ee0b19ae536ecca5b2633e3bb5b5d97fb1fa4e554a74b5c44bfe92a75c2b868760246b2c660ca2a10be308d405f8dbf9e7b69b94d47954b2d593398e17de550d6fda0d3e842500ab896f75a9cf31bef7fed219367400a923783bb3750de7fa8ee9a7256617ca7bd19d5e5e29f10b693c9dc97de6652566bc8728273437c84a1625c238d2616c7a0cc25dfa0d05a00e69694cf0772db427dbebeba41358be67c8fb79cbf511a5dc650c475e237520e8c467626942602a41bb2745eb94931d1164bd915b73b78d26340e2b131afa851149508ef3b4a9c4e06e4a8d4c98e983935fd91cbf3ec8ed3ec443234d5d912583532080404b6b4419bd8e336b5bee500c622c3c51bc73e9cd93c25ca533864ed10d4be91006ef130e2caac51faf72dd7f2eeba545244c177793d7776fe1feb04a2d360a073a7e77a49db5a6252b60b580e28f552624e5ac772367d12cd8be59d76327521b94c23a0f6b95377317b4fd4e5cc5adee9b84"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "192937\\n",
+    "hwmon/temp1_max": "171578\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "189765\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 1b",
+    "w 48 00",
+    "r 48 60 78",
+    "w 48 02",
+    "r 48 55 ca",
+    "w 48 04",
+    "r 48 1b",
+    "w 48 03",
+    "r 48 5e e2",
+    "w 48 04",
+    "r 48 1b"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "b6c13c374ed3b7b8917dda84c32f73e5c22a1c232a9268fa71b09adefd9c776290741e28747e7adeb77dd719c551f0b554df43ac6ee36ac09a1c0e7e99ca4151babe924f84abfaa779d1d9b0f742996a759e2d3b1bb2a88ccdc03ac0362dbcb396b5f2c9e3f8447511ef25c649534aa00cd52387b090d07b7b1fabbcd3e972ae685933dcb2107cbe5183788d9b2b6d606be6b2581dbfd128f4f65a26980f75df970afa1da9bd986cad71a0b96b792d6263b6afe2d3c0f54b7ec0efc04f6dd94f0a5c5571460c5bcdc0c6b71dce21c7d89b0e218a533982ca7683dec9096b2b652f6e86496f3f07aac81a35f3cd87e47ea1f622b976d88d27a4e58cd848ac99189c00004dedbd2ce11b829d68165de73ba8c69ceb2a8529dc06b000683ac6092c28d9225cf667177065a84507615adba5bfd432f9a4ad9a3069adc324d68efe33ba4291cbad48d2fd62071deb0e0fd2f1cc9e6f4c9221c4504da586c0b67623dc5ac4eab173d7edf4c9c6cbf56be4ab75e74f8c8f0ec6ee80234371eacf9c114cb4a1b882defea92e77f5be6bd940c763ce153713ebbcbd4af8550b0361025f4aa8e3d48d5cf97c58be3b22008b53065cfc65301a9b56c8ae2a2005fbbd702e5f30e23441b9a5a7dda1ab54e24038c95b11ed61191d123dffb97241957deace7219b9696b0b9a20efca6f46bb101a465d7e961e7270dfc5bdef7644f2d5ded8f2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-146492\\n",
+    "hwmon/temp1_max": "157648\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-144562\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 91",
+    "w 48 00",
+    "r 48 b6 c1",
+    "w 48 02",
+    "r 48 4e d3",
+    "w 48 04",
+    "r 48 91",
+    "w 48 03",
+    "r 48 b7 b8",
+    "w 48 04",
+    "r 48 91"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "5c67701e028ed93074e03b1dfe37a74141aa8919eddd1b6cb730a418af1898480cd48a24f1ddfba8833ad891f348d86a921a754ef87e5406d0eac323665aa864904e2fbc01c0e3352445217abdbc7715e353b0850bd5d1e0e8c94a5d60ce42bc6d52e310c351fc1e2644cd03846d8d4a8e54971231709e7c1064ab333122fffad6ef58f3fb624669fa9e11b386147940a99ac7658e50f826b5d9db3ef00b4346d722e1a8afb404d64669797ea3063e711c672f6d4f090305bc238a87c702eb6f96052d43b997791672ee44a52be4e08e8bdda8d2fb530a7e7abbc310f931fa3fb3d6f0918786d237875b37cd8eaa773f5743104416ec8b0bee473111193249cb6089a1bbdbfec852911b54711dc47ec2516cc7373200455c5b1f84c2b32861e7c653644f63d6427a5bd3ade84aaa50278898beb462cc10d125bf9ef0b7c7250930512b38a27ee30050049a01b097928d5550b049a02b67c0daa3da288bf9e769653782a28b291a3932c358f1f253788bfe45f0c7c35a0b1e7390b11f8e56b02a7472e32850356801a7a8f4167237c3034a2f284197c9900bcd31dba21a98be31d832dfe8ead01194eff29db1861e0d9f12037486513a6e1ebdf6954d44b4ec026fda98564b7848ba9345419f9334e0991deb2156c116c337e42f3e02eef09324de435c91024b3b88ddb78b8433eb464977a208009940d94892646226d4ad0c1d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "184804\\n",
+    "hwmon/temp1_max": "5109\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-77625\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 74",
+    "w 48 00",
+    "r 48 5c 67",
+    "w 48 02",
+    "r 48 02 8e",
+    "w 48 04",
+    "r 48 74",
+    "w 48 03",
+    "r 48 d9 30",
+    "w 48 04",
+    "r 48 74"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "428bd322da1fb66a7f5363b8f696cbc220c1db1ec496ebfcaafecda1d3dc79838ae3283dc828a1cebd89a0ae6a47de24fa8b2ff94fe9b18895d485b3ef27172113c4186b8c5a353102145c0a20c7a9c03274cf730f1112138cd73f32b68492e8b8b3bfd74a75a218507a040dc28fb1a8cff9def71922644f290bd9ea1fd58717d305dbb438d55617a1991f5a49f93eb7e1a6b132d38ab4d4721065d2f6500816e41243735ad6f5cc05c28b8f3e905e05cf8f7257a955efc6e1e03f23c58cbcc0c0c25b42fe1102b561317c28f16ca8e314345342d418f778ff2be0411c20985b1c6f990d9c1aae511b082d1fb9e3a311f82ce6582cbfac47f8888a9569683a8d6769d339934c3a93628e17a165d1b5d0de3bc8ac05b91e618e138a807003291e558685d8475eb3bd64d09a51872c575dd5bfc3037abef286fa56458f5fb8285c32c67e6b124bd351ed5222bb9cf88deff14278cce8585966041d1031b0db088103fb83053bf6f499b55b6b07c7605c6d3e5ad906e0ff44b7c5575c01562dc36dae3964e148902cd25d0d021048661128848b891210f127e30f73c4721e050e48748cd48f526e661fda43697c5332a2d8b2dd4154c627b3380f7a7378957fb58733d4d92b8acb7ab33e504cbbbc0a9df0cabc6d05116565217dab683573c2ebdfeaec6fa0e3da05e76488852b42bca5b08252817a0a25c498ee73138b86927be0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "133085\\n",
+    "hwmon/temp1_max": "-75757\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-147171\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 7f",
+    "w 48 00",
+    "r 48 42 8b",
+    "w 48 02",
+    "r 48 da 1f",
+    "w 48 04",
+    "r 48 7f",
+    "w 48 03",
+    "r 48 b6 6a",
+    "w 48 04",
+    "r 48 7f"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "b554ec23c014b9970ec3cba1586922abc303e38bff7c0a46fb9de5fd8c9d6adc2977386e4991e567445099a7fc5720d682d871e2589da75b47d04146e3ff2944098c14f19a1833275edcd4cd74043b02dff14b372b0f2f3d043dbb449f52a908fb1d03b26862790f2930d9fdc0e4bef95e74713aa037d03ded093996319335d9b8ed36915ff2b8885d3f92588ab9718d7e4b9dd0e192efec8fb4b3e5dbe5493647e9c6132092d12d774549d56f3078aac52b0aad4d2c6e23ce362ea9283a2e7b03c2ca23c7598fab4fad11dbdbff662f1cf82439dd970e6a092134d148c242f90dbffcaf359b7c1cafbdbcd14b95dc9684a24b051d961781cafabee2851c66af87670f3527447016766be5c0194b28f1a0cee14d90775f0d8b9548017d82a8b6aff7b7282bdbe1c4e3d4495dfed1a994ece39d8399ee4af90d542963f5bf4e5ad120df40863898196213690ab889e49616fb9ec62cb36f1a5a9a6db7f107819f4150fc36a06f120dd6b1aa8b5c7eee0598c2228b2acbea1dec5e40c610334effaeaa1928717e3ae8db0a14bc19b3fd58548d2264c8385f4f8a48667a21817f7551f79ac91e097b2cc38991e0391e4910e97f4f8a609c36207622602096745b11b18d7b8fd14e7931d82ab08bfcd48215673e95ce2f540592193bb8b3daa0cc87c1142c40a1064973301cc82c141a8863a3d1763f24ae93ce9e8dde292fab10dc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-149343\\n",
+    "hwmon/temp1_max": "-127843\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-140820\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 0e",
+    "w 48 00",
+    "r 48 b5 54",
+    "w 48 02",
+    "r 48 c0 14",
+    "w 48 04",
+    "r 48 0e",
+    "w 48 03",
+    "r 48 b9 97",
+    "w 48 04",
+    "r 48 0e"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "429f5f14e628f3db5c0b5ca81cd989b306f6213ea43934388348273a9c31715dd5dbbd71368e9afda542006427b11e643eb83c4259e9340564c08f01c0c40fa69fc097d636600e9e8fd1ae56a8378ae67ebb3660c5d1e406e038a91b76708e79e4ee28a37bcbe4c473a64b5a72fe9d3d3bee68c3b6a2f64fbcb37b07e5fd94d973c52bc6d14f6bf7036e785e9f4b2b074af69a2145f33ff3aaba58a19ea00ee28923fcef59da2149c07cd2ba278447abe8a2b52dddec7bbd86530921b47127b3c84ae9febb8fd6cf05aa940692671d4269fde97edab194d74915020dab59dc6c63ce63be88c3fff63a9aefdbdba2453102aad7e848c81947157e263a6954b3953fdf7eda5a64668c814cf07476be9c78cf0f5296e35811e369f50161db22a64b1b7f948cba29346f10c7b67f2b8ffc88ffda9288fc280537bbe0dc476836ff56aa4b31367d0030a5510de7bde859e76c0770c3ae8c4b4ff45ba0d73635b6c0bd8d1e1f3ab050f4b224604bde085fadb6fc8a1ee00b8ad2659b5f8f2b4edab81c815ea769f1c378f7e212cbe44bc2ed9f42acbbad21b1fca550f40485d9e391feb84d5d755450f1ab180d1caf613d396e15a4b7b7d91a46a8c5a2b0186ac0c938b39d7a8148af2b7f25d8e4197e64c3abbc6be2f3c549557a2de1dd7b412cdbffddfad667ea76359a4a4c3c38ceac1aec21d8d2e0635d3a9f9f5a70937661fa94"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "133242\\n",
+    "hwmon/temp1_max": "-51687\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-24289\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 5c",
+    "w 48 00",
+    "r 48 42 9f",
+    "w 48 02",
+    "r 48 e6 28",
+    "w 48 04",
+    "r 48 5c",
+    "w 48 03",
+    "r 48 f3 db",
+    "w 48 04",
+    "r 48 5c"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "4148c89e2b90e20d16c24b7d1d61d70f23a099309f1c995efc9e6ac9dab279a163b8a9e63037b752be1c3c7261c0e7afe144c7b4a58edb70eaa92ba2ae5dbb60c209c62e2f50a52c9e7bd3b4b743480b37707258c5c0c58733715a0f634fbe35be5d6b2702fe1948a234738c39b632b134a27e0c3c3a620f9a8a07adc86da0f8d07d7945508a0191662fd9bfcad762b5919d189d7b64c86c7de6fa6e4d55d7c630bfaf51885cfc11cc8620786ae17b96004a182bcdace6aaf6d30727f05ce08884618bf6f154372e95ca9a3aa7a88999aea4a72360c78b321fccb7de41f97f645c52a16c44667135dae4efdc6f5de4bea8780f3ea4f2989004a248c1d111201920071b80b588aa5cd8dcd2f77f432a13caea875d645c28f8a5ea93d1f96995140036870239b6052d31550dc9635a7c15be2a51bf740d4c404c8bcaf99a2326eda62579cef923da4748d266fa3110a1e6b5194d42302d89ece6ba0a1513e6820e332115e25c78155a621c4f15480575818e16041f3f0abe672698f31c6b7bc2e132ab8eac62f8ee7ba4315b415515067aaeda2272931b27da35192ebe73cb2f30a27fd7e3e9db33fb97090b5f6a061562a8ba778ce9f1fccc9f9976b801454a45de70f746d5a044d7af6eadafc02299eb10a947d0f426d824e1858ce090535f032c776ccfba31cee892b507ca616d4ecafc1e16539699ee2ae72c7320cb4d143a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "130562\\n",
+    "hwmon/temp1_max": "87125\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-59898\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 16",
+    "w 48 00",
+    "r 48 41 48",
+    "w 48 02",
+    "r 48 2b 90",
+    "w 48 04",
+    "r 48 16",
+    "w 48 03",
+    "r 48 e2 0d",
+    "w 48 04",
+    "r 48 16"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "3014b8d86913479ad80e257dfe7f7267e091d915a35d8f91636002df4549029614b23c37dcf9d05b33ac79c8f35dd43a6d7406f27f758819910c19d1e98bec966d6c9502ad1cd8fc47088066f0df7378221eb28ae4edae6490e58d3fdae1c617556877e9d8f9979ca74962cfba2b0d3629c278942b697498939a01e95ef45f4def1106565bda129a458ac695c5e23449ecbb7b5eb6d41dacf22cebbee69b48a21f65a424ce5b1374fbbf639e354a786933ab1374cf982e734ffa6add3e06e200cbe18dc5c9557885066d6335a37890ff6dc43396122c0ad1a444bffd8916ce78710c5fc98d8ed888c56a782fc048bb282fe0c5a96791609ebbfab609b9bc468e75e96430b4576233ee6cd746a43c9c691ff47ee27d56db3d36a92f34c4c963e7a989d2e6cac5d9697582ae435ffb7de7fe5f5417c15f0ef46af98a1c7f71aca79c3015aab982da9cd5e10c92d1824c3f7a35fd6770362541ba88912738d2dec58b1c91b200420a72547026e72a8cae36817cb9f526528c5574c1fc0634e93f6e958ff462cb3d3ac88083cdfdb97f5d636026af36ef3a9adf4fcb023d94ff2f93ed99a5eb9a523321132e02df50fc99f31e2af1e1f39f1bfc6c8ae6c8c16c9b3a68218fdf0a121f9acad3f056628dd9f7285b395e4d2c5faa5db045b3bd23eefcf9a3fbbc746d5dddf96a27e1cd2d3b942687b52a417a0140ea5e599c304712f1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "96156\\n",
+    "hwmon/temp1_max": "210148\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "143203\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 d8",
+    "w 48 00",
+    "r 48 30 14",
+    "w 48 02",
+    "r 48 69 13",
+    "w 48 04",
+    "r 48 d8",
+    "w 48 03",
+    "r 48 47 9a",
+    "w 48 04",
+    "r 48 d8"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "a937d171699fb00282c38965a242a420acf49c183e31141a8d40e1f716ba8760cc7638f615e3c33b7ec68526dffb386e6288525da04ab7f15f1dee76cadcfc20cb4428ae560d07d6bd0f3077b600ef8d16f9ff514fe662bc0e19bc0147b411c154ac484c1d41bc192b363669a0b1cec49757202244f5fd897ce52b8b2510e92a7439e07a99424b07470f25e10213166a513cdec9bc66847d925bfcbc7b022b0631ac105b08843d3a8d2ae6b2fa3b164c1e35ce00e51af44208a0a96d945ae0dbeef14ab4e120eff5ad8aee48833e54f2674e2be491e8d10e351c8cc0245d74a585f72e6c26abaca5cb8f18ce151fcca78483988817e117ecf34a8c975485c2346d9fe32f9a5ce94c260309f8f7b8d13f1627f86c92ba70ac3b7b0cab76e6031159dff78d246043cf0b73c8bfa348cb3dbb302c714d045066e62c7534e5f4ed2c2162d3f539b1c41979af851a13dc305ee96052e5c8936ef9423e250a7d4578c6c04f33e2843e1e4054b65dc0652b4ef5e69087e17809cb37a40a76be4ffa7efe64797c89d3b50115d56c951105c6204480b4bb2e3302194372dc97eca6f825e394af11d6d3c311ae23c2957db8b7240dd22464d83e4950e3edfe9ca07a49704dcd1fe395a1155920baa6eef6a05f7c8d2a822d665abfea6b3f4786a79f8897cc755cb680ad54763624adc85468211bb444a39250f447c1aa7b45d74e02f346b7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-173570\\n",
+    "hwmon/temp1_max": "211242\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-159984\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 82",
+    "w 48 00",
+    "r 48 a9 37",
+    "w 48 02",
+    "r 48 69 9f",
+    "w 48 04",
+    "r 48 82",
+    "w 48 03",
+    "r 48 b0 02",
+    "w 48 04",
+    "r 48 82"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "de0ce1e71c504a58dcad2341f4ae47299c6a29925067e0d267beda776933028bf54e9b3d07d5d1b4d64a8dbeebd7d8ba454d5ec723246a6c95978b8f8716215e82c05937f910faada00dcae6e946808ba3caaf3f740f6ccded6ffadb6c3e1e01b91eabd211180e7d9211edc31ba7c3bb53b715160719baeb5e683a9f0db223a8cdc07f02af54f4b20e26872d9f78919bcf996f19580cc1855caf4452ed39b4bee69e3f3abe6b532dab18cf8396ef0a7aeaa4af615dcae11dd2876163982275e195727e141f4435472e6fabd3525e19d520a397fd488ae8f32f4f5d1c3f16794a0948b8fb2d77d500bc12d45f329c8aa718eec7a67ce9e1ac21210aea54d56a60d22fdc8a2a113de77147ff0091f015a81fbf8387a3d595089502bd38eed3211ce8306e327b804f05bab7d88f2aeedee4c4e969c36646e5a10bcdce8926c6805ae77b4f9ce91c7495adc749bbc45954830d3e7ecfa72464f07e8b0a1e0c5a1478b567d50dc6239a3a969ada1b1e08c2432c6807dec660a5ff91b8f79e4f7901df20385929417eb5d653948962aefa9c008d304deb2394d4ecf52bcea58d3e84693f61253f74efb7799c7444cad02aadb68c4bea7869c740e16dc4870efd8bd47d7070d8d61d0f710a17032ded789a3595fb5441d6e38559f18917669c6471a2c52621720f5c537bfa030c1d6b03f1818b9197ed003e6679426314b481d20d1459"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-67906\\n",
+    "hwmon/temp1_max": "56625\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "148687\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 dc",
+    "w 48 00",
+    "r 48 de 0c",
+    "w 48 02",
+    "r 48 1c 50",
+    "w 48 04",
+    "r 48 dc",
+    "w 48 03",
+    "r 48 4a 58",
+    "w 48 04",
+    "r 48 dc"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "5f938d62a6cf4a7a971bed7ad25429c2e3803272201492e26255b74c0da841bc20cb2427e07452684b5e72c1a3c78a3e35f796ca29745703f3fbf1909283e1797fca6b7db14dc7d08c8392d830e43e03707358b8d086ee3b03d7a12605492fe9bf5e8794570d0fac0622075e94ea9dc00fbb3c240eece9120796ef0393a205e14f40cc6be1cf31be5f24c22466031cda5d37e4621524770aeffc48f4accbbd6eb3ec2447c73d8e1acc246a1fade8425102cc29f6b4e5b18aeb2ff0072907ba6fc68fd61235d5a379fbda9248b37db7fb4b74c49298c63b2d51f531fbab1540b1c5d10c4ae6463119d108d051f5a89f6f28a70c5cea1ba729c431d11aabe9e6f25b20586059f8c5a7268f9d6955dccbfc8982448b1d734b60ebf3a7e88919bbaa262511c262b634e611dc6f28263c85d9643f5d2111f736eb9c5740c780cff999693b80b0d7037c7becd65bbdbb81d36a2098a56f12931ccc0114300d33c6c9b2ca0be96150e9c5210dcf18d6808084980d59263b526666d97c3735e45b8c4bda1d0850918b41ad227a828048daaa491207d92ffab6e340dd9a04d1bfbf8a2ca84eb0e7553c67a571cda1448b041382a65bf456efc6f30fb8970fe2594c6cedb9996c0e2efc70eb1acac4be81431c11be7aa61d9a5abe513a6717d891d807d650c0a29dec1586c455aaba021ef7715e28a8b9666140bfce79d266bad2eed0d3be"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "191148\\n",
+    "hwmon/temp1_max": "-178382\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "148953\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 97",
+    "w 48 00",
+    "r 48 5f 93",
+    "w 48 02",
+    "r 48 a6 cf",
+    "w 48 04",
+    "r 48 97",
+    "w 48 03",
+    "r 48 4a 7a",
+    "w 48 04",
+    "r 48 97"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "5b78787649efc51c3eb7eb8b25b12335ae9a7ddf7ae78b6ddfae1c7dbf5e07164c2bc318025e6325f77fa36e737f6424931aa7aaf04c5b4f36c9ec2bf53c82bca8e5e8975b5ad80ae1fd690ec90026e243f81bcb5386e1252cd1e45905b5aafc41038ed9638db3d33774747c86196712c8672984e2170c6e50b1b2e94b54265b24db6696ededcbf4762df77b347c8127ec7021ab1752b150815362af912f22c4c95120424f7439b3d56153845e3dc62b9b2ce30584dd48e76c82d8ca532ac4a63d6c5fe79e8ebee435dd1eb5c749ea1b6f1b0a1c6a3c5e84b616e9e04cb7455440c147583aedaa67005396d46abcdbab3350a785db5731f1928f38fe5cd6a702082ca32e19f4e7a5e199c4dafc40b0d618f0b991c11bd86f055437a025d744b6942b68cd608a351dcc32f89452c1bfa1bd870942d7b83455ec3b773667faffea2793b47d6bce08669e643f626b7efa0784a33ef62d188cd72d266448868f74f0c9660b02eb0ceb6df916045272f27bc263a4374f6da18d7a0274fbd9db5f843fae76b68754663f05ec4eb2adeca338be42b82869d08e54ce007ad346c7d43400a11af630469fc56d42b45d7454c6599750afcc77700ed147857771d15a996507250e30c1681950d582338b35f97621b847429611d6c1edb96e135f0469be5e34d49cbfc62fe866abb41186c3315bef4ad0f3f8b438d74ebd12653ea5f33bb8c4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "182937\\n",
+    "hwmon/temp1_max": "147867\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-117781\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 3e",
+    "w 48 00",
+    "r 48 5b 78",
+    "w 48 02",
+    "r 48 49 ef",
+    "w 48 04",
+    "r 48 3e",
+    "w 48 03",
+    "r 48 c5 1c",
+    "w 48 04",
+    "r 48 3e"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "a061145a7855952a86bf155d9191c746d4689225272f0c22439fe58062332ecdbac7ed4489fbe9accd31cb707f61973192478b5df882d18f7640ec81d7d2c882a6108d4ca2e114e1a7417b25fea3f918dd3a63fd69c447934e17c74a8c687a53de9c75448a41bfa790e59f9a846eae2cc5f7df73e1d6bfeb3afd5539b212cf3d92e627c0ad4d98dfe6a9fca1bc3bf26fe54cfd7f9aac03b44f556d087164f13ae0f5aba5bbb818ebe01cb61927bc7f161e0a5a37fc192b0d8eca5e5acc4ec6396648ca355f1699e47ffd1fb99baa62b976b624b642b9a25307a87379f4f8e0ad5edd70a972d09efa3c17ec6919b7f6b5a5293e6e776b8b855032209ee163efa77f844a8a49dd4b3adc8b84bbd7cd768021a4cc2e24e3991c05cb6121a5c5cfc747c3186eca108130f1711ea9ca6152ebebacd3a54cb268b917dcd1d04f783a9f6f1b701861e1eafc3331fe10527d14e591b8ddf28d7839f42c571826219bb17313a0c70e6addf9f08d890f506384646f789a54a173cfedb7dc04d47cf22b32e4616b6540df9c49fe7357977f21b807cc6b561ab167587d2deb4a47bf44803f526a457ffac46bd306d8eb560004e6a7e3089c2b37f9bc4003a8b219cc45c0ba74c91572b7e99e8dba5f68b53de482365bcf0c45b828e218b1b0b1a2f6cba5ba7a5ed7a19edc7690432bbe97463e932e7e92558cca20c6ffd9fd6b0337afc198a5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-191242\\n",
+    "hwmon/temp1_max": "240664\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-213671\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 86",
+    "w 48 00",
+    "r 48 a0 61",
+    "w 48 02",
+    "r 48 78 55",
+    "w 48 04",
+    "r 48 86",
+    "w 48 03",
+    "r 48 95 2a",
+    "w 48 04",
+    "r 48 86"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "528f6cf0633117db4d5b39d2260692e2454e93f2530f0c4ca72950c9dc968eb6a1204f0c2344839e9b808be8f080f50472dddf8e1efdb159050da522846a5333d10d3cbc1b1a5642a1e5b73884747b2c1a28be737b0624bb83ddd47cf4a0016f71d6d0efdfae8de8ac2a095b92e84992f547e4a51bbb939acabd0fe6913703e6ab86e5f8fac43243fd9f9d48c47f02acf2259a9c658f07d44c6b5232c5485f2790a84587cf8ddd81039f87023ef4912f556723bcf5b65bc3d59385bc9dfa1cd4477752826c0a7ff517616de8ec001ab1e1afe988ba84525834654c22a764fbae4a99fcea754cca600e4ee159b30fa4a61ae898d2f2c807908b80fa737c230240f839165ba7b009d83a79ec80f1bad200d8a1e59f606d4b8f3033973d18e10ecd719dc2c0749f5f697962bf9dd95fecae1819564768d85426ef6699a6787e61c76aa8eda20545b789c719b4fcc3e5936e81ef3137d8e0b0eb7ac541f046750e3171c22b15a4a749232e6c4d083056ed5761bf8aff8573e907e19122696aadf223dc0b37aa4db189eefe680063e8d1aa49b0f17a8aa16650a57011281691b92050421d426026d7b26b98d1761bbcf96bd557d102374459ad87aaa935323a12325fbd48dc7f28c5af65dde850121b7b59f26d75b8ad73badc8b181e32b69059d2e1f8c3f8d496e49d616c5899bdcbe24f4f5bacae019b34f41663c8741591a581f0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "165117\\n",
+    "hwmon/temp1_max": "198382\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "47710\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 4d",
+    "w 48 00",
+    "r 48 52 8f",
+    "w 48 02",
+    "r 48 63 31",
+    "w 48 04",
+    "r 48 4d",
+    "w 48 03",
+    "r 48 17 db",
+    "w 48 04",
+    "r 48 4d"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "b82b69128b3961af7ccaed16fd2302e7e6cc70f1b27e3b463f2a5324a5a1099d96f7ac9c84cce2f24c41f16c586f50cda175dbd7ff6bf3bcb7e9c09d8ce628f2d8f38dad9cdca10f8fde12633758c75e32e128eac6e7229fefea3f192c0b854793bb50c605ca1c8100f25db757e1a8ec70d87a710b969ec7c0a6a032163a8ea067be700a988528d6aeb485b481525bf96fbd776b73a6c3c7d0971e88906dff41d37ff7a54badb9e94ca04b35e2fe4abff8b57e2b5ea996202a098b7eb41a3b44e1b3c937ea0ff576983e66f0aa5210e9722dc0b570dc4b6132dde87408e66bddd392e06b82c7fd649b8e8ac9dfb263f0a6d1ffe1590eae1ec28082ba034232c32107daf1c68b3420ae27f5c0434d45c5dcb18c1c5e71de43b4362f3420607124fc2621f985cf845dd5b31934bc8d3b50102a629226114f48ea036af3b11eb88141b1235323de7e659c5d42dd11a23157988553f0f3539473ec6260113aa14894a5dcee6a4901abfc3c96155c7ce8f1b57043b94fde9a0a1bfbb37bf60469f7d81b731c98fc62bd8b6dd7399338bd4c83002188d12ce6fdbeb69ba5826d7b8e5bf1937b7d90bd3d23c96f97b726f0aea11d78364452b2046995a189b6b286d9f956315bbb4ee690fe4a1b54c37e95dd513bda632510878f504fdc294397fd973790c944aadc83de59290333d193a12ac4a49c2f189a93ca6a9a2f7899bf625b4e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-143664\\n",
+    "hwmon/temp1_max": "-233554\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "195367\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 7c",
+    "w 48 00",
+    "r 48 b8 2b",
+    "w 48 02",
+    "r 48 8b 39",
+    "w 48 04",
+    "r 48 7c",
+    "w 48 03",
+    "r 48 61 af",
+    "w 48 04",
+    "r 48 7c"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "44220ccb3301404f104f2283e18544e01ead61aa6bf622e054df78b50db27038a4599c721681f8619824a96511e59f5bfc23f59f65d1944440dd549aec08cc22c38e88fdeb466a417d0c5c3131df9988a47e7d819a9576fa9734d269368450aed39bed8fb4fe3bbe5461af3715fb2a56c8a3aeca93627036bf0b729996fb2e278ee596a98d4bc2e68aad38bce088a7ae7c1cff2d4556847105c9b2344a52670e5603a358097526f513c81cb0ed3872545a42fe56b13600b7c875ce9c30d8e3f16d0df26b9e5006a3dc30cbb5a0290929522aada18b42113f8c0035b5c72682bb7fe6b927d04580b342cc8f5f2cc7d0074cdc0e521438fb5ddd560b5dc3ffe4f41fc22b92b4f5326212dd7a9ac5581487f9d83b2e6eaab24e983967f2ef9deb2747d4abfce0b052119c0a1230ab9fbb8227a720e22e14cf774930995477ca9f62d35e4502149c4ec7816a25f11e11a65cf2b42f6f2324bde481d365fca41a5eb7cae6be159a19f2a3682675bd775d32a0ce7cdf661b0996b1d66fc5ac96937fd78ae3a53442b36fefe3267482668b5d2fa6b94f2039768be24c0219dd2c13734f72ea14de449b87a88ff17b550e6b9190084648ed481654b672d3c3e730a1e43c77a2f44ada85abeb15508bd6e755fc2527f9cc70cac5eb0a13e809cd3eea0edc9c806814ad8ed82ee3d8588f79332dc3e79603ca21b0ffce7ba2c20f976dd16a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "136265\\n",
+    "hwmon/temp1_max": "102007\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "128617\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 10",
+    "w 48 00",
+    "r 48 44 22",
+    "w 48 02",
+    "r 48 33 01",
+    "w 48 04",
+    "r 48 10",
+    "w 48 03",
+    "r 48 40 4f",
+    "w 48 04",
+    "r 48 10"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "949e5c8eaa1a2c310df51129ea0c1e84079a70b3364396359b3be7499bbe8f97fdc45ba4a90b8be3f9fe1bef67972e52e84b5ff65fec506cc5409067fafcb3c39123af68d5461451b64ab4151e093e4baab88ed4c48c39f94a86ccd202adc46cf0cf5e3966350c0a7248cf27fab85e1dd7a9a12e34de6a41fe2776c897a9ed03fea78b3367456b69635f3530cef47b31b75a9454e968244b37ec8a1aba963f9c458e002bbb1b2c6fbd947e7eb6096a98642e9de119f52d146c9a19c3bcff28b3af11c1d86ff256a9e9a814484e61417fc1ab2b8df560ca9106823f2c98da7d5469ef67376cb4263cc5de474a54f670b62f069ad0c301c3aa7524fcdd3619e8b3ef84748122728ed8a5684d7ba3f1c596404cd5c24ca578b3b96d6458f4a5f345179e2206a1fe2659896b33b3672df668687b2d8ed483e4fccd6bec6c89c72ef0cd0906635b804b23ead633226f767c385f946c304f9410ceeaf00aea39476febc544c4c51ec7025bb2de15231d67b7ea7abe1e489256fe360afe5c69412967d85b6b7d62a801e432cd7b291d7675e3da0d87da2773ade6023e43ad86d0894b20d4812501cf238a675b902e46755704b07d12ae9dfe3feee58e1a93bc4452ee8f92dde4622eea898e5a189538fb851793ff53f2f788fb84fb18090132df3f9e48d5a7b0da325cef8b99eee5bc8b27d12290b1c859ac9873dbf5748d449b2babb9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-214765\\n",
+    "hwmon/temp1_max": "-171796\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "88382\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 0d",
+    "w 48 00",
+    "r 48 94 9e",
+    "w 48 02",
+    "r 48 aa 1a",
+    "w 48 04",
+    "r 48 0d",
+    "w 48 03",
+    "r 48 2c 31",
+    "w 48 04",
+    "r 48 0d"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "68a94fad6fef207561a16ff219ea1a87ea98309fbd0984589bde2da40041a15bb9afe2a6f1d889c8b7998aaf82e6cff082c53a2de2f09540423d393aaf4f84f443c2a3ce93ce9a8a4dcda1049301523f1ca1a366c36a6c574cedd7ae59fc915d7d3f448267d5bd138b6564b8fe6506e5ea9ff0aaf75f1d22fe90e87ac23e6d9732004fc193ebbae92dad5953cfa665e9be31285145a0e617ca20e44ebefb50d511e6d9d131aad1245a494d8c7c0821366559516ddb9af6ec78c44b39b3d131fbffb0afab9c93815585489cf02892b38e113102f149f6cf00eea0eca9ceb95df3b4128a4b5f94b3007b56ef03062393308462330b5f02c30ec0a88b2985f96b7329ab3ae78548bf70017dee43810a27af135efc3aecfa046f1146062b04eb01f2776c392d7a0cf2d14e50137b0ee99231ee477bab0a1e3b2af76eb9f16f98a7505990858ce7d29faff4d3731520dcbe5d6a30415abe7abdcca26758c2d25b91e743ad855e567419dc6ed1028f04cef0da4fd3d5cefde54a51122dc870202b9e2261a59790aa977636acd63e2ab2d6162877c25535413b7512a7fa3b1d37f1df965d25774b8f028fd5f8aa1166a6c69e4d8e0aa174da7a77445d9496bc4a7d95fb682a357a07c1c987548c9123979d89ad553259d6495574e69b1059535cf8b3b629c7abc271408feda32a921a06987d5c51e9e18f5e6b4070ce7de391e3693e05"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "209320\\n",
+    "hwmon/temp1_max": "223867\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "64914\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 61",
+    "w 48 00",
+    "r 48 68 a9",
+    "w 48 02",
+    "r 48 6f ef",
+    "w 48 04",
+    "r 48 61",
+    "w 48 03",
+    "r 48 20 75",
+    "w 48 04",
+    "r 48 61"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "7c4e7a601f78fd52829e678eb8001266175737dd1b829cfb8d636e79c1881003287dd69eab7c08a0d55556b7e05350c175e6de4393f48608a5565df430847fa4c378589f1aef01763940b1abc4094da135d887ae1c6292b680b26aa1b9504b142005fd36bc6f08fa65de56f0cd4e781ec61351423a9c8c490e969c3f10d2dca6e7563dcc06dcda690dc5f88c2cd5e983264dd061886e7c83c19661f78e36339c87bc04777724d7a2113c98cf42f24e24f82e69166c708569460b43e98a2e7679bddf18c57da9c7eca34561186f9164fba78eb66a6fef32f20f01f607d7ba3b4e6d44680e3d50fab8d5927ad491660e270aec6360d8a10d8c856b09ab46a5d35181b906f64c7abde284f55f5740a7cbbb50d3d92ac0d890203ba5d93b46badcb2f4997bdb1c1a729f81697731974ab4c19a62a1d3b42a49ff61d0137a2490e0051f8f6397b0e762452da2a0e8b04f7304ae4c29a2409310f043c3bb2e3b6852653aa957e0a729d4201da2613dcab9413f5f1464d32a7977efec2ce9fdaa30611a35cde01caa92c414efc0a485ca99ff6f792311079a6b58df43976676c680f4ce7528a46e44b95ef38478644c8a236306f560209bbb678c6fd0c0763a9e6d793220c9bb391b99f951dd8bc8b55ebe2eca7d7d207a4c48a8e495465198be7909a2ee6d8537b379d0b577845d3729bfc6e76697e96e73ce24109a5f09cbb6697101"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "248609\\n",
+    "hwmon/temp1_max": "62937\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-5359\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 82",
+    "w 48 00",
+    "r 48 7c 4e",
+    "w 48 02",
+    "r 48 1f 78",
+    "w 48 04",
+    "r 48 82",
+    "w 48 03",
+    "r 48 fd 52",
+    "w 48 04",
+    "r 48 82"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "ff9e7e924a2607cdb633c2606eef4b033de7c67d5fb063a2b2917198a63c680001e1e7aa3281e4aed8f586a12999580dbee20fb89108d893b2b2fadb47198542dde69bbceaf683747b6c4c01e3bb4f8d9b56af7b67189eefdf99065c613fc822e39b08802dd33e79d355856e535b9b03e9f25d7b855f242e0a402d79009aaa9ff9180a6870e5481b85f5daeef556abaf89aff4900fecb5a2974920f0a5881250b1ea807d8e91a0f5db8d8566828ce265290e26d60c6d990a863c41c9aaca3fe66aa27c6c44db305ffe6eb047a92607129f8568104ecb982e404e213e91a8be061ba9f7482696dced04429607108213d4624d84cc3afd1dc2a02ba506960fa32fd32f8a10792f24d782658ca21c554d400a90ccb73e6d668aa44bdfa2694b9d4eb71890c7b01f997db444281342499ef006a1da88318de92ad3661cd22a8b51315e50924f767d2d18665daa522ad5e1a62d70800724c7996a11eefa38c5369b0a2439b974addbe6130913021315ce7ac575af5ddbc1f170979e4f8dc304c66a80ca7f03ce75caa1e387d6ce2c414dab3d42f2c087e133c9a363dcd8aea9b59edd305f2fcfc4543d79ebcc63bf0c21f8369add31c7f086e2c7b1fe3b8e21b26f19001e9f650130e18d454814685c6bccc1db06df1a785cb1c1b055b3cf67445530ea9091365e0cc47311fe5bdcb9a28b29285127d2d9054f740448b337420543df"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-765\\n",
+    "hwmon/temp1_max": "148296\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "15601\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 b6",
+    "w 48 00",
+    "r 48 ff 9e",
+    "w 48 02",
+    "r 48 4a 26",
+    "w 48 04",
+    "r 48 b6",
+    "w 48 03",
+    "r 48 07 cd",
+    "w 48 04",
+    "r 48 b6"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "3a1ce3f50d7fbe820d6e6e744b20d7eb449e81c8aad17f228ab18ae80e3069e2247ebd7b8beb7f6f91c7833977318d5eeac2b1c7a750ad11be77b959e8ffd13bfe4c1a09355ba5d9471664789276229a5eaea1fa5ed5a67aa46c8bd6067732719920c33c29e55543f957ad00e179116a66c3a3b903f87514e49dd66037aa8fb10b28f8f125ceb42b54894d1bed804197db1766bc322d1b44ccde17405fe02649797acb067291a7e402659fe1272d4156c6a780bca223e944b5641df1fccc5a1602015c065068bdca12e26a458eccac1b5e7783de3dda7aa31ac7da9dfedf04eacf4517dbf96db7ecd02c78cf09aa27c91a22e388ccbec710077ea85de45e1aa20ddbb590fa25d8a85e999058bb70cfed224824026d334ab24dfcae0a31ce2746b352aecf324d27ee02a32a46cd85b93d6527607d9a0832381ffa470a2599d36913cb56ff84f12a7038a09d246458fbccc1e4a1d634eea76d6ff88956c5d8cd82ef7abc674b93c46387998cba66ebdb6b2156c3570e651cff81806f98777003b282726218b517cbf635bdf9506c602507afbdad21755feba1f5d2c87614aaa664756c696e0ef6b0927e14cda7d12b9c53f3e2acf506118126dfa1172dbb75329ddbc6f6889e943dd9c1e7c1a54f150b9338925c1eef13b02d727d87a40800a891f9a2494184387f404480b5ad372a23e59c0b8e4975881337b8464b8805e87fd3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "116218\\n",
+    "hwmon/temp1_max": "26992\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-130984\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 0d",
+    "w 48 00",
+    "r 48 3a 1c",
+    "w 48 02",
+    "r 48 0d 7f",
+    "w 48 04",
+    "r 48 0d",
+    "w 48 03",
+    "r 48 be 82",
+    "w 48 04",
+    "r 48 0d"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "bb4788d1a7c19b02a3974fc62e39dae874bb7a54af6b64cedffe7c93cec5ca822ca3a131a48309c52edb8fa168b8063afd91bc1548231eac677a557890ce971c626448d3f503ebfe1a6011fd32f7a397a72885863fbac1142466e05bb5f4190a9c658f704be68df18c51fdbe42b2862c3bc4fb890935ab9b485390aa537d8afeffb5321474ba42fce179f87ce20f2e80e5c8e9fe793ebba4353749a50eed297a8d490891d5bc2c4937003fcc9b7ee62af08beb4f3ebb302c4f06db48b7c1a288ba83af46feb7b9ca26917f592b27224650364000d87cd79ee212b9fa20a553f6358ea06fd54a8420695faccb97686142aa119f9b22cfd49f470a8ec260cd232d0aaa41a92179ead9fd7e4a6e213543831bee2a6c97db895f077858b54de226297504b705b93b05865bb0940e04d7763efb16ed8a573f8df5b6455479ed2ac79c379cb5bf9be75e388f204e2f33383c85db065b4c9566a0013693c38d9f424eb2d9e67d5bc758ea94eaf269d9b35d425c20b8b9f75e1c807ddde5ab8be7447e80e285bdf3bd08ab529196314870bc39c5768477fb0b818b3b741a89eaeda47765f897227f3f5b33a24407da7e77cd63647405ea546392468cb3489f98c3f16df15417fea6d435691949a1548c3f0a50d7fbdff5dea07e81cfe2aaeb1e2140e8f849e520d78559de9b4118f8677db9152cd071b6731ff55aa768095ad4488a77f6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-137445\\n",
+    "hwmon/temp1_max": "-176492\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-201984\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 a3",
+    "w 48 00",
+    "r 48 bb 47",
+    "w 48 02",
+    "r 48 a7 c1",
+    "w 48 04",
+    "r 48 a3",
+    "w 48 03",
+    "r 48 9b 02",
+    "w 48 04",
+    "r 48 a3"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "5710eee32b39cb8dcccdbf406af9a65a0193fd0ace42af3b18801fde63de44a2acfb383ec2a6e55a15af1041244938ded504d3bac29aed808e6df6b8c505929dc0faf4fa6d4e0d1a49b8482449f2a54a82990daa99bd95bb9640b0f6caee5764fc63c358da42c9ca0c760db9839ed1318f17ede454af652d41626fb77509c49ebff674772924a46bb18fe7c16532e381aec122c67f3356419c82c220d247f61f018fb157f9afe5a38ebbfcfecaa481225691fcc436a127c058c97dc6f7b34b672ba85282e68961a5c53145dbfc135822e379e25512142e48e8c39627ac9d8653c6044d76f501969a5f88caee20a3ffd4762e9f97b73d66b382e0f05e44a0b55ac13d6ab173601cdef0bcaac220b1121036516e7f3a7eab2163dd95826aa393a8cd28ddd52957f0a8c75487de77ac030f530c5913d5812d614ffb4869878aecb508f6fe37f81aa823d379de631bffd0e8d1f30672c6e958e0433854d04283cba9db5b9c5ed5fa633052ca5b5bcbfda6b1bff1fcc0bb88dea5f84f32af49e1a8459e263bcb63f457d0fc66382288c7e654acd180a94fe80cb93d90b0165891156313c3687b6018b57685727cbbd4c6bd879a9d1d7f05a8b2b1f82030a7c8e3d0153a0174fb6cfa8fd87877e07fa826c0a91b1d1dca0adf3a072451cade6b03d15b1f538831855726fccb9198e2f4d4f38d82a1273d83c44235c70e60ef9c35c24b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "174125\\n",
+    "hwmon/temp1_max": "86445\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-104898\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 cc",
+    "w 48 00",
+    "r 48 57 10",
+    "w 48 02",
+    "r 48 2b 39",
+    "w 48 04",
+    "r 48 cc",
+    "w 48 03",
+    "r 48 cb 8d",
+    "w 48 04",
+    "r 48 cc"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "9dae9e138cd6a64319f8626d783777ac015f3c4041b69a91ba78f9c73a15bfd726c36000d21e7a6c178c17f83d6534ec92acf8681386d1e3d0336d1f131c7a301131df4ee7538cdb072bc6190e17692e6d244608f624d4d826f362a03b882f024fc281a034045c5e1d4618ad24acdd27f209208dfbceb15a5f7841eeb14b82d11cf2a56ac124d9b9386245e5c3da863dc1ee53194098fdcbe3eb824857ea42e46a58135a62b068803e54f0d6b338b17579c0428064a793dcc6b0b70bbe7e97d256b63f723203b8c8ccec774252a0986cddeab43664bab6895b5b6e7fa91c506f2e44984b9c8cd9508e0bc732d7701598b354e3126969d9fbd64af380699cd781a00286cb071a370d64641c70d4a3a5f1bf72f381a5eb1b1a679c36f86175ecd8e12df40a9e7b301f0c372b76323eecb6adaf271b0de8c8dd7ec980656740b09f2acef31e3fbd071d948a33f60d6b0d4e72c9232316cc2c8574bc020569fc18e7bc4b54aa704908f8ee4dea2dc6bfb3ff483ff48c37c9f362121e800b1530ae2a813dd57ae91282a5ed83f4c1ba4d9fab4ad999d4d301a28903caf87b1cc33a3dfd11f67fcaed57c55a7c0f03a0098808036fbf2723afbafbc94add6449ac9024ab46bb958b4392a0540d8a092d588ed5e40cd1248d365b6d9562db1aca458970f2e670207d31fbc817478d40677d892ee12b48554573b62f643859b575854b96"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-196640\\n",
+    "hwmon/temp1_max": "-230328\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-179476\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 19",
+    "w 48 00",
+    "r 48 9d ae",
+    "w 48 02",
+    "r 48 8c d6",
+    "w 48 04",
+    "r 48 19",
+    "w 48 03",
+    "r 48 a6 43",
+    "w 48 04",
+    "r 48 19"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "4a33aad061dd2b0ca201a38bbf4f47feb7a0e379f88dd0f46f410a1a9df36e27179a833332ba83a12c46eb893e52f2408ee82bcba85ef14fec255b245514283512f23ea5c13a5fac6056d508a2dcd33bfc3ced9a05877aac62223fc39046694fde071ba6b2f9a9c2c2df21625664e262a4f8f8358f8d4683af0c948d71ebf7bf4414bddb6904fb40954b2744149fb088a555109fed8ee24dcb1cf03e0b17132c57654db6615536389f3940a264a9dd6f377a8ce443ac14d8c5ea98ed7304128b8cec923614c36c05c41e78fbdbedf11d94b955124dad25abd63be38976dc7a4c264d98904baeabffefdb0b74030303ac02dca6c1f53665089503d923037cafb696abb6bba65bb41bfb9b448409d60de62d55cb7cddb4ae653b2bf3f70625c746fba5f6dbcda47d3de5da798e968dc331161fdad63447592c6ac81dc1aa43b8cdbbf18a4b2fe97a0a46a3344900e8ce6f5f57ab7be0943ddb20ca7c00ce5035cedb26fd5fdfb30b04f55cdb2c6aa4fe2434427171a62c29584e3586d329352a68c4967813b030c5a020144e4872b579a6bb01b2d9415fe308388e249074b5a2cdaedd5f6041d641aab6fce0a75f0168fb73a4dbaac0e7b61e3e2149f1a93c2893d1aef2a1449e9cc8c2458d98beaecaf45503afca95b2d159cac9e9c8918d4ed4e2724881fef92a968704f2e0a055ab35f3c071ce0c411e0a0b20f6f67cb4e0ab"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "148398\\n",
+    "hwmon/temp1_max": "195726\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "86093\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 a2",
+    "w 48 00",
+    "r 48 4a 33",
+    "w 48 02",
+    "r 48 61 dd",
+    "w 48 04",
+    "r 48 a2",
+    "w 48 03",
+    "r 48 2b 0c",
+    "w 48 04",
+    "r 48 a2"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "e4f51ca2282105b729371dc5a5511d6f37f90ea6f14832e404812d05bd7fbfa9226652107e850cffe1c2e33281a8aa90b1e4d82554e3b125067ddde41751ff785081f917d5901f3824a87122966504c84e54d3816fdd7f433923701f6440d87b5a2a2e3b0c3cbbda5fe69df830a83a80f4bd38b24a58de473cda43b0a0ddf14d188f00b600e7b802d35a2bd166ace6b8419261bbb1236255712d6aea31f5662e46a4cffbeab324ee0e9950c575ca84d7eb148fd29d2f695299d45ed5f3df3d023616319de7f625a9081808984db43a05ec38803b8354ecd367cd90eb48d662794440f9908f6506b67db5539779cefefeaae3bd5df3634e2b1a1cfd495fdb9f3925794b08d9b3e995bcecf389d1cfb86b80e08907f596bae90bc6a1ec8831d098fd4f70367069e71779c307975cac5d843d8750550b414e447dc879d4c57bf834f405931afecb0a871579f100dd549a7834cc9ab82b0f9d7c76a94439426a71ff26848228556fa1b3ce90d0459c9ded3a94b63f24c9debb5e3b300b37519411546976176541ca9097665aa465649c89a1e7d41ca00e139882886ffa7783d03c8d647ea6f24078f7e1822ac299bc2cd431afc31351f7622e4616fb8451faed6922012f677b28007a645a37cb4df4f0280ac0997bf6a57fb8875c2a4e8fce79280e8e5cd3bc29728d85260c734bb13822b82f94166e44800fbc3671cc106e1360ab"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-54085\\n",
+    "hwmon/temp1_max": "80257\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "11429\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 29",
+    "w 48 00",
+    "r 48 e4 f5",
+    "w 48 02",
+    "r 48 28 21",
+    "w 48 04",
+    "r 48 29",
+    "w 48 03",
+    "r 48 05 b7",
+    "w 48 04",
+    "r 48 29"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "cb4433656bcd864cb7755035fcea8d115fecbc76bae26915fb7a264bd737849f5b2e1f9ddeae93297bfc48163218afd0875826ce3f9d7bbfc0661221dbc98c6e4aff38a8de9bcc0dc57e495d236f067b344ea246ee0f5f7ba89c963a346c51854cd7c88f75eaac31a8e12c1e97b049087d132b4014f9502f49ad6ddef3e6bd8b6259f96fc8a1d8cd17133bb04dbcb2535b280d00d852f72a16bde786ce1d42154a38d8f33f9b0d99d5cf84ec79e9e4ff5ae6bcb38a949f064d2d8986e7bdd3a6d1b6abca393809092f6167dbfe24cfb11ee8f6e353260244c0cee5de0cfc5ce2dcd61dd9e053a7eb39a923761dbd6a247524aa3c45ea11c0534ee2d49406dc2cd81165bfdf3def0c05413f0d9d257f4c90aeb2d30c18ad18153472a214b8246c357848550452912a57a66058ae02a5a9cb61e533e7d12095e6cdf812f74f5ff80446075647f7fe6511a9a8e5b3f9c4f7254b691113aca316b5bcf02f1bce9f11ea22af24912410a7387a2eabdae738f071eec2a7e835fb8c42243fb8fd0eec0ec020ff1db83cf10b070349b461f0ddf98afaedfd67812369d8e7a7445b2b9781370259a3c5c2ccda1edba518fe5cb7c34034237284245cdcc03b9847d9682d40d7ded6221a088c963fe0611f995a789a75d004b03f36c2c453aa961d16ef850e075bb07ce45032aab6d2b87a69a7cde98c49f5f48fb6fdb624480eca37ac7b03"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-105468\\n",
+    "hwmon/temp1_max": "215601\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-243406\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 b7",
+    "w 48 00",
+    "r 48 cb 44",
+    "w 48 02",
+    "r 48 6b cd",
+    "w 48 04",
+    "r 48 b7",
+    "w 48 03",
+    "r 48 86 4c",
+    "w 48 04",
+    "r 48 b7"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "abe16dbe8730f3487345701b44f2e48dfdb18a86c023dd7e77ecc5ef5d4620c6496be660ec1843e3b0290c5e6e8e1ccb2bc03c533fdec8ec405fa48ecb674c8f2c234657d8736129beaa4e51ad3df3c146be85c67525cb1869f95d9b5e7030a4005ea82fb62e4f6065a9a7838ed6a099c2ad053c5ff308fe637ce93e25c3c92f600770d60321948de3bbfab63d12f952db356ef0bf2954c24ca76102a7428b88261d436f2eace2df3d0cc8be06c841289ca8326e4de1ca5a92e31ad2ac63103693ee837d31ae7789c464875e8b279b1b05bb2cab54a1b80ca2cad1737836319b048b438c47e9309943e1c7facaf21f30e8d6efca2f8dea4ed21a7947777d192a1a8b51e5f6b30fb1963282176eddbc7da913b17832e419117424dfa12f5311bbb6df4310b0573abcb801463aa287f45399df465d0c7e534810c20be45b6672383aca5bd488a84eea7df656f0b3c9c7e9aecc208198a6f646b4201dff0a8291d8204ee251b42d8db593d9bf06c761b6272435ff1d8f695f2a6d5b93b8841e3f6212892738df4a4a0cc16150d04a70897fd921060d19a2b05448c6aa5f76e8ea9b86836889daec561b3f1d30628c9986ef2ee228477e6329854466163be31734619f61ebd819f2986a49bb9ba3b6de410b7ce1cae949ff8d08a1c98dc02b297b3206b63b0e8ba17741b1b3118dd65826d814e31a64f9873eb5189120889060d8b0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-168242\\n",
+    "hwmon/temp1_max": "-241625\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-25437\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 73",
+    "w 48 00",
+    "r 48 ab e1",
+    "w 48 02",
+    "r 48 87 30",
+    "w 48 04",
+    "r 48 73",
+    "w 48 03",
+    "r 48 f3 48",
+    "w 48 04",
+    "r 48 73"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "43581f3c4ef86cdf120a70c633e57b44444f9c2058c7640d359a7c98b839a4ff93784f178abd04464c2d43a78daa2a68e5a06ecc1a05ca9aba47f9c0c081575c3daeab2c74c25bc9778cca8cb474aa6e7d453494470f92bc85ba959ea2bc106d202429bd2f748f9e431f7bf7b04049fa7f2576b2ad12c0b65b169512bd44f414bf0991ca4f2478a91efdcc1eb33534c2b91c5587699703085572b68a2ed23e19dcd1ca8c46cd75351274fadd3948d39355604c369e07c3595d4a2b3a9ed67439576c5eb2febc35651ef6ef444d1535dbafae34317ef8433ea66a228cd4c6f920006650443195a28d67b81db3e712aa6a549d97ace79d87d3f0fad074728ca549bd1be0bb2b73bd767e546f057c386daf1b0f380112dd1fd039f3469a9c47f0da07f6b5f608dd1d227bfa02e9c80caecee9806ac500de3a949b2b77685007da12d35a7a5dc72596e59db2a839df800e81432ac8ff12b6323b23876d9dcf8ed23dffde42858f3388034ba36b72214a38394d694923ba5df9c7bba561410bf3a28386583c5ac46d1b1af5e99ed60951d5f3d7ec0890085953ff7da066bddeabe4d7f97a3ac4f8d58d6bd953458dc25076b55fb5e844b6e944e980cd4cd027d5ae2154186a9af6249517d24c128e744c819bdb3868d9ec8bd54a256d84bacfe258d23ef0fd4b6a1615a2420fa5d66a437fac44b17803dcb4494a7876da451ded5dfa"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "134687\\n",
+    "hwmon/temp1_max": "157937\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "217742\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 12",
+    "w 48 00",
+    "r 48 43 58",
+    "w 48 02",
+    "r 48 4e f8",
+    "w 48 04",
+    "r 48 12",
+    "w 48 03",
+    "r 48 6c df",
+    "w 48 04",
+    "r 48 12"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "fcb18567ddb787c1335e684e985fb8c913ef660c15a43ff23a4deaa95f1bc2039cd88950cf824dd125964ee0131c7a38b8104a153bfb74d43b8b27ffffd190051f8789abebebbb17477a962706869c3114335b816bed207c990c4ff387a4788ceddb605da18881f20bdd4e48c3b84b85de50f59e3ddec84a1cca9823c69c2eda5313257d8c32db0d68ceabb58df170aa721fe6ce0eed500b972cc1f5a6745b13f3f17b5ee8a66e8c50d7adfdf0be236725ea0104d32556310458ad0cef56109200c0dad6174cd2a3d4c4a2f55448282f681ffcdae93e70b26dbf892ccae84d8a69a199155cdb4b384bff143565114b5445f34a5933c7c7f18ced8c3f067aaf170940d631b65ee32984a44d5e9492f88793105b1f0d26c8e17f94979a6eb595f1fa358defe2c216210f7b82ed52ebb1cf04228fabe724624db4da781d6c86197906cb42519d3c9ee236b9d4d12c8b460e7f802d303622c631293b7f2cf5773535fcf46d140cc02d8b45de5ce0b255b7d2ba3550fd763478aa8fd91087373f9b124a52615273d7f6fa1069d38d0fdb3e8737a8d55cb515d144337b3c5564753640f13591962bbf04c124b190611feff30403613ceca9003b5918da8b31699e95b44cc903f7fb1a0c4186d64ab2259e4c61ac6c599e72d538079da649f488b3539fc4f5cbb9cf432025d21cf2228d145fdd4b3e6dd5aff1d2d56dbcecae2114c659"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-6617\\n",
+    "hwmon/temp1_max": "-68570\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-240492\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 33",
+    "w 48 00",
+    "r 48 fc b1",
+    "w 48 02",
+    "r 48 dd b7",
+    "w 48 04",
+    "r 48 33",
+    "w 48 03",
+    "r 48 87 c1",
+    "w 48 04",
+    "r 48 33"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "9e1351555823446f2eacd6a88c7289a630947fe2d96dc3f64870d82908d8e7b44c4e78aef67a4c35c4c28bcb9fc23c0ebb6ebfebe19ba8f3eeeeeeae023c87693cbf193caad25d7a80ee9ac824c763a7523b6f8c7763c7411ad34f15e9c14e2d144e35f24cdb19b66c8baac81b04829e6d15db0f6dab5f1df174cb70477c87f643d3b41bffa1bc2b9246874ef0c5a8d2fcb964ea766503d10f31331000ff369f385f231ff1cf71c631cf6e831e8ceac74b3ceed85784f28060aa73fbd35e1b4c2d34cc8234ad8a2cdf272f329488b03009bbcf045df43f0b5477f734d252022b4804ac159c914b4350529a5d8142edae613177a89d54eac218ea715d5539283e3b5e4e43004f60d03beff4dd61e7a3e8e848d8507f7002c6db9b2b1bf43adc5d81f486d08176bee699ab3a3e55d229b3fa98a64dd93b5752fa437165026dfd384d4f55603a2603e520eff7f55ab29f9213776f4ee063a0afcc2192c559ae41b5cd2d31279f0f138d205f41a428e1d2cc825216b9c424a026431f73f859086d50b85d1254f51151423fe9de5e175a2130db555b6e5c32d706adfbf713489974d16d7d9c3392dad946cafb53e183615512be696918bdd0f7485f25d2f112d806377a182563c142061c2a325cbb292ee7b199b75bae6f880b297924b05b1c1368c3aaca7c5df4134457faa178acf26eff12d0df46ae8e26c33707a1b796b227c006"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-195851\\n",
+    "hwmon/temp1_max": "176273\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "136867\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "28\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 2e",
+    "w 48 00",
+    "r 48 9e 13",
+    "w 48 02",
+    "r 48 58 23",
+    "w 48 04",
+    "r 48 2e",
+    "w 48 03",
+    "r 48 44 6f",
+    "w 48 04",
+    "r 48 2e"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "6417e173af9b8f680855d7693d0dcb86e43b6312113ff81e8079a0fc96d23f4a1a9d0bcdbd8fb8009d40f64b8f7bf167126310bb13d4f203c1b678bf352bbba4dd7417dc3c590f55dbcf030ef846876f2f98af18732fd96873f84cf61a835037c7f358d65f2e9ec07cba2881586b9a55a0344cb64c7c885a2fa047adc2fde7289cd1de4eb452736b1487a38cd9ff2b372c3cf4ca9e058214a0051835147913c1a5a82ca0f39df2036c1a38030a8e49a70bb64303540dfc1adfc8ad6216f15ce853dbb7f4c76bba99c80f18671e02c9b8d38136ab33ce4a23b3d34cbfcae9df0d8191fef8003f1eb814fc3f98f113cc94338dc80375ad54142e88ca30951a32f881585cf54b2d937254d98c9db68e87867fd1d1a951c84d92877fb77e5a09b53de1e02dadde9ff5cba820257b5c7cd013f1315cfa8172520019052d60d19c8ab527e300b22fd14980c9b61338cdb88b549f082176a1bdd16693d1c4c7d04ac4b421819434d817b7f70a7daa993898bb280e415e28079b887d5186fe80f1ab3604e0661a18404bb6165cc6639fff33cd7d3532f313ef218d07470ee6a076cf934dfae5a2ce8d58e5ee07bdf3581e790c86101c538cc823af60a8cdd92ad7146051b742beeaa03a083992d56cea897e1b15929e71214873253e860824a8d3b397b0b79f90a5ecb8e6969b9162188638303a1df6625ede03fdc8380434aac5ac814b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "200179\\n",
+    "hwmon/temp1_max": "-160789\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-225187\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 08",
+    "w 48 00",
+    "r 48 64 17",
+    "w 48 02",
+    "r 48 af 9b",
+    "w 48 04",
+    "r 48 08",
+    "w 48 03",
+    "r 48 8f 68",
+    "w 48 04",
+    "r 48 08"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "6d44b89fc04a816cce3c217dfc3df3afa7f34e4c6a0e88cdea690bb551de7dcbadf5d2162fec5faa48d3e86e95cbc1884de5936d0002b99414f454782c2ee7a6d27a3b46d74c543a1814c11deb52fe4d87f3813ef974e9ba98851235f007f8ac8d3a7163084382c5f34433e1631c117959e8e7d823d109d7f4b4142e4d76aebabd590db74ac3b19a651ec9a757d12c9f41730fcff6d43f169a7ef76a6dc110cb2cf771aded867dd5fc3a7f3effe0d3f7e3258055164bf5a7d7c57221f28a118741d50144972d4ce3ed1e7b5d57c91c8626f8cc0b8941f1aa8d1f1b12e3cb1b34d35b5301dc91110de92509ee04880b21b62d16fd99098f4bbb9757ce65536b11dec69bfac673207230d7a53ee8c12bc65b5a3f116aee4bae3608b55acfdc8354c8921533a3c5ded51879e9a4e1a49b5b92ce2bedb4a771db771eca52067b0e3ec360ff4aa1b487804b043959605f01c93f18aeda2cfc3639dbc47816cf9de82a02026de46ebb3cfd55d36d1bfcf84fb95a856ce890b7c87f780a3c49eff6f4e6a248ad3860877560a40c7579e9639d7680f2019974f4252586b42b9e1aa64c5e930fde7a7fcc537dcde02b5f3cc653121b151576c5fa289a76f0fe30c60f154e83b129ad0994a6515b51c6414cadc84048196df553f4e078a128213869f8deb4bf5b492fd7fece00f69a1bb0d20f661f1eb19e4978f394d04e6ac33cd08315ba"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "218531\\n",
+    "hwmon/temp1_max": "-127421\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-253156\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 ce",
+    "w 48 00",
+    "r 48 6d 44",
+    "w 48 02",
+    "r 48 c0 4a",
+    "w 48 04",
+    "r 48 ce",
+    "w 48 03",
+    "r 48 81 6c",
+    "w 48 04",
+    "r 48 ce"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "25403b47e65046ca1603855a885f7e9eedb8d893d32d9f834de5320f2f26adfdd7063b7edca8f2ea6b7dd9ee183399b6aa0896fdd06a90f1427306d4bc8dccd5964baf8a7d6051c986448e004c5738a3b21a0ae3ddab3fbf9499be06303aecce0e3d6e09418d7e1f8ca6b5756cf4afec27303c88e270dabc5bcaacdf38953eadc77c29edc5c0c122fe30fbec4d566f84f4d1525270d435d3206fd30a4dedf4d1e192f782edbc8b3a3058526a9b22c2488867dcd4df464dfe88005368dc97f6f8088ede008c02cc274b2fddfae06f45dda5b7622fbf2c523f41ade34f45d113586a13b322127872751f52bdc2c705806d5b78d080a6783b425b1cef7bb20562771b74cdae0cffaa1117cf72077bb32a7cb01a798f7ae5187101f1767873debf7aba32bdf546d01be016dbebc922b4a0c75ad8c9d48d05cc97eb2c6cdd79a49af9b833ad00007d072eedb4de2c980a94de8bb254a84fc3033b60b2a79b11689637ec0d6c3d8f94b66032a4a6143cc8e581084a0110ac8fa35cf4a8601cbce1bbbe034b9af9638d8fdf13420f1f2a02b6c8d3d25a74cd35ca9e0ef36bfa85c6d73a405ffac1a74b6077db0de335830a1083b69ed38e64f572aa40af57611381536a2cb83ce49be54fb21a73e166aa468d508e8cfe8668d022a84f8a3dddce9213e430d94ab7fa1dee244fbf9a4b5f5d4ec1df4d927ad1c2051f2273b4709245090f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "74500\\n",
+    "hwmon/temp1_max": "-51375\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "141578\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 16",
+    "w 48 00",
+    "r 48 25 40",
+    "w 48 02",
+    "r 48 e6 50",
+    "w 48 04",
+    "r 48 16",
+    "w 48 03",
+    "r 48 46 ca",
+    "w 48 04",
+    "r 48 16"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "0d69a28f9c844877ddb2172130ba987709070c187b3965d5275e14de098725161a3cf0051f870d93e2f35636775df7a6169ff0dcd1ff64566fc40c961d4956efea5dd42fbacc32ca6f86e1cf351290e9b170721ac98535a78a21b0ddfd1ec87bc77f5f7f17a8af29d9ca98fb274e81a18f6063bab656329713bfa3a490ef14b13433bb1bda05fc5d4fac96e92f7f2f6047a21fc8444e79da4ce664efab1421bcbbced5c32c2ee37fc7d251b0f534272a4e3eb7e4d05a1c20193279988d7fe7d5d97083acdef0908df34c9f2fe88e03d0cb429503542a969dc69743bf8a54e4b665336de721c1df078c9166daeaaac7b8c68cdcf2285c6407f97b122cfc076f2808c12f5c5be50adf120f940504738fb2ac02cc7cb2ee04d8c534e839249e7077c9b4f124c94c4d029fadc0b73e2cd616437b1b07636a697d6f9e8532a3cf305f170ed2bd7b09242fa3337297c6cb23f29a0b0f6ef90f5b04750ffb6d3bfaf5ac2be0c42e85a875ae0e3d4d3c862f8bc00f51bb2e363acb8506a3c5624c3619bac1c044cfa6a889e1ee2fcfecaec8159abeaadf006121db1c2eee702289cb2de455cd0d4306fd38f70d25077052c82dc9bfd2d556475b8864da492af27937e4cc2fa04758220eae4f33636c8563d60df77e32bf63c8c5f8d8e7eda487c2ed856b4c84c5643784f8d1b61b2397f5b5335049118dc524105c5bacd46396377753d7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "26820\\n",
+    "hwmon/temp1_max": "-198968\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "144929\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 dd",
+    "w 48 00",
+    "r 48 0d 69",
+    "w 48 02",
+    "r 48 9c 84",
+    "w 48 04",
+    "r 48 dd",
+    "w 48 03",
+    "r 48 48 77",
+    "w 48 04",
+    "r 48 dd"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "cf46792f90ff38ff533166c48d033d4a7db0a195d52f4a4bcecd0b0fed317b3641a14514847e95878ed36f9d3b118b5c018bbbdc3e6cb8e80de25fab1c23b3ba9fccbd56d1096671f4ec8ff382129ae5dc1822ee2c1b3940b970661c258c3e87dcfccf05218b7acf22d7523aef534a56e04dc04f0f0560c29de957b7a51b7e57dc3171660d4d6e4cb74d426a4542bf8ef2be98394b8c57758f7fd6089fae1b4fb5cc1a871d321d1cbd532d0ad9c42d9174b454981675dd2c43a1a4a98f8132d01e39552bd0bca148c4b991e5a9edb423a2b69dafe8a6793bd664ea6b9d2af2908c9639650e48e4406df170a16075eb702986882626913b8b56e252b84a815499d7e55a2bfec58100c26f2d4bebda3acf8118b76889823d18793bd42073faa307d0bf05bfba0fee3c63e55043787f4669ed47465e3244e235ef61f2fec46b518407ae7f08825e3f184aa55c14177aeb1e6ea7f4a2c19c518fdee97d35e02c48d25fb45e71746ff5f232f4d7fea9cb532b32de3f7d5bf38ea4d0d1ee6cf9663ee211e8249520615e33d02038d734f781ee76f65dfb093e9a5484be7a4ac8bd53cd6e40d5057336d644b10304e899722de6e0cf4352f59d4d20b2e3353fc49e84b4df685220dded1dcef5f27f28dbad460fbd113a8ecf18099d64abad022e08c99d0fc6fb726f08449623bebd0d15e2603fda1522fa1a70fcbd11d9ed327a835fbb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-97453\\n",
+    "hwmon/temp1_max": "-222007\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "113992\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "56\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 53",
+    "w 48 00",
+    "r 48 cf 46",
+    "w 48 02",
+    "r 48 90 ff",
+    "w 48 04",
+    "r 48 53",
+    "w 48 03",
+    "r 48 38 ff",
+    "w 48 04",
+    "r 48 53"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "914df6a3cf0ed46f7261198b8cc4b664aaf465267aa188a616a75b8efe8c4f49bd3b789a8651125778abfe160d70701f7c14acbc3abe9f24ccf4a42009955f3f21087fa19cd66d1fc35164ea7935a1139fb2c6c958e751a796efb0caeb209596bfdea1275bb7906e2c1938728261e3fb29ece8686b0e6b39051ae4bc67285f9cd30c26fcd9a079589652af2ad0c1089cf48ac581d23aff2b2088f8c953af9c1625b9988c9b1164d96a4664d9fd39dcc82ba74f7d161c9f37d8e9986ed374c3dc67ee6482ecaa2389f3abbeff5ced95b8ebd8e71479fb12a7e356013426833dd67f33e830f146faa86c81c07bf5ba0341640154aee2e2c89165d43a9a0aed05124916db1932d46a5918c0677382677a6fb50b8d19e36b1ba8951948901379d6baf7f108aebf2335f4eb4eab06c25bee4acb783fd15228496781efe29c709d17c9edbd3e0679861d58e62701fcb4e943d32237b3033f5238b5f9b4601e64aced9bdfefa5dfba0bfb7d51f4380cc1f16de6c72aa50202fe53dc6a16e81da58adeddfb657d40f03dbec2716f4118d21af2005a63c0c4c11a97845cca52418c34a77a086b8b668a45bd1b60fec55826ea96da2e23d8e586efd202067c8d1b55d6ad9cb3d09b48e090114cc5b9e353764d006612c8bb97c205c0bc3c7488ccc9ea0df33d9706d52e36ee2140f57ac174f907b1aa89605718019322fecd786a6c4ecc59"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-221398\\n",
+    "hwmon/temp1_max": "-97890\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-87132\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 72",
+    "w 48 00",
+    "r 48 91 4d",
+    "w 48 02",
+    "r 48 cf 0e",
+    "w 48 04",
+    "r 48 72",
+    "w 48 03",
+    "r 48 d4 6f",
+    "w 48 04",
+    "r 48 72"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "f75edc57168debd96a0462929fc69ed54d1a44858d5ce1f0517278cb2ddb955c6a479b366f89386dd8f467db7069ccbd8a4e1eec0e35778c6d4f9da52e902d8847509799d3466450b04788e7c52c2a533e8780d4f8ce2b843248ae41b840500cf6a67de23ba203ec810892d93825e19b658065584a0476ca8f76543de697d2c616a29604b17355327bf13f9ed11b3b78fa829c7b5e653833df1a4f23c35987542a5269bc40fe0ed19d091f3bea84e2af7d8b87ca9e3a1175ad9485359226df37207f28df35102376229a85c70009f49cafd4a6b637bee7e5d0c976161bb6da75b8f1ca264fbabf19b9a4a1a7559dbb77d7e1d464fd298f854e19ee64e33ad7115b0986b4af6362d73dba9d3e4f1b3f1a4ec4951191291caf5532c58ee32056ee6c11af214d79dc9995c35ddf59fe2b0b9e8056dfd6dbf54036ee94f151bc60b1be2580a8eb4c91c12a3d7dab3e88a03d049bba4675fe398af4b6ace4db091ee67ce72084e3c2671424aa649502c11adac89507c3b7d2f709e8d3df1b9900cdefd7fc93002ee1d830e495632ee8ab1420fdbc8f4df8141a1692aa587f3754fcb1c7adfe6bffcd543721176e933144fa1c7a3528a09f6c7335e2e395dc2fe5e8f98248ff2f971044450e1430790cca75bc811933234a3ee2afaa476fd047dcc43877fcd5010a695ac09bdc312d5a77f3fea44de2bbc0d48bd942e8331d4a5bbdd4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-17265\\n",
+    "hwmon/temp1_max": "45101\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-40304\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 6a",
+    "w 48 00",
+    "r 48 f7 5e",
+    "w 48 02",
+    "r 48 16 8d",
+    "w 48 04",
+    "r 48 6a",
+    "w 48 03",
+    "r 48 eb d9",
+    "w 48 04",
+    "r 48 6a"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "70684ca5f33f206bfbf73449e52da3bfe097c0436d78d00a6308f9b3d9e0562c4750adbe79984ccdfded9c3ead0480c5a6d60e2939073df937401a93dc9e89653fee48425fbf8158a8441c4ffe10668f8d6313adf494496aec720384d1787211b2f6b022e58e7338dc3db783030d27eb2f6c72eaab746fe583794b5c12b33fb19c1972ec60d4a467ebac2ce49949d18fa61b24f4e826a2ce576995646e1fc98cfdb856b4eeabfb89708b827768692092878a33e70feecf83c5caefc52fd9d463d665b3eb2a9727a5c617331e5eae16108bd4355c113cb5f96004a0dddcf447ed10832f2ce6ed99bd982e815671cb320a978910ace5ce4b5cc4193485e5a5c60964bc47e04a519c29beebbe60860efe8b1dd6e16e09bb8c30409fd6a6747199af9164f71404bf8ec3aa15eece9fc079790c8fabf44302cab31196f2dc6c9f3834f5989eccfdcf42c737f2fd5b38974f881d5351e0f93367c29db30bc1030dc12e5d49f654db31da5dc96447452acde9d79dc0007f87c0491a3d898a2d4649a9bb6ab062d25ca6dee30a18fc05eb6f4691a313e847bdf71322ceb998419521c2f1496421e37a464367d26cb2b41c83daf8f67f405511b5faccdce188cf2f7de0af567479fbc16c50bfc5d378728221b6706163f7a5b6dbaf10e24c256ab972f1bce2d5ba5d78cd3e129f08a33cf530fb9308e3f8986d0240b9b68a18d528f0a678"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "224812\\n",
+    "hwmon/temp1_max": "-25507\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "64835\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 fb",
+    "w 48 00",
+    "r 48 70 68",
+    "w 48 02",
+    "r 48 f3 3f",
+    "w 48 04",
+    "r 48 fb",
+    "w 48 03",
+    "r 48 20 6b",
+    "w 48 04",
+    "r 48 fb"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "fb7b70123da129fc68d240002fb4ec67d61d42bd9dd2caa88c62a445102f73416e9ea6fc846b856cf37a5820bca24dafe80189da52f09e6e3e26a88a15fcf07551b480078452ffa0d85d86495cdd47567cef3980a2d790d4e215fa4ec1af8b31b987e91ed4c379cb164ea93c6dce324560e83e6630f8588ef41db9238fcb0203a013c0395f14bef33332e16639bd88e20a47e54fa6440af5843af9797eaa7fc5ac82109a095e9c0e75a17b879ab9e9c5bb7ac89ca281f805600bedc8cbbe0c677544bbe0f08584b00d4b7c6070566b067e7acd7f6adcfa69fd551569da3d39f6bf916686bf251c4d7d74fbed5d6e2c058673e04b45ba19c231cfed9eba1995c9a561529b6712406847e801e89ef0d5e8831354b56ed498b62a0399527de9bcb4b6f8095d0e3238895dd0f145fd45614c716395efbc60c45b905c38137f0d18fc24e4603640314d0d732c3453436b678ec35ff7067f2074e269e443c3c05268a6e9e955596f02e719c5c3262f087c68eb02a66cf00b864561a65f41427f6c2009c450a9bdbcc49fff1373c8a5119859834e09ff33716d5db8935a923fe3e6ceda18f47c552d7213b038be545ace0715454dcfbfa0cab8d1ca1eb14f7c11c735ceaab8d66839c9bb865e6461d1fa49ba7d4f81899e483cbfba1dbeb3b9b29cf250b687a6748ca989c4b7f91b7bd8c228feab8dea811b7d464d04e645d9f0c6df8e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-9039\\n",
+    "hwmon/temp1_max": "123257\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "83968\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "112\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 68",
+    "w 48 00",
+    "r 48 fb 7b",
+    "w 48 02",
+    "r 48 3d a1",
+    "w 48 04",
+    "r 48 68",
+    "w 48 03",
+    "r 48 29 fc",
+    "w 48 04",
+    "r 48 68"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "aa1a31c0e451d9c219c32349a5c8be873569381e18c7a68646890bfb901e118cd6cc88d507833172c147062e589bdab583a1e5719a53846155d3fdf893a48154dee208bda36c07d805b7c27a850d9fdc505e047ad44c70fda0a136374e7b75e91ba5476d0b5ddfe079774fb1a4463a0f2bc2598c8734ce9df362ebef2d00624c18e2d16075a8197ed730828aa31bcc8c08cd0d34e2c106ef3dae81e0d7034b4c9179f458286db752cec2ea8c4b4edf3d5dd7117dbc573892ba11dea0bebfefc94717e95448b822176da024deec86c49eb3d2ca4817264eb18049ea1c556c6d4073bd5ee9dbd4015dbc40ee5df612c320439a91feab400e09d9a0a3723309548e4ecedf0e43abbe2cf212076f136484f07ce169c61380f4103782371dfaac84dd0275828c43566a67137f8f7229988d03d71d388b8764fd31c242d1342556fc63a21975f6fc8900436924de32f1caa6ac4deb4c2223c9c45afacb3093f0b7fee774f90e6519b9dc01d80c08cfeb20dfb2daf83dfc2b82abaab99da4d9a4d51e185f3f5100867836b13ae3d242cd4c852d19ad36c12fb7b3896aa1cf2209adce3a2b4bcaed8bd26898edb55980c958cf416baff000597df847c96d182d29bc7e03dddcf86d9350c622d28a992e15ec0bf0a24aeaeed542ab5e54b7e0ffb5ed76be7246c40b3cc72fd8d5aa1806fdda37c4dc170229e96ed45d24e8fe2f8434b3b5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "-171796\\n",
+    "hwmon/temp1_max": "-55367\\n",
+    "hwmon/temp1_max_alarm": "0\\n",
+    "hwmon/temp1_min": "-76484\\n",
+    "hwmon/temp1_min_alarm": "0\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 19",
+    "w 48 00",
+    "r 48 aa 1a",
+    "w 48 02",
+    "r 48 e4 51",
+    "w 48 04",
+    "r 48 19",
+    "w 48 03",
+    "r 48 d9 c2",
+    "w 48 04",
+    "r 48 19"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "48": "7b99e322faaafd221eff320011b6648fa15682741936ab31437f65fb2de468b3a65627db265e434d04424c32fd01217e1abe37221d0e10e6d085dede5ce0e866418831e5ce32fb10346ce64daefc767f31839f2b8f71d900725ed6275246e6bfa9ea8f5b37b8d735ce970d011a1a5987865d279b34fe416aaec1d8db06d73ea1c3199f40697bba8af5a90e3dc293d1e1026e93ec694b9e6b7f4044dc76c1dc24213cde28136213bc23ffa6962fba3008e94dcfc8932eb7b17c9f1436bdfcac3558fbab4526898916bd00dbfbc861eb9d9fb828b2c33f754c2813062ad7882ec6ef463580b53a076c911c9cb6def41f666c7de18e529f5d4732db8713ef83cb768566fcac853c89987c27921f75530dcb09514be49c832ed210319882937b06d37288248d3c2b33a887fda68f77f55b11775dca1273815db20db601e0ec480dfc652e85b7b6d0fc01f726d87846ff884822949a176fdbd360d03b042d30af5009160c79be8e758a829453ade3a51dfeeaadcb2ae7ad2b45f2512464c8dfdf9b0559e52d4b30221bd1526297bb78f10d88ba7cc5aee38aa5c40bf85e4e128fb4fd23e84a6c633082cf7b47aaaa97d747e865830cf5c9636a7bf3f4fa3ecb95b453e1bf0768f0312152af0dd10a458f8f94492c9afbc589a31eca6cae3e46daba363846d7d47ac35a8d44dea2544c85564e8bf3821e1c8a791b99c04c647c349c12"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:lm73\\n",
+    "client/name": "lm73\\n",
+    "hwmon/name": "lm73\\n",
+    "hwmon/temp1_input": "247195\\n",
+    "hwmon/temp1_max": "-10671\\n",
+    "hwmon/temp1_max_alarm": "1\\n",
+    "hwmon/temp1_min": "-5734\\n",
+    "hwmon/temp1_min_alarm": "1\\n",
+    "hwmon/update_interval": "14\\n"
+   },
+   "linux_bus": [
+    "w 48 04",
+    "r 48 1e",
+    "w 48 00",
+    "r 48 7b 99",
+    "w 48 02",
+    "r 48 fa aa",
+    "w 48 04",
+    "r 48 1e",
+    "w 48 03",
+    "r 48 fd 22",
+    "w 48 04",
+    "r 48 1e"
+   ]
+  }
+ ]
+}

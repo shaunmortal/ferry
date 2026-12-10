@@ -1,0 +1,134 @@
+{
+ "events": [
+  {
+   "kind": "slm",
+   "driver": "si7020",
+   "text": "si7020 running as pid 1058476059"
+  },
+  {
+   "kind": "slm",
+   "driver": "tsl2561",
+   "text": "tsl2561 running as pid 1058476060"
+  },
+  {
+   "kind": "slm",
+   "driver": "tmp102",
+   "text": "tmp102 running as pid 1058476061"
+  },
+  {
+   "kind": "frame",
+   "k": 0,
+   "si7020": "21.0 C",
+   "tmp102": "35.0 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 1,
+   "si7020": "21.4 C",
+   "tmp102": "34.8 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 2,
+   "si7020": "21.8 C",
+   "tmp102": "34.5 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 3,
+   "si7020": "22.2 C",
+   "tmp102": "34.2 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 4,
+   "si7020": "22.6 C",
+   "tmp102": "34.0 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 5,
+   "si7020": "23.0 C",
+   "tmp102": "33.8 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "bug",
+   "text": "cat /sys/bus/iio/devices/iio:device1/events/in_intensity_both_thresh_rising_en"
+  },
+  {
+   "kind": "bug",
+   "text": "cat ended with 1"
+  },
+  {
+   "kind": "slm",
+   "driver": "tsl2561",
+   "text": "tsl2561 restarted: pid 1058476060 -> 1058926618 (waiting)"
+  },
+  {
+   "kind": "log",
+   "text": "Component 'tsl2561' (pid 1058476060) terminated by uncaught signal 11"
+  },
+  {
+   "kind": "frame",
+   "k": 6,
+   "si7020": "23.4 C",
+   "tmp102": "33.5 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 7,
+   "si7020": "23.8 C",
+   "tmp102": "33.2 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 8,
+   "si7020": "24.2 C",
+   "tmp102": "33.0 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 9,
+   "si7020": "24.6 C",
+   "tmp102": "32.8 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 10,
+   "si7020": "25.0 C",
+   "tmp102": "32.5 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 11,
+   "si7020": "25.4 C",
+   "tmp102": "32.2 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 12,
+   "si7020": "25.8 C",
+   "tmp102": "32.0 C",
+   "tsl2561": "199 lux"
+  },
+  {
+   "kind": "frame",
+   "k": 13,
+   "si7020": "26.2 C",
+   "tmp102": "31.8 C",
+   "tsl2561": "199 lux"
+  }
+ ]
+}

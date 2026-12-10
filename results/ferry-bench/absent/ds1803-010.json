@@ -1,0 +1,34 @@
+{
+ "driver": "ds1803-010",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ds1803-010\\n",
+  "client/name": "ds1803-010\\n",
+  "iio/name": "ds1803-010\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance1_raw": "!ENXIO",
+  "iio/out_resistance_raw_available": "[0 1 255]\\n",
+  "iio/out_resistance_scale": "39.215686274\\n"
+ },
+ "linux_bus": [
+  "n 28",
+  "n 28"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ds1803-010\\n",
+  "client/name": "ds1803-010\\n",
+  "iio/name": "ds1803-010\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance1_raw": "!ENXIO",
+  "iio/out_resistance_raw_available": "[0 1 255]\\n",
+  "iio/out_resistance_scale": "39.215686274\\n"
+ },
+ "qnx_bus": [
+  "n 28",
+  "n 28"
+ ]
+}

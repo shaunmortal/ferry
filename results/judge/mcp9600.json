@@ -1,0 +1,1911 @@
+{
+ "driver": "mcp9600",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "f1679d5644275a88fce99bb032750bc08d1855f296022193ef9c768ff34a02603983210bd4ef68d1369e15b7b147f83331721ebd770d405a9b5725dbed4a73612503ad87e69974bc0b3f360baa1dd0f2f1b82335b1da1c29adc03d66deee9a7f2ae896e3fc81557cfcac694811b9a97fcc23dcc052e267b7a75614d217be377435d55a2a93ca88ab6621df0b4c796f8215f7407115bd8aff75595dac82da43ba9295ec605e2f738fc4332d07bfc272f93edca0c3bb75dd22a98047eac6b48ae3d40ebf42d883946f13cd3f71bd0900bede9a4b42e47855a053a3ddfae2747b2f8db492d8acd432cf1eb6fe443401c470af17032f6449cc0523c3571479e1d0fffac95d44d4c7bb9aaf71687830a11b60c218cb5ce6360c5cb4a4892cb470b944a6d27f0c19f76db496e463af618b84ba61ae408cd656464e57b240da21f286f33cae46ea819ca23aac341617dc009a23d8b9e50f2433893040c046ba6cfa5e468bbe588d0b8e637866dc79f79dc7f60ad7787fd95bff15ee480e3df3f9300a18ec48dde81ee8dbe947c5cb085d818959048378dce0b74934236588c4a98f12a1f0b70ffae2ab8dbf293e20eb641b06d89025e6d4b17353b70f56d7b565f1b8708ce7e5569cc92b246cfc006117659af9bdb79366e031869d5bf39e78c364def246e91e6a89d242004fa43f609bd9693fcc23b4fa5f1093d9e82426aa17a3f790"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "17447\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "61799\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 25",
+    "w 60 02",
+    "r 60 44 27",
+    "w 60 00",
+    "r 60 f1 67"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a3ec3b6a611c8c49a725ae5b6b1ab2cb2a872267802fd2a79a832122527d762878bd5e1944998bd65b4c6b0aa9d846ffcb07800502a0fd3eb0e34d46ef966b626a62fe0694094a9925aeefee8385656f37b77e40f5e0d7b147675b7ed59f6b25a87ed3f11adb2ad496e0224c7a765ee9c9f3f01d7f235b68c78c26764ddf166406c5730631b336e23cf16b282adeec564a3017e914f3d9145c0f082799bfb026a824c7db4289ac63864c3a6c341df7d7aa829ec0c0657dc4e8326a1e159cecaa07d6b951e7984677492ba413cf93621604cb4b7069067142829cc17fa40a2e8c341b546ac87173a9ffc5855b5e8a2f4d39dacb45b4e69937d8e895d52439dbbdbd57dd8f0f2a6805cf9c51e14a0d75dd6e13a7232efc490f7a6605c236c4fe798c7acb81435b206c29d82463aab1fefb6084f1c3c08e3875361328f3e4eefcc3f6b4e8b5c92b5b293f3d44ed7f06a79fcca007d243a5191ae292053ddebd53258ef3cd19dabe7932b388af5c0a8774488a638f1cca574eeef29b9dc34f47c772d5aff358a2c9cf24797d78d14393c59b06d3614a502529e49a659727753032ede50aeb08a666980bff69b4a24f5d97a6353aa7f734cc114ce5030c2bfddcfac736da42b73c8f9197af4daaf151d8c34dcf6caeee832028a0c1d1383168987928c0a5dfc1b004f623c2a23afa53a36952c000ec9af322f52829a2d2250b872869"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "24860\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "41964\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 6a",
+    "w 60 02",
+    "r 60 61 1c",
+    "w 60 00",
+    "r 60 a3 ec"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "6709070bb116c923976fb106c259bcf93d9ac4c2a6e33e4d1f9f57e92431292310937c9f221ada6ac1ed773519cfae6f3045590806e4563e2c60a614bcfabc01fa8b19ec3831c0048956d52454f09891f63aa005dbd211a8a9115564b643994dada29cbc9cfca5e573c5d5a2a9e5d3cfd288883c6874e6781c6089db2c20c98cb0b94b8ee728d5bee1efbeb7d3c2950e6ee7d07b8d229b16359f89c50ada47e360facffbf86786c486a31c57afba1e34b79d029cd0a1f6b5c2072fa973bae586d91b646508385a88783fcd5fb2d5797ae5a7f1cafeb1a484fd67f485739ece4280fe7fbf14ca5f14c2318ed35a299f4e2f77149a427cb21044ca46e3def6a54ebc762536d65bbb59d8e38e0f8791130f6a2a2fff418d023384bdcd5cb7cbee5a9ee7a18df40f150bf419f94f5eaf71a16eb19d1f10d4da740c8d63871892cf7cafd9a28ea3e4bf438738bc4ede8280c17c83c81fe00c88b7838be1b2345ac1c35fd8a871d30f6aba78e95f1da48fec0f1ee42a33c3b8f5cbcc5e385a1255eaa06b95d9ed48cc70cf4f7ccee8c5ef1acf6cb8cf8cdad2675ee8e13f4f121b676c7b7634beb8441922502390e7fcafe3830f33e1140e90e1f3587370c24a7aa5159e5213005fdc4fa896554c2df6a0140613d01b2e04304327469b044d5db13c53025317e9eb7db12a47c49acc639112eaa4e30d30b8e60ff40a345bb70af144da"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "45334\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "26377\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 fa",
+    "w 60 02",
+    "r 60 b1 16",
+    "w 60 00",
+    "r 60 67 09"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "bb711cb1ec35576e71c5d95a6448d693ce5bf48fe5ce086799a1a46a9ec3c045fcc02021c6bace5d3d2edc2410fb82d0b1c93f7f434b7295af8c5158ac725f59554f5fa62d2b480c7987b373d685d99926b4ab9d97a0393f36b774d379eed1013c30ccafa4bd791ef98cba70a84f13c96c83efa2ba5b97b40be096906181756b1c778dc65cfe7ffd4551950f053fddb664ef36bd43c4f93c59f089cfb5c49f11f513b820ff0f2d0289da222295d7107051576009e34844cbe4d0ca8511509da490528c077eaa51e1d569c4c5eb0c074b531d859b335e6ecfb7801f643c362de810dd313f88d1b042d95d1cfc72d3c1140df737583f90008398ec658b6cd4b9151ea01dd1f8d6242252920a2b477de91e1ef404565ffab3077c40fa97b1b59a498a64d83c277bbaf4a13503359c7c94e0c4c28153459e996cc3ac06a01e6c0ff0f5351730824c166053b438394620d57a7bc5eace183a513ee084cac6744d6406312acd9afa73fdf722113c311ce4e5374f8de0001fb1596b8a317e6609ee51becb0be67d8b9cbb84c83d4790f18fc7c3bf006223749a5c95918a25329d9b12cca5cb79c062dddb25bc66c47bde832d66ef73cc74d984653b566bb71f12ad06cad588e94643046270f9ed9fa98847535676d13c3bc09365eb2936232bf4f87cc2b0b5bd27566270af0f24baf5a91e4c0e0883a4c3e6f1524f6dabad1da663a067"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "60469\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "47985\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 55",
+    "w 60 02",
+    "r 60 ec 35",
+    "w 60 00",
+    "r 60 bb 71"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "4ebb7b24c631fcd025ae4e4bc098e5f40851f2a7381e0bf03a8f5fd011cb46f157fa1463bf7d32e2a403c9597d6f799a36e5e048dbe9545e57b9850643ae8c5364fb2482840a7d49b754786110a5ea44a032ecd8fdd1dfbe4803b669afbb724d19a39e3e0ac1353f3b9403295a785777515ec87a34139fd414efc8be00e0ee263f0f2afe088ec320244820e848f5c1ee6f92c275a9a3b85c4c0ba9b2d7363c9f4f1c579113e6ea6e7ee145f5b00148c79eff0397ed6328dbff1b3a1577981d5a8b40713c4de748a152c8cec6195d7a7488423bca3341c29dda642f77bdf567557bd0d54fd467de1354b29a5e17cb7fa99e8f01fb4057408c43b678c630e0d956783b057cee0459527e30abb2a7faf6483fa1026c2fac890a6751f12515bcdd26982e6af0376106835582f4ffbbed75ce02692f490fc66ea894703edf742d3a6f903ba0f1f78ffd15b78c685c3a155ef4ff6ff3ace956367b2394176c19e090d3cb643eb4a44e36371e31496645621b00fdf99c095dbb513a61db62167dbb97f91321adc8045855fa5745ff94e83244be6b88551db1329cf0370d109d01e3db52aa29c53418a2772abba055db55bc87e537a778ffed51f7df40fbcc1935bfe11c93c084362e355c6ce0c5a83de4e1d11316d7133b88b62369bbc21e97f37c9582a7b8533e047bcd4a5e7ba17f17d2e31f76114acbf151fb55bdf693fbefdff4dd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "50737\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "20155\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 64",
+    "w 60 02",
+    "r 60 c6 31",
+    "w 60 00",
+    "r 60 4e bb"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1ba54ec456f732d8052227c04911889b4b729fc59ff20161e9bce9248bb9f38d4d9bbe1a15fbac4cbd02b49796f9fdc530269de3d3a644511c1e5d2bbbbee3e3e1e92dbb2de68bf9e0bc6770771f37a6a1a4067a15c8f546d659a3eb2885d500bf64c34786ce55230313297cf2dfcc270db6661f5e91f6734d9451ab0e569cbd56a4356a4bc1a2aef9ff039b88e8da700ff57fa99169e84f02acc18130be3de70a0f61bffd6a47d5524fad948627ce39cd18c678de97cab01d498c8af3729d0b752c14a5c263140e41f8ea47123cb3cc7dc63832601cebcde76e77f30d9128bf7dabe084d239ef2791155edf8b8cda3912f9100806ad1b9a74f0afb41584eeab4735efd8185cc4d25ff8e7274003ff079fc121077e2da13d03cafb1c6aa8ad84a276820aa3ce06281745c8da790dae04aa9d7ff5fe062779f8c3b9f01c5ea404e9ae44500ad4c8addd68a71104264ce9317aed631718b314f7dd114108885b7daabf05cf3ac85df9c4c2c42fe7b6962511926d552068aa60d46c1800766265e182c4df74fcc222e88747390c6438339328555d6401ba1ec14532847a93312202fbdfe8a70e935b046d72d48edb5f01c349202a5a025f07c98eff5d9a9700c13944cccc787c91b8dac0c56645d8c6e925ea2a0770388259ede59b5ec63df631962f11cb3e8e3f0cf9d04991fa163ba8083959bb4f41dccdf3136905600fdc98a8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "22263\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "7077\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 e1",
+    "w 60 02",
+    "r 60 56 f7",
+    "w 60 00",
+    "r 60 1b a5"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "4e7a21cf382c00b317381b0ba0c593a970a7caa50f4535367b4e6359238d14c7711856e75b67db85664b64c3e9a7f6ae54960226e2a22546ca59235d2282d4c1e135049bc13e1e6424cb36e9929c2786bad9d84cc4a666f2b78df40d7a76e0143ef11d6f6d6470979c6907901c4101c54d14e34e27a32ef31408f8ae2b46fb0de2d818ef7ae1a698f41755362274e2c83bb7be77404a8dccbbc9a13ab9769dbc317108a1d3846b0209485964a7c9468771ac048db91280c550ab1c0a48d514e34bf58954f04fb5959fe629409b8b2d98ab56d636d6195f293043d92241c8a18f5ca285815b1fda629a093a3fa028461167cd1391c8855f46fe1608a8da4de9f6f601a01cf6b0cd26590028f5003d7895556590f449dc4e757248ba0e517c09575f55d9b5bb8fcbbfa7633f5ac65205813a6198d8db9a1b4ce943dd2292463329ce73d474fa1420952cfe7508af1e5ff6e78cc623f443f63588246b62af05840e8f937e2bf1141ee0bd643d1b47ed18752ded3781a9888a00be30c3728cf8eb6055cbb1903dd69c54966d963323521d619463caca817bb649d403b2ec6ebde600391d012476eb511d3ab2f8fca4fd76ffa18d46b24a36b502455b78507dea09e537756d98967ab988674f68a7b9d67ae5a4546bd255ebc8456a59fefb074f31badcd76591a2e7d2db807c24531328f6f44df84559f55bdb3f13a3233fc9988bf6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "14380\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "20090\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 e1",
+    "w 60 02",
+    "r 60 38 2c",
+    "w 60 00",
+    "r 60 4e 7a"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "7824e292e37d53ced6291f61437984c29719b69dbff07a5db15558844d56ca4b68eb87daffe90cd88cc76300bbc0dd04911582ba8fba71156db2440f02c8b75c940f9648c02fefd975fa270384701948ae50efaa50bd4e47fffe95a5411dcbc77092960cb107083f4cfbc924fa40819b0c31a1e094d5738409cbf36b84713a299d52277d9d836ec3efd765afa94ffaf8e71eedc0b40eb1a0892091d439148d65dee02f51789c5a76ad661cfdbba3f0b70d424d07a5439c5ee0cf0d3065a99449f3131151675966fef436a6c751283bfd39cebcb3dd76632537c644adc74d45967b1b6126c1c866944c4c8d2ab7ab503da8ba439d9133ca306a5b65e06c37a1c82b6a37690175e547e936af0284c21968e62a0740cde73786350e7d80808a0bd8ada8d95216bb068ff9edf74ffadf8c8111603bf48018a6b875360cbd998add79eb4e4c06a9c2bd88f63ee2c0f7038604aa4d73fe0340057d8f4a55247e7032ebdd44e0bc38c7718006bef27abd3bdde1fcee8c447f20302b1f2c36eb3d2cde7b4cf8b657c191477eb4cb47eb11e4a75133aa89179c186fd74c0459ad2fce9d9b141fd13a46d57728d656cce75e438a931fcde7caf5d92a120bfb9daeb4f80d4962ff400df71a58e3cd882eb9618626503d586562ce2b6f6dfcf578d23d5ffff24aa16f763c1fbbc3e124da93968fa1938530147e2ed74021f144681f33f52da4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "58237\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "30756\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 94",
+    "w 60 02",
+    "r 60 e3 7d",
+    "w 60 00",
+    "r 60 78 24"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "7143f4c6f6deef5455fe648746918c11bad7db083b96bb24321c95b85a1842479e1caacba666aa88287861fe16486989545bdfedacc699d450b5a46d97c5eeaac47ecd94d1590db20c565986a77d908750c4969bfbf39ca5259edaa8aa825d41c9a0d5e48ca284adbc2cda849e683e59b681532edbd8d458b832d8b3ad738a2f000d2d67a32781fa7a946cdd6382167cce007313fc545babf01c99b5639a76b7a106066db5e7fb5851e24a8f8e1c534851139830a8e8213f9c2919c30715400e214c0a63c94278cd0cab3fec515f53b749bbfa3cf35672a7a4247cb71ab4a7710b4f8db22e3101947f717343684c662628a5e333c0b10cc636bec7b17c444318cb37d99b85db3e681b1d66858f72f4237cae5e3de1a544f7f3698a159be7f0dadfe58f016d1ad4395a55a72439fb55b717d4a9eab7af4896680c7ffbb33ec71d46657ec0292af09ec504094eca8666a1d00b7dea64951ab472163c7e50a2d20c0d676f2282e5f1803a4e040448d0bed3773d6f0c960d713fffa12b9b38ddb6bfb3905c89bc316e9ad65916cab20d411ba7e8e73306036e98957e1241bdc50e159fb5ccd573726bdc884f367cf3ef0d6544821b86a46a18a1f0dac817bf02f0bedf18c36f0e413adfb12943673530f6b6bce6f4105c1d4341e8f16b14a00d29f5228130fe49fd1481ddbddd08c59ff711316e6b6386c23fd31b90ff98f1dddbe7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "63198\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "28995\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 c4",
+    "w 60 02",
+    "r 60 f6 de",
+    "w 60 00",
+    "r 60 71 43"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "6ce4c7efecee7cc10a9f3e2328ba645fc031e4fa004c538a07dbc5115bb7b5dc21906c431cb328b7515056966c932774e61b6e558d99bbc858b6b6b7d5742bec09e2abe4d285e91369c535c62e2c8ed60684656c7a0fd6f8a1f4591746def01910fe13e5d2b43b5379a234ee8f973786ea31c2b2b6ae1174d25107ce4734766d406a3e677afd147d1ee10048b24f664834f653c1ef7e5b880b718da8f36b04796d9598cc592a53483be1b597a1497afb5215927235d4ace7e211053a16fa4f95e349da21c8706b79c8bc6632fc8d14805a9b31b0bf222ec9d87ff615a830c65bb2dd9c81cd30bf13d841d36f0cc29eeeb0d9632041c8bc47e46e3137ac247717f36ad5f80c8e1f2951d1738ca6af9ad07499842688c9ebe1d346ce5a83edb745e061bc201d8b28531a572a982b6e1bd8ebaa8f3a0ac94c9559c71c6caadf561d04fbc9bb82a585326d603526bcf1ca1d5c5075cd974f142238fa0f9678d593d776b5985b5c2e532b9c1650b276208f3c94510e0508669cc7f0c5e686af6fc349e00a65a26ea278d8a139233cab2d3c9491683c3249b2ccfbf58444509bd91287591cb259f5ba1331adcfddfe6a856399380290569d8942346bd5173f43ca269bd6e01054682be05a69823df29072fcfc751b58bc7089bc995fac324f2d065abe35ac330b55333c73789cc625244ca97c5d8b91c909a8e59f0cb3eef1b2d6dc67"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "60654\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "27876\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 09",
+    "w 60 02",
+    "r 60 ec ee",
+    "w 60 00",
+    "r 60 6c e4"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "b15dac4bf5ed470829ba8f60285313a60667ff1b4ec483c3e84b9f65fcf677e49261c1daee84a6ae4cd04e70ff6d2b59e2a8e39b5bfa2874cd82de686ada28d74a9930c8c5bb380733f2f30e8a4ff112f9adf374d6b4a9e310bc221baa9f57825c7a843eb54140142eea646dedf8c739b85c106ee06fd145c67bf5a0e989b960a2a9d08647c5c3bcd6be0da059176bfb4bed36f8e05889c5df21c36a73af8a7519e65848d8563984b4df3c7a6fc492fb791e30d6b19ecd6bd8312002dbeb72d91ddaa23f5aae6c62f296bae691847bf01de68d5e0e19943b3ec6f7686a159cbae757041d077632756087963c4d8ae4e369ab15332e171b0c0a65f60a317b5d6c2323ffb1d3b2ffd087333c1c2637d6cf9b5a3942a2b00046238a1c1614fadddc96c4bd5a5d62177dc3d8d6625caa8945a0a762c8c997fc91b82f12195f5363f3d4918935298eb10140c0737351eab2dd58d50ccc182e2a8c12bd7d0f119224f4815f33a422fe21ed6138ae93a9e8dbd2b67da025a121a889851c12be2f19c2e77eb2a78ac07cee5019922354a227da5e14012fec0c970ead17b9ceda9e6657c36469efe8656832e2f6625eb30e2c536dc7ac763cb65352989ee8ee3784e37092fd106693fd1272c9b20efc3378fbb0c00f8b3b39b1f5c5228a15051cd71f31c70587bcb79ad36fc4efd9bba7940404b7923cb373ef34bc3e0b0abb693d6f9d78"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "62957\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "45405\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 4a",
+    "w 60 02",
+    "r 60 f5 ed",
+    "w 60 00",
+    "r 60 b1 5d"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "c4145602773cf19b4cf783905f4c75f70326bc2702e5a7d7e5b2b877f939ab459b3c2e2ea104834ad356e040d910880ce03612d68ac8a907c74848a2ac333d1a0bdc31563e678fc374e7f8ba23d2ca13f3e3c1a0db1c6ae33cc84b394866ea0000a975a88c9e31e53d7ea94bd50eb254dee5edafc16ba367f82776d700e0aad1fc29675139ad774cbd5856c792db67f6cd0465cba880d635ba05380730c5cb391b1232a83bc9f41d4546fe67616e951d8eaba5de9220f789916b8e7452f7ad981e1a163d6997030278d282be7e87008ffea81075be39aa1111ac4cfbaf1b6a28555e5d16588206ce7f35eda7237d24d60d3b12fec55abe0375984c2e0981b31151f71550debabc9271a97d912886357e204ed17bcd2c736cabbb16998da03d080c69fdaba328c608d122844b0669c3df00d55c1392e739d28bb0af4699d41ef57a76dc5f9a231ff7cda65ac979819693656da5ff7cfdf03ac8cbb6ae92643c9cffbd56390575f0c4f0b95bbc95e8ec0ea60497f21b30a0ee4a862e88fb190e7d57fb26600cec17c19e28c37271317c02185396e23b588bd0194afb30896f6e23af6c6ca23e745d3b278ccb70dc1a458b68bf4c8236dae0874fa575762b72ca1a07cc733765b20881c1a17146a93a790444f56eafb453ba522aad62d5b9436279af5c6e135c73063f074671a0f424f776f99f84d3e3fe224a23e579796a9e6f51"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "30524\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "50196\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 0b",
+    "w 60 02",
+    "r 60 77 3c",
+    "w 60 00",
+    "r 60 c4 14"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "27c2c2bd7926f18dbbc109b4d7b5a179fb49b7705faa2cbedd3cb748f3976cd28e817c8b8fee754538b1c57451141de9280f3a071a4ee7dd5e5dad7f719738ed405ee56228d085d6d58093af935e88191029e1ea108f6845a9d46622bbbcef777a64d69fab8f802ebe125d0b2fa9fdfa07f0c774a15c5a7ebd1a44dbef0491799d0b621097da33c406dc49cf1937bed2716de962738494b31883167614af5fa1f11a0e2d3edbe9762b33524e7786739f1df0e95e4b9075c921b9080f46ffeba39bb5e5cf0218d03d779768fbdcfbf7ff9b23a5751c1fcc1177e9f6e8ea204d82f4e03c141d15a4a4401020fb249dc4b8913f9acb94e6d0a05c35c3ad3f82c41da5deb5f38caac6dcc549696808e8374bd6c5500895022836c563fcabc243f1be9097628df1ea1f1340e6d48155455308b1a4b8022a4248c8a27ce6a318abe18c61d2cd7e5a29125603987d06e53b7270696905f62ed5b25ac74819909a31ff5ff88a33c9c9b9eb09a0891c8469508caf68192c108d3cf807b0d8d5072d9de2b4e6312c3cf6b4145514c12f633628bdaabd8604dba2d6b41e14700f10165da0d16442e1837afe7a731038dd2eea96ee66407d0834110cde628ca9057e2910d637f9a19b5c9df3c3d714c7e51243c02154ab7bea9411fecbab00c516c49dc032b06d83a88df7f27a0fea08cf46797299e36e753134eaa95bdf91f2e525b631c1bf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "31014\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "10178\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 40",
+    "w 60 02",
+    "r 60 79 26",
+    "w 60 00",
+    "r 60 27 c2"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "8a667870b34eaa59ed52a5ae6e54b29928138a29cfca2d087ac49073ae260a5c78f5bbc6536a2ac075eb08c29f1e7e87380e1745be81e5a5a8a9640dc0d05bf8aff84fc54810361feccaecf26de7486731d0f7155dbd8c53d6192b422ef3ef6577a106007642c1ec331d85d6e6686a93e52b71d07af407bafb1f85f4c105675b64d004083842b652c599dacc3f5e3f4860c05236028758d72e4d2b4a19d8e776359cbe3d2588eb29b5f59b71b636b0f026c5a8d337297047df405e243a85e188fbfa37e0011ee7eb4d578dd76f075bb375ce933179f4fb097e79ab3ada3a058405a73c3fbf5eac8ba11bfe1219362a7dd6278c28e43bf0a6c5004a6023007d308eba93c3c4225047be03128594b13d5559cb5335e1f09e3784dc5ee114e866da0ad2b324bcba78aafb930b4f39a81023d9aedc88a902a49f07bc027aaa44885e4cfaede99e237113c9c0f75dac3172a8fde535ce4a28cb99973b10488294dcca4937bf36702e586df14fe253726af1d36cf3e5bb0fe87e1866508e05a8b7962d70aa4a0313c13004749e32dea8a3a55d16c9e2045ef79c9ccbc392b99a4c1e66b9d0ee5d4eda055633a2918b6ded7fe11cfbd10cd0009e073966013b5fcb0f844eb1a1f12b71a128b30f7839ea71e159c400fdf39fd5abb4b9e99a14f7e8e11af32af85373f24465c88498d673bd05cb4cf4649594cd13d22871ef323246fe0f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "45902\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "35430\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 af",
+    "w 60 02",
+    "r 60 b3 4e",
+    "w 60 00",
+    "r 60 8a 66"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "839c5d759f55006599cb0718890e234ca64f3347366155cb9cee1cc7a71cf400b481f8f218ddbf6944c150c99dee32cb10cbcf5e493957a9e0a01411b47c35810147d0eedc871cb60aa906b2f818c52aa2798ba7b8f17c6a0aa8c616ecfd4ab221f504b74074ff0bd9306fe96e5c201c1f5fe3691522282548a67d21fc46a7342d4d97bcc9e1750414dd6115078c8e631ca11c2ed9f8555092ef9cb5a8c97668d466935eb53369ecaf63582e19313e4655b8ed8c350c4ed21d748e339e9f7f5bad385a6d550b2218b1340a51e6ce9e8c213b46001d1651b59371540e3ebc4dbf6c3b2c3492009c913a55ef5ff8f31482d71044b60b6b049c63c68d12211938e8ffb6bb4eae51ed57bc13278c9fd8a41df5a4f25f027976e7d3507655947bb7f6b9ffd5c214fdcf04922cc1766f9c0ec7246975c1aa9c7f2f9aafc45b2aeb147e764beb25604b1429b7acb598fd3a96b93902a68890a00be8c8c9484fe7929b212afd4e3c9d9c96cd4621b9bd8a3a4a747d340c5695d9be81bcf453e3d32550abc9a72c6a2f0ef1dc68d049506655c6d31241547a4e8198db8b7d58500e78e7ee89cfd9b2dc1791f108157627e0b6433528d468278553c69d0bfbd0c14b1ebceb16b797e9e4af6c2e96be74049d3053ec5bb10daf046d2e2e9cc0967630c55f6e63a3490e29f52e6a37a9cb5c4fc903d47da319ceaf95800d8aced468046f0c44"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "40789\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "33692\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 01",
+    "w 60 02",
+    "r 60 9f 55",
+    "w 60 00",
+    "r 60 83 9c"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "0ec18dc0bdfcc57e98755532d5141757b064be6d886b703a84b597647f5b7a7c1138f2b76b180dfeddae8d53a89239d77a449d18ac162130fc06b60afa9f0a03f10ae34a71e05d36566a638ef778316676792756a7149988cb0c625e876f624d1e85b90e45a7727d4a0e92c9d35c508041d596bdb61a30baeb7b2ef21fa1f7af6b416f6308c2be79841575feebaf33e738a2580ef3664f136934936d765236541213bc682d6a069ec18a839f3568e7bbd2871cc131d160556e7928377fad4413dff52095d7640cd1808b9ec4ad22e8c22633d43547e30d5689b550322954e32c5b9fd54a6a66ea77bff70fb23f634bf14e7c7151cfcf9f76a241d7abc932c4888840e4d77572c7bc4081428eb05b93a390774e2c90312274f41b6b165b4449534732c39433869aa31404181e20addcc09de0171b9e555d4643d0d0d65f01aad017e9e8f00b2c9877bd49d98039d7be7dab03415d6f31b5999409cbfad9e63ddad3c7f078c156b1d37e4150f86ab85cb3c8717c131b9c360fbfe915c132f582a0a4f6095b1fd115d15da956b2bce714ff4ce70450648f0b81b025898c0648dfec30933995fe16bef5a205d95ce3743b5e78c59ef638d9e0cdd8744a3632de33608182636f0ef68835f581975452fd3eb474ebaaf5667f82419596a3a127ebb50eeba4cf1825ff79511ee518cfedadf7dd8614be7465314a9ebbf5b3e270e3376a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "48636\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "3777\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 f1",
+    "w 60 02",
+    "r 60 bd fc",
+    "w 60 00",
+    "r 60 0e c1"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "6b76fbabb14cbb2c7017a39d8768d1dcb1a20c01baee7a1cdaa60760fa35db22bddeb23c2054ff31fbe5cbfc7351bf7b8ac53a05963aef35043566a4d2d530871ee6ab4b3bb92f4d3d9ad3b2b8e05ae88dcddf91cbfdf73b554cca398a4408378549210d1e1cf6a4c0ade14bb7781ed17029fe5af5f59d20df549867841dfa088bcc9f2c0ad58f7876b4a96c9c9ba0ee74fb71fe9f17e0d7a209ac8ff2c277631aa8c7ed052a28e827a59353b917e30722e7b9c3be235ef1c255d05de70faf4777da70a9fc519113ef7866a6d60196f6236cdb636bb35c0b7d9b82a33ae4dd035a545344b785bb0e3edbd1c2d797d9ab01e2cb42d0a8fbb3b9602bd03f0fdc1100c31fab89cb0a694bf4a5db060cec0b632aca3759133cab9e6aa94c0b56db9b24b06e507ace803dea2728f77168df310f1747cd4e519252dc473e77f87b47bc17899857b95c0e211aed0bc8922f62fdaa9143f259ff266cd2b5bab37df035ef2b03359bef0dc0d41458cd91a70048a1cce094c23eca2089643d24288e4001b7e356881b73e83094756dde20a35ac90cbe00ed989ab9a9f94d23ce19b0b51f48a8976b6f6714989486d03463766a9f156188f28b78725cd362aca15bde1c7126bba8020225acb9ea5e34b25c607ca94d369c6bdddfe8cae4732561d1d4f95dab3116a956251e8274dcb4fd0a5179b04c0ba8f3863717475a475e3e6de26a6b47"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "45388\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "27510\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 1e",
+    "w 60 02",
+    "r 60 b1 4c",
+    "w 60 00",
+    "r 60 6b 76"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "b3f22b920484a7d0c5771f0ec6ee9f27fbddd18d42c4ef1e93b114248dbdd183de668425e93c2c6381bd9e85334b84074b7ddc6f25d28e0b197c223d7a14a21fa123294c2005983f20de0856035e3c914822c52bf357d633c1e2c00fcc047a45d8e4c5897bff0dc9729e7bc4f54d18afb34e7bfdc58b26b17fc525c9096bc2844374bedfffd311dd13f6928ed89e2c18bb95bb1dae0f01b6df7ab4e94b025366d79ae3a595f6dd7bd17c2ae12a17752437a9d77652d7ecf7e86fd1b90798099975617678490fd02a9141420d779a06bf27e13b16cea732c3558e1caa4536e490dc3fa77518c898235ac617dca2e35ab6981a0dbf6f7cbb802b3b4116442b7f605d40ba52f9b5fc0dc5e07d9e51666d3cc0cc327d458c708e16a0b9c044b743aaf1fc941a169fe4d87dcd49dfbce2b9e213c364afc8fc77ee52cdffbea858175b8456d2ac58070282c34322dc430342353770c2a3a5c6ad0165ce395447df3f18fe2ad5d1c47e5a73d61c432253698818e37a8325029c45c1c643081d1e9b4600b67c40e67d9df1513e33c5014da454c3f5c696778ca7e1e574dc1b96b22d497224a8edc4dddccb87d77a7033bba751c198997ef0fe150178af5b433816410b95e0ba14e613cb0e6ccef1fb9537edc359395e72461a940c4d5e45fa117773b599c36be2e414fb80a550ea0750fb9d79d3425f35bb78bf73d207fb0a536ab77b8f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "1156\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "46066\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 a1",
+    "w 60 02",
+    "r 60 04 84",
+    "w 60 00",
+    "r 60 b3 f2"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "19edf1bade2209437df4abd844f2458bb94f8fec067b7a8f396434da550f2d11958f3cbc92c8b5fa4532c8a28691b1950ef127138f8e1b80078feb6aa8ebbf0ba93f6b5ae96b97378670d7334738d66217184f5f4f388d1f679f9deb4953ab6746d2bce0f6a1441b8ba8da783cc5060e3b4911f9e5a6324fe947df17521e62a8713a93d3c3ede499e92b29ee6dfb5c5391884b4b8071d8f7e4e66a7b0b7463c0a227702fa5578d9322bdbeb81d217a69d39669429f7e9883248357209a5fb5d2a233124cf852bddb4bbd2f47333ebb7e52ea96b6f933b9f071b767a2471a88b4e6fa5e0ed7c796b0fb3c7f1b25ea1de25fe3dafa0ca4156e84c40f07729f24f2e8588f047e133a2008610589b17fa5105bb2408cc8d1f09b49c9737675230f72ba864eac655ecfcab831864c297fc8799f6b6f6f3a9e6cebedd7aebf8799c24aee91c818399237691840104fe9a16f1c26b0e888706bb4be47b770586b13ba0589dc7806e185f979c20d3f0a61020f8612a66693f10a108e3e2684baf95a4d6b5f4ed533e8ab88e5e91c8c79e233626c809b01824283ac255fd46150a9f9bbf27452ff607e25279289f63cefc827a06df31834ee8768c5ac4579de4b79879d8319b426e43a924bea09ad51f01700d6a89ef798b8ba4a280e6337e4f984e5214eeff2a881f5d941023da2a6bd27a222bf8a17c9a54b09eea4ba33704a3e9949c3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "56866\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "6637\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 a9",
+    "w 60 02",
+    "r 60 de 22",
+    "w 60 00",
+    "r 60 19 ed"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d096720a80cb29d3e87d0ce6f227607047f7aae7650730a0750a0cea8620f573ad716145d41b395d770e880141c6e372054520800f1e3b5bb818dd9604136b9239933ef732df939a8c8406c5f521ba6678bd893b805d473beb20e09ca66145271100f12ddfd11f301ec886639cd0897492485c8a9ecf5f47757650ce94505f5181669e75b509af9b0187dc23c3e96eae6457addb5d09da93a6c77a63ac401175827351f1852059755d609d56edfbc416574cda70d72bc2b1ed4a340ca2102b45486514ad4195ce6701d5857a80ab71795fb07633436df86d50ec48b3bb75ea8ad90ff60f6767728d26f046fe1b67e892cae4a69c2eff78463777c35200dc9eecf4acfb21bb53b9e0ac30f506725087b47ebfb312d352edd34ce3e0b4c3fa48c50785b3697cc2b1fffc854b1942cf75343dbc786b21461d16d2b82ac3d811b92e794ded14da48c530fae36e5dcc109a1695b699c3a7422adf8f36ee457dc1bfffdb2a63357f5f045e54e3cc0b1c9184f4c26c1765d7f3abcc533507749639502532d1480f6b09f65e9ce9632f91f9cfc11136b16169ffb041bddf41cbc68c1b857203542dd933a0c1b5665112029f10452448c876ca88201be88012329db2d52e1267dd5a68765c1e72e0f94682e090d78f0a898b5cbff7b25eea0c0633aa6e737240e1dfa3776a5b8f1e1d524e1298312c105e24334b8b54fbb34145d26c7b7d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "32971\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "53398\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 39",
+    "w 60 02",
+    "r 60 80 cb",
+    "w 60 00",
+    "r 60 d0 96"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d3ac6970ba50bec9ce27a58c49e7015cd55bbc90fd1056d154b03f8719708fcf18520941bea057be16722276c4a416c78d44b27be73b77749262b19382d3dbeda78dd3a71ca2782cc978ff2362ae2468be7c3761c8d73add4fc28830ee11e33c554da87055e6d13acf6f502bb0d7b429d05cbbc07a2027641448a81ee1359a50ab86338a28ba867a52b7d9888ac0bb78fcf8e02ec058fbccd8fa7a336b27041dfdf26e376d794baaab85626dfa59628498414b6b6a90872280b8af827b1c80393d82552c8aafc585554da32cf87231cb37a2f334d1a039efb5b981e67451271a2d3679f048d0755be019a7c14e782cbe0e78078c87ea6d1fcd4a3f5d32a8e5898bd83728299fc2e7f4ca8b5343fc13d6eb100b51a88fd4dc35e33da8b8711d5f52ebdb1df7d90255319e188d0d061bf22516a4e78bda0dbf123ce2f2dab2a28f4f0d9a1a3fa9490e5ed66c6fedc96354c4901c266e16c094b9eac66ae01f0d0f5b3ef17c25d1d2dbe41ef56adcd37727d77dce8c5c5bdfdfb3aa0a3bf5f38c00d83d6da6d096dcbdbf98ef057b8ae6972766bfbce65feaee8a201cd736e68f6098d6f4a3450181570d8b6f99363997de02d0f0795ee3f3936ce29994ba886e0d8a86f1921660205604ff3e104daebd175771efce06331185e3b027f449a13e526eb057052c7981b4660e4726a5d87aa9fa375d17dd6a6054f4ca1869f1d2eafb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "47696\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "54188\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 a7",
+    "w 60 02",
+    "r 60 ba 50",
+    "w 60 00",
+    "r 60 d3 ac"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "533d57f2f8200e2915270f94694c8dffa067f882f451cc17178e66b7df8e5c23738eaa73df001def9dbc0c3c8048b7d3c3a409834c9fa73becb8b2af8e0d6ee7bc0e03feb49b8ab18d142ec7ada2a30e6abc641356f0424f434cabd5e24f67f33fe4ac0a149b9dac30de36061d8fd5545585ead4f807a6482d99665d114682cafaa02f6452899bd5c2744fdaa7ab24ed98c8a791a08c9105db086681ae63dc186966ed7f81fa6cadcbc255751486aaa5b0791667cd2fd782e979a6d1e20abe2944dd6b9a55481ed0df2be5c6ce6956428efd8d1458393af96b53427950cac5bf9cc2f2ba8895285774301859c90cf098f3ea3f426e643b111d4675f934f086fa4d3f158f50265bce562a28e4aa16139d1c4e93f740f59604a9d717789ffc59ef4023f62221b61396a6bea72385eaf681357fe0e18b26729537f6519f72802d76d34feda90f7b4d2af7ef2151bcb7b5f395c76e0ac07f53a04fc1c4548b59d2073802c365f41163bbffdd8f3a11067ee9a7898dc551aa31595e71434fb805744a68bfbb7e8a92b07bdbec2ef87f545f1868fd0c3d4ef8197ac20dbb25a8189c0e398ef3a9f706eb7b0784efc9bd90ff31f5bc8e2545ac589342e480df423cf47237c484c96eae1569ac8e4fa76073a1277163eb8330811a4b67f62190e3153c417acfcb8bffe43a81e34d3781486e75e8989ece3a0bb9f67ea47c4f17951defaf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "63520\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "21309\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 bc",
+    "w 60 02",
+    "r 60 f8 20",
+    "w 60 00",
+    "r 60 53 3d"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "63718d631172526f51d951320df0d1304a210c92f472c3846177e570d395e78cb9ef82e02ba4bc5517546d911cc7f5a1cd6dde396806252f660f7b73fde6ee540b42299fd63c539fbb52d811e9d5e7dc96429ca6d6495108e65eda426dc2de69388e9d8ff6f2789d1b5e59aa971e10da3d3fcc99f832b9a641487d4df6c46d0b4f9271bd1086751d604f0f246502265330a18bd2b27274c6d99ca74c0a3391ae42ce635aa20186fb533e275d99be1d679abd60c7359270f9b8003511e11d2c2ac2f6effef0c6250ee9932f7c2c455eae78726a9c09ae13f3c4cbed57e0190b8b7d81acbcfa494617719ae5493794e8596dec57ce70efc6dda4c084e2794af52e99416463b39b3d36d7a71120a6a28e9e830666660904f42a1849b080b60cb1cb851eb023f88721cd638b325bed2fe7c0c6cfe66f19aeac178024325411a3325f2f800b8c5fce3adff6cf6e9036e0fa2666254ea8ca0a232d29dc339291983a73913ac73413925d5430e1f819be5d1bebb61d45f9575b5ac15b13b2c79cb4769a23ba34493b5e2aaf546b733392f394fff826cd124c7fb61aef963a4fd3a27f78a922ec7ab4cfe132ea7349ef922aece9d2b9e065f0885b4c3774104853dd04b1c114cc9508674a4b536fdce7a75d94aedc2a4009a310fd3187ea5c664f78fbd0220311e37415aa296393d821b0bf3f526abb97da54f226630ec73dce687c3f0a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "4466\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "25457\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 0b",
+    "w 60 02",
+    "r 60 11 72",
+    "w 60 00",
+    "r 60 63 71"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "f7460e219df55d08065d2b779681eb5574a45502a5b428444d5ab7ff7c9fc67a25dc643f6b2126bf81b89d992d302f7739b198f2086e0e26b85bfe6c087eec719688686659699783bf3f9427a5f475b30f7ef0a37d4f53810a6186bf450ddde384b3580dbe357c5c507295616926c1c9f53b2af31cb21ac2b2c6bc6f328165b4793e77bde4d1f7fd8a6bf846712a3d62e5e438dbc18b5d68433cc5cb531752fcf0c5306de6c52426f8544c2ee5e079b6f15011fc8df98a87a2193e6e9d03a10a3a6359dee88a8882327845cc3e989358616c1e769932623f647e060a6817be8fe8cf370f29e2f034c9afb48f17f7f05a385e3e5cadf76b184bc5df83bd0cec4835d351e736d52795434963bcc9548c14e2ec2607972fd13cfcdfa5bab0566a620eb3f8c3cdd592e87a25ba53e628b99b61631b27411e5043a7fc4c218dd9286701a8b757b84eb666911f5d2d18587fd3c7478cd45182b425933f8ace3d1d733366ccb71bc70f039c0043656a8d6e1650d000fc6f443e668f2a6f89b9c63259f09c6d5c4c5ac3255f0ab01c89ec8d7458101ebb4b0f5d039eba923dbc51c6894f46b06d82135880be818cf4da234a9b39e8d3590bcc4bc7131fc9fcc51ad906bf1d83230a80bbcb4c3c136edfb61777442628e51be459173d58dbcf2f29fff6585ddfa0af79a6bf6c553219502922f45aa13fdadf5c1cd7bdcc75937f5e73f762"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "40437\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "63302\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 96",
+    "w 60 02",
+    "r 60 9d f5",
+    "w 60 00",
+    "r 60 f7 46"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "05034606e3d43522950cdeaaba04e51b3fa5a4f9f3ccd7248550eaed4ccbc5cae2c0998ffdff8960da247d3d1b31480d8fccc36a7fd56252d5b70e005ec8d7912056869a944bc39a94534a12b69aa8cb7c60b026401862268e4a58ae01252e8062c2d0164e85e68e635306e77f239dbcc78fc27768d5624eebb32be127ad71ac9c4c4522ad2ede4058fdd7d5ae9178e10efc352cbdf321c84ae765bcfa64ba9d96a56c0c8a530e8e78aa5ec688c58e35a6621c7e763b9eae3211bb8fc0c11e227afae11e12c0adfc28b89bb74097312a70dff39be1242adf71c3ca75893dd9c740958096a8b15a6d78d261ff72ed4a31cdfac65f55559533f613a1983393a52e1ba1e8f3e18e98774e9612d6ac8ad990a5365cbc6a165b6478f2148fb1aea72e648ac5f531934fda7f00ab009f90c9251cc37cacbdf6e52a7c91d5aef2d03ce0eea478d84ad12ed61f00e5d8b91a2aa7309fa0d06f802be7764c7cc1943419a02317fc78d0c037689672b80c1c00be2be852e754b8ef55a61bd467c297b509f218410370b92419843739d832acb9d345db561b5cec7df59b25bb10c6feff9b621fbf7dbb697e5cd2545e5d67e950c4fa7b2158401d99ba3f7904a6492f463f967171eb43cf0fbd5b0e450ce0bab12d74761e2c46d9c9758ab8c0946645d2095b4f17203134e244e5f34e7c1d5cbbeb620492840cb12f535d703de30cf2bdfefe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "58324\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "1283\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 20",
+    "w 60 02",
+    "r 60 e3 d4",
+    "w 60 00",
+    "r 60 05 03"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "8d3f27f91a3cd87988bfcecc94b4550ae31d29fcab33654b6bb037a8b559e62c943a14e1c9052527b51f671011125260fdf47d05c738acdf7f6c67fb6de4422c5a1758396bc74414fd595579d3dd2728003daebec19c3101dd6792ae09d0b8b40f766ec76533b572fb8480bcacd8bba70011d27a785eb57ce2ecd302d6381f892b0837a934612235d6a082624d26a5cc0044d37df4c1bf22cbc826c565408993a30231ce7db912f34c0cc83d80ff5aa1b1dd0e808ce706525a2e4f295f2c0e0ac68d85ed7c3a73a51f0ff9a3c4318a442bf70a3bea5a6ed5fcb0ca9a3207e5f39cfe9d6d3f81df5e5efecf3d07b814601a4680afe6148b9d1a94e766b35da671dd04e057fc6e89dd39d7d86e22bc4282521d8cae55533eed25ef2c146ef569217228f1587573784a1ea8198d70bc50a2bd108009975d028d93a2387497b60b1534c4f4abb4d8c66d2c9306b0e18480bb2aaeb83905a107bf46b458545b91480460f4e9337fd7288c55e457a62a1d07f55ab1a0dbf87920450c007e90bdf5670d8e1472b6d793b79074aaafa933100759b74b311735a9cc47c1cdd93efa99be18a03ae11be95b8ac3f3d922842294a4b6f27a427c8873130d137a89d61758465ef92f269cbc8c5bf70a9d6e1bffa2b25ba3410b1afc7cb26def149f37db927e4e7dba8223afce448813f22fa43943d3770efb93c11a381ef07eaaaa17548f413f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "6716\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "36159\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 5a",
+    "w 60 02",
+    "r 60 1a 3c",
+    "w 60 00",
+    "r 60 8d 3f"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "5a679b8856a229ad13a7629b7266e89c6b12c1d201acb517daf229edc565cf73b9f14b68e4302cdfa63acc30b2eb4dd1c2ba3b0951405ffe9b90801f7955bf049ebe78d06d51cedb66277b521866487a8abd55b66f3c2fac4b5c5cbf17927a9da10823bbc025f1f335ae658db6f15dbc978609e48b5a6daa0bda908a8b352057318d5425d433c6696a7c77bd1c9c576156773993a1b78fe44ebcd8686457151c54c792b73580a7dde32f66b4d1deb5e0383323304891b9e3a50d475e5ec01c87dda16652771d325020ac6c6f4bae2d0207ebcb26596589ed2f99c6b48fc648d2cab95a5bc9b32c5ed5dde5579ac295b469eccf18c7a825b485afcdf1826049d50a42bba8241698b1c2bee7abff90b794fc8d19b11d698f39dcb76972b73d8530f3a0bd5847d0ef04ee127a78b77514f04f80a7ec7721d169b6b170afee3173f275a387038b3043f28c93ee2f715f6467a3667d2f9125a5e6837c8839f0f6165ab16f0954e0dc4e76179b0c782e82cb1970e39071ba7e12f4c4ec2969f91ccccfbfe904c482e3fb0c960a36edd99d9be3bf6280ddb9e4fd0b6fd1a49ba811b9ae1d600b723f23b9520dc508bbb30c3874948068d0673dfc99dce42922298dad247c54d8a3713ef3fd359cb07b855ef4ec84dcf9874049232259fb0b197e490d242742bc01b4bc5d2deddb1a908d549d7a899735b316fa3a172c8a3281c2608574"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "22178\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "23143\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 9e",
+    "w 60 02",
+    "r 60 56 a2",
+    "w 60 00",
+    "r 60 5a 67"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "088cf0f6bdf90379df4066b5a1049ba07cbd5f06552ba6e039b4a160cdf178fce80de37d639392462b639f91a84e1f31700e793e983937899c66b2cf01f209a9798e4e7c14c84acaabd4696da9a83b307dacede4d04c2fbcb82c9b8311dfe6243a76a7ac847ded416b04078808de459412886b44eae1a815db0d77b3537ac4182d7db31ac1815c3b6ff02d6d4f254131063d3de3740f5bcf01c67c65411dd235a4a82481378155e438d73c81c96351a658c9fd921526710f97cacd5f3647892ba58f5e9fdb6ea316c8cd64d6082b7d4fd028446f8704f1b7c7b07af429b5c5b451885e29202ad741af4bfdff01aeb5489141a9837b62e20455cbf0d1f32b4a47b506a0e4c8c1dd329d3b5001c36b4b5f57e2c609e6d1a848ddc7614773caafa14ce4a74339a3a15bde95fd39b427905dea09bac9840a78fa7b51a2d947067651ae92a7e2ecdc308546d87a6dc45ac3b6818edd8bd751afe593f83ba7a8b9cee684660f8ca4aa582f64fafa1ef34bf847752f77953d608cbab677a2df671f309908df01af01f60d7c0dd8ad7681ed606a7c99efc008ca3a90e2e70565128b9663228c0a1a43c88f9d1063de5eb77354d0a83cd7b79d274302017eedc4d206065acecface850232e9d4728ee6d0ef9920e3c435cc68b91d7b28d3afcbd671c7f0903c028c74fe94d4e17c3ff876e67eca774150e09729c2cd5f97f2cfe25d2f2d6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "48633\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "2188\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 79",
+    "w 60 02",
+    "r 60 bd f9",
+    "w 60 00",
+    "r 60 08 8c"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a0fa0114b5ee4187162427a881bd6a96ba4ddf9ab391208f3fdf67a03e48662972ba5faaa9b38f7d2884be4dc998be07db7780668a64c68bb80e58f194a4f0ad3cb344b77399ad1b049183b21a0f466711297726c235a149cf413f452a644d5599499812d1de1b2e069b1c678151def54defaa9e31b35285378697f7482a4d4c6c0dca6ad30a2685d65529a3befb28623092a89c0e13a6dde88a9a1c58817c65e56526d81f227074978c89d1dfde176e8854a30ef3462b07ffa4cf65b466e9267927933a3ad180e1c75b9e3cde4f0bb1ed2596036d545be34179f50b8c5741e8df1cfb5c67fdf12fb346c1c2b01d92303298ea686ff31c2332756199d0834e1293c446e8d23b8e3dc3123f3afaeaf3dbe6fbd5a4b7e12a2007225dd1173b6bda2ca4e3b80ec3926f99cd8c7e302b2b46d9cadcee021db34a13fa6e912fc4ccb8e306d50c8a4874dbf35d4ec82d5261cc76fe99f50ec3b04cd858f37233d56d53cb7268fbf931171957497333e53b66d67a820ffe1788d1f29e3fd4e0eacb651af47feaf7aa3f175043465feef71aec136e170e7fe29cb3ae089b7e62974ce7cdbfe9014f0d37e03af4b8df27551952b7761f39808cf3fb11e0062ebcb5b95b37fc221d9f66dee7b4466e379dfb2e3a439184585caf6b1aa85e3efbee2073538049a33b0da7e327c894839769806d85858b00145dcbbe13a4bc6d55a81b2c047f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "46574\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "41210\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 3c",
+    "w 60 02",
+    "r 60 b5 ee",
+    "w 60 00",
+    "r 60 a0 fa"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "7a2153405874c4113e37d72fec89152a5cace396b7c208819c483d8b909747898e84f0a69ff410b517dda291cef5a008d0c22d5690c19e3da0109142889677df15e5288eca75cc89b2a61dc357f49f0a07d0fcecd9fea26670d8b98b311d47216a5d0a47cdfd98179448eb1f51d8ca0cde80c3c55e2a733e9fbb30625ba54ff7d1314635e4fe7e9b5452ebc1a854bcebc3d0323758c1fc30a70351112e7df0db3be900ae859f8e5d165879049c3e5f041076a8c3d60782ade1d7a7a96817994db38961eaf9472084128a9f7f0864c6e04eba06ac8a1a3abf404e283b67f75b21108e5c18fd5d19639e94655b2c44e73d34c69bc3cbd6d6ed53cebaee284e18de9933580f4f09147a5792bca5c5ae1e22617300c56a2dfb2faffdbf64c98efb1a44fdd5f7d8e3c1cfa4c734fb121b5d134d589cf2907409fd207b3269edb0f87bea513d292efcda94d68a113738bd69b3c6b05c56d0fcb74b81cbbfd81e6e055710cf185b112bc8b252ffb866e7ee4857f7db3d487434e858ebb50277e0d039851410534306f79b0afbdc7418a7dcab95078930d6cee90d8ca806ea6b950353f9d73056ac1c9da7e9614c667985f919810be8715cdeda2b17d2f5395ce32708fdc30f52a73aabca765687acf27e212bb8209cef20444e4a78811f9607d87f0ddb2a0605ffb11a6ae7037161a05b06af8ba80335c8f8f80c08e4dc33bd4a83734e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "22644\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "31265\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 15",
+    "w 60 02",
+    "r 60 58 74",
+    "w 60 00",
+    "r 60 7a 21"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "2f93b849fb97fd8ec4f0cb4012f820f8f0cf65defdb8fbbb0da8a8f9dc79eba198d989770e71da27ba5155201e1feb48463c0b0fbba7aefb403f41b9b07280f2a01568b51f6d1f49f17f8eb59cf1c7158e5087c319f3b96736a4ff2374f7a673e6e2c12f7bc32d1c11db24463069be38115fabc2b2cafb6b9709cdff114a90d6fa736cc546c259c4ce9fd6823494d1dafa1cc9c23b176dd661387b6e6c54b0d795c077910069d0b798fd90ccc168fee316a9e3079d5f2c7ac1a4ce3d0961bae98b6f886f5b553505fc3d703e6c2f5402a4528e6ec701ba4e7fceba181c5a3ed36d78ac7c38d81e3cea2896c21c04e30f5e4d37302eb36e8768551795beff142bf84b5a3f880f000c069ed523d35bcdb126c180850b25fbea7299fd420aa8009ea33f716af22a35e4fcedbc6503a7d725b02273c4525eaa0276e59306d405b997978aa877e08b1d717dd4362ed6a2e2c5342294896b6f714bc272d0845689773cf9a7a9fd883bba3e9042b683657626ac10b89f8629878d82c11a8b45a316404dc848edc31f5ee50fdbd1e71f04dbd209495728edfff74c057edf6817b4d72c1db6631e041480149d04ce9fa35a7a4e217493beb65b3a014ba4881fdb25d48270b408f1dab0786623a3ed80dd527117389f350cecbf7dc1dbaddc408fbe160a70dab15bf087fb3c3700ef4654660cb36d54fbc900c8d0d10287d69f358b15a108"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "64407\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "12179\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 a0",
+    "w 60 02",
+    "r 60 fb 97",
+    "w 60 00",
+    "r 60 2f 93"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "c560561cd2030d63d8ec559f08e9f9e40ebac7ea339b0df1639a9c33597283a83a47108bee9eef509005dbab78ae80d5e1cc0564f2dd54d1d8d0ede351cbb1f9ba3307df55c3982e980c9543445de4c3712c7e9698efba46cfd86c78429ef1f2cda3694e6d6bf80ae2ef2301377451f69ca1b8cf649a259ac512d40ae6ebeb190c368967d323ddbc382e0cd0e79df5ba5ddd4b8de07e94df918af0d1b2933d1ed9fd7e8de581866e096f6aa3dfcbb64b509ed28cc8056e2ae724bb26c9fb733e6a5265cb2f6b4a25604a4c66f7f578cceea85cee270183e302a748fbac7083e0e3647b4e7b357443bff977396f213b580b72f0b329d7c58030e5964e3515fc0b14893eb4a9a515bf5d051e54466c2b8e3eb4953c855b7def369f9b2c790fa7ae5f068b21abd32099473362a2e222c25737b5b10b645ea5d6f7fea8e3494de025f706cc1795a6fb3747a4fd2ef015f936351c56b6a0f92a8e9d9adaf9be27a1350f448130a393510611db84acd2e4fd3b0337b89d600b852ea1309575b4343a90600ebfec1824a5b5740652cbe484067149d6e30d31846818844a884942502ef1cc8b3d9c766526f8d082c41200991fee4b44bc3a0acad9b605c4e558baa5dbcb68383242cdca50f413412b78a72d0b7d2381f252178de3b06f958708db905d3e524218fdecd998abcead0883a2d62abbf2ddec6a47a1d50db1d99e72b52e512e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "53763\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "50528\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 ba",
+    "w 60 02",
+    "r 60 d2 03",
+    "w 60 00",
+    "r 60 c5 60"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "772dd9e19559784d64d77cea4918df316cbed209a3431d6e8556ccb62245b2b4793dddb9b45e8665a0d6c1b43108a5b2c82b43093fe2a601b04a820c5b121d325e72ce63d8dd34977f07e09ccff67b7338462c14628d0ed8e7d352380402bd6c93d9981c6a32dc2c40e971529e45e3cb095eb609f57fa4a88c428c2aa393885ce165783b4b08b33aa5f940f888dc40c6e3401dcf0ffce372123fa857ee57b8cc133964ee65dd0ac423393ade6a1d373ff530f0030745dfce43d7b3b992ae73905220b3772b1bd3c490d73c96f634575bbd225d38b9e96f0019c921f903cb3ddbde06c156b6447aebb0498c6c6f512f54d408f6217740ddde29b5510db3fddd0ab43ef9a4c466384c48dd76fbfbdabc1a3af1d6b0c258b01569d969fce082de7022ef90dc7f6722c87420ee8cc29bd93d41fc42a2ff1d8ca117870ecdc28425a4ee821c754cda279582abb835cdf4cc40129ecead116c73876855c4335403f8b56fbf6bfc141624114fc06fcaf5f5a310b649bb764af2b8a53dbe6287c02e686f2023a6bf3df18ecafd1a586cde1b4624dc16e8da704742f19487a48541f399f4364caeb1bf45204d211dc003987e260f02258033206c05801263f1a324b031ce0d6e87223bb7b7f43cb03241f0b0bdd3cb9dbcdd3fd8e274b64d39dce3d9b1bfa3f7a3858b2ad96acd1753919eef8105d39574afba329d7d410914913beda8d5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "38233\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "30509\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 5e",
+    "w 60 02",
+    "r 60 95 59",
+    "w 60 00",
+    "r 60 77 2d"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "3f0565951925b08771d49366f5e36bcbf2ece30d9cd184b507e40ef8dd6a82eac165a30a0eb26119e0093114e2d329ef6dbfcc61aafd668cc2b5df2adf45e8af38e46b5bcdacdbd5906872fd14fac69ec765724d18bf7fd24f42a41a8c8c552c9422942fdfa23ba97012aa038ed81c4b04acad68a46b8477ccd0f43b95d122f03b6c429e77f019d6bb5ab0f9c4b521cb69ba6b429960220faaa635608191b886094ba62f7412e0d2586ae1d2cecd1ce2cdd0ad47459fe168e9d4a7babc9d090ef5a7e7c2bdb9217b583769656c703c480c7182b17cfae387ce56779be0382ac29b485315c3a26119071d6673425b85b721446bc895416becf80a47ac25d4220dbcc044f66a4edec3a9067c4e500e02d6c5b8f7c18f02438800862c9d32c7b921316d7fb43294a54018e32e31c5af24b66feb1c297deff7a781f27e632a32dfd24223745597bede95709c39711e556b648807123fc5a7f9c4c60383e97cbae6ea7895db17fab2904fb7865b00bb507892bd77f7ef93e58d3c9f1bdd91bfa80ebf83ee3f463cef91a2cb36d3471836b933871d4b77d4763985c0d32dcb04cb3a0be7779fc414061ad51e0696db2ea682ba0380f053c7311f634c3db50399807574ff6a7697215d178e6093d82c8116271d3270af0dfb8235b35d439a2c17c363d87ddc2c558b0ac0db124c61439b419b969fa1d8ac4e0549edf68052d96e1a55f5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "6437\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "16133\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 38",
+    "w 60 02",
+    "r 60 19 25",
+    "w 60 00",
+    "r 60 3f 05"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "8bd770fb89287ddf54651d157b5e731e1146c48e3412513d20aae8b2c3307d93e34b70e92a9a16aaa5ac81f2f506d002ceb7a4c8555012424550e882ad09365a4dd2d85fa14016434b14b2bc4112a3ba47b91a6cbc323d61ab689332c76b0c294fbb88ccd3c28d2f96c30273d89fa37262930487846982ede330469368281e5e1339145f62d2bb11bc5e67b50943f49e2f726ee9c72069147a776a0d548e2ce2597c4c965c2585b794207640e0b3e7c43ad75a52577d206fa30088b4210750a974c59fe3f0b150f0b35c24de327682610723ea86f0224409c2688523435d0668b6817caa994d29e79386ec99c3ae21c8b0775f6336c99ceb0f1e945b7e082d2b0e8b00f5f678bb5178a2c3c9d32dd4e5fe075351904377c20d8829189c4833a9c2a8b20ca0d42d2f9aaa673348a12be798f740527460107b0bc9ca70c02f1dd6c937429af512df026f4b5b71e7be34da6989ca77672984347db64d2fefc8843bdd270a7ebde6fd731373a3ad5d3c0fe83327836803a9af1e5e944c8ba56b3ad0d727dbfa1ca90f3c07c4a5ec55b77db5d28240755f0bb165018a0699b3db8ae0b840527208decf6de4b2b6b0998e37bc006c22a121a0e34e98b5b1e88ee17db0c65fea49445b63e79e9f1c2152f515dc69888d2d7069ac5e76562e5b1edc2717eacaeae125d917b3530a03be272931639a114112cdc15f245380c13821cdb071"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "35112\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "35799\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 4d",
+    "w 60 02",
+    "r 60 89 28",
+    "w 60 00",
+    "r 60 8b d7"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "904ca599dd0c2062811e63bc52f64dc8f317c7819b1ac43a36c03deaa93a2c03363ab08430aa4caf39418d2bcb98d6d2018dc63eef8acd9b0058869a0a739dbd6aa008750a640f679f893a7b77f96620c2deb3d09c53e325c2fbd6ae95fd75595d1a4967b0af7f1f81da23d37d28963f7f841d4cd761b66357bd472934012ad0f10755ea86007d8143da31d1738eec52adf027c1c2b4ce0c8ae7bfe4114df156162c37cf788716897b1851c1df8bc8bad80b3d0876272de7bfa8456eaee2409c4edad267e90d1f7ae3b28912e12d20c40c3f54d38208b36051151fb8ff443f756a05c973d80dfc6f07bbd71c00a6f66ea5775e8c2df90842ca1a097fee7faef4489c4441ff7fbc59588af66cf9c52f473580b6d88465c38362ec9d1730392b0190c2535af203a258143c84bf2d4fdcd73cf3a122fe68c1ca9aae3b4edeefbcc0031cdfc5a0524b9a9900d08e8af1d935484ee8d6044e9fbae4b85a33f3c53db8d1312b4c3de900750d2b00bc769c5c259134f75e282c923da20a3c712f62174ea18d2bf70a7e985f213eaa572969d250b8af01ae2b2c1dd5faaaace5846a750f608e0b76bce3bad34b10d03c7be99cf978f8270c7a248872c78b63a5a421657d80867ad6a086bd6cd9bb34241c8920b4cd1908de23e591213ac0d9f95fba3ef4b059ba643608a3cd0b83b2a299b8aad8244b146b2e9a92127da8952dea273b99"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "56588\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "36940\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 6a",
+    "w 60 02",
+    "r 60 dd 0c",
+    "w 60 00",
+    "r 60 90 4c"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "0dd8d30218c16ef1bff1ccf640f19b21dbd05866611e4d53ecee488ca9f2c5e593e5cc93884c2a709dff8d72fa3b05e0b95ba5d6a71dd4471042e6b20b8827f53d4288fc6f5807cd5c9896dff6f8b5de2535b0c5b8a3a1a6c0425c53e42f6c513174dc00a3d1d9e9332c7584e3503b4de6062f095468ab7023b802f0116b03e30af590876149cf8e99c123d9926e52950e3bfd84a2730d49ad6ed233c6c812d578b30944fd4642f45f3212221b78602c74b5c37d748859426d7695391fba07ea6442527b47c1e569803b4c6b5efdfe0b2d2aaca49ff06dd6ad6fa056c1030611c501d4c9ee95e15cac3f68f0fb25f3cbfe30e8cdcf79ed6d681208f55ff7f4df7666efd0269354a8dbdc3ff0add0ef8812efc48862cbe76f5fb3469dac02c7b6174e89b1582fa92a1447040f200978374ff50e1db43d3adba9224bc761002671aed1078ddcc5cb828ef8afa0780cfb68c9976929ba52d468950498d5118d6e1f3833b1de6907241833009b7078665cc48cab00f19e1e7146c7b5729a6f50eef33cea785b53c88f3288425cd74a617003fbed8427b6e2640f89d85228754a9f3af16c7a8e94f6661750bbffb0a96875f370862a23bbb6de9930fff6212d1da28a2cd752be64f2a20797e049fc10134edb53a10e2580e3f42c6a2c24c024248eea11094fa9e5e17b3d79737497faa6d59525e6406da6b8188150cb69552f9ca68e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "6337\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "3544\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 3d",
+    "w 60 02",
+    "r 60 18 c1",
+    "w 60 00",
+    "r 60 0d d8"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "862e22ca45a8e84b3000a4e701d640c5e0bef8b7796b33ff499987718bd1c12a5de66c8cdc2c79b913ad37ba75eb6fe1603be8ee903a35cf8c054cf17d2e98598390355f862ddd8b1b2c0692b5e8315ef62b940709d611da73f14f55287d38e9b07435cdef2af5c979cca8a794192bb55c2433cd43a761252eaa75cb32d7e411ee0f5786607cad2d1bee7c8e3246d8d6819c1a69ca9a57c4df11736a3acd808a1efc474085bc4af03790b35204b178ebbfb1ccbf0d7e4fd1dceb0f0efaa99c50195c9e604897b2696dfe445f076fd5d686e43eb5bcdbb3c00f7d9562be88df614a82e3e12123d1442236966e4d7239544e568a197a19d27cbefa1f782d56dbbd16213190e675093e2f6c2e537ec3504a2780b05f27703f16991751d3b447f883892e2bbf87515012732369de947e6ddc34692934df97c70ace350b3e62541a08d80963511334e006af2239f8a60b4c5a5692e53b1c932fba08b3728971866f021b9896a9c8f2d9a66cfa73e99695aa3d95ad4038f28a7e0d1daeafe7ce6d9dfe791ef96317089c2626e0fed35d2cd7db79cb76c477e125bd6191db63dbd4fb2f5c18406ee8a2dbea44fe04205e2317e41833430fc66415fd1430573f71cb48833255fb564f099b5afdb09e2fd4a8584d8192910b02c75bfc0954bbafead2df062b1b32be69c575a5f0b9f4ffe99ac73df3861b819bd7b6bc31502e7e7ecca73b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "17832\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "34350\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 83",
+    "w 60 02",
+    "r 60 45 a8",
+    "w 60 00",
+    "r 60 86 2e"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "c164c9a3712c391ad97a4ea5c41e436bfad405cc095fd8df11b93d8b9cddc5d0b7d33d4e3b2dd552a679b85d163d737d7bfb0e77da4e4ee85a16c1efe33af0d7dab097ba9d3c677741a586caf57a8385237abc4033eaf92bd6883a688f302481a2877c8e5156e0f2014c95f17504a00b6b03251326fe139a1adbf6e9eef069ada616eb45e630f2005ac86cc0ea958bb1c7c89f9affae1e24f4b52cd094c4615ba46fb426b1139936e285105633f5d82c46aabd558c392c458e62c8aa6952598eee49540fdc37cca5b2fbc6e6b058feeae561f5c642e6afe2ef093a1b4728f4ece84f47d9ca401682463e647d4b5b69b4464ae0da2f3708e7a0bc79d7935c47c9055d2bdeb162e870b1c67d78d2994da3cd7298ba7d9d1bb9da6d586433b13219022368b167afa7201ed472489a2a7321e25c27874437a365529db4ca06038dd0c0e8a88acfcbfd5352cc3c5659ba8b3cb5f0b91516ac82c11a8487778a2f1f8a56e8095ea4fddcb6cd2193cd57b7e4621c5f76023e8c5a49efe8d7a401f9c8fec23e2be9f210f3ac3b17b2b6c9147c15f2435394bc46ac950b7f6ce8f4a83bc0b5466ea4ce1a9ed8d3d5c3c633a9101a0c6460154f48d25f3f4bcbfda1d6b97df98755be0f29adf62b0c058b82ab9078b8badc9c1e943277768d910c8f45eef325f0b83323098df0a6839a69a17d5b1f7956a31278ca6e27777fdc863fb5f62b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "28972\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "49508\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 da",
+    "w 60 02",
+    "r 60 71 2c",
+    "w 60 00",
+    "r 60 c1 64"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "56efd7b131b7713313196f4d74aa30b01b4390c3d104de8431262386e5c9bd35d0162f90785c4de98dd835e40cb24ff8730a3259782d758f9044c5756aebe222e65ae7024124bc5cc15abfc204605680997075a26e0b7e645e95babdd00a32cb1090aa2c238c6d144e6976b8b2fe8fdad920c3a90d96286f8611ea512562906895d7dcc333b50d5db3459b5a2ecd3144ca23d713adcbd6e4dae6856360d514b2f06b6a912935970dc8ce8815c6dd751c8c27c8e5e99661c5c77e836dc5a85e9cc710fd99f3d04eeb94461cc92d5ed9534a90995525bb255de99394db70df12ee2085b782e011279256b49ebd6671337a9b277d60310d27fab859b226dc1fa31042b22ecf3d7cd4a31af055111c4041ad1b5a0d557f1d30ddaaf9fca7e95b1e7271bce3fcae696c3748d3af16e46f06cb562e29b4119b3d4f37895d2418d7864901ab2dfa17b4444e5dd54f09f487d44bff404ea9325b0ff9334e7be7e8dfbd979356c51c312bd3d7f9fb7ab24784da8fe304d6a132e8730cac6e5936474300cbf657897ad870d052601c09298848372f284a9695d14f7419bef9641ecd78ba89dff1dc4020d4add7eb4cc246ee88f06d2d0c12a642839a842dd240d4e3f39f0001a9366120074748d57984d767869e6a309e75e98b11e87ab14346ef51824794464d8336f06e02e088b26e4de9ae8cc537a81c73be6855f1c0379f2ecaba4484"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "12727\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "22255\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 e6",
+    "w 60 02",
+    "r 60 31 b7",
+    "w 60 00",
+    "r 60 56 ef"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a12480c6f7a728a8fd16532cda154413f167e01c645c52bb69940d225f10eb576b1edd8999551be6abfa48a08b66f90b77f87ec7abaf51ba413f8a21098c01458c2c0d6c6a72290d7f0ee013cbe9c0e1a62e2669a5ff5f4274d3d2b33e433e7dee3d49cebbcc3b9185748fa27cd852c417aa15e69c1bb50aed21acd5a93b809a597eb50eada1c14e3ea820fc9d0a30f49523f955716a81ebedbcd2f2b4cbfbada1d94b501d4b38ea4c6baa5c508ae654e1bf63c84be79d76f14c0cf8138ec31f028a3476f8ba17fd051469c7527c3b97e0706512ccbb01573b5cff6cf5e1d2cf9ccb3bdeb52fa41f7160f7c35d381ae3afecf9d81f1119cb41fc2e3df406cb935843886c429b46c2f0b4ec5a0ce16a867d6f68cc56bf510cbfa010be837f395eebe09b9efe9db31e7a7a58ca4412e0c7133effbad1f2f3bb9bc6e66a5f0981b145231a1cb3fcd599b8d56540ba30daf6ae55e4dc42a21284f71a142c6011eafa128b581b8bda04f6883200fc5f64eab5a5d18ea3b39f0c53a56b2b1d15583f3916237fa7fb8bb7ff37622f3901e5f19cc4318add42874b5dcfb21cca508423a75cc5a82775b06b4abdb4b25aded47dd83b0c6d91d3862f3ed1465ebfbe8f65763578347a37ea5ce3d774ac8579f3b12fa14433656c78dc566a462d010235ea272730fd224d74b2446ee41933f9fd4c963fa67e822436c87dc8f568fba89ce012"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "63399\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "41252\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 8c",
+    "w 60 02",
+    "r 60 f7 a7",
+    "w 60 00",
+    "r 60 a1 24"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "4f44e9242a88d69524acc7da63e4055e3bf1234ce531d3b7dc874d960036a331ee3006a7cb5f9491d777f7cd355195b5d95b43101f270f3ca1582cd84d2372f2322fd3aedfc4fe3a548fdb5dbbfacbf1edd43367adae29a22ea7dff3c04a9b562516a80c38cd28488b54e7e4e9b5974782e664dc508773831d88db267c1e60f3958a95deab0cedf27931da927d1eef7b83729ca74d8a5d1d38feb64714909bf9f83a9950a4e2b14a9db19ee083a784549a9cd3658015c0ae188644768c4f05386f540966de4d5c2551083c904836fa769bba8f889b2cb7bcfc170634aede92678dc90594fc5be2c529d5ef2b9b08f46518881dd9f04c79a365cd7fa7b390bb7f7625ef669d98c373142c982a5a168394596865dec5bc61c145405fa61f7febf79af5460ec162b92794fe522e8932742ceb3384a849acb17c147c3bb4687912293a5efd8edb4795bcec63db4d7e2b37b2c0be8c798954ac002aebfcf681bcf2850d61c209f212dccc83792eb75271ca95a53e3229392c54cf01ab4a1d24567e7a7cbbb059d4b2973e2fedd8b5a2394355f5456b22810c6206fef578ac28f143b4e7ab39c6c10bd4c4aff4cc6e2c4de0d2bf1cfd6787b31d6023813d409528a101eadae1078a22c5d08ebf445a6663e86e497e214524b4f284e0a1d6d39e72ed2ddafc03baffad5f25a9ea421d9c162af1d7802eb5346d8d80e72edd4fee40a66d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "10888\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "20292\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 32",
+    "w 60 02",
+    "r 60 2a 88",
+    "w 60 00",
+    "r 60 4f 44"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a3a4b8769849d78be51e61a1819ec2a046a1fda54df8f56626c4f7ad7317ba3ec8f44de1975f0af09c75f9db6c7435d8469406963aff48132e2a3f8f0c0d6d14e938723dc8f0e10951a511f0f2ce4f60631e48f0463eb82871ec2f29b5887461bab48de6512f61c543424e5be3972cc1cf04359b1b648f1086ff2973e9e4b28196f2c67fa9881be490fe031629a6748feecdfc82deec7429bd264a3bb229fc03e1fb4ae5c8cbd2c9d95c66a3712a43a5d60c6013fa4c71ac373e25d418f46cd1581e03102e0dc993c3374753447bda5e2b212055da1f832d480ce73dea1dcef9e140e7b4ecc2a7ea932120de6941ec2b45df913ae0e841f8185e463adba1385c887d70358d85d7c40cc03ccbae13c8dab0dec620b338717e918517daa4915be7c3e5470d3999bae78de7b16ae0efb93f566bbf7149dcf161276836f36855c3f49609ee6a92d42a86b01fe6993b97fdf14a2452d5ba1a001ab3afde14e2fb5fcc2fee76b2ba04e10ce6a3329071f7a43a09800e5d8fa8cf816e4f2a3f6496c1c9c305e89e98b1e4ef5185bb5a6cc293923c06ddae88be78ad5c0311a330514e297d1ecd3e9655b67b562a8ad63ebcfc31ec2f5465ef5288ca7f5f545b92cb5fc17e86190fff114106f9a5af2dae668bc87f8279ab38d89338682bf313f2915f225ab1c3666b64332db2b45c42302c4f59933ebaa7e32610d77ab950a4b334e7dc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "38985\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "41892\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 e9",
+    "w 60 02",
+    "r 60 98 49",
+    "w 60 00",
+    "r 60 a3 a4"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "e65ba68e311abe21026bb4dc280e31cba39bdb0fa951b77e8a6b6fcee18119d94b6f04dd5c668683beece816d76e23044c100347d254c14e5e64731d5808a1b5fbfb8d85123baa4db7fb1cfb8095e34125001da6bc87a3153cb4d2b7ba99544afca7007457a576d5f7c5d254572fe03a316ce36dfff55519e74dc43c2d6825d25e69ef6756370e46bbe93ca714d5eb1419fc9bf33e64471d19b5040d24c6b18d75569cb10f681c6da594a4bc97977573f57d4d7a177581ab6d613319632336d6753ae5112a48aa95bf91799df84a81b663dce8c287aa553b5d57836fd011936e3eb9b7e4706d5912d7e6059948c3b808a0c941b06ffe0d27c883b67a2f4be8ec887bfb9dd03b74041913d0497c601c23aea57f6c649a9c4d994a02c67f4156ca43bee5aa9a0bae8b84243365593cff2f97c2745703d241192bd1fbb2c4662745da48764baa5caad41bddf23673dc6a79a9e3035b89f29ef52c18acd45019e70368b05dfd7a4aa3fffe951001d69a1b04e53f151fd674bd4ce4a61ca9ee9a0fb23d2c04dad05b1b8c11116d1a40fb9302e7ecfca3593d0786c74ef0d094d3f2eb9ce94a9187cba2bc6a7393d1f80a0ac0593eeedc9885ae22df0cbe91e59f6dcad867f687ba2b897afd15b2940a5afb239358c3aa5f8ab671d9ba0b2564a99c186090cc00c9e83a059516d5b71586a67971865fba2c6b380f6ed8e68ee4cb815a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "12570\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "58971\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 fb",
+    "w 60 02",
+    "r 60 31 1a",
+    "w 60 00",
+    "r 60 e6 5b"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "e7ded0c5eb0dcc5afa8d94c8eea2c8f1e1c581631ac62f0bfbf8976ff0cc1e134f132f6b87f87aedbc1128e243d6e43190e7f80c7550af89dee562739efb7e9d7059844ca78059c3eb5b8831102f213c9b8c9cdb10a0039ee4e2a9a66348084504c56ecd18e267c632b7f7c21d02237e4cd2423db85a33a15a726884469d2437bf4ce6541e32ce48f7d145170860a3b171bf26120fb1f2f939e7e27448412061995a3e4ce9565ce2865032577f7c1de4194995224054f924f7889367f82233f53c09e5360f791cfb054e0b7a421cef28c71facd3b7f6ddeabe49bd491e51ad1b993bdb2818dcce49264f9a8d58888dc8d2d1e6e167e60100dfa7166aac82ded6d758c96bee7d601e2dbc60f8dcfa03e5150a7fc2f7321787534389d6cec66baa5d4fdf5f68b2149cce75507d56a7842f35d9484689768603d76d0bec1aba1e87d6939f6a00af26ce18c1265d5aa054b96129724ff61ba70051a75ea1349923fc0e6f2206066f62f2168798f56fe627d21bea8fc8129fcbcf057df14166ff82b37dc35157b221dd30873349d38d1917ff9dc77ea85fb6caffa65af51c929a44437546c9d512a7d3f28fa335efebc1d875b80bb9e203f0267302e6a25ac80e9876e5c8a5fbc70887d8c5acdbad3f472d3f0b7191e6143527bda4f4cd97d07ac45396bc7fb9e44914013e510f278e364e0a02d708bcec5857918339bcc6c6bfaeea"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "60173\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "59358\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 70",
+    "w 60 02",
+    "r 60 eb 0d",
+    "w 60 00",
+    "r 60 e7 de"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "2df5c3c1af7b64c64a21e7c69e43a1a40dc7dca6028d09ab82ad54aedd7908e8c907235594cb4e40223b112a2a295e3df7c90e977a74d0511d71a32fda751b21861413b54b264013d0f8083eb8f5206dca8961d44a172495133c97af7e25c83bf583663996cac078423ac3d7106d698cb8a4763a5ecf93c5ad0fe77ee010079a8b415a33c393cde9feba1cfba32db6ed37992c0e528d8891c2603fc836c6896b75ac9412bc781d5385ef1c10cc3c7c259c87728103e80acec0c188cc97523e5884e1dc86e7cc2021a3a46862f1f4e7c361d3697e8387e635b1c9902003cde74022d692b8627f7ecd688f2ae04acb73f38c04d8d1aac0dbf5be43df3dbc3dec5897e6ef1e72b3e8467a3ee3c67912d5cdf87b6cea6b4f1d9e4b80f6cb42b288c4a30a808650416c1f57f4128404d20a801cd99c8aed17e3e80d15b5443b41d9ef6923e0d22052c39cb6e354dc23af1135b9ea9471fe3db97c5d0e4274b29161e667d82fe4322fe560046abd57ab7317fceadc45c6aeefe86ec35d46655763a5844214e0f126f594011064f65e1fbe2add24ca921ab781b75c5f0ad81b6881ee6e1e1ecc4c8c582704e7af838c3c18f7cbe10246f6f061ea5fb4212b8ddac16268af9984548e52fcd3033cc913c9a753e1734c5eab47173374acfe6a3e81c2b066fb211191160df1cd4a4ed5331b4becc79a7bb5b2617c281ab67f1cc57ef0c2d7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "44923\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "11765\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 86",
+    "w 60 02",
+    "r 60 af 7b",
+    "w 60 00",
+    "r 60 2d f5"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "12968175c5a18d837954646939db4c66815c93cfc9d26354bdf22c50a18465174a9ef2365cbcd460f474412d71b416754d97fea29d898f4de2659c3e4d01fda90dff4fb57b1fc49cb3c3e06b5ff6752101baf347d373755c9c8afdff954cfaa0cceccf779388804dae65a023a94c1581358a6c6d38f07640db4f008c87d22db1680b4f47a9af6c46609a40d2350afcecd319743e7834616ff262b4c9d6040c83931c827b2fe30ca38ebaa12998ed7a8da80e34acc903c7446f53b7f29f5a460c97c224c53ab604c2e6f254b47bb828a629e89bc511c7a5b68bbc9dcd50b01fe234ee376d20f6f1d6271aa573348b788fb1793ae198e09de4c14922344f5c66b78ac41cd453694ae5f2e3d50f91add8cd1da9252749a11750c637c88534f47e1ec9fc3001413403017c099cc035154f0920346a7ecf56f0a70f63ead39acf3ea2c26c7f0ef6041f2f719d3ce003894a88d0ec272612566a76a8c4fe2346cc29fea5be32320b39c0691c48fa766318251fdb650ec6d67fe7389ed179f339d61074fb4217eab7d6f2f62e30b3e5209b41fba4d36146a3925aa5cc2be0c99177d02d3b7fa1cbbb7011349a8af1067f4419c726077d3441544cee7b27c6591cd68e2c4aae171a472109665838fb132a26641b131830ea65aaa4ca205ba57dfbdc4513070b08c6a1bc962ee9b4cb53b773b3f351263be7a653c766c3f083bfedf71a4e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "50593\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "4758\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 0d",
+    "w 60 02",
+    "r 60 c5 a1",
+    "w 60 00",
+    "r 60 12 96"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "bc845b2550f525d11cc73ac97dffb4ab754be1eb70b07273f29bbcb9242b0ee1df4f938a56e257a2f2fc74e7ccdf88ecf05f0786a477e376dd332ba3f66021b495340d3637fdfec3bdd9eff699a98fde877fe8a03142d3b3cf116d41e04b1bbf41b708c0379de50f66244ce264197b7a899fe235e501e566901ffc93ccade2e755627f69b59ad4b3fc89360e7e4a313ec91fe3b35ef3ad9211bae6032fd5f8e49e4b30e11e25c26c2dc798c0ad1538f1e0e055b445eb092ee1668d6db00c27817bae30b602f65a09d339b23f9d94c69b41e3432528e166d0eb8dcdd8e60341fb0b03b688fa53ae70334019200587291bcbd77555a75cf4d688e602fb6967512ac0e8b0e6a4b0afefaf9384b42ed4cad3de6d5e4be253df6190110567039127589d44c58bf39416276d298f5ff7108812956adcbb00e2a308287de0270b05e40042abf3743c25003b13c0ba1f6721a7d57fc309997cecc8fcec3481ae291b84d258ad2d7cfdffe805c47c69ab56bcfd2e59a054f4c9021f163fe23bf29e6cb9723dc83e9fc1fadedcdae7f909baa14420cff2cd72a903ccead9daaeb492bd92645b37bcfb7865831bcb55e3cacc39afd07860622f2b61586d9acc432a48d021ac3b754e87eebae75b0c6bfd386ee293b8aa0d43219338a0fe488db91187712a420a4e4125a15c448548649713da2b01339c0138279fa8df467ce811490b53436d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "20725\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "48260\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 95",
+    "w 60 02",
+    "r 60 50 f5",
+    "w 60 00",
+    "r 60 bc 84"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "3c492bc1a87335c432c3555e5488e6544b16ace90a376841785348a666c7653713fe0e392537a24d8210b8a68498fd10d36cf71647c720c99bb7d2c1c58332ebd480193d94b0ec77d5e562fc729f4fb150c044463c6264594ea1955eeeffb91da4ab9cd79cd0b34ecb29d0bbc9eecd235e07fe75346661468e5b4fac20afd697e0c1e9bd376cc9a338e0625a0f6a74af33ab38c3cffd712776c4b1fe83a5575c480462df997f2e04544b619e876b509a8082794ce4642b8b918d98ea32bd27b31c22970affe3b6abce4fd3266dd60f2cf7229fe181ddb69d94258e85cb5b0e53d4dec201b5a094b3e072b2d85c3f97127a3a6c7336d6709bc6c4cb25cbd4745d5e232516772f29fbee3b4008bbce3dfaaac2a88797e7b8e4b2f8ad6f37706e083007f3ac83e9b078e492630e650b96b536d417ea4f384a4837ed3e520994f43da665daa0a99b4507a282f0eaa97cd13bf67b7412150d2b646fd6b67358702da325ede792d5268cc525405c43b9b9c12abc6668b26d0896d736cf0e5b129454a3b6edf863d7ac4c1e0526e1f47bce1c367805dbeba6a07ed3ec8491a18dc4247ec859d0bc48ede204dca7a891f765717ab3be8f511daff4f26638a76faa85e2612dcf574d8efa37962d3049e38b037441d33528188debc16786e76840a00f69bc15da8a8171fdbf3c77fa1656c1109342fca958b2c38276418eda8fec6ed518dd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "43123\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "15433\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 d4",
+    "w 60 02",
+    "r 60 a8 73",
+    "w 60 00",
+    "r 60 3c 49"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "122583580d002153bbbd5675afbd908b2448606729b56f79d02b1637137d7c993ee650c50f56565472458d7c241e85ac4d4ed4714e21ff48130d0f713ef64cd7aaa33c5e8aff579001d232f734ebff611bfd363b3b67b8b82216568202e8d3277b82e166cccd67181eeb5d9d7a29562c765a52509068578748537c5ad00f22add3cee55d4f02f204e8dd4b7ef9aab87d3e8e2d656f49f0fbb38361f9fea78ae2deacbc013f50978f322be19a5cc1b73da2285fdfd16b145420090639ef51ac93d7bf3b75d208357cb49b676813cfde9e1c2755f8981125bb9da56cec64c7c1402581cf8d08b2b56be2c6d8c07f516c6fb7255b03a667d0aa9d1f69e538bfeee166832e8df6e9344ec84fdd2ed580a4ba62232e47eac19a32f6337a8ea9d3c3c9ac55bec9dc713cc8f406b2cdbd892a2bfa6024c65f8e6e56015eab014e86be1b24c83328cf0303002fcfef1c8adfadc37c1b9c556890d80454854c79c15e5beafe1f59f01f6d984b6d2ef5909a8a534cb93dd2d8532302819e4870665173f337a698447bf2586e12948ed0b1d71e0f210494b15bea18cc1955983358a5d90589ba8a5a04dfe6100a29d5e5f304638bacc73c627f02401857b0fa6e46bb44d86ef4238e4fe28b8e7a1e8abaa31d2b69b82b80df506406e0bb85350a05448c48fae862ab7849f96dae6319957a2e82f7e37699976bc0bdf8a21555705823c3d89a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp9600\\n",
+    "client/name": "mcp9600\\n",
+    "iio/in_temp_ambient_raw": "3328\\n",
+    "iio/in_temp_ambient_scale": "62.500000\\n",
+    "iio/in_temp_raw": "4645\\n",
+    "iio/in_temp_scale": "62.500000\\n",
+    "iio/name": "mcp9600\\n"
+   },
+   "linux_bus": [
+    "w 60 20",
+    "r 60 aa",
+    "w 60 02",
+    "r 60 0d 00",
+    "w 60 00",
+    "r 60 12 25"
+   ]
+  }
+ ]
+}

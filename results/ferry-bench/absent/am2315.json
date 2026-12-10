@@ -1,0 +1,38 @@
+{
+ "driver": "am2315",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:am2315\\n",
+  "client/name": "am2315\\n",
+  "iio/in_humidityrelative_raw": "!ENXIO",
+  "iio/in_humidityrelative_scale": "100\\n",
+  "iio/in_temp_raw": "!ENXIO",
+  "iio/in_temp_scale": "100\\n",
+  "iio/name": "am2315\\n"
+ },
+ "linux_bus": [
+  "n 5c",
+  "n 5c",
+  "n 5c",
+  "n 5c"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:am2315\\n",
+  "client/name": "am2315\\n",
+  "iio/in_humidityrelative_raw": "!ENXIO",
+  "iio/in_humidityrelative_scale": "100\\n",
+  "iio/in_temp_raw": "!ENXIO",
+  "iio/in_temp_scale": "100\\n",
+  "iio/name": "am2315\\n"
+ },
+ "qnx_bus": [
+  "n 5c",
+  "n 5c",
+  "n 5c",
+  "n 5c"
+ ]
+}

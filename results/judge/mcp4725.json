@@ -1,0 +1,1761 @@
+{
+ "driver": "mcp4725",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "9346a2733d97d525f28d15c054a86a452153e03f5f439e91832c7e34afc0f765b3f8da9c24a27ec6cbac87de6c93754af88100a96d7e87b677fd2be696153bda02f203c99b8308247ff631b511af1c9a414539b10590eb15f459ec33896d1ac8832bbe746175e63198308f074682f4705397337f7e8cd6f9bbba20537fe88e4ed1d2e73dc8bbd2f8b1c87be16bd53a381b52680ba5a608c4415e6013fbf0a86ae2671aa39e5918b92e207b41f004cab0159fbfbbd9c9fad9d84c922d6b8fb59fdf48dd8c4430bdbdc28a4dd409439bf01fd45dfb6f371d990372fb3b136b6284d2213bedd68545e8701fb3afb7e67431845f9c250a5a33c80e7fb95315922f81"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1130\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 93 46 a2"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1b5c4c9b83453290bd8227b54d22fd25acef19640a40792b5a9143cb55ddee1bfc36ff763fe69178ed0cf49660da8a45d0b9b7ca48cb6aaa5b5b04b495f6bf1a7d6273f971c63922557f42e296486cc4f651b2debe8871093807e0afe480202c017073be7f9fbf7bed367450876c1d0ce12025d5695247a23f3b30f502e4616a8221aa3bcf1d57b55f9d39537653268dc6babdcf480854c8e21a585e206e2cad0573833b4d73c4ab565b7c3880fd72545df3e8dd56175fb54fc3dc3a874661f3dc1623d3c59c34aedaa7846ba4560daa064f4fcf326ced218f482ed30c5c24ff3f9ba54c89ec3caeae6754c542f921dddd37a5832dba1a883d426754dfc073a2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1476\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 1b 5c 4c"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "3ffd527d57ab45b82bf3f1ed0f8b2347672cbad6aea14fa5b0e9b200323bc05b52ccd147ce592117eb7493781e89d570bb2dbb4043cec3c8b2a5a93d6cc2001dbd5e91236ed490cea4cc221fe2f26907da98f6f643bdd186be130525a16fb5a46a7d62edbdffd205cf62f92a00753669178d69906179c624699c580c6bed4b250c92dd0d87256588a83d448261170986cfffb0e17ef02ebd56271d99ad021f853f450b709ebce05c836100d6dbc3fb4250e16800eee524da6bd8c41b7143373f3345f6ddd5ffc4dcb6f79cb519171f6c52938c756f7cc3e475a1df8829f577eb6f7fa9fa7ae94efe4019b6aa4f74e86ced3e52aaec98291b861c402fd73a8d90"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "4053\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 3f fd 52"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "236effb9150ed4137542195f7a146a8b5637ecb7e36012ace248f4c4e66600205bed0c9a44e76e4f3eb9229e667256a81403566c87a5114c3d0c37ba5288bcb727cafca74ae8ad61c6cc8039c17b0531c420e57d9cb7b1aaeffbb6ab324d7dec4c6540679873d9e89e6401a3d96572abb3dbc56adb0398e21be16848abdf053207944b7992223639740353f4478f559691ebb532aeb5f8f2fdca4e546a60d476e81a6f70e3eb05d69574b3146c1b48780f013b846fe45269116d8143be6a52fde338462c8951fb7d814451adbdd55fce228323f2ff807235dcc37d8927099623136f27ff36c41c7e0bb8531fc8c1fe324b018efd86ab32f9c1ea132a3920a42d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1775\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 23 6e ff"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "751959362158f6e39247df97c8be3fde8325737769798749cbff44240ebb3ee51de22a32d822722eeb18231a6eec6938c1579fea5be42a44fbe59e817c0af1e7d307cb9e19991564ada58382704bc379d16b9acaa4818f38c8096646cb1122fbdbc2837ded0cd3e08c85d72e518c8171e4b68fe68d31f9379bcd056ad20c0041250bf9adb02022863b190632cebc919712e64568119a549a9385ca8721c717a8c00361487537576d52bbe8b6eb3602f6881ba102c174c1bbd323a5e532f7e0b83e5bc7ea3cde73d278692e333e4178c9e9d1e785d4717b1389d2abc6ed9282c8bb70ae36bc50069b04a469614c93978237fbb1bc56f80b1a41fd65c21e961178"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "405\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 75 19 59"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d0a4f98027ef71ce36b8b7f1259d1f4810a5fef594d42edb606f6fd857e6eeb083ee5f6be240c7c36de3ec650d2c23a9e35fc3bcde56847a464b54cd1d1ea21f974c14c162683745b99d8033130dd59fd057b5cc55e5af0c40a56259ea5e10d52899b0d71ccc5ba8fd122d37a5777de1462371a3f08a97a1e22fcdb966b8af648e3aea8b0dec94a55efc13b159c05103077030d5ff0867ec963f0339f41735bff2e6b1f639585c6f7686c60d9fc969effdb287bfb9f1a4eb2895996462ce79b011ba98d97bd89f4a404e62f800d7ce913577411ea65d2850d25c4eeb7d655b3cbbbfed61725dd8a9ac7965f4b4b5f3cb6dc740a5948e0b45c8bcf39d9e2b0f77"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2639\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 d0 a4 f9"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "6659255d20b15170ad1e4753142938c4d40c0c6ed50594d0b096c446df1e8f39731119e3a3c37b10622eb85c26cd293b9d9d112e899ede78ed2b9b8d33b804249362c87fa9a30d4117dc8914c93c92065081bae5890ed7294ad3e516570c5c76d2255013d9c260e329a6e972f92dec419123b756743b998282e7e7c1dac113a654f18721cebe84f70ab2cb46fc8ae30b5865192b6b9791c7d4a47a32e2888cf7c4c65a03d65f184279d6d5b2987f06ca03e0414d43fbb136e43b083bcd79095b01545058d0822ca4055d626cbea2feca68f17a8de32b13ac9dc36563098e686f8b471e3a3bd7dc984697fa6d28c48cf401bbc574d40fa9d5f07071646597c6df"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1426\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 66 59 25"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "de7a96ab383af3039f0e9354b4be7a8e26916de9d372674d1aa8950eb87794604e913040c2c0a72a5b02446f6ca9d88a2fe946dfe3a1f640cc458e1d5b2c0ba141514a775972e64d57359ad8e041522346e03126157e399571170e37eab37b0acd8793b216525fbccce5d63cce4bcf2b34bc0cab4dbfd93c3b69e6b99fdc6f9b5a339cc8fe436fb9ab4646a7330f18f3f1e93f6ffc4f7a00b9c83a82797e3775cb6c8ffa0f4c200c0c4eaed542853a92343a78b429a78d9088c70fce1ec98fc94e7d4be2ddd566d1df6d66bd0f6e3186f6a059f3b2a9a11dc20d235010c138e6363680ef1f3980af19e1276fc792003ba6e39302016c726eff349975507e3ff7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1961\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 de 7a 96"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "09f3202c24a28c7bb488bcf0554a437eea15542722d8ef00e2cb32d3a0670386067be097343d7c9c719a44e2f964481e0d2c1563b47db0c00daec77cffae766eac0afec569c3696665186208cdad899b464b16913ed794c2c6c7a8ab02f64ec4bd26726be0ada20e80bdd640f06a923be5c512266c0acf38ec6adc4b1334932178e254f61d387ef777f5a86cebdaad2e6c812e099cd9150134955281c58f8422277009f348a463a4d0c6421870680ca1cf29f78d733b69da74d8f6393ba14c3713d30e0bf36cf49fd5f4faff3782d119179449b0b3b2601cc0be22c71f537061cdb546f6047f598a55bf012e6aa1887b7e8619764e98aab770529ebf497b5ab3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3890\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 09 f3 20"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "deae0e44063afe6522d9d2f70aae81c248c228b4b2b2d03a7e40ee732b53cafbb94d1f43321f4018f6436f0267e2f9677f63e98cd7b7c42409a144f2f7e70dff9e8dc147b90c96cd732b514bc1658fe074faaf2f26aa2c018ab7d06b674861f74cbcee42dd727f24d7250e767a97f6c6a81081bbca4ac98e9c54ca9db2b9bd8903331083bb38e526d9803ad5b554f339b6c70bd046de36c4a5f3e185bd754fde24ceb439b18fdd81ac52d6bf76cac1a20cd1c352f899583141ed73eaa597347888a10285b42a19cb9146cfbffe89ded4958b3fff2516b4f8ce587ac7828e8a92c1c229b5f583934689d853e3526fd7a8a1fa7539fbb63108b71a5d361a984337"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2784\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 de ae 0e"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "5f729e7c71c70910ac23e720dfd8e84dadf2768ce14a9b2a2a5ed1b33454b4cf6f52422dcd2d6ea9ea840251768274fdec80a93aa6a2ff31120a2e5f77154e7bdf24ea46b857f7267a58c78f9f62f11a6f9ebc418599fb8b25e4d0cd74ea55eeb28e626dc1eef6da6d7a24c90b8985fe5a4d1bd782c9f61f7cadcf8debfa6e9f3c58627fb7f3a91a27f6d9d4d2f5b6ca468d42e0ce15784c1856467cd224fd98850b22de996e357de5e23ae69ad9b95e6daf699aaabe713ca1e3f9a121fc7d9d0674b5f3100232f148abbbf1bd6b9794231dd9000ef0bceeab4a038163391f8235f32a7f6bfceabea42033dac5858f75dc63e4c14a8af0b5b20ede01cff40c25"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1833\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 5f 72 9e"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "f9ce5e5e487579a75346063f9015572f61f8b2506d706e59c393ed8bb9fff9eee94202558f732a5b65adfb0f9a9e7941ad68dfc3739363bb5c80d4906fe4bbb4dfc1520b59a3806ceba830de0461b38f36ece94b5233ee05ab3b0406087aedf63fa4fd0f907a4391d02bfda64bcbb9bad7d210437924e9c401f7db56a4a81fe30c71482440c44b3a5db4137710ce8929fd9d2eed301279ebcb381b8c5e386896c436dd06db451fe4e4d313b1490af23f14706621fc3767395c4277a6387a155d730189447e194aa7be66b7737b76b75431e535c018ff6a25978fb87e36df613ab8d4e44807448a13f16fe09b9a0c2117027852eb8129ab1ab4f1643155e45826"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3301\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 f9 ce 5e"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a383fe8abc95dce6f131003a9c560f02dc86adb6a6296cea99716dc132ca81384c60772aaf53ad6d3fcf0bb91cc46e7e8b8a6ce2ded859b8a34efd18193d7b4142c26bb8654d2ff337e9827603d265bd0d12d589ab2c0921411e4f639717167a7fb97bedfb2b3d46380516a92f1f9348cf7bba4dc48058e23cd3738b79e2fb66eb2b91506336fbae4e359814385d990146f32d5cce90e40ac26c69a312223d118cc84c18c3db1fe51a35f9331b3e7f4f653001409e12c923cc0ca5785e7a7ec49f6d492b7a9ec1415b6adc07fb78688c442cfc08c26f6ab3f4938e1140697e1583b5c691b7ab1461cd42cb84017a29787597654ca904d48b742eac9b9fd2b0f8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2111\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 a3 83 fe"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "f266377fe85b7e9fcdcd7783bdb37e31b14abdda6ea3e4c636affa985a4c4087cc7ff8c811391dcff157813b762e8519818779a052e3512b87541f352a14da7ec201bfb39e4ad47c529ef7db155a73ded0b7507a7d76ccc18a6449170d015e6ebbb1160783bbf4d4b0de76d5f92ef488c9e716415722014670250bf6b2149e94c154a10c86c27180d9dcf3d8ef15eed1f944f7a19779ff33d1b295d578e494ab3d5a9fae92c9adb9886afe2c274eb9136ec67e4d435be5d4bc60772d232c1da9a203fc5eecf9aba79d3af490ab7cb8d56d06497ad075603721a73a3c99f93973f1d85bbba468b12cfeb8018c3aec8b7ac8ef62a3e4b309b99542b6cfb657f1ec"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1635\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 f2 66 37"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "3e5774d58e486e2262b324f1f96d9ebfbeb38b1722089ac999d8d798e11398214e93c02b7fce970cd58b7b0bae17dc77fd8bec124b2e7719e72d6347bd7e340cf1c658fa82a1023d2c1c451e4ef78a887960ac458fe8ce51bb94cbb803c650a3a8dc73566532324cb7621a933ea8f9aa0208b402d61aa0e9a2c4be662007e8aa4cc355ade498aef3781690b6bf51851deee50a81465d063b5ce5d04dd9a142ca509b8c77e1e6f935d0562db2faa66147203d51290c01e3a01801b258359fa96e380f37aba26f212fb775184d3ad6eacbcf86840f854196aac2ce0ffd79b8330fe68827de44ffd138108b6417dd25eec1716162c7f3c1a26937f1591831493435"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1399\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 3e 57 74"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "3e6291ea4ac5a2b6975d0822a0ee34b905bd52bbcd86a77da8391cd37fe3c761416bfd971bb473d5abe5c6c5c55ef321c56450e012157d5871c508a448a5b215706a882986313b6f0c2e79807aefe86b7c6e0f98dfc1dd7c4ccacacdea50e4073893d8ef3bc50d8153246cd3cee5158c1c32fbd3363f8dae18d14698685330d87a345880e90c43e944baccbee59ad7519cc7e160061565df11f7f374a36ddaa861fab5f9558d809c47e0b939b4e82b8d99ce0f2c0f8d090e80aa095b49df9caf543101222060fd9f98141c222e2bd1b02ef296e209b2d1a0854cc8e68aca962818bdf16014c7f002129b55d164fecc10a789f2195e09d94d7a8f19ebf9cb7cf5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1577\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 3e 62 91"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "238a35d7fb812652ff2f146a1e1d38185c8d016db94074dfd42534024783bae7ce32d69ee4db2106bcbc2bf07dc18fda2716f880a247e94cf14abc1d2a12ac0e5f7bcef27512f8765da1c45a856177972c854f0d0858c38d18dc2e408bbe307f8a402657c977b5da6cbc2ab27d61276a1a64f43a62d37f386dd26ecfae098db9d29a7ac914756da188cd5e53025ebfb47b5b7b55e6c0b11fd0446b49cd84351f26c7544fc5b4aefd74a9d1e2771cb50488c56606a4ef1a619e76bdc59e8af7ceb0732159cb04cd772e842564421f354be7119c5af06bac1d22bbbc07fc2bee84b95a8c6607636aa06dbbc1d1a6fec7e3fc9c02fd0269baff365ca9e45998f26a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2211\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 23 8a 35"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "a7859ed3ddc50cd4e63f1923aeed26d20b9df72f340f32eb1f17a4b5475621b5ad4c398808cc302d3eb7df4b1df10c989bc8702088813d0f55b7c7ba27238717f7cae2a811fb59a125850c17ad3fe38e781192f321b248858bf73366b2a94d73b4899405dc2af0ee72bf807e6eac160dd5fee25da0afa6b2791a9f90be563375e1980bb622762826cdd5071ed2be87f1a10fed1ecfec455e159e742679554960d862356c5301d8243f29af1716791e277b82dcc0e2d7abfcaaea7a2c0a7acd0896667a1ea8949708a2d5dfb65de9284b391b7e30e8fe52a58e63b7b831f69662f467c4a781744f6a8e1f3044803e4b95bf24ede9cd487524a72cebf61b70c230"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2137\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 a7 85 9e"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "fb697011bc6f4e198d0f99e6c3bbd8ebf22bc4fa821d3ba11d086c38cdd88d49a619979e6b3306fda0a0b8a998d68c06ff339e48551728aa8d12d300060f70842d84be2bed122578f6b17a5e339ce397f4a405c8966e30c230b0a793c5111310eff002fa24c939046cae45655abc2f1b0277829e4de8cf653c5f43b75176f4ba2ae407b8bfadf35f10132c707e7d2a3dbf5c41484e0861e399c841674bfc5ab3a5e8ca07d033dd6fa0db43fb3508e0a142f40dd0c72cd7bee4ef0db90e7603205db4e9d6b8bf695fc07ecfe16015bf71ce64572c9be4ca0e73dd05e9ed926803118bbbd0ec148239d7c637ce4a2b98e4b0d28e6ac2675e2f6f450028cd204109"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1687\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 fb 69 70"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "49e562f1ec82ed172d2d7b0e936c59440eabf13c3ec6ecb6a5a9ee3ed72ef327ae524c6ceca8b98fa8cd76a5693e705c5d6473603cfc1eb2df1b03f758499ba976e7fb99ab93984f9b12c3e0b3a32d3a7d0d09004856b0b1711c89ca31c9c2b90ee78eeca9ef8ee8ace76ed53a2fae3275b5e5fa22a0fa5b29d9c9535cf5dff011d411b3a499ae132024aa074f056626bd65de08e3997a3d7974be0ab283f682825ecef5398eb059cd7a04e0efec8ba8ba7ff218df19466c919b02299afcf33ae712b085a06864977836a1be8a8df97876734c9d5aff66bbbf2af645a0ef8ef571c8295107347de118b96e62312670dd9bfe60801248f6f03ec844e1bf927cee"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3670\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 49 e5 62"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1fd8973e9ca5cfe211e43758d70902c1401aa34f9834a745c111defc7d56a3683bb36f6e7bf28e2c07e63b4ead019d14628e25c679a2088c914d952caae5820abb579aa87e96b80b3f1e3326c998f88c88511ad6615b8472347130d06ac828b0242926a6840c938320bd40114c0f215a0682eb961b8077791986e18fa6ea02c064b1790aacd4d16268c4b1787809f40d36b3676f65ab8d550ec5bc35fadaebb0c477977f619d250089275ba200ae824b8ff59822fb8919694605b39590f007313891ee122216088c97f9a356ab8b2ab521e22d031d4c89c39c45edf44d9059670fd64624a005245029c1008facf83891c44686a28fe2ba26413f55d42dad3828"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3465\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 1f d8 97"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "cca30225d87610d3d5c486c966dacd3d38c5760906aba109ec23c378e2713afc8f5e1061d6ae5aee9db5b5cf9ba937346fc18f066d7bac8e6c59ec9be6acfedf91a6e9fabeac2fce55bb80d2d01bc27168a144df43040ac2ee1042f3e210443c37ca136ce9f000508ba329b588e29ba913da1e6a57c14c830db4844503cccbc1330c3ed804a304cac350a75ae9a6eec63c1d053f58627aa2b3a9e6077392ad80183ea70ccff84f812287c11f551aa2c3cd5a9e777bdd9853814cf0415ed721ee113b2622f2fd046ed35eb3d67a8ca7dcc56c40c64fdb3ab4cd59aee08dee7412bed7a00d95334131421ed05b4c4b680cf955fe374e336b9e0eb4cf4eb99cf2b5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2608\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 cc a3 02"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "4bf40a2f1672a88ef92bfd7ee4871c93234615b432fa0b3a4907f67eb1085ee17e3b9188741ac2572e20f4d040053c457cb4b206fcb714f748d9ef27a14c87c642214a24dbc9b602e787d26546bdf6b5199c2cfe985433e674d30407b2cb90dcb43b0657369cbae22b8e8f0c91ba9133f1f4ae5022f991c07c1966572e2614c694b1021252eb3634d24a6a15db2ca3fddadb38c4bc3fbff19c8fc58c4d372a24e4d4ae13dcce83bf74e20e823c1ba9f29a69606a6889e3bbc05d1e3aef4b5ddfa1e3224dc20a658321547ed9f3248bd3a146da0ae77b09c8dc678c884ea850ffa075afd31ab394ad6cd32db132335ff144fb56fd069ff2eb51f23bf87d9e0686"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3904\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 4b f4 0a"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "8b4026e22d13b7718f0e5ad9c1d62cd7ccab86249c1ac84a02755c822a1438f850f25ddcdb5cb7be57961de3618cbc77746ee1a6164cbecd547cc9b1bac2b6820173ba7ea15198362abeae003491044bad3d9269ad419ce8e88721ab3c1b1940f04dd577b4af680580c2552a197a6da3d1e7692c08a8a18059fc9944d75403e64d3ea61706141a1c7de69830db435f063e08cf43a81e573a1a01eb03925b294186a6388fa7456f47b6b892f7cf4644f21aa2e30f0237cec2789f1134d433dbc560b6c132cbf2a1b77e64be11e7fe64634ee8b2e6f1392ad9a43f779b490b1a72a261cfb52f3e13517cbc2cd297620ab5a8771e3e3dae2f26d9c807a83225af7f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1026\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 8b 40 26"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "48f5b5cd410939acfb8080395f00c8a6e415e66ad2ec64f0815f4a611d616825ee44d72b00fa32c3ed67ac3f70037b89f18ff1c2ff054bec2d5763d7d43fc2934de9a148ddbddc927c6392fdf91800fd5377eb6b2865c0c9db1be3b453d67ba22962caf45d75680165ac947a4a32353f7d756038fe8d621c45a6c4c739616a910f57873719f262a9a67b4cd6d7169495d6c4b7f1c787718fd0ac097449a857ce12694360605baba78fc0d786fc2469cb6bc16b5a83fec9dcca95cf490601708f7a2c43dc82592076cf93a2782ec89e9474a922fde4e98b23b44badb606d3eed6fb54932b14a83d2870f8678300829f0b49e546980f8f1d21774f5fde4bd51a3a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3931\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 48 f5 b5"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "20a5cd37feba161b4ffa71d16076bf6a5435009fbe6735cbe752f33b83d04eb0dfafe5f428a8871c63224f2c14b842f73b603efd80f25cbaa284db888e894d4f961b87ecb4ffab4d8079e9100f87ee6c9d86da4c5b556ba88d00c0de548241929c0a7fc7640068c786bf83ba58e1d1cc2d86c99f4286821388f772970794193015d96b9c28840dac2dd23c752bf69e2427774641768f3997795cb2cc1c996c8e7292e996deee7758098c99a459ea4b040ec54cabba686c6dda4da900f4822c4d0c0622a53f833b1b5ee9123f78ed48983256c1a4a63f260b686b04c044ba318189a30288c9b175aca25819cef281d1ae85f034ab7138de48abc2576c4caa82b5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2652\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 20 a5 cd"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "ccda9a4fa7df34fb368a898f86cc057a2ccceb9c5ccf66a1aaa3698d491969c45f12a0660e484d56698699d1cf9416f75415a17e7b4256674b6072fb9d99a0cf8b4987a0fcf65d2c079842e41c68a5c8c7b91e5d1fece9dbe883b1652b618191360f5a5bf1fbec65073b0083021a51b99dacf2f913f9e056d38f6f87f5f1b56cc3285058feb11f6b6adb11548eef5aa75f1ec5157ac1569c5ab6a0bab761441f6aa845c9d4897139a569ac297a4d5e5c2fe7e42a80636e1f5e52c10fad539a9f7764811bda5f2a637e348617062f0a6e5912b4d3e05b255cc46d1266f909de1959e155bb1c00ad77af2bd194c01e61512772c82480544dce8b1fcc2b44f33d9a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3497\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 cc da 9a"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d3ab7a66bb8799744bb802ce700c7b16f81f94b2f2eb8657ebbd86e94a6517bad3f175863cf73cd441d12e52cdd218e08e7d6a29d2191cacc0f23ef856dfba0c854f4c5150cb809f12b8b0cedde7901ccf988fa42d506a1120aad19d7518bf5a5d367a579c6d0a106367ed3d7265bbda390f2d3b89170aa98c2d639e8fd5f6f14d045ea5ee8275db365a733718322bfc04aeeb01328c9e4bd9fcc95b44a8f76242f802a7869c79524e110e028d1971a0921ef84a89f65bfba939618bccc839618ca4836965d0a05cfa1b1141722fefa7ae7b43abf88da8868e47b9614f401cb9f18e299d56d3af6d2d5c10ab26a413be345bf7f48aa6ff0247dc4a2d2584ba7e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2743\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 d3 ab 7a"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "5ca3cbb1c0f316d8d481e93a80f5b63e5ea5d218ca4c371ad47d891709be8d750ebb09d99b5773748520beb0beb9dd61f15437388e3bfa38e638545bc37719c96e43c0909050ee440db4233c318c52df625e3f57b74cca44a424a9617704ed4e9260ea02fab92905623d19c97d25fee7e19aa529f5f14ff67b73b10a17b7bb7efbbcf97dd52cf4355bc702083a28647d1976fd392191ab2a71d7d74c7b2018fe3c45d3417f6bc9270977a82f9ea8112385d3363ffb0886a7152938e4e40c3afc74e4a00bc5971d63c828925f6da328345dd195385f08b47d9af710595c67928ca8bcb589ceb8c6700a55a04d7d094ac86e9e260f649ca8b3935b486e1a3077ba"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2620\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 5c a3 cb"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "95dad4880b685afe67d41328edadef4526366ac6932c2f0c0f6a4d1c918e8c9decac6d9d9c0b516d24d529f4b8219d80710d222d319c6a5f3f1443a08df5e7010f28926af0589cb3dfdd49aecd2e6d41c937c6cd1b740da2d82ce0d075edcbb26efb55cc289069e244e80348f99752a50886340e010a4611b76dbbfe2da777ba789ebfd6910d09967ddbb1f2be5554d51d259b140523074f6cf642c4359670aea61482e3b6abf4b2c0007cd5da0a9ad7de1e0b843639c4dd0d691c29eef5aa10d95a68aab6f8f1d4718b0b26ff892346b14fbe394b17d0d6a6a1ab3dd48f2fb98a337ab64f189dc44e654e26988013970ea97274a1f1d059d68f3ea94803d6cd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3501\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 95 da d4"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1588ba7c8da7a05c8e6d3b4acab36a51f520cd9dad5bfac1b06cbcc3e6d9c7ba05114360b5bf9d3156a2e039f6d12b0eda36ce950212459479a8771e9bbaad1d8b136eaa5d54bc64301ecefb3b65e0e16ac092bde411e042112ffaf4c6ac3151b449bfe49247615d11349d786585e0721044d8d21ccb6d77097e99810addac0d84ecb078b76f714b8070e48fa81c61144b2c329fa0a673289e9a5fc6d300240b336e43968ecdf0570275ae5936ddad67da9dc94f3853f49c71c88349945fa18cff61ac4334200354394c14cf8c6f40204a8b01fbd8c815ab7753d94424ac667ed64d51b560a8eb1cfbd5be576c06ba0024c535dc6b7275ac71a1b89d59d1d906"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2187\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 15 88 ba"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "159f8638374a68dbddc394c922bcc20af30ca34ef9586ea382d3dec9722b373974dbf0fa53435f2c6b07d0a1b71d759bb8d60dec781285b6c62ee8f0d9284257e96b588f482e38a430ed790e0eb233804ab585b4996c78031f347a5e39e2b0fc6d438e2539608f57cbcec3ec17ff4727d57aa1ea86b591a89ab6f5f653756b73d419e9470d24bc2440d10e11ab68793708d3d95992f2db7d4e936f4fd8e1f948c4054954c39f4a74ca4270d76ac2428cf7fabec76a89d1278f1c74cce035537787c6802480223b93a9beed2bf128addf059f220c841fc7ad4d38d16beb69e391fa002ac177ccb41ca6ede3824d54a5b1fe1aebd6d6171fced58b9f9f6d5fe072"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2552\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 15 9f 86"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "acdd2800b62876392269d69705df927c9b50e2e295d8b4be2293acfeb37045da15896d28f0c3f45b872cf7cde45874aa9cdf19ab10e15d705661a3173876b6a3e790ac198ab36e5f559fe14665a13ac4012e30dc3e59ff936aa40c10284bb6a087710d16eafdf3f09e312e21e2a71b37f468e2ffd38b2fa456cbd6a599827ebcb40727c68d208177d6ce5b48a2d674f10bbd8d96ddf19d16557147968597c8744587835fb317fac87ea256d7c03fbc7915f1d82431740e1f359943c5b0dac9ef5c61a6dff24efee54aa201f384fec52ef8bcf7e4e519160ef9d64846c2e763af8d1203a59d7ba7edc42a52f08b54a32125b2cee9528cff0565f1acc115030379"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3538\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 ac dd 28"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d9b3d9414020fbf250ab23517a77fd600410bd250a4bf6c5e944a446ec4860f59cff50efd1ac8b5ec32b27113a9b1e5cc97aa8d437cdd20f7937e7dfb73cdec04e0153daeb988124da1912028390bc8bcd0d76f406ac309cb9a87639be4c77b80612c87ebbc815788e1f7c3879bd6b9c78286ddabb9c9c4564b41f80b6d9e9916456dd409fc9fbf215ad8a4abb949b87f7782fb425a7a71859f7ade404989e00fc5add52220ebcad07bff1bf3eb7c0a33fcfd7b9844641a05f6b830cb9b8e56892e7d6aa499331d528eedfb2ff197ad4d2016ad3b2b6e704c34fb8c4df3afc9feb6473d6425130a69814772d937f3443d2427b94dded6a160776f34905a89505"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2877\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 d9 b3 d9"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "4ec3e931c4a03763eca93dacf349d012eb6049df2965b572a3bb0dc8c0e20fdf92ebb4483abfe4b893d10340fc4367c920e3b145bd3d4c681e80a6166d3461b355bd901beb3470eec0d8e8d538b77b5919a4aaa7b8dbd7e243819000077935e3c60c0eeff7b7aea6ac1aafb5e4b3287cc1d909315e531e4c9af0424048da6472723b5486a88f8147a61c34be669040fff735d4e1198b194bc0d487e6db10f7716c152935744c40cec2812575acf66ae13295e815c78d7c29a598bb003af68cee204f400c878d6b97c2eeb79b9d42b1fcb219b8f4524d7d9b5cc1ccac091370bc55e69b7ecc93303513e8814a8d483bd40a1a3cf573faa263df259f9f93a05029"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3134\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 4e c3 e9"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d8d68fc4c7a7d93201ad014e0904358512b50789b489d5333152ac108243e7340369695e972d5cc59febd345bdf124d92bbe1551f28a7bfc8a01685878daadaec23985a0b363f7ee0dc51bca6dfd13d89ca36ddb30daf28db9802ae12c11accf2614f4717cbf0a9f904b9ed8e067ed914a5a96d3ceb4aa012dee5d9b958c79b999ff11071c90b7c6d6450a5517c08a1d5fb98b649472820ed69d4038cc44512753e4f822cd407885a0027a15bc74848dba4f2abf55083127936863acaf13a7913e61970464f507640ec4cceb2e99df112a851166e4e52f6b4b009777b8ffab3fc7c75ea2c227ba7dfeba222a61448f796e0790c3cbce872e7cc0aab49d8b74d4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3432\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 d8 d6 8f"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "af10ad21243a4fba08d466ba30a7e489ce76bbc272e5d5cd59482359d38c68ccdd7fb58ba9195553349312aebc5d7745dc38f2c99fdb02ca65fa639e9b146a98d3b208066cba2ec8edecdfbb28784088a5b9fc8c26fd290d9a3d4b47049f9299a2b77c8178ecc9de189d965f54be0f4a546bf438f069b9a17b570dded8b7511098cc13cb25a758364e3bfe53c6ca35b51a4a4a3a458ae0dd2f1298ef96aebd103873b17ec4e41be9513c2be3e12096a479a7a2456ebcfac8a4465d0649b940b6256c8ac5e9914eacdfbb2dea7bc6df7a23e71cb59d0ba44497bc0359cb4d9089d2fb5331bc905a6f2c7efc3cd901b16064e56ab211f12be3572396363e7532c4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "266\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 af 10 ad"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "d4e2db7857f772131279d6500e89ac8588540c329b5fe3c6b0f9f2f0a24be5792e0cce49d708d4c2e96507d6e19434f9c5d4e91f0965cd6955c07337310f33a791472e81361ab4ce7f0f0adbda48a70a515acc68885008e41d0fdcdc673470c584b922d4de4b673491aac9f1172f95e349f82f530a36b89f679dfc8f38dbc7efe00bbad6f144925cba4cd7938518b3df36b6f74ad1f68dacb3e71f054a698c2b09095539f064c280eca79dec0cf831c1899d2ab6b641674d138eb1c0ff1fdacc692178c3529c7116bccd3b7fc8b2ebad190db3508eff3fbc2f0a00690e6ac14b2dd17f227ea9527de317514b6660a462d8c9f2cc3575bbd53f58378d0abdce96"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3629\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 d4 e2 db"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "8fd70d89e2ab0ea5dba02d48ce1d89e2de2edfcb8a6ea6ad308939daa572a7cd5d971b3b40c576418aef0ec1e8ae3fdfc19e2cf211bc593f8360dffbecb55646e4226a0be10fc4efb119474e64554de987e2d0ca867c57f703c30534d0164114e487cf6270a64ee423e67625c23e55ce7187a51010b7ad1d6b9007f036e6ae961bbeeb9f5e6341b3f3a098e49f83bc72788e37104727fc55de742980df0a607bc34946b4838ed49423c3f14b59eba7df6db05f59e070db6e5ecb4b8eeb11c8535b4b57e1f8653812b7b09d30cc5f689cffd13b217b3c123772872e2c0f0684f3d1d7b6401df594009936b76c9a8ab4693c8c317f041f76b7322eab5701096ac0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3440\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 8f d7 0d"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "003db036a887e0ac4240d387fca9d46479dd85e41955e4eddcffec0659b78cb519cebcdda5902adb25987ca5648255c31775336add1f50253fc228d879c572e5dddfbc8d294b99b2da473ebb1168583322425fccd367ea0f6593e064db6baf4aa672af7ac034a7c59d879f1f0b7a6012c0649c9878c3fa13c7c811aece4c315bca1cf00368a4970efc987103ea30b4bb59315172079eeeb5493b6057aea41ea0a8d65d1ee3205294ab50ff9afcfacfa15c65a6f1bbee913057b2b1d488e6f3629a78c59ef413e66795f25e90e2bd0f0f6b9f0945c58fc6466e0afff7fac35ba8861fbcf6c5be0e347ceb7fad0a5f31647820ae6d6d43223820b17343b6d204ec"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "987\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 00 3d b0"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "737c6f781edcae8fbc778a7cfd1ca99d787da50fee586ce7d5ddfd5198a61718e23ea0c8a53d82b17e784e6e5a9ac3d518d196a34de9170ce17f40ac682b53d79e86ee2116845b0a2b9043b67017e25d4196bfcd19b86e1c7946cfb66f6367f7d5274d281328655ef255d3bce738a678f0a77bda33c9b587d920f6c0e079827005ebda5dbe4713a182278155a9aceac1607587c2bdc6a833fb355b7f829f36c351e4fe53668f8f6b285a7548fd83ce810c2a5c7b416ee95091b3f8f4fddf93ccedf7ab0ba94b5d38e0bd1c40d3352b8de94ca1368e4d7beeb0516d152f5dccfb8cbabce2c6434ec7b762ba0daae8f9225567a714973fa59da9ad225568212f06"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "1990\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 73 7c 6f"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "080974b6d914d83871afa0af26c8a9cf78aa351460a7ab87d153e2b59891c19566b83068318bfe2d6791a451f5b01b5c75029a058e93451842b2667038bac6af44f7e0b3643b14a0e11a70835e07c367272f257f2b195f156e225635dab7fbe2c08f6e39d76452633ba0abe358888d2a52905f16ac10d718b8e4136d16ceae8751eb805fe35993c93c59efdc7b557067da36fe054de6a9926fb310560eb0d245275ddacf51c8908f755d606e29d54ace53e451f4bfb000c76e25a089721d3a9dd41bf88634574ea17ccc459c78557c1c067939863baf70de74e97303803ff2531c480428816f616918297b8daf78079f0faeadc749cc2c4566defc614465b62a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "151\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 08 09 74"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1ce2a6b507807ce18001f71168055089e96cf2a2627b7b0518b99abc0bfdfa57dc70784feb330db836a6fcb310c85cfb4a018b9c49e9eee42447dae91737d218db17fd1bbf90d7acec7b3879aa17d734db5f0d5e74e538ad5251cfba27c582259031a95215af3f13831297d768fe2d0940eb4b06c3b19b8d0471cad13b957cddb593401e1005dfa00fe8de45699d97c6261a3b60dc9193de51e8ae494e368d321be099e00783fc1f83c5d685653c90b3bf32d6e706fcf605f704510fdabd8afb3dbd36501aacaef751853ffdde634c011a6048783102ed710e5779724adc8b91359ec53417263b35a70833fb499f4e2a41e0cf88ffe8d73c1fefd907030905a4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3626\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 1c e2 a6"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "cfb002c287f54378ee80089ccfc42ddb6948ee5408c24d450df80f0a5247a96f93ead644953d02a925aa3ad2928f55f7821767c10aca9d68bfdcc8ad3a24aa233f8652507c89b84fcc3bc108886d72551c591bb3db3814e55a6570861961fede91dbd684433ca65b7d7f8cad6796140dccbb5d0cad55bf863b2ec8ffd019789690168c6a777cfb743a6c8d2da624d8bd8baa36f18d8a3873bafdc31a526618506c4567def16b69c604f6628438afc34d36c643c7c1d6edc6148b7e314517fad8a038efba6ab9d5a3b5be341279f5899ad0a8315ee045d26144c6c41e6db083de2ccc58ba72badb9d72b9bc99dc7e4842bb54aed684b50c8cd016d5863c3f6696"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2816\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 cf b0 02"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "121def1c77e2337685a906ee721c54adaf001d3cb7cb758dd49a2d99101215c2e21653a9b89b11a5d581e816c6c0b853246fa21c5626771af961c7bb0225d14981e5939baac31c08ab42e83a6f4d1f12d4f2a79354ebed85de051af886efecde616ca0336d9e04ff7e5dc9d188ffcdd492c132509c5ef51071536716fcca512baed38f406a8a80b3e98f3bcbe263db1c65701205abfe18d70296641ddd44c55c805c87ea3e9c0141170258ce999511fd0339a198af40d0d5dd5f019e81b41a28e5e24b818d2b5bc37be91785c372bedad7c877d7b17d8961c6ec0e1f70d4832f97bc8535a88842e83b857cf551d6d1c2f9808215e2c83a9a3575474b931b6988"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "478\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 12 1d ef"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "88a85c204c0dcd032d29f25e19681b450973ca444b879ffce0029d514e92ac81c3be763d1187275589f2a186fbe3512e355b9ef628eea3a69291c9d0705bddcaf95c3ab79d06a12fcda708fca0078a002105ab098aed056df3d24572513778d24ec125d6a7242999e653302e1455c094390fb49f3a6df1fd93ce6909dcd7b658a65640ced052d6d3aebdb69a10e5ef23ebfc7b31db479ec701842b523bde53b51f2986180e04d43c3a07be0a7470ce0391dd6bec12e0c6ada1cc64ee828cec79cc3ab5d3270f29f560266df4f1d946864e21b0d088ade529d696a84d42885339c93d02bffd0944b49c53966c0d7df5047bcada9c636f5c7e7904cdc0611be335"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2693\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 88 a8 5c"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "2f06e11ec7b025d1202d50df2b1ed08fbcfd54490ca2228ff12a71a2761887456c3197e08b81fb04d909fb4a7dd15b77cc550e0ca2cffe1c094284510628a58130b6ae01c47f4bb7b8d52715ed716f8bb91711cfbc9af58e0a6ff0466f43553861bb6b08e27c11a63e5e4510e594b56abd8b183f2573fed4512bcaa7aba740066573cc5c1b3dc442d61429f76400d70dab84a438fea48a48705e03ef852c0a094b35ffaff74d6d23a40500062a073852675e75349554c18049f4eb7047fbc258c50d739bbda5a24ff5d1cd3f5d9c1e18142ad3d92bfdb80edd28e19ec0f75090bc756c3e81ba6e940f815f8b064c86ab50beddfe20dcfa1887a955fcb37a374d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "110\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 2f 06 e1"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "1df38b20c7685bb20a23888e981addc6d85ece62477b42b9efe43a48adf3a1fcf0afd79f71048d833b3b398a830d0c61df956b45b6d6cb60a7136ec8bb2655d21210c4e80fa36632a788e593972ce88ea44dc283bcea2529fce441c007e322040a8c98a180e5c3d56ee177f6a26d7ef9b62056c590020f8a3ef243e8da7bab8bec5a196d58d6d554a3c9bbf89f9b8e494cb0f1e7a55e47f6f5db5fd950addab36768280405df9dba4fa61cc6878c36782ef96c7129d1ec35adc66d40cbc2433e07e7a700f2beb4fa75e1a4d95027504d6d9205543d65992f60ad350de866e9496f65eeede617c7024d69befca5df828e519132346ab5aafb5a830980c963644f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "100kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "3896\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 1d f3 8b"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "b6a187d93d9c5ecf907343520dea67eaab35237759d19c72562b254f364a1feb9015443e8dc394311eda4cdf241d6de8725df4283e6682970f62bcf0e78123f921e88f3299f0a1c5e83c7ab109e3b55708b5e10b509be66a6d91a068af972947168a04f73c2deb155ff751a115dee9863a26e34e73a6efe7756682731eba699bc56569a0c191318fa8eaeeafc0ab3158109ea720a202d8c2c85e04589785fabbe2227f0df461c7ff518edac1697ca09854cfb19b7b950ea60a5c69ca17a15735f68d4e3e6ddfabe2bf2fcb727841572030ea343253083c39e4a6ab7531db8b40ebb06fa4e05806831d6814034daad3f40b858d98eb86ba2bc3d39cf4d0fdcf25"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "500kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "2584\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 b6 a1 87"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 9,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "60": "fb32ad6d73ff2d23e45bdbf44bb325770fe2009b398b224530ee1693106b44f5106a459d1ca5927fa7dad5a24a9381653e2817ac6d94c5ddc7fa0801bcac0e4d49e37a2dea18fb7ffe05c2cef0721810a024d4e09c640f6fd31fec4d5923afd0356c944362a88ca55f5afa469cb933f95e90168838514447cd5577bad9c2690760fd93acd8c6350de4de9f2abf44b554699bfd9e287a25dd974433d8dcb25503866447f183d79fb1e51c4b4bca10c5a541830a0ef085ba1d09eb42d8b60c7b25f24b114aa2445e8ab3de7789c58261edb1a0494fb5c35cb7f392d7025ba90100490d4bf40aa581980e2b194fc6155aaded7260ec507cdcf9ef4bf0ad4f1ac90d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mcp4725\\n",
+    "client/name": "mcp4725\\n",
+    "iio/name": "mcp4725\\n",
+    "iio/out_voltage0_powerdown": "1\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "810\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd 500kohm_to_gnd\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "iio/store_eeprom": "!EACCES"
+   },
+   "linux_bus": [
+    "r 60 fb 32 ad"
+   ]
+  }
+ ]
+}

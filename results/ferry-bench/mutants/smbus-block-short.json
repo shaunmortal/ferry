@@ -1,0 +1,118 @@
+{
+ "id": "smbus-block-short",
+ "what": "SMBus I2C block read copies one byte too few",
+ "states": 10,
+ "every": true,
+ "write": true,
+ "drivers": {
+  "dmard09": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_z_raw: linux '-29\\\\n' qnx '3\\\\n'",
+     "iio/in_accel_z_raw: linux '-29\\\\n' qnx '3\\\\n'"
+    ]
+   }
+  },
+  "dmard10": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_z_raw: linux '-2664\\\\n' qnx '152\\\\n'",
+     "iio/in_accel_z_raw: linux '-2664\\\\n' qnx '152\\\\n'"
+    ]
+   }
+  },
+  "hp206c": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_pressure_raw: linux '258687\\\\n' qnx '258560\\\\n'",
+     "after/iio/in_temp_raw: linux '-45904\\\\n' qnx '-46080\\\\n'",
+     "iio/in_pressure_raw: linux '258687\\\\n' qnx '258560\\\\n'"
+    ]
+   }
+  },
+  "ina238": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/power1_input: linux '2678722400\\\\n' qnx '2678681600\\\\n'",
+     "hwmon/power1_input: linux '2678722400\\\\n' qnx '2678681600\\\\n'"
+    ]
+   }
+  },
+  "mag3110": {
+   "counts": {
+    "same": 9,
+    "differ": 1
+   },
+   "first": {
+    "state": 7,
+    "diffs": [
+     "after/iio/in_magn_z_raw: linux '30879\\\\n' qnx '30720\\\\n'",
+     "iio/in_magn_z_raw: linux '30879\\\\n' qnx '30720\\\\n'"
+    ]
+   }
+  },
+  "mpl3115": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "stk8ba50": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "t5403": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-8.683000\\\\n'",
+     "iio/in_pressure_input: linux '-18.537000\\\\n' qnx '-8.683000\\\\n'"
+    ]
+   }
+  },
+  "zopt2201": {
+   "counts": {
+    "same": 5,
+    "differ": 5
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/iio/in_illuminance_raw: linux '12511997\\\\n' qnx '60157\\\\n'",
+     "after/iio/in_intensity_uv_raw: linux '9117138\\\\n' qnx '7634\\\\n'",
+     "after/iio/in_uvindex_input: linux '218811312\\\\n' qnx '183216\\\\n'"
+    ]
+   }
+  }
+ },
+ "caught_by": [
+  "dmard09",
+  "dmard10",
+  "hp206c",
+  "ina238",
+  "mag3110",
+  "t5403",
+  "zopt2201"
+ ]
+}

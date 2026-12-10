@@ -1,0 +1,2511 @@
+{
+ "driver": "max44000",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "70099f36ce9ad2254f4bd6ed31ab89b9a4d321149efff55a8c7f63163a167e35839c58a040c58fa740267ac44c3a4c057c51e087e1dc5623772f782db1bfe63c75d92bdac87290b09e51a44c2cbcc24abb54f23763d7ce92e671382d36b39d652944788330781b82ec2e73845dba5d93fa36d193e064e91592eaa9606dadb6d8fee30386b61aef8dc2d137c405f1a66a5a6467df5a7cd4a978fcd00d7522ebc86d6f54d4ce3aa6efc5169457f9a27a441f7ea3293cfe70f334bd8a4f30f53b6d2cc8dfe1b9e5e01fd2c69191e5ea7a57d31ffd43a6ff53dadf7fd0d17bc7ef09c04abbb5c38b16251ec13feb84a465fb2add658ca98e56078278d211d74889e6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "245\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 36",
+    "w 4a 03 36",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 70",
+    "w 4a 04",
+    "r 4a ce",
+    "w 4a 05",
+    "r 4a 9a",
+    "w 4a 16",
+    "r 4a f5"
+   ]
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "4f52e340e8cd783a4e197e6b5fbb2aa7ec6d892e4f3d7b8804560e14f528a5c17990893f8390185cec3a77b542fb41c9e0e3a7d9d7222a11bc56b69a445680ac5baed012b10cf5ed9679d4f6e0d962e3152cc868f8f1650518cc5cc12032798272b4aaa70d9f0319d7676bf0700a25be127a6fef7c1c13e387853d58e39549aaa4dbd6108a4690fdffcfae4e3ca97370d4c3cf46dd1edc6f99e96ce6f5105cf1ba000ca16b3bc8776eaeea453dcbb04051699792ac43d1b67d28b6f35cbd611d98e37eda7c4f5caefdd64969af9ee709f0e96c0e61c92e10cb0a12f7bafb36a7f9dbd15c380bc72e0fd1096dc58e7cf00496c975690190ea500a9881738b09b0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "123\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 40",
+    "w 4a 03 46",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 4f",
+    "w 4a 04",
+    "r 4a e8",
+    "w 4a 05",
+    "r 4a cd",
+    "w 4a 16",
+    "r 4a 7b"
+   ]
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "e2305c4f853df99c467a59c324e0bea2d9836ab8499a618aca48b14eb70272e78559f8cfb25c52cd598367d5bf8be07e298ce62092b3de0fcf8a46ef38195bce9dcce0114330fc8505075107f7e6aeb083ee1f42ff2171ea8ab12bd0565d376871ae2c6211f118175ed5bd7cac00254c43ebe5fba1da4eda13ab3417b7de9e4dc4a82fb2f0723c39e99359f64baad14e1750e1e9243414e60e49c5528deda2addc9362f986ce07f4385dbb79e70f28a3dd775cc52386b739f7f27896c00fb8a8580463b41492402d2bb1319c4469f203a4691872ca7204b56c9436ba8769739e6833c5236a745c2b1ac20004306b7ebeb01a0da9eb63b6749785eccaf29331a1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "34109\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "97\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 4f",
+    "w 4a 03 46",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a e2",
+    "w 4a 04",
+    "r 4a 85",
+    "w 4a 05",
+    "r 4a 3d",
+    "w 4a 16",
+    "r 4a 61"
+   ]
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "b6e220593e0dc9921d7b612786fd82b1e8b0a93d4a309debe0739a07dd34b5b2d5c8f8b4765772550cb8d8f3353ddff75a0395a6b669a8dec2a14215d38a78d75dbd185d494f2b1537284a75e9e9c19d6b2a26badf6782891795eebb003233cb7ef709225b64eddac8a3f382e345443998def3fc5d85587c5ca3dd379ee98dca05146f3dcfea393e896be57b9e147434193c8f9ec6a5b6d3e5bb4b701e7a498585e9670d27d7969f487a3c913b1e874bcab702989992bdf2111d3d1bf5b73faa09d4922400d7a0bbb5a29a88d1171bec5d04eb73ea9aea94eebfabfa92f04d42f6b320d151631f6f22df6d684f66fb7bdd594cbf9f7a4111bff1864faa4901a6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "15885\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "157\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 59",
+    "w 4a 03 56",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a b6",
+    "w 4a 04",
+    "r 4a 3e",
+    "w 4a 05",
+    "r 4a 0d",
+    "w 4a 16",
+    "r 4a 9d"
+   ]
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "baed2e6f7fd1c069e9ca5489dc339abae9beb48c75e269ef0193447d4b01220ffbe54b9eef674547a00d13943a67091efec107166439bd42f07705d716009c2b11bb9afc9f7489b00fc7b9a050ae4632054167d3791f58bc0477afa2a6f6f44aeaa3893d650156914e9b89a50f0ebec494b0650080a96ca53118650ae40ac63d97ba53c038310d937e65ed0659557356b608d52c898485697803099a99eb9c53e534f02f3079750b271a8816a833655d23da79965b5bee160546439660e50b7d5d1ec822dacc0e0abf6758ac4401582c6bff191f24124739a7ffc39b9a175d7c8e0a7742bcb9545d1ea54bc171353c46ab9c4a8c521dec50eb726b9972c86d5a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "105\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 6f",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a ba",
+    "w 4a 04",
+    "r 4a 7f",
+    "w 4a 05",
+    "r 4a d1",
+    "w 4a 16",
+    "r 4a 69"
+   ]
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "fa26f142b30da715a3897d609f8afa780217723e1dfbdcb1db5c20356924ba55fcbf3060093b7667cfcd72c95e49a151279f3b5204240a0b480546d0ee6ee3780a353a862e24ffe163b84641a3df55f7d07af6384b62c0c7badcf038d2af5e5353d63d4360bf04347c1c1096ecc1aaa9e11224400a0265a925071bae7a2a42507c4407e84e774796052c14532f7acc0fa9e96af255188f1a2a6ea4c5ebddac35cd7b5bfaa114a361a7a5bac534fe3c693136e47ee704fc04289fd94a8e3a1a9851867892f05f0ee808ac252f782436039fcb41e38025ceb22ceb891b5c454d7dd550ad2ce52e1e8be3b0a2a29129ff0f823b84cecbea9a41af3fa04ffd1385f3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "45837\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "220\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 42",
+    "w 4a 03 46",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a fa",
+    "w 4a 04",
+    "r 4a b3",
+    "w 4a 05",
+    "r 4a 0d",
+    "w 4a 16",
+    "r 4a dc"
+   ]
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "d8889f7513ead462a00612ab0dc948b9aade0505c15f376f1fcd7adf0f71ee2f67efabb32afa9e37fc655da972a65e737e1d4348e6781982cbe2af8bab465d38469c8d379b84e613a13bbd5030138e28cb3af31e4800e10407fe4aa0085d548569e7fd7c6177340bc4900a934c3571b5b1b33835c835f429accb1f8d89245c2a11179e1d9f2b3f1db3b3368295e93e3a90a7e0d2865c0dde8977d1ee0a4b2a664e4faec0e0e6d5655ba86490181ee6aae8d5fd90c1ff73a220f974c2b8bc4c19ad7fb4474e7a7e4ee578f70aaba41da8ec21869963d5403de91d61f3b8a858517ba43f967505572937a4fc23273c80c92bc9fe082821bcaac59b12530dbab7a2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "5098\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "55\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 75",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a d8",
+    "w 4a 04",
+    "r 4a 13",
+    "w 4a 05",
+    "r 4a ea",
+    "w 4a 16",
+    "r 4a 37"
+   ]
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "a52bcc5588d2a2626aac8d17f5a8f027277ba30be557a70ee99240a1eaa9c3b232887902192356ac16e4c20e9eef18401424fab49514b8273b275d3b2b9f5ab7412ffee7f2d098275733441d001a4b58aa673e19eb61f6d3be2f68382582ef1200176269ffcacebe34d7769d0c2dad5c975d90d7e1ba9fc36a99686659b5d84b63fff3d11cf69db923305d6b997f56632576cd287c4b84440961bd4390966b3b31516fc49121516a99a4550e0bd7392661b6cd9a47579e5d614104205f7ac76faee05fad4626a26d6333dfd6370efb368059a558cc1da0697937bcabcd526a81d93e0e146cc5e2b353d2f10c3d161da42c5cef2895bbfbbc52391246c80505a8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "35026\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "167\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 55",
+    "w 4a 03 56",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a a5",
+    "w 4a 04",
+    "r 4a 88",
+    "w 4a 05",
+    "r 4a d2",
+    "w 4a 16",
+    "r 4a a7"
+   ]
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "56195e150b605272dc10e04f7dc69687eb11a7af03d5355f994d3c0814e25468e897abe5cb1336831aaa057662c323c482064116285f9abfeccc1e44e950146d024d5c0012ce04003933e651f4ee7c70b5d3b61b9a1e956ca8dc699cc621802d9e9954c87ebc23e9969c4e472ad2aac412c6c116d01ade14cf311304281e77299544395f82f6f90dc5cc7392dc2c0370744aacf48adf883d646c71acd4d0f4b14e91d5b18c76791aae853391204a57eb5bcbac273dfb0c9154799e3e7095e527ec9411fd9490494d9c365e48b2949d157b2438b8e0077a564c8689d9ceb3ed2ecbca215d5556b091e8fc63056406134e8942eccf18a518316f63ed932fd81337"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "2912\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "53\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 15",
+    "w 4a 03 16",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 56",
+    "w 4a 04",
+    "r 4a 0b",
+    "w 4a 05",
+    "r 4a 60",
+    "w 4a 16",
+    "r 4a 35"
+   ]
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "bccee3275402ee906a4a955f140c35ae97c9fa552374efb05bc106553ddfd6400d47de431a1c116ad96b90da2540d23e505a279d1cf24a4692c9eb0c8ac7972c44e710626d4ac3b4032579a72a3b0fb04fc1670e562d6af9ba44d2db7bed7dda7e401590da5678432917352cf0b7ebbb8a8d1fe7292568d4525303ca3e17d382966493783a595a783e8d430a28d54df9a4259456fae4d61d70aa779d4cb26f8a22a4d1789ae38522f60cf2363be44178aa63474094d2fc136dbed84d96ab21dee0669ff2d0d628016080d21e8988220ed4aad7b5424442a8d5a7115098780db3816c4f13c8d066740c719bc03172d5514126becc054eba5eab108605e388544e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "239\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 27",
+    "w 4a 03 26",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a bc",
+    "w 4a 04",
+    "r 4a 54",
+    "w 4a 05",
+    "r 4a 02",
+    "w 4a 16",
+    "r 4a ef"
+   ]
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "e34ee2553fa4c874fee8c3f52a6afe8343381f422b555b55ff3799b7f84746801306f6b26aac85a8406dbbd08add87a6fa605b37f40e03a35238b7b3710c961cfdc34ed3c0903c7ca0cfd095987982043e4f625b5d2de1ee5e7c39e2f98b6e89904fa9eccccd59a34b7825b5b8dd1f0261f5c0e9baafcff5279f106ecc796509a07f0d9d30672066f27bcca445ae2c13a79ad3882721bf6fa7303d839aa1191cd90eb27406168e394e503505d7f6ad33b704e63a71069f38add68f02b23ac3c3a76cba02f751c0f7b57ecaa5def754376395ef87d21b9482751c007db8f927a074f2a46e0096dbd2265f191b6f0e4896747f788086b23793e671f1bc0d9b033b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16292\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "91\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 55",
+    "w 4a 03 56",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a e3",
+    "w 4a 04",
+    "r 4a 3f",
+    "w 4a 05",
+    "r 4a a4",
+    "w 4a 16",
+    "r 4a 5b"
+   ]
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "1357c2d30f2eb72b3cc2503b64d1a26fbe8a7881165f8b5096601159e82e93cad79300c83eb58edb09e0561850828b35ad8f714804b817c98fdff9e3534bafaa87a570b248317fcad0fc6560e3fba52150e3471a953a9ada1d66070513a9818af923d29539874d906204565502ba5822b6991cb6f264a463bed50de1bd7bb770eaf444a71d7a049a0469bb6acd9cfd9ab359e55cf6ecc3d8fbc1d99e4a600248a1211948a3a1d4810f2908f34d82e27bfa44d166691ea72bdcef62d40b8718fbfb97b0f37441473415f780d49cb147d626d2464d3a230681a4b7c6543e040709a2ee918f5501cd50d8a1bc3bdaaeda41851244e52caf631de08068796d240c6c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "3886\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "139\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a d3",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 13",
+    "w 4a 04",
+    "r 4a 0f",
+    "w 4a 05",
+    "r 4a 2e",
+    "w 4a 16",
+    "r 4a 8b"
+   ]
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "32872b310dcdb043813bb17099bd4074a96dcdc72e65b3079f68a4774d5e30d0c5a43763ec13a9b067945467eac0377ed04252993bf82113f41a88e8003948f992f9dfe2bd6b41c804e220da6363ea04d8bdbcc73ea6bb155e7e670ec8fc1b5cde344b20d78ede670a20d01789dac705a2a948c36d9dd850e5880c0c54afa8c2db1a858b6b4a20d6ab6b0f43fdf9735c76830290aeedc7a04b18256fe8cf48950c0e51b7770b5d3df37166e24d3c834b25c128a9c6c1dc27340c998687ed1014ae8c18c1db493ea2645f8206f430c9acee8a03a9b21879fca5b421551d649457a7c228da10b99154bd2c2fcb5618fa84028ca1f583455e85b7ce45c254c72948"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "3533\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "179\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 31",
+    "w 4a 03 36",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 32",
+    "w 4a 04",
+    "r 4a 0d",
+    "w 4a 05",
+    "r 4a cd",
+    "w 4a 16",
+    "r 4a b3"
+   ]
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "917b4e8a3bc2a365770b638bd14adaf6c49984e7a5988f57f97d7cb660d2a9e45599ecd07e572bb6f9239b8e0fdc3ca975077ae288b6400ae9010bcfae6ee3fa45731c9f10f33f0e5b621aab532f77087d555ce89e39e72896b4388f5a5c2857b14c4d96e348379e8b1dd8ab46c0dc15376e12e553daf818a79aa6b493b10ad89cbcb04ad9ebc8bbe70b515fdf13d4b7ba57162562a40a234e03ef0d67dbc0db7afef3b1814848578dd67f9ccb7df198139852e08ca175ffad5ab7b0bf55e8f99409155b60764941abb599e4f158c9ae71b44c5ebe5bc38312d7125f0dcf763b232d88d4f9f0cd86d867cc05302198f4568bb4f3d4f09367d7ec44ad25bae150"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "15298\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "143\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 8a",
+    "w 4a 03 86",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 91",
+    "w 4a 04",
+    "r 4a 3b",
+    "w 4a 05",
+    "r 4a c2",
+    "w 4a 16",
+    "r 4a 8f"
+   ]
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "b3f5626e2b296a2666ab3a8e49e2d45cc7496d7ae42eea2a8f47907b96ee7116b7ddeaee55525353e93e1776aec069d6be86e5def2f74110e6ddd45471e24cd81a4bfaa86e7c30dce83079f9f33426f3f34cbb05c43e3d73c72de5d34bae63569a3a5fec8ae1f5c88ce5596a1377c19e0f4e30aae59d4003ae988ef0522600f95396685afc81594dd44da5c33d98eca9593f95cd56a49c99acda786fd15e3aa8c5ae831318606a24e67cd516048803d46b9793c432fdedb331b1a0760e8a55b54bb0149be120e6e7a95ee74eebf65b2c7a0b05bfccc62f6134d923ce62d962de122bcd3f102e418efd5f296a335be98be3081479dec9356c245538b356b347f2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "11049\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "234\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 6e",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a b3",
+    "w 4a 04",
+    "r 4a 2b",
+    "w 4a 05",
+    "r 4a 29",
+    "w 4a 16",
+    "r 4a ea"
+   ]
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "a86a80e86c7eac14505602e7246dd02e7c43e6baac1dec64f4bb6779ce88eca060a32057df91a884bc7c6da0de89ea484e141fe1723a6b99ba66bb484056b5875b0ca2d9e6e38567a17bb00d133d36f3c3516b8c0aa053b35c186ef5f0113f466b17244011de3911ed621df4eb929deb259dfb2ed4e248a32dca3209306f64e958a357c9b09246541e939b06fe529ba85a16f8d395218de8e86b2992d896e8a619e3ba0fc831fe5ad288ea1d99e5d78825508b6e75aee3be7492e6c59016400b4b3531e48a865a9d86f8cc37ade03ccffb2da76c0b096687f98eb560a3b34a13ffba23fd9f62e0e118e41479145715fcefbcfca57e8d716af36e2b7f38ef4277"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "236\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a e8",
+    "w 4a 03 e6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a a8",
+    "w 4a 04",
+    "r 4a 6c",
+    "w 4a 05",
+    "r 4a 7e",
+    "w 4a 16",
+    "r 4a ec"
+   ]
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "37dfe314085f02c93e07f9cdf56f1d2e954330c81000eecb500b2fd63736e047fc17cf20b0a7fc5f06887768c880cf721d91ef05db01e287be7b9041c2fea430485fd22e15d6a9296cfb3f84cdc73137a285e30ac453e89b848a4d6088150756b0ddfbcbeaaa354bfe6e01b3d6691c08b93b719f65d309d7aaaf850e34180e5f2057cdb72f04bcf5f31f80151fc4f2d5c3fe4959a74c0ee621cfc4cd739d4e512412c1f875c26fd07b2f07b4dd425948002ce24aba256353a91f0b9b70d0a7b0f97012faf4163d2fe3dd1373e08fc497d3b3534b053214fec9736273dba4c689d7fae94ddd2ddd05faeabdcca056017876cc03d8c6a73cb951691d821fc60418"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "2143\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "238\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 14",
+    "w 4a 03 16",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 37",
+    "w 4a 04",
+    "r 4a 08",
+    "w 4a 05",
+    "r 4a 5f",
+    "w 4a 16",
+    "r 4a ee"
+   ]
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "81132e7094a308f174d5b593a0957df415bf1fc2f3b36c317bb314da09c1577656581d1606b96d829d0e85c6e8a47b78e9f28b740b04ea3dcbcc5bd43cd54a4f66f7246bfc1935cdc228abc5d5ef97a64cc28ef311b30a206a5597b7366baea27216b3ca8978db652bff90e84d063131a76af0e33374c197601465e01f998d75aa7eba16feeb9695418ffe797e1531e7bff48b29b1f8bee02bdebe88d4834453a8b99ee069dcd23e3841cd2deebc92582fd2afcc5c85164724ebd370c0e20ad1e4159f8015c0a3fc2e51d2b83d4dc4d0dc4e1b347f0686e5ad25794f3a2733a378ddc6cfa77c4bf864a2e68f0a0f34fa312cc9d2668cdfd3841e9708bc81c7f4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "38051\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "108\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 70",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 81",
+    "w 4a 04",
+    "r 4a 94",
+    "w 4a 05",
+    "r 4a a3",
+    "w 4a 16",
+    "r 4a 6c"
+   ]
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "4ddd848e23c71ddaf5093bcdffd80c4880c473e92fe0b8ef7b19190c0aa9ff01756baf7bec1726a78b018d608074934af6ba66e3b430751632b897566bafbecebbdbd8e5f1a381ab98c2531d371e331e703973bbe7b502401e1c549a63dc40f9fbd17397e5fcd2c541b7dd1a08011375d26b690ae3094f4885d39be59061e3e589d2cdaff4ff1b34589aa8076d4cabc087c40a0b9703c3524e137fff78e1830d3d4cd6eeeddbfd8166c9ba537ee2ba191c9aeecba96b0aac758ede88d2c4963bd8bdef7de69214d08da8b86d671795c15361cc1d2ff9194415b6ed0239cb467b52a0c3826ade377ae4c11a4952f8dc612fdaf4ab011b4a17af3ac17bcd5d3263"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "9159\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "184\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 8e",
+    "w 4a 03 86",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 4d",
+    "w 4a 04",
+    "r 4a 23",
+    "w 4a 05",
+    "r 4a c7",
+    "w 4a 16",
+    "r 4a b8"
+   ]
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "32f5406d8118c966145c01a086f143b3eb6b77bfd614a942a48ec733cbf4ba34312b5b86c086d22954ab4db4dc8ef79a4a63e9c845b4fe555755cfc125507e1bb74299ae24f95c95a80df53cc7e2c4a7bb8347957bc94e680fcacb43ab971a3eddc3af03bfbc41be6a51b71f854de8402236dfc688bc2820f428042894cef5765bce8a70ad218a3aa017568e28445c37d8032b238c45a413e6699666566bf2d97daaf0edee2b281a81348701e2167f3a8c82b0680f9b314c484e937c41b7cda60a2b3523530c25ae4411bcfa9867970b7a954b4d0f5d9b4a79425898848488d86d9c14f0e4fab53dc038754d337dbb9441c518005d88450ea0e5472671318e15"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "33048\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "169\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 6d",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 32",
+    "w 4a 04",
+    "r 4a 81",
+    "w 4a 05",
+    "r 4a 18",
+    "w 4a 16",
+    "r 4a a9"
+   ]
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "b2d598a13ed240e00e7368f22dc28716236f6f1e8429c00d5f9b70ca734c4e94c19c79abb4751f65f3aac1b7e03333a5a837245cf44ed1a1a7595d7ef072b9f12229779ae7ddc3d4c9667f3f418ac3c5e27d0c7311c4880c22b8056b7849460ed7e912373488d46c7d487107182e9fe8077e2f85f0fbed368a8617fe17de75b0ed6a3358f32c242dcd9df238153653d91a3b17b2bb7b13e03d9bfda3bce7e1d298026ffb60b58bc0fc2810c84349d9d7d0b7e124c626cc4e4642d6a86a4f5f5cd181acfccb5c3ffe7afb9f11205ed4701d1fdd380afcd44f59e21ba0423170903e2614e1e5ef2bb0a724eff6c51503a33bd0f1bc2f13c9b9b3e8bf3b7bd863c7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16082\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "192\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a a1",
+    "w 4a 03 a6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a b2",
+    "w 4a 04",
+    "r 4a 3e",
+    "w 4a 05",
+    "r 4a d2",
+    "w 4a 16",
+    "r 4a c0"
+   ]
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "8525aa66b59f9cf8d08d1f94731eecc8c18e9374b27499ac36c323ed320737789e553b5bcf8123b0abd1b176fb23eced2f628200e8547242cd08a56f80b61a25c7e4ea6871634e66b65ad391722e3bcbc050e667f2c986a0f22d5cc1d5461acf0cdb554f4a5667c71fd9db8aa4f7f47fa6fa5e2647c9b22a2e1b160b6e667e0264a6de37a78dd7471434d50a4025539100fd1798a4d35b90c28055b6fda8c0d73c024464c11fef7b7af837af8a52dc44661f11f1a98a29e7895b9dba07ad47726f39002125fe29c80063e901eccd82da9cb7450a4f432f79912d1d2294168373f58646ebde00d2c87f2ef1bb27c698d98d29bb4d39268548d4b027e419511e4c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "46495\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "153\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 66",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 85",
+    "w 4a 04",
+    "r 4a b5",
+    "w 4a 05",
+    "r 4a 9f",
+    "w 4a 16",
+    "r 4a 99"
+   ]
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "dff12a645e8441bbdc734b47a90660363f2f4fb8720afc859a2d6a8571e4ec9944b27da714bd504f18e12f81d824b8c9bba60db59064b37266e7d639ad97d403b57e87ba960ebdae816d1392d4b88bc636f4ce5ae4e8b2105a037b19034e04b4451ddcd6ef2d2d880b7b87c47d7dd0938881ed8d8dd69a188871e22c68e5d2fd441cad8e242af94e0c2c7dba9e70c3b97005cc720b9c88d27b080af59afcad422cf557f021444078960bafacb162d3d42fe5c2244ca5eba1e2a0d57b42ab611a4f0d9e661f435bfd0ca97eae588b9cb1b30881b646f295b74b5e1e01c65c5349ed15badd7ce9eb8f6cec056a40f87cd2e669b81f72f27dbbfadb93bc919bdeab"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "252\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 64",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a df",
+    "w 4a 04",
+    "r 4a 5e",
+    "w 4a 05",
+    "r 4a 84",
+    "w 4a 16",
+    "r 4a fc"
+   ]
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "548483a43e78f1bf6500dd5080125e5aa09aa59de44da9372040f619e37b4876a107718e3e938fc09e3169183dbe70df5ce8b8fbdbf3ecd1d35125ffeeabafe1728fb93ea6e5b767a8eb80b68e7a3cae7e36973ff4c418c82bc95cfc26b3c94bf55927955f81b27215e624f07d9c1bbcb99b964fdbd501ec4fd0964e68088f651eb2d6e8c242bee9066c8a96c0cd9388a883e5e6e966317352e7c54773f2e0bd3268721d0c3dc296adf8dd1225b8b042dae11ed1f24390cf184dae7f4ecf4f4d6e67009563ea7f8462b94a60f4141091d4e57e21efb6effcdaf0870e1c587ae2eddd6042073503c0bf58919330b64b05350a659ad591476bab27afb5a804e7ac"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "15992\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "169\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a a4",
+    "w 4a 03 a6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 54",
+    "w 4a 04",
+    "r 4a 3e",
+    "w 4a 05",
+    "r 4a 78",
+    "w 4a 16",
+    "r 4a a9"
+   ]
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "43ad72382909a41c6814c04c01ad2917d84709e27147ea1edeb676d1fb43a3818e27590887fd2fdaf4a56181af5c6194108637288438f3c70eae3c27a7e620d1f406f6101312312e925a16d6207abe7e837094c3f10fe284d73b01d83767566b9928e9e523c64990d537ad2791c886bf6b7472c612eca5b4afebe249bb50b50870f113685d51eaedf86f0ff59002c73e3f3fea45d670545fd1fd4bbc6a016d257215040d4cdcce90d5403290438df0f393621f452c92109d267ca297c6c31a5844a06f78d99473d67596a4514cb6f021b9a5a59798a3b6768c18aacd8476e0bc7903ca2e89c4c15f24fd1e4496d3f55007a0e0101b3e8b25446720b3c42c0f3d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "10505\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "234\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 38",
+    "w 4a 03 36",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 43",
+    "w 4a 04",
+    "r 4a 29",
+    "w 4a 05",
+    "r 4a 09",
+    "w 4a 16",
+    "r 4a ea"
+   ]
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "1c61a3308ccb19ca6e0e246544a82cd8d48bd7097e17061b714155a1b2783b115f904018ac25d8e9a6aa5b70cc77364635047b2fad5ce6c3974645edff952ef5f38a2e216e6781a5ec9d637ce8bbc21567659bd3708037dcc040542d9a5f66fabb41b2e65f53ca140b1787b226bbccfdf3f5d7d7c3b3e80a91285fdee6013f7ff914e09c338ec7724a6262de54fdb86eaf415b5d79cd6f3bc77ecc375d0e4480dda079cdf0af209a89ada5341409280ae883934c29b24ab4cc8bbdc644131ceb44f47d4e3aae6d91bc2d77e852907be9dc86ffa067e00591fb9753ad1ae6829b1e18d8aba3cddd493782b6e1f3318a8c0cb11b7e778f3bdde405372ad085e2b7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "36043\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "6\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 30",
+    "w 4a 03 36",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 1c",
+    "w 4a 04",
+    "r 4a 8c",
+    "w 4a 05",
+    "r 4a cb",
+    "w 4a 16",
+    "r 4a 06"
+   ]
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "d4ce2e030e8147a58aa38bda5e5d2aa7d4a88682745aa94d15af313c0c7f04f8c5dfb0545f2620347522bf0b5fb27a8bb36d2686934cea2a4c417877d76b9e63795ba810348595646379ca9dc0d2c89e6666950ad883876f64c729e43205d6914edfd3444e71cd7b54a91daee6124db46a145de081cd4d9bf49596e8e963d77f57041619ac3ce18a6bf34f7ba945c50582df2bdb8df2671eb8ed45c7ba234632b166aa8e10bb4729feeffe15d801e977428ccdc07a01f3fa385e0790b76d3f286a7996cf8b8dd00564dc1a8f236a93b30147a4f53cb36f052f9ab05fa4b0c3b3c854bb92b558110bad9f8a34b8bccfc46df1c9a07f079b47f5569cc5655c7b63"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "3713\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "169\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 03",
+    "w 4a 03 06",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a d4",
+    "w 4a 04",
+    "r 4a 0e",
+    "w 4a 05",
+    "r 4a 81",
+    "w 4a 16",
+    "r 4a a9"
+   ]
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "aa439685b6e527e8b28d8474b82ca659b9cad72905e7a8f2afc6a5efa606dbe794ced3d3b0e0ca82dd0cf19870df5ce3b06ee23cde3bfc7f1e2c0804576930c521d040bbd54f2834a8cb0b830ad13339e6c42098e368fa70a5649c46a615f8cbaab59850339b25371bd3ea95db3cd53d8138e9c7a80f872225a13ccdb28084a2da7c620be84ab9c9b4bf66d02dae727e06e59da761907a6e9e069ce5fe650bfdf6fade284635184882857e56d4eaebf4937f7ccfaaab9765781b516536588b699557adab4dda964ea7d8a48cd8358c5adff777b42e6054b0606841a68d3f9cc5abfcf96c5d8a27fc6e7a09e967791746b476cd10dec632094a5d5c1c8808509c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "46821\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "168\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 85",
+    "w 4a 03 86",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a aa",
+    "w 4a 04",
+    "r 4a b6",
+    "w 4a 05",
+    "r 4a e5",
+    "w 4a 16",
+    "r 4a a8"
+   ]
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "8c9f9e2fe75e7ce7086f2cb25b290fc783b90291746c2b05660595531a5c9a9bda68b730b0d77340386a192362c86c4f0fed38da5d26e591efb75789e2086210ac60e4d481be06949e1707048a2920d3ac30e1bf2bc6b14ab3c6fe1dcfe962b212a13ea49e8c9b338345fb694e84ef0a3d08c568f51692a1c253710ef56cb81b929b923ffe61b83c10428b6958dea633a38dc82b705a69bedb048b91b543d66023cacccc2ea061fd51c8adf219043cfb03cda4f96387b55b20e1606ee877f6346a5a069d864bff91b624d6c70748a8e6025f9d923fe4f74612f02b79dc22ecc05fc1e6454e28e6d61cdc2424516c20d5e7d23a73233b9edfea5946420638fffe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "43\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 2f",
+    "w 4a 03 26",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 8c",
+    "w 4a 04",
+    "r 4a e7",
+    "w 4a 05",
+    "r 4a 5e",
+    "w 4a 16",
+    "r 4a 2b"
+   ]
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "0dcb23fde3d4f0db3d4f857a8d9974ac2f6fe00e35e56acc4eecde9ad25bacb15bcdf8e4f5cb6dfad4b930b49458a21f15aef932f5dba2401377bc8bd37978c88931754f6e7030ba57f2e4ffc6f7717dffacd8065a833722b65dae92603642da6ff937abe8efca569d1b272e7b99cfcf7cce0cb594ba82a7b5ea52ad8c3e12753c6d62996781635720ff23b6918fa593edd7b44605fd09dce3a8a3d8f656d8bef1390368ddb8e7dd9d785830183a97771ee84e9bebd75f3982d77e9c8ce23ed7789c8972982b054429bd58441164e6868314b0622c0c3ff2cec6aa1d6be7d59237c33ef103a24672ffe4017452998e870cef3e6424d34a340acae49e3e2ae357"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "106\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a fd",
+    "w 4a 03 f6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 0d",
+    "w 4a 04",
+    "r 4a e3",
+    "w 4a 05",
+    "r 4a d4",
+    "w 4a 16",
+    "r 4a 6a"
+   ]
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "8b12b26fdcc877a42b566dae659f9d79d844fa6636da247ee991e5f59f0b01708d106b327aa7f7e2557ad5104b2d0e48dcc607aa7a68e0df3a7fc250e67c79267eba91529614252d5499955617eb8ffcd44bb55fd2ad2d8aa0104ff0e667dfeb7cdf37e8caf0c5a451884f73e2855ecf4b4030caaac36ac443569cc1761b0fbe00514980f32581ff350d7d0c8b2f20a79591389eb8665b8b1dace9b678f65c0808f4267c73d592aa05ea0824ecfa7664b939074dd5e067d2e831a70750ca31b44881af2d4d0474e4be922dba178b9651cb2a19db7e8a76c8b4106d7d2ecdc46de1a6713ed93859ace06f4df4630441d4c12a76715dc0c6443f10a250c31686e2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "36\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 6f",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 8b",
+    "w 4a 04",
+    "r 4a dc",
+    "w 4a 05",
+    "r 4a c8",
+    "w 4a 16",
+    "r 4a 24"
+   ]
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "b54729d8212d4293bd60d19f44b5a4bc8fde4512b4816dcaa5459d47b3c9f6917b4ff6bed582970e32558d0b8aeebed4d2675f1d1e578b11fd43482067778d18a130a1120249ab5ba18e14b997654c941957a38c098898bf1286178dca20326223ace2fd46ecf21ef32078a2a18a094f496711177a43a71d626fb42a5ef23a9d41100c5e0698b8ab24634f341e0c10ba20a097f1ced99d665924f63ea4e7421d4b06d73a8cfa1452a526e7a91901465b903a567b0f060ee8ec4dbba313e2a1da8d2c2392e97dbb72a70c95804c7ced064df5d43e5d1d773dff788a36e8c93978f3feb7ae069a83e3d1ded86f27cc7e33b173437192dac8d102640cb4093ae59c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "8493\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "109\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a d8",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a b5",
+    "w 4a 04",
+    "r 4a 21",
+    "w 4a 05",
+    "r 4a 2d",
+    "w 4a 16",
+    "r 4a 6d"
+   ]
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "5efef57269b5971805d15f087d8e85f5c4098417e8edbf9a1a0b70807e994bed054c74ec754df2b1e3573dfe70a0ad4d4d9f11e128174a12e2f61117b2d70e6294fa6eaf91c031ec948b91b1194ab2df6de1fe1bb1445c9e8135ebaa06b2ba1ee235c3b3f63764fe781f53005c8cff84a70df60e82c4d9566046e75793be228dce2a298698263fa329876583dc69c01de74b1c1e4c219ee3171ebaf2584a0fd10447c9688339fa94ae47f35c93f2a47380b8b13926c3588cba05a834a0c4326df3ce91706399a2722643a84a31725feefb0e7a81acf30a9c24c03a1984b91f5c6872d09d736ad6da13d271c0c0fab533cf6e91cd8ebefa77a298b3c173e543a7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "191\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 72",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 5e",
+    "w 4a 04",
+    "r 4a 69",
+    "w 4a 05",
+    "r 4a b5",
+    "w 4a 16",
+    "r 4a bf"
+   ]
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "bab08e7cabfca183f23587dfec5ea610ccc7d0404a266d9ab1c7c99fb524fb58d99686f43b64febcdcdc5bfeb1d21442870c657bec10d4adc01b8d019c3887aaaa3b29d860dff8a2d8f7d86df9f95d43d5b567d7dd5145670d221868b29f66f3d9068b89547332a4ffb38bb3677b1107c8f3958c9442b1ab0b157f6c85983cea233c21fd2c0f14e659363142bac091dbfb5acbc381a923bb37ccf1d445378835aebbe263a5308d08f290655c83edd61787ff35cf143e7d63d6baf87fdb28f5c740ce367f71a998d80d2acce1e73b7a63730ec698373ef21b46bf8c32473804bebc6ef460f8c92372b8eeede10421a41023ff2457c4365cfd19c5cad687166859"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "44028\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "109\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 7c",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a ba",
+    "w 4a 04",
+    "r 4a ab",
+    "w 4a 05",
+    "r 4a fc",
+    "w 4a 16",
+    "r 4a 6d"
+   ]
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "60f5496b0e9ecdf337e46d7837c48b8113280d4a53ce22f35510841c2f4d68f1990ce57ff539ec9ee3ce4e8e875b1f8000fc777fbeaa181d417744ba7c6bcddcc4e476c3ef26f4a114b5d59afdcb091b4cd1482b07aa1c50eed3ff6651c36afda2d97b0914bdc7ec345eabf7cf88917cce1bc25e86011a1d081d6eeae73975c027de70be0055a37e64cd4f43843215ac2a22d6c1073182c0e62285443e5ad32856f66be46e95a87a8867735a53ce2879508e82984b376834193abec59afa794eaa398ade7c6c9bef25a06c93f161c43b7d2b3b7269c4719e77bacc842c53fa3816e931bafaece47964efa9ef6dbd8db71e473e648e8ddb182b9a31a129f33a55"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "3742\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "34\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 6b",
+    "w 4a 03 66",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 60",
+    "w 4a 04",
+    "r 4a 0e",
+    "w 4a 05",
+    "r 4a 9e",
+    "w 4a 16",
+    "r 4a 22"
+   ]
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "cc185e7643abbcce1456ac3f465f2d7d142b0f8d39060582ef32bdcf078ceaf5994a9bb44bb3e7861b2c6b2905131e4f78b9ce56a2bdace224859fec86a9bfc02c11a9a3d9a744f2e44bbfffc433f0fd1b6d4738c3dd5f34110cb3e45bbb9e88d362b3dc2e184654b47887e2fe3eec30c94bfd65b6b7db21444518ddf891a4e7a4975f751d45288aebc05a6a5b83037930eb15f6942b30a7b7ba1cbfa0b5114224979290bb96db679ba59fee4d8a6d684011f1653676425133b5d21de90ddfeeff576d21d3d7bc6a4ad8a2611df09d15041da486aa3e676ee440aed35f85f492548b7b8b57ded24e04b8e6bc5b062fad84bab971f213d869bf9dad7b49aacfdc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "5\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 76",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a cc",
+    "w 4a 04",
+    "r 4a 43",
+    "w 4a 05",
+    "r 4a ab",
+    "w 4a 16",
+    "r 4a 05"
+   ]
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "ca8db7db6d755788b18715c0f412f8c33cdb6aaab63cddff6e23dcd42c83c763ec67e6fbbf90970e231030b111acf36caa93fe02c58444ec65753c2a8ce729a2fc1362a1e5828e6c196464f197ebcc0ef5cdc99e1644cb5b31406adf11920e341f7400e0483182731b3549b1dfcddcfd0fc79f78cde3b0f969fe3cc20c203dcaf2b8a31cb317b364d70e01b94d555e905f15171b921fdc50443893d1da7b922a12ee4e8fca2fd55452b40bbb8e93a11f453fa4d2425b43118a9a867ed9e50246fb2b45d5a6f3d1a59a91d2b106aa83f4467cdd48e3c88e9d6f1efc1ae62264629c29b6eb1fe0207192c2f47655538f3f23612d21c796b5964fca967dbc39b678"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "221\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a db",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a ca",
+    "w 4a 04",
+    "r 4a 6d",
+    "w 4a 05",
+    "r 4a 75",
+    "w 4a 16",
+    "r 4a dd"
+   ]
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "ea94a2ebc6eaf90a1b17de056244ce7d0e3fb8df9ce688fdcd8ffd1d0dbad01a08220c6051169956e91d3fde24696f139e5a7e9f5d9b2074e473bce9485d9479cddf5df555b5aca3d4fd167f3a02b860f7a61e607f2aeff294bf36d6c6ca3c4a8fe98875b566e43e7e7fcb6d57f8a7d819c2f48e6e42e99baadf94003abf9f37a0f109031208ffcd8c5124d84d6e551dafd2c1570e40439410393289d9966759e3cc302693ae527cc8306c00765bee384b29955bb5696cb2ff7c98a14eb7e895794723a219372561704c1a4bdd05f82329ef3891dbe98b824cfcec16a2224cf64f88e548401ed8ce57228bbb0ab88d06115a8fe19f17b6ea832db623d01b3cd9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "136\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a eb",
+    "w 4a 03 e6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a ea",
+    "w 4a 04",
+    "r 4a c6",
+    "w 4a 05",
+    "r 4a ea",
+    "w 4a 16",
+    "r 4a 88"
+   ]
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "ab0e2297a1c6c81b41622fbe46a7b8a9560704aae8f420b10d0a3728ca2f3c6e9fa4577fde80b5082c3268c7185a8486ba1e9cc21036042664e962b71fd2d1f75ed387bc62ec9ffe25afde76a36bfcebd521a36f6a6fddaaf513a8855fe201f145bc9a244b30dbcea8f5396349aaf8c33c763d7acd300cd65a1539c43eb7cd39db7857d67e1c3ee257c3a88756e005589e18c975bf9a783395419ae53c0b44a46515cbdd3a96bb2c72024e3c627d4c30b6eb3bbdc7c8a64cb8c95431a50d7b65fe558486f71f3f4b9845ba191aea6138aab66f177a4d00a70cfa53e5c8a6d63579fd78979592b4e7984c96ec8df2692c3c51b191b350783ca4db7cb64ae2db5a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "41414\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "32\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 97",
+    "w 4a 03 96",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a ab",
+    "w 4a 04",
+    "r 4a a1",
+    "w 4a 05",
+    "r 4a c6",
+    "w 4a 16",
+    "r 4a 20"
+   ]
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "74454851a9aa330d992ebb14fe4bb40831e96c88a4366545a697adf451c01ecf19ea933615a019fd1ebf1a750334d7af11a255e37db6e72c36fccd91c72a9d6009fc8c9116df59ccfe50a5091bcfc22c53a8d19da5b0c1fce7895d1410fe9ba607e36f923fc0959c4514b2dd03b79de123e76af2c8dd3d27538fd31fce2f4350a419200c85ece55c5dcadc21ca39b8455fbb4b9dc09c1993aeaeb73ec05bf778602d70ee512448d3bd6f1b623a9aff3d731c4e1e49d9f3c00a3259e215f98757a159ffd3ce4cd4ddb99c8f32fef66d9724f968b65f24ff2592245f9102250239e93e29803ffbf709072de8457c74844e19e29b98da9cefd53c58115ba66084d7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "43434\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "101\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 51",
+    "w 4a 03 56",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 74",
+    "w 4a 04",
+    "r 4a a9",
+    "w 4a 05",
+    "r 4a aa",
+    "w 4a 16",
+    "r 4a 65"
+   ]
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "33440cf2514be391875d610ef1aecdc9696e9a5ad01ed352f2a6943af31ec40c81c8621f3bc3e63390bc7cecb5907df22795c07625f04816f333e8d38a595ca7e0fc5fa03d67a92e07f1125bd766103b3ec4db5c3c772a3c083df3cab5ecc4c59a9bcddf761172d4c5512021b2a555c68f0906cb53d0c5b478669a5b446ed69aa1d52a7c552ad587dae17704db503004844eacd78f6f2341653a8fe8d1ec6adf47c8fe0c84460d1c955c731c9f53af41e85b8a1a3693c7935f95f9b4f50cc189103f8b4e5b23adb752edc6a72a6b14831f69374a22c86583aecc254afde139f351b44ca01ac794dceee5ac99d2759e91a2c4e97090eb147ccf3f054083336847"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "211\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a f2",
+    "w 4a 03 f6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 33",
+    "w 4a 04",
+    "r 4a 51",
+    "w 4a 05",
+    "r 4a 4b",
+    "w 4a 16",
+    "r 4a d3"
+   ]
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "2975cd7700c5ccb779371b434b887fd77adb4df73b06bcc6ea8f445c37467876a0d099a651ca15bff778e15220077a01302d1bdd92dafacbfce88e869e252de80ce26083045d9ad57d3f1b24058509927eb406595751f60c85d7ddcb1f8fc961d2fc875bbb8f6ea8853cc7799ae19af62524fc5c9b0f05f1b61782e20731590da75a744cadd19f9a13d9b80df3b941f2b5d99720ec365b1a29956fba70e007f2b56bc1616a079d8daeda17eaee58e3eb54c6725d3a2f326ffe5cce5927c0f48d1194f3ca18d4dbab84ebc641a65fe4ca7b72166d486551333018206bf6ad360a7e55c7cae9539ff98156e876959c25898af1a1e548dd8b171e09d429a86a49f2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "197\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "188\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 77",
+    "w 4a 03 76",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 29",
+    "w 4a 04",
+    "r 4a 00",
+    "w 4a 05",
+    "r 4a c5",
+    "w 4a 16",
+    "r 4a bc"
+   ]
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "984f65fdf79190a2914888f24d700df86b9da508794cb152de6fb1d8b6a40de2fdba4ceb06c2a42d8bd7e0571334cd015746435c954e7eba48ed7cd919468456dc31954b2b3c428ae6b38494730a1dc7140461f587c98ec8ef8bd16b45b984cf941872b104365003458a0fdd5482481ea483990c1cffd64846cc12f44e9a47e0eae982a6338dd6ea3c232e23d10886cbafcc9984084a77d30e59e67a435aa24b6846b56315a0de80de18a415f0dc794016c907048d0c396b9904d3c28f1e95371be474aaf5494d982b2667d92b5a166adc7e14f4ba4ecba33c5423a7edabdfa81378352999651ca6bd133e65b5a35cdebaa33c71c7c11f46a8bc8962ad7b39af"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "177\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a fd",
+    "w 4a 03 f6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 98",
+    "w 4a 04",
+    "r 4a f7",
+    "w 4a 05",
+    "r 4a 91",
+    "w 4a 16",
+    "r 4a b1"
+   ]
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "0dcaffd81da6a07e46a2d474d2115134bb156cab6ebc302112281a3a416fb243a36abd4c6ebd2a4c48332d4f1ceb46ac910fe8ac4db5acfd2f5d3afbb16f6bece6ab21f5cfa486c345e8bd86281bb2526f436d04d8711c964fbab739fefe37fe755d6424faf957e732656dc52edc83a0876efcffcdc87cdaa2a0c931bfb4573762ac36b5c7687b567ac8b809a456bd0b699e5b6c0e8d419220cb0f8a6408f304bd9c44328f3a8c4b976de97bf850ed63bd89cf64ead49a18c12cdec7271b92c619491718cd0847f64831bc3e2d74b6e2c3cc98288b332dcdfecb2a56b07ffc9ea3530e07514a4e0324ac3f6604144f9a1a13472710d1d2e1c2f08d4ca7ff4391"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "7590\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "48\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a d8",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 0d",
+    "w 4a 04",
+    "r 4a 1d",
+    "w 4a 05",
+    "r 4a a6",
+    "w 4a 16",
+    "r 4a 30"
+   ]
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "78d4d3bfaeb5bc523809df61343c72bcd83a0cae9f9cff519a563386ad97a403b2ede7de7ec68b37f6ed1a3c3edfc38bcd6edef29aaf3ff0f774ec421c350682e52bffac8b7a61b2a81a3845859f4c8092e0f0c95051c16f9f85be7b51c947030e68802eaf01ba8ab4326674e732cd3d27ae223f4387e76ba75802763c81d17e55f41bb38249914253e260e996f236b13327e99c5aa188d7839a998cf7cc14d333c667071f84bc00046df873dfab165a960ccbfe625f53a259e20620bda749772288c8e0d850aa0497c4309b009dd567995dd85ba8f4deab1a1145cb9a80f4f3f386c754bfd5f2fb23939edb9da463ec4d784fbadef4406e772b7dbb28bda953"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "44725\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "255\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a bf",
+    "w 4a 03 b6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 78",
+    "w 4a 04",
+    "r 4a ae",
+    "w 4a 05",
+    "r 4a b5",
+    "w 4a 16",
+    "r 4a ff"
+   ]
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "24d7e0a3d3e999d3e05bdb8334bc337bca32a7754d605f94b6ba73a17f36bfb8da0b4b0141ed423ef900a3a5551fb69777f4b0f60cc9d1be1c4abdff688ed1b8a192bd783fcb8447b6efcd0c22b70452fc1f55d5dc9831d0617cb0c17606afd299e2a8359a27ff6f7caad52218977b7fa8d7ee17a6b8cd45c36000443ac299667f6457d5159e33865f1ad09b96dcd1662b167141b85c8028c4099e76648e69f5b7e758883258135c983bed193810e8e8b9ce18a0604cfe9ddffee35d305cdba74978273c92ca06192968b7f9c09296e9643e8263a9a949d6213220bd3ae5c6378670ed4ce4a9ea146fa5f286c92cda8fde5659657e7e7a539b046ded224d14df"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "95\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a a3",
+    "w 4a 03 a6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 24",
+    "w 4a 04",
+    "r 4a d3",
+    "w 4a 05",
+    "r 4a e9",
+    "w 4a 16",
+    "r 4a 5f"
+   ]
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "67c4e6ca48de75ea8856a99e4a4f04f56958b880f072ff507586b3ed1a41bec0985714a1c46be9e7e819225b74f6a3991d0e92f067eaaa3ef25e75aa82121963d90ab2edc9011c55492068ac0169f3660b81aa3c734a5436644842c4e717e852705f5f55c91b06f232734290808277fb2a2ed30abea52e87e00ad0d503e4dde11a97774d0280ae5c963f4858f341fb0ca61865e491352b2ea2604b04560f56da231da269e62cde80090bddb049f97d4375c7f0b83e2cbe9d8e9ae3e5c8d41e83fbcbaebe8bb0a762cc03332c615ac7556cce0c8631e4ce870dd85c29023f427227e93df9336e38e2ff3d6758d30c0180cc1b29ea9814184f0b59bc5f5f7ede91"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "255\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a ca",
+    "w 4a 03 c6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 67",
+    "w 4a 04",
+    "r 4a 48",
+    "w 4a 05",
+    "r 4a de",
+    "w 4a 16",
+    "r 4a ff"
+   ]
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "620af7dbf3fbc21076f63f3b906ea261da4db581b070a995ed53625d100e41cf6f77a79a4330e6bca7d055c718fde620019bef94094e06a990ee168de43f30af8b7bb1e150df98376a1ae442d228b2ef7f62b44cc64eecab94fde9a0abcd49f676bd4c9a876e12eebe28036efd4e265c9de38dbbc3eda58cac8513b7fcf56273a6c717123a4b24578db0a7b5ef5d7e743c0fd92f9adb6bd6a097c0047b979b536355221543cb6ebc940e545e08073a5e7e597cd655588309137e682aa6edf628b84d8aa4fdda7e639a62bb55c7d7fd54eb60382fb312003920c8509776ff05f993d10225903b88b352dbe137267851e1cff7adafc31181c06196e57375abbbe1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "169\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a db",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 62",
+    "w 4a 04",
+    "r 4a f3",
+    "w 4a 05",
+    "r 4a fb",
+    "w 4a 16",
+    "r 4a a9"
+   ]
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "fe4d740f1532c94fce96718e1c5a30de783a9bd349216d3a6a71265737fed40cc7f3ae8ff6f863bb3940484cb69ad8b7439afd27c576f5567f58696a8739a8c344d3ed3bbe7c0543aa3acbd8ab9bafe6dbc29f1a29a6c7667ec38e4a1ced5f5fed43d294889153e52e7f155f2c3dab6580771e7222ce92ffbfa1ee0a06ade1d2d70698192699656c4fff6f9fec80260b594f587f92b6bb2c86fb26009c6af5a7f7f8405cc2c943edb08d5b860f99635a4e6a8050d69e6c91ef52c3af28f4873fca9e91b486ddcbc5baf8f572c054990e1f9efcf2398aaf1b38569ae515c71336cfb23c70cf80678e7a5830e0a72c09166373f024bd420f85e1efe5dff4fc3c20"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "5426\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "109\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a 0f",
+    "w 4a 03 06",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a fe",
+    "w 4a 04",
+    "r 4a 15",
+    "w 4a 05",
+    "r 4a 32",
+    "w 4a 16",
+    "r 4a 6d"
+   ]
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 13,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4a": "6997bbdc665b09f1e137e2cee45f8d1ad15201862b636dc0e9b8805bb652e139e4ecb9c0b05b2a0e649fb064f91ffcf4e9cb3c175493fcb0da4ca04fc43d193d8cf286ee3eff63b51061f9bca214064edead148033ea260a31ee73d4fa1480fb93cbb8a1da1635a6188d3000c5145e6a87d374440e2371eb7ba3027f0b29426b1f739e268b256f909fd8f75d7da2c5a4a5be04cf8efcefb5d1a7e12b5432e10941d3544dd218d3384b2ae4225ab532a06e003f982a7e799b0c20072bd7efc04b949d849ba6acf40a3fa0a4302e2c979a73f62d9bd800827698de3a1f7a8d10048b03b48f7fb03f5a4d14fde6724a1b4c38a31d582cb586fd9c44d0b16aa3efd0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:max44000\\n",
+    "client/name": "max44000\\n",
+    "iio/illuminance_integration_time_available": "0.100 0.025 0.00625 0.0015625\\n",
+    "iio/illuminance_scale_available": "0.03125 0.125 0.5 4\\n",
+    "iio/in_illuminance_integration_time": "0.100000000\\n",
+    "iio/in_illuminance_raw": "16383\\n",
+    "iio/in_illuminance_scale": "0.031250000\\n",
+    "iio/in_proximity_raw": "109\\n",
+    "iio/name": "max44000\\n",
+    "iio/out_current_led_label": "led\\n",
+    "iio/out_current_led_raw": "6\\n",
+    "iio/out_current_led_scale": "10\\n"
+   },
+   "linux_bus": [
+    "w 4a 02 f0",
+    "w 4a 03",
+    "r 4a dc",
+    "w 4a 03 d6",
+    "w 4a 01 30",
+    "w 4a 00",
+    "r 4a 69",
+    "w 4a 04",
+    "r 4a 66",
+    "w 4a 05",
+    "r 4a 5b",
+    "w 4a 16",
+    "r 4a 6d"
+   ]
+  }
+ ]
+}

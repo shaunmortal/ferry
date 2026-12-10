@@ -1,0 +1,74 @@
+# Ferry's driver types, as QNX's secpolgenerate learned them on 10 Dec 2026 while QNX's SLM
+# ran the crash demo (tools/crash_demo.py), each driver in its own type (<SLM:type>).
+#
+# What it shows: a driver process may attach only its own sysfs files, connect only to the I2C
+# bus (i2c-ferry, here user_root_t) and, for a second IIO driver, to the process that owns
+# iio:device0 (it looks up the free device numbers), and use no ability beyond what a
+# resource manager needs. Ferry's main.c also drops every ability once probe is done.
+#
+# Regenerate: run tools/crash_demo.py on a target booted with secpolgenerate, then
+#   cat /dev/secpolgenerate/policy   (and keep the ferry_* types)
+
+type ferry_si7020_t;
+type ferry_tmp102_t;
+type ferry_tsl2561_t;
+
+# === Rules for type ferry_si7020_t ============
+allow_attach ferry_si7020_t {
+    /sys/bus/i2c/devices/1-0040/name
+    /sys/bus/i2c/devices/1-0040/modalias
+    /sys/bus/iio/devices/iio:device0/in_humidityrelative_raw
+    /sys/bus/iio/devices/iio:device0/in_humidityrelative_scale
+    /sys/bus/iio/devices/iio:device0/in_humidityrelative_offset
+    /sys/bus/iio/devices/iio:device0/in_temp_raw
+    /sys/bus/iio/devices/iio:device0/in_temp_scale
+    /sys/bus/iio/devices/iio:device0/in_temp_offset
+    /sys/bus/iio/devices/iio:device0/name
+};
+allow ferry_si7020_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:user_root_t
+};
+
+# === Rules for type ferry_tmp102_t ============
+allow_attach ferry_tmp102_t {
+    /sys/bus/i2c/devices/1-0048/name
+    /sys/bus/i2c/devices/1-0048/modalias
+    /sys/class/hwmon/hwmon0/temp1_input
+    /sys/class/hwmon/hwmon0/temp1_max
+    /sys/class/hwmon/hwmon0/temp1_max_hyst
+    /sys/class/hwmon/hwmon0/name
+};
+allow ferry_tmp102_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:user_root_t
+};
+
+# === Rules for type ferry_tsl2561_t ============
+allow_attach ferry_tsl2561_t {
+    /sys/bus/i2c/devices/1-0039/name
+    /sys/bus/i2c/devices/1-0039/modalias
+    /sys/bus/iio/devices/iio:device1/in_illuminance0_input
+    /sys/bus/iio/devices/iio:device1/in_intensity_both_raw
+    /sys/bus/iio/devices/iio:device1/in_intensity_both_calibscale
+    /sys/bus/iio/devices/iio:device1/in_intensity_ir_raw
+    /sys/bus/iio/devices/iio:device1/in_intensity_ir_calibscale
+    /sys/bus/iio/devices/iio:device1/name
+    /sys/bus/iio/devices/iio:device1/events/in_intensity_both_thresh_rising_en
+    /sys/bus/iio/devices/iio:device1/events/in_intensity_both_thresh_rising_value
+    /sys/bus/iio/devices/iio:device1/events/in_intensity_both_thresh_falling_en
+    /sys/bus/iio/devices/iio:device1/events/in_intensity_both_thresh_falling_value
+};
+allow ferry_tsl2561_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:user_root_t,ferry_si7020_t
+};
