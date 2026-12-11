@@ -412,13 +412,15 @@ function drawBench() {
   const real = B.mutants.filter((m) => m.id !== "control"), control = B.mutants.find((m) => m.id === "control");
   const caught = real.filter((m) => m.caught_by.length);
   const w = B.write, wtotal = Object.values(w.counts).reduce((x, y) => x + y, 0);
+  // ak8975's one control difference is explained in the README (its 50 ms autosuspend timer); any other is news
+  const controlText = (by) => !by.length ? "no difference" : by.join() === "ak8975" ? "different only in one ak8975 state, where its 50 ms runtime-PM autosuspend fired between two reads (paced, Linux differs from itself the same way)" : `differences! ${esc(by.join(", "))}`;
   const explained = (c) => (c.same || 0) + (c.timing || 0) + (c.undefined || 0) + (c["zero-length"] || 0);
   const tile = (label, big, of, text) => `<div class="tile"><p class="label">${label}</p><div class="big">${big}<small> / ${of}</small></div><div class="small">${text}</div></div>`;
   const tiles = [
     s.drivers ? tile("Linux against Linux", s.counts.same || 0, total, `states Linux repeated exactly when run again; ${s.counts.timing || 0} differ in repeats only, ${total - (s.counts.same || 0) - (s.counts.timing || 0)} otherwise`) : "",
     w.drivers ? tile("Write-back", explained(w.counts), wtotal, `states the same or explained after ${w.writes} writes of what each writable file reads, and a second read of everything; ${w.drivers} drivers. ${w.counts.differ ? `${w.counts.differ} differ: ${esc(w.differ.join(", "))}, whose writes depend on when its cache runs out (paced, Linux differs from itself there too)` : "None differ."}`) : "",
     a.drivers ? tile("No chip on the bus", a.agree, a.drivers, `drivers the same on both sides with their chip missing; ${a.bound} bind anyway and serve errors, errno for errno`) : "",
-    real.length ? tile("Bugs planted in the shim", caught.length, real.length, `caught by the judge${control ? `; the unchanged shim, run the same way: ${control.caught_by.length ? "differences!" : "no difference"}` : ""}`) : "",
+    real.length ? tile("Bugs planted in the shim", caught.length, real.length, `caught by the judge${control ? `; the unchanged shim, run the same way: ${controlText(control.caught_by)}` : ""}`) : "",
     k ? tile("Soak", k.qnx.reads + k.qnx.restart_reads - Object.values(k.qnx.changed).reduce((x, y) => x + y, 0), k.qnx.reads + k.qnx.restart_reads,
       `reads on QNX that gave the first read's value (${k.drivers.length} drivers, ${k.readers} readers at once, ${k.restarts} restarts each). The rest: ${Object.keys(k.qnx.changed).map(esc).join(", ") || "none"}; on Linux the same files change: ${Object.keys(k.linux.changed).sort().join() === Object.keys(k.qnx.changed).sort().join() ? "yes" : "no"}. ${k.qnx.died.length} processes died.`) : "",
     B.reach ? tile("Builds against the shim", B.reach.links, Object.values(B.reach).reduce((x, y) => x + y, 0),

@@ -259,6 +259,9 @@ DRIVERS = {
     "asc7621": dict(file="asc7621", addr=0x2c, mode="byte", pins={}, settle_ms=0),
     "lm78": dict(file="lm78", addr=0x2d, mode="byte", pins={}, settle_ms=0),
     "w83795g": dict(file="w83795", addr=0x2f, mode="byte", pins={}, settle_ms=0),
+    # the IIO mounting matrix (identity without a device-tree property, as on a new_device client)
+    "ak8974": dict(file="ak8974", addr=0x0e, mode="byte", pins={0x0f: (0x00, 0x48)}, settle_ms=0),
+    "ak8975": dict(file="ak8975", addr=0x0c, mode="byte", pins={0x00: (0x00, 0x48)}, settle_ms=0),
     "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
     "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 

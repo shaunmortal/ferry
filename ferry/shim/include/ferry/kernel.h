@@ -251,6 +251,15 @@ static inline u32 get_unaligned_le24(const void *p) { const u8 *b = p; return (u
 static inline u32 get_unaligned_be24(const void *p) { const u8 *b = p; return (u32)(b[0] << 16 | b[1] << 8 | b[2]); }
 static inline u32 get_unaligned_le32(const void *p) { const u8 *b = p; return (u32)b[0] | (u32)b[1] << 8 | (u32)b[2] << 16 | (u32)b[3] << 24; }
 static inline u32 get_unaligned_be32(const void *p) { const u8 *b = p; return (u32)b[0] << 24 | (u32)b[1] << 16 | (u32)b[2] << 8 | b[3]; }
+static inline u64 get_unaligned_be64(const void *p) { return (u64)get_unaligned_be32(p) << 32 | get_unaligned_be32((const u8 *)p + 4); }
+/* memchr_inv(): the first byte that is not c, or NULL; v6.8's result, without its 8-byte fast path */
+static inline void *memchr_inv(const void *start, int c, size_t bytes)
+{
+    for (const u8 *b = start; bytes; b++, bytes--)
+        if (*b != (u8)c)
+            return (void *)b;
+    return NULL;
+}
 static inline void put_unaligned_le16(u16 v, void *p) { u8 *b = p; b[0] = (u8)v; b[1] = (u8)(v >> 8); }
 static inline void put_unaligned_be16(u16 v, void *p) { u8 *b = p; b[0] = (u8)(v >> 8); b[1] = (u8)v; }
 static inline void put_unaligned_le24(u32 v, void *p) { u8 *b = p; b[0] = (u8)v; b[1] = (u8)(v >> 8); b[2] = (u8)(v >> 16); }
@@ -616,6 +625,7 @@ static inline int device_property_read_u32_array(const struct device *d, const c
 static inline int device_property_read_u16_array(const struct device *d, const char *p, u16 *v, size_t n) { (void)d; (void)p; (void)v; (void)n; return -EINVAL; }
 static inline int device_property_read_u8(const struct device *d, const char *p, u8 *v) { (void)d; (void)p; (void)v; return -EINVAL; }
 static inline int device_property_read_string(const struct device *d, const char *p, const char **v) { (void)d; (void)p; (void)v; return -EINVAL; }
+static inline int device_property_read_string_array(const struct device *d, const char *p, const char **v, size_t n) { (void)d; (void)p; (void)v; (void)n; return -EINVAL; }
 static inline bool device_property_read_bool(const struct device *d, const char *p) { (void)d; (void)p; return false; }
 static inline bool device_property_present(const struct device *d, const char *p) { (void)d; (void)p; return false; }
 static inline int device_property_match_string(const struct device *d, const char *p, const char *s) { (void)d; (void)p; (void)s; return -EINVAL; }
@@ -795,6 +805,9 @@ static inline int gpiod_get_value(const struct gpio_desc *g) { (void)g; return 0
 static inline int gpiod_get_value_cansleep(const struct gpio_desc *g) { (void)g; return 0; }
 static inline int gpiod_direction_output(struct gpio_desc *g, int v) { (void)g; (void)v; return 0; }
 static inline int gpiod_direction_input(struct gpio_desc *g) { (void)g; return 0; }
+/* no GPIO chip here, so no descriptor is valid: what v6.8 returns for one */
+static inline int gpiod_to_irq(const struct gpio_desc *g) { (void)g; return -EINVAL; }
+static inline int gpiod_set_consumer_name(struct gpio_desc *g, const char *name) { (void)g; (void)name; return 0; }
 struct clk;
 static inline struct clk *devm_clk_get_enabled(struct device *d, const char *id) { (void)d; (void)id; return ERR_PTR(-ENOENT); }
 static inline struct clk *devm_clk_get_optional_enabled(struct device *d, const char *id) { (void)d; (void)id; return NULL; }

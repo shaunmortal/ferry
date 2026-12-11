@@ -149,10 +149,24 @@
      "iio/in_distance_raw: linux '29045\\\\n' qnx '28928\\\\n'"
     ]
    }
+  },
+  "ak8975": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_magn_x_raw: linux '-3561\\\\n' qnx '23\\\\n'",
+     "after/iio/in_magn_y_raw: linux '4096\\\\n' qnx '203\\\\n'",
+     "after/iio/in_magn_z_raw: linux '4096\\\\n' qnx '117\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
   "ad7746",
+  "ak8975",
   "dmard09",
   "dmard10",
   "hp206c",

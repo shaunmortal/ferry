@@ -331,20 +331,14 @@
   {
    "driver": "ak8974",
    "source": "drivers/iio/magnetometer/ak8974.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "field '\u2026' has incomplete type"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "ak8975",
    "source": "drivers/iio/magnetometer/ak8975.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "field '\u2026' has incomplete type"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "al3010",
@@ -457,7 +451,7 @@
    "judged": false,
    "result": "compile fails",
    "missing": [
-    "field '\u2026' has incomplete type"
+    "function regulator_set_voltage"
    ]
   },
   {
@@ -476,7 +470,7 @@
    "judged": false,
    "result": "compile fails",
    "missing": [
-    "field '\u2026' has incomplete type"
+    "function has_acpi_companion"
    ]
   },
   {
@@ -516,9 +510,10 @@
    "driver": "bmi160_i2c",
    "source": "drivers/iio/imu/bmi160/bmi160_i2c.c",
    "judged": false,
-   "result": "compile fails",
+   "result": "link fails",
    "missing": [
-    "field '\u2026' has incomplete type"
+    "bmi160_core_probe",
+    "bmi160_regmap_config"
    ]
   },
   {
@@ -850,9 +845,11 @@
    "driver": "hmc5843_i2c",
    "source": "drivers/iio/magnetometer/hmc5843_i2c.c",
    "judged": false,
-   "result": "compile fails",
+   "result": "link fails",
    "missing": [
-    "field '\u2026' has incomplete type"
+    "hmc5843_common_probe",
+    "hmc5843_common_remove",
+    "hmc5843_pm_ops"
    ]
   },
   {
@@ -2166,9 +2163,10 @@
    "driver": "st_lsm6dsx_i2c",
    "source": "drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c",
    "judged": false,
-   "result": "compile fails",
+   "result": "link fails",
    "missing": [
-    "field '\u2026' has incomplete type"
+    "st_lsm6dsx_pm_ops",
+    "st_lsm6dsx_probe"
    ]
   },
   {
@@ -2671,10 +2669,7 @@
    "driver": "yamaha-yas530",
    "source": "drivers/iio/magnetometer/yamaha-yas530.c",
    "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "field '\u2026' has incomplete type"
-   ]
+   "result": "links"
   },
   {
    "driver": "zl6100",
@@ -2707,15 +2702,11 @@
   }
  ],
  "counts": {
-  "compile fails": 101,
-  "links": 238,
-  "link fails": 32
+  "compile fails": 95,
+  "links": 241,
+  "link fails": 35
  },
  "blockers": [
-  [
-   "field '\u2026' has incomplete type",
-   8
-  ],
   [
    "header linux/fs.h",
    4
@@ -2941,11 +2932,19 @@
    1
   ],
   [
+   "function regulator_set_voltage",
+   1
+  ],
+  [
    "bma400_probe",
    1
   ],
   [
    "bma400_regmap_config",
+   1
+  ],
+  [
+   "function has_acpi_companion",
    1
   ],
   [
@@ -2982,6 +2981,14 @@
   ],
   [
    "bmg160_pm_ops",
+   1
+  ],
+  [
+   "bmi160_core_probe",
+   1
+  ],
+  [
+   "bmi160_regmap_config",
    1
   ],
   [
@@ -3062,6 +3069,18 @@
   ],
   [
    "header linux/clk.h",
+   1
+  ],
+  [
+   "hmc5843_common_probe",
+   1
+  ],
+  [
+   "hmc5843_common_remove",
+   1
+  ],
+  [
+   "hmc5843_pm_ops",
    1
   ],
   [
@@ -3298,6 +3317,14 @@
   ],
   [
    "sps30_probe",
+   1
+  ],
+  [
+   "st_lsm6dsx_pm_ops",
+   1
+  ],
+  [
+   "st_lsm6dsx_probe",
    1
   ],
   [

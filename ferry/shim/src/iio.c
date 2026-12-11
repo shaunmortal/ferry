@@ -1034,3 +1034,72 @@ ssize_t iio_enum_write(struct iio_dev *indio_dev,
 	return ret ? ret : len;
 }
 EXPORT_SYMBOL_GPL(iio_enum_write);
+
+/* Verbatim from Linux v6.8 drivers/iio/industrialio-core.c: the mounting matrix */
+static const struct iio_mount_matrix iio_mount_idmatrix = {
+	.rotation = {
+		"1", "0", "0",
+		"0", "1", "0",
+		"0", "0", "1"
+	}
+};
+
+static int iio_setup_mount_idmatrix(const struct device *dev,
+				    struct iio_mount_matrix *matrix)
+{
+	*matrix = iio_mount_idmatrix;
+	dev_info(dev, "mounting matrix not found: using identity...\n");
+	return 0;
+}
+
+ssize_t iio_show_mount_matrix(struct iio_dev *indio_dev, uintptr_t priv,
+			      const struct iio_chan_spec *chan, char *buf)
+{
+	const struct iio_mount_matrix *mtx;
+
+	mtx = ((iio_get_mount_matrix_t *)priv)(indio_dev, chan);
+	if (IS_ERR(mtx))
+		return PTR_ERR(mtx);
+
+	if (!mtx)
+		mtx = &iio_mount_idmatrix;
+
+	return sysfs_emit(buf, "%s, %s, %s; %s, %s, %s; %s, %s, %s\n",
+			  mtx->rotation[0], mtx->rotation[1], mtx->rotation[2],
+			  mtx->rotation[3], mtx->rotation[4], mtx->rotation[5],
+			  mtx->rotation[6], mtx->rotation[7], mtx->rotation[8]);
+}
+EXPORT_SYMBOL_GPL(iio_show_mount_matrix);
+
+/**
+ * iio_read_mount_matrix() - retrieve iio device mounting matrix from
+ *                           device "mount-matrix" property
+ * @dev:	device the mounting matrix property is assigned to
+ * @matrix:	where to store retrieved matrix
+ *
+ * If device is assigned no mounting matrix property, a default 3x3 identity
+ * matrix will be filled in.
+ *
+ * Returns: 0 if success, or a negative error code on failure.
+ */
+int iio_read_mount_matrix(struct device *dev, struct iio_mount_matrix *matrix)
+{
+	size_t len = ARRAY_SIZE(iio_mount_idmatrix.rotation);
+	int err;
+
+	err = device_property_read_string_array(dev, "mount-matrix", matrix->rotation, len);
+	if (err == len)
+		return 0;
+
+	if (err >= 0)
+		/* Invalid number of matrix entries. */
+		return -EINVAL;
+
+	if (err != -EINVAL)
+		/* Invalid matrix declaration format. */
+		return err;
+
+	/* Matrix was not declared at all: fallback to identity. */
+	return iio_setup_mount_idmatrix(dev, matrix);
+}
+EXPORT_SYMBOL(iio_read_mount_matrix);
