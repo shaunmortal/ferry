@@ -95,7 +95,7 @@ def main():
         rows.append(dict(case=label, driver=name, type=typ, want=want, **r))
         ok &= r.get("probe") == want
         print(f"{label:32} probe {r.get('probe', '?'):6}  read {r.get('read', '')[:40]:40}  {r.get('err', '')[:90]}")
-    print("restricted types: " + ", ".join(ln.split()[1] for ln in restricted) if restricted else "no ferry type is restricted")
+    print(f"{len(restricted)} restricted types" if restricted else "no ferry type is restricted")
     OUT.write_text(json.dumps(dict(seed=seed, restricted=restricted, cases=rows, ok=ok), indent=1))
     print("as the policy says" if ok else f"NOT AS EXPECTED, see {OUT}")
     return 0 if ok else 1

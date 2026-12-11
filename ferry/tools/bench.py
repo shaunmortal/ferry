@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from secpol_gen import secpol_type  # noqa: E402
 from judge import (DRIVERS, FERRY, LINUX_BUILD, QNX_DIR, REPO, RESULTS, RunError, compare,  # noqa: E402
                    linux_bug, linux_script, make_states, parse, qnx_script, run, san_sites, to_qnx, ub_both,
                    unload_others, write_states)
@@ -161,6 +162,11 @@ MUTANTS = [
 ]
 
 
+# the control again, each driver started in its own restricted type (ferry/secpol, enforce.sh first)
+SECPOL_RUN = dict(id="own-type", what="the shim as it is, each driver confined to its own secpol type",
+                  file=None, old=None, new=None, uses=r".", secpol=True)
+
+
 def sources(drv):
     """the driver's source files: one, or for a driver of several files (bmp280) each <file>-*.c"""
     return sorted(DRIVER_SRC.glob(f"**/{drv['file']}.c")) or sorted(DRIVER_SRC.glob(f"**/{drv['file']}-*.c"))
@@ -206,14 +212,16 @@ def clean(path):
     return all(r.get("cls") != "differ" or r.get("undefined") for r in json.loads(path.read_text())["results"])
 
 
-def bench_mutant(m, n, every=False, write=False, new=False):
+def bench_mutant(m, n, every=False, write=False, new=False, only=()):
     """every: run m against every driver that uses the code it breaks; write: with the judge's
     write-back pass, against its results/judge-write; new: only the drivers m's saved result lacks,
-    added to it"""
+    added to it; only: just these drivers, replacing their saved results. m["secpol"]: start each
+    driver in its own secpol type (SECPOL_RUN)"""
+    kind = "secpol" if m.get("secpol") else "mutants"
     names = targets(m, None if every else PER_MUTANT)
-    saved = OUT / "mutants" / f"{m['id']}.json"
-    old = json.loads(saved.read_text())["drivers"] if new and saved.exists() else {}
-    names = [x for x in names if x not in old]
+    saved = OUT / kind / f"{m['id']}.json"
+    old = json.loads(saved.read_text())["drivers"] if (new or only) and saved.exists() else {}
+    names = [x for x in names if x in only] if only else [x for x in names if x not in old]
     where = RESULTS.parent / "judge-write" if write else RESULTS
     # a driver whose own judge run has an unexplained difference (lm63 with the write-back pass: its
     # writes depend on when its cache runs out) cannot tell a planted bug from that
@@ -228,7 +236,8 @@ def bench_mutant(m, n, every=False, write=False, new=False):
         to_qnx(write_states(make_states(drv, len(lx), seed), LINUX_BUILD / "bench-qnx"))
         run_drv = {**drv, "cat": "-W"} if write else drv
         exe = f"{MUTANT_DIR}/ferry-{drv['file']}" if m["file"] else None
-        qx = parse(run(QNX, qnx_script(name, run_drv, k, exe=exe)))
+        typ = secpol_type(name) if m.get("secpol") else None
+        qx = parse(run(QNX, qnx_script(name, run_drv, k, exe=exe, typ=typ)))
         v = [verdict(drv, lx[i], qx.get(i), lsan) for i in range(k)]
         first = next(((i, d) for i, (c, d) in enumerate(v) if c in ("differ", "incomplete")), None)
         per[name] = dict(counts=tally(v), first=dict(state=first[0], diffs=first[1][:3]) if first else None)
@@ -236,7 +245,7 @@ def bench_mutant(m, n, every=False, write=False, new=False):
     per = {**old, **per}
     caught = sorted(x for x, r in per.items() if r["first"])
     out = dict(id=m["id"], what=m["what"], states=n, every=every, write=write, drivers=per, caught_by=caught)
-    save("mutants", m["id"], out)
+    save(kind, m["id"], out)
     return out
 
 
@@ -398,23 +407,25 @@ def bench_soak(names):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("kind", choices=["self", "absent", "mutants", "soak", "pace"])
+    ap.add_argument("kind", choices=["self", "absent", "mutants", "secpol", "soak", "pace"])
     ap.add_argument("--ms", type=int, default=5, help="pace: the pause before each file")
     ap.add_argument("--every", action="store_true", help="mutants: every driver that uses the code, not %d" % PER_MUTANT)
     ap.add_argument("--write", action="store_true", help="mutants, pace: with the write-back pass (results/judge-write)")
     ap.add_argument("--new", action="store_true", help="mutants: only the drivers a saved result lacks, added to it")
-    ap.add_argument("names", nargs="*", help="drivers (self, absent) or mutant ids (mutants); all by default")
+    ap.add_argument("names", nargs="*", help="drivers (self, absent, secpol) or mutant ids (mutants); all by default")
     ap.add_argument("-n", type=int, default=50, help="states per driver (self, mutants)")
     args = ap.parse_args()
     if args.kind == "soak":
         r = bench_soak(args.names)
         print(json.dumps(r, indent=1))
         return
-    if args.kind == "mutants":
-        for m in [m for m in MUTANTS if not args.names or m["id"] in args.names]:
+    if args.kind in ("mutants", "secpol"):
+        todo = [SECPOL_RUN] if args.kind == "secpol" else [m for m in MUTANTS if not args.names or m["id"] in args.names]
+        for m in todo:
             print(f"{m['id']}: {m['what']}", flush=True)
             try:
-                r = bench_mutant(m, args.n, args.every, args.write, args.new)
+                r = bench_mutant(m, args.n, args.every, args.write, args.new,
+                                 only=tuple(args.names) if args.kind == "secpol" else ())
                 print(f"  -> {'caught by ' + ', '.join(r['caught_by']) if r['caught_by'] else 'not caught'}", flush=True)
             except (RunError, subprocess.CalledProcessError) as e:
                 print(f"  -> not run: {e}", flush=True)

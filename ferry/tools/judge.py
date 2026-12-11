@@ -444,9 +444,10 @@ B=$(cat $D/bus)
 """ + loop(n, body)
 
 
-def qnx_script(name, drv, n, exe=None):
+def qnx_script(name, drv, n, exe=None, typ=None):
+    """typ: start the driver in that secpol type (on -T), as bench.py secpol does"""
     a = drv["addr"]
-    exe = exe or f"{QNX_DIR}/ferry-{drv['file']}"
+    exe = (f"on -T {typ} " if typ else "") + (exe or f"{QNX_DIR}/ferry-{drv['file']}")
     body = f"""{load_chips(drv, "$D", QNX_DIR)}
   echo > $D/log
   rm -f {QNX_DIR}/probe

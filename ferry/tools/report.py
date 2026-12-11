@@ -186,7 +186,20 @@ def bench_view():
                 ddk=json.loads(DDK.read_text()) if DDK.exists() else None,
                 prio=({k: v for k, v in json.loads(PRIO.read_text()).items() if k != "phases"}
                       if PRIO.exists() else None),
-                secpol=json.loads(SECPOL.read_text()) if SECPOL.exists() else None)
+                secpol=json.loads(SECPOL.read_text()) if SECPOL.exists() else None,
+                own_type=own_type(load("secpol")))
+
+
+def own_type(runs):
+    """bench.py secpol: the shim as it is, each driver started in its own restricted secpol type"""
+    if not runs:
+        return None
+    per = runs[0]["drivers"]
+    counts = {}
+    for r in per.values():
+        for k, v in r["counts"].items():
+            counts[k] = counts.get(k, 0) + v
+    return dict(drivers=len(per), counts=counts, differ=runs[0]["caught_by"])
 
 
 def main():
@@ -449,7 +462,7 @@ function drawBench() {
            `readers at 5 and 50  ${n("5 50/served")} samples: driver at the priority of the reader it serves`,
            `                     ${n("5 50/boosted")} samples: driver at 50 serving the 5, while the 50 waits`].join("\\n"))}` : "";
   const sp = B.secpol;
-  const secpol = sp ? `<div class="section">secpol, enforced</div><p class="explain" style="padding:0 0 12px;border:0">Each driver's secpol type may attach only its own sysfs paths. With the types restricted, QNX refuses a driver started in another driver's type; as root, unrestricted, the same program binds. <b>${sp.ok ? "Every case as the policy says." : "Not as the policy says."}</b></p>
+  const secpol = sp ? `<div class="section">secpol, enforced</div><p class="explain" style="padding:0 0 12px;border:0">Each driver's secpol type may attach only its own sysfs paths. With the types restricted, QNX refuses a driver started in another driver's type; as root, unrestricted, the same program binds. <b>${sp.ok ? "Every case as the policy says." : "Not as the policy says."}</b>${B.own_type ? ` Every judged driver has its own type, restricted: ${B.own_type.drivers} drivers, each started in its own type and judged again against Linux (${Object.values(B.own_type.counts).reduce((a, b) => a + b, 0)} states with the write-back pass), ${B.own_type.differ.length ? "<b>differ: " + esc(B.own_type.differ.join(", ")) + "</b>" : "the same or explained as in the judge's run"}.` : ""}</p>
     ${pre(sp.cases.map((c) => `${c.case.padEnd(32)} probe ${(c.probe || "?").padEnd(6)}  ${c.probe === "bound" ? "read " + (c.read || "") : (c.err || "")}`).join("\\n"))}` : "";
   const rows = real.map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(m.what)}</td>${m.caught_by.length
     ? `<td class="ok">caught by ${esc(m.caught_by.join(", "))}<br><span class="small">${esc(m.first[0] + ": " + m.first[1].diffs[0].slice(0, 140))}</span></td>`

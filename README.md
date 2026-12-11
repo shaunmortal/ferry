@@ -87,8 +87,9 @@ type; procmgr abilities are dropped once probe is done. Details in
   ([Linux against Linux](#can-the-judge-be-trusted)).
 - Two planted bugs escape the judge, for reasons given under the planted-bug table. 24 drivers that
   build are not judged (see [Notes](#notes)).
-- secpol is enforced for the three drivers of the crash demo (si7020, tmp102, tsl2561), whose
-  policies `secpolgenerate` learned; the judge runs its drivers as root, unrestricted.
+- secpol: the rules of the crash demo's three drivers were learned by `secpolgenerate`; those of
+  the other 230 are generated from the paths the judge saw each driver serve, alone on the bus
+  (`iio:device0`, `hwmon0`). A generated type does not yet allow a second instance's paths.
 - Fixes for eight of the Linux bugs (tmp006, tmp007, adm1029, ads1100, tsl2583, lm93, hmc5843,
   adxl313) are drafted in
   `ferry/upstream/` and checked on Linux against a simulated chip, not on hardware; not yet sent
@@ -329,7 +330,7 @@ they agree. Everything is in `results/prio-demo.json`.
 
 Each driver process has its own secpol type, and the policy `secpolgenerate` learned for it lets
 it attach its own sysfs paths and nothing else. `ferry/secpol/enforce.sh` makes the types of the
-crash demo's three drivers restricted on the target. `python3 ferry/tools/secpol_demo.py` then
+types of every judged driver restricted on the target. `python3 ferry/tools/secpol_demo.py` then
 starts tmp102's driver in its own type, in si7020's, and as root:
 
 ```
@@ -349,6 +350,22 @@ Enforcing the learned policy also showed what learning had missed. Under SLM a d
 SLM's open log file, and with it a connection to the disk's filesystem, so the learned rules had no
 `channel_connect:devb_t`; started from a shell, a restricted driver could not load its shared
 libraries. The errors file named the rule, and the policy now has it.
+
+Every judged driver has a type. `ferry/tools/secpol_gen.py` writes one for each of the other 230
+into `ferry/secpol/ferry-judge.secpol`: it may attach exactly the sysfs files the judge saw that
+driver serve in its judge and write-back runs, connect only to the bus and the filesystem, and
+hold the abilities the learned types hold. With all 233 restricted,
+`python3 ferry/tools/bench.py secpol --every --write` runs the bench's control again with each
+driver started in its own type (`on -T ferry_<driver>_t`): 232 drivers, 2,320 states with
+the write-back pass, each the same as Linux or explained as in the judge's run. The first full
+run had two drivers differ on the bus, both in timing: adm1026 (3 states), whose 1 s data cache
+ran out during the pass and was read again, and lidar-lite-v2 (1 state), whose 1 s runtime-PM
+autosuspend fired between two reads (`w 62 65 0f`, `w 62 65 00`). Run again in their own types,
+both were the same in 10 of 10 states, and Linux's own, read with a pause before each file (40 ms,
+1100 ms), puts the same transactions on the bus with the same files. Before that, a first small
+run found a fault in the generator, not in a driver: stts751 at 0x48 was refused its
+`1-0048/name` (`Permission denied`), because the generator had treated a path in tmp102's learned
+rule as allowed for every type.
 
 ## How it works
 
@@ -388,7 +405,7 @@ libraries. The errors file named the rule, and the policy now has it.
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path | `ferry/shim/src/serve.c`: `dispatch_create()`, `iofunc_func_init()`, `resmgr_attach()` per file |
 | **I2C DDK** | the bus is a standard QNX I2C master driver, so drivers use the standard `DCMD_I2C_*` devctls; on a board only the bus process would change | `ferry/qnx/i2c-ferry.c` and `target/i2c-sim.c`: `i2c_master_getfuncs()` for `libi2c-master`; the client side in `ferry/shim/src/i2c.c` (`DCMD_I2C_SEND`, `DCMD_I2C_RECV`) |
 | **SLM** (System Launch and Monitor) | runs drivers as components with `<SLM:repair>restart</SLM:repair>`; when the v6.8 IIO bug kills tsl2561, SLM logs the signal and restarts it while the other drivers keep serving | `ferry/tools/crash_demo.py`: `slm_component()` writes the configuration |
-| **secpol** | each driver runs in its own type (`<SLM:type>ferry_<driver>_t</SLM:type>`); `secpolgenerate` learned what each one needs: attach its own sysfs paths and connect to the bus process (a second IIO driver also connects to the process that serves `iio:device0`, to find a free device number). `ferry/secpol/enforce.sh` makes those types restricted; then a driver started in another driver's type is refused its paths (`Permission denied`), and the crash demo runs as before, each driver in its own restricted type | `ferry/secpol/ferry-drivers.secpol`, `results/secpol-demo.json` |
+| **secpol** | each driver runs in its own type (`<SLM:type>ferry_<driver>_t</SLM:type>`); `secpolgenerate` learned what each one needs: attach its own sysfs paths and connect to the bus process (a second IIO driver also connects to the process that serves `iio:device0`, to find a free device number). `ferry/tools/secpol_gen.py` gives every other judged driver a type from the paths the judge saw it serve. `ferry/secpol/enforce.sh` makes all 233 restricted; then a driver started in another driver's type is refused its paths (`Permission denied`), the crash demo runs as before, and every driver judged again in its own restricted type is the same as before | `ferry/secpol/ferry-drivers.secpol`, `ferry/secpol/ferry-judge.secpol`, `results/secpol-demo.json`, `results/ferry-bench/secpol/` |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to that of a higher-priority reader waiting; the bus driver behind it too | `ferry/shim/src/serve.c` (one `dispatch_block()` thread, no fixed-priority channel); `ferry/tools/prio_demo.py` |
 | **procmgr abilities** | once probe is done, a driver process drops every ability it holds | `ferry/shim/src/main.c`: `drop_abilities()` calls `procmgr_ability()` |
 
@@ -428,6 +445,7 @@ python3 ferry/tools/sensors_demo.py                 # one application, the same 
 python3 ferry/tools/ddk_demo.py                     # bmp280 on a second DDK bus, against its physical truth
 python3 ferry/tools/prio_demo.py                    # the driver runs at its reader's priority (QNX only)
 ferry/secpol/enforce.sh && python3 ferry/tools/secpol_demo.py   # secpol enforced: each driver only its own paths
+python3 ferry/tools/bench.py secpol --every --write             # every driver judged again in its own restricted type
 ```
 
 Add a driver: put its v6.8 source under `ferry/third_party/linux/drivers/<subsystem>/` and add a line
