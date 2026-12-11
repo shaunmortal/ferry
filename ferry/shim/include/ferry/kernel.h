@@ -75,6 +75,7 @@ struct list_head { struct list_head *next, *prev; };
 #define __init
 #define __exit
 #define __initdata
+#define __initconst
 #define __devinit
 #define __read_mostly
 #define __always_inline inline __attribute__((always_inline))
@@ -101,15 +102,18 @@ struct list_head { struct list_head *next, *prev; };
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
 #define BIT(n) (1UL << (n))
 #define BIT_ULL(n) (1ULL << (n))
-#define GENMASK(h, l) (((~0UL) - (1UL << (l)) + 1) & (~0UL >> (8 * sizeof(long) - 1 - (h))))
-#define GENMASK_ULL(h, l) (((~0ULL) - (1ULL << (l)) + 1) & (~0ULL >> (64 - 1 - (h))))
+/* include/linux/bits.h and compiler.h of Linux v6.8: GENMASK(l, h) with constant l > h fails to build */
+#define __is_constexpr(x) (sizeof(int) == sizeof(*(8 ? ((void *)((long)(x) * 0l)) : (int *)8)))
+#define GENMASK_INPUT_CHECK(h, l) (BUILD_BUG_ON_ZERO(__builtin_choose_expr(__is_constexpr((l) > (h)), (l) > (h), 0)))
+#define GENMASK(h, l) (GENMASK_INPUT_CHECK(h, l) + (((~0UL) - (1UL << (l)) + 1) & (~0UL >> (8 * sizeof(long) - 1 - (h)))))
+#define GENMASK_ULL(h, l) (GENMASK_INPUT_CHECK(h, l) + (((~0ULL) - (1ULL << (l)) + 1) & (~0ULL >> (64 - 1 - (h)))))
 #define BITS_PER_LONG 64
 #define BITS_PER_BYTE 8
 #define BITS_TO_LONGS(n) (((n) + BITS_PER_LONG - 1) / BITS_PER_LONG)
 #define DECLARE_BITMAP(name, bits) unsigned long name[BITS_TO_LONGS(bits)]
 #define container_of(ptr, type, member) ((type *)(void *)((char *)(ptr) - offsetof(type, member)))
 #define BUILD_BUG_ON(c) _Static_assert(!(c), "BUILD_BUG_ON")
-#define BUILD_BUG_ON_ZERO(e) 0
+#define BUILD_BUG_ON_ZERO(e) ((int)(sizeof(struct { int:(-!!(e)); })))
 #define __same_type(a, b) __builtin_types_compatible_p(__typeof__(a), __typeof__(b))
 #define WARN_ON(c) ({ int __c = !!(c); if (__c) fprintf(stderr, "WARNING at %s:%d\n", __FILE__, __LINE__); __c; })
 #define WARN_ON_ONCE(c) WARN_ON(c)
@@ -373,6 +377,7 @@ int kstrtou8(const char *s, unsigned int base, u8 *res);
 int kstrtou16(const char *s, unsigned int base, u16 *res);
 int kstrtos32(const char *s, unsigned int base, s32 *res);
 static inline int kstrtos64(const char *s, unsigned int base, s64 *res) { return kstrtoll(s, base, (long long *)res); }
+static inline int kstrtou64(const char *s, unsigned int base, u64 *res) { return kstrtoull(s, base, (unsigned long long *)res); }
 /* lib/string.c */
 static inline char *strreplace(char *str, char old, char new)
 {
@@ -1070,7 +1075,13 @@ extern struct i2c_driver *ferry_i2c_driver;
 #define i2c_del_driver(drv) do { } while (0)
 /* a library's init (the PMBus core's) runs when the program starts, as a module's runs at load,
  * before any probe */
+#ifdef FERRY_SELFTEST
+/* one of Linux's lib self-tests (lib/test-kstrtox.c), built as its own program: its init is the
+ * program, and it reports a failure with WARN, as it does in dmesg (tools/kunit.py counts them) */
+#define module_init(fn) int main(void) { (void)fn(); return 0; }
+#else
 #define module_init(fn) static void __attribute__((constructor)) ferry_module_init_##fn(void) { (void)fn(); }
+#endif
 #define module_exit(fn) static void (*ferry_module_exit_##fn)(void) __attribute__((unused)) = fn
 
 #endif

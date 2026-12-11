@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench import verdict  # noqa: E402
-from kunit import ktap  # noqa: E402
+from kunit import ktap, selftest  # noqa: E402
 from judge import DRIVERS, collapse, compare, linux_bug, san_sites, ub_both  # noqa: E402
 from report import qnx_side  # noqa: E402
 
@@ -82,6 +82,8 @@ def test_ktap_reads_each_case_and_its_failure_lines():
     out = ("    # Subtest: iio-format\n    1..2\n    ok 1 a_case\n"
            "    # x.c:171: Expected (buf) == (\"1\"), but \"2\" != \"1\"\n    not ok 2 b_case\n")
     assert ktap(out) == ({"a_case": True, "b_case": False}, ['x.c:171: Expected (buf) == ("1"), but "2" != "1"'])
+    assert selftest("t", "exit=0\n") == ({"t": True}, [])
+    assert selftest("t", "str '0\\n', base 10, expected 0/0, got -22\nexit=0\n")[0] == {"t": False}
 
 
 if __name__ == "__main__":

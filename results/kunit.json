@@ -1,15 +1,38 @@
 {
- "suite": "iio-format",
- "source": "Linux v6.8 drivers/iio/test/iio-test-format.c (KUnit, Lars-Peter Clausen), unmodified",
- "cases": {
-  "iio_test_iio_format_value_integer": true,
-  "iio_test_iio_format_value_fixedpoint": true,
-  "iio_test_iio_format_value_fractional": true,
-  "iio_test_iio_format_value_fractional_log2": true,
-  "iio_test_iio_format_value_multiple": true,
-  "iio_test_iio_format_value_integer_64": true
- },
- "failures": [],
+ "linux": "v6.8",
+ "tests": [
+  {
+   "exe": "ferry-kunit-iio-test-format",
+   "source": "drivers/iio/test/iio-test-format.c (KUnit): the IIO core's value formatting",
+   "cases": {
+    "iio_test_iio_format_value_integer": true,
+    "iio_test_iio_format_value_fixedpoint": true,
+    "iio_test_iio_format_value_fractional": true,
+    "iio_test_iio_format_value_fractional_log2": true,
+    "iio_test_iio_format_value_multiple": true,
+    "iio_test_iio_format_value_integer_64": true
+   },
+   "failures": []
+  },
+  {
+   "exe": "ferry-kunit-test_bits",
+   "source": "lib/test_bits.c (KUnit): GENMASK and GENMASK_ULL",
+   "cases": {
+    "genmask_test": true,
+    "genmask_ull_test": true,
+    "genmask_input_check_test": true
+   },
+   "failures": []
+  },
+  {
+   "exe": "ferry-selftest-test-kstrtox",
+   "source": "lib/test-kstrtox.c (self-test module): kstrto* on 477 strings, a WARN for each wrong answer",
+   "cases": {
+    "test-kstrtox": true
+   },
+   "failures": []
+  }
+ ],
  "mutants": {
   "regmap-endian": {
    "what": "regmap reads 16-bit values in the wrong byte order",
@@ -40,14 +63,14 @@
    "what": "IIO prints negative INT_PLUS_MICRO values without their sign handling",
    "caught": true,
    "failed": [
-    "iio_test_iio_format_value_fixedpoint"
+    "ferry-kunit-iio-test-format: iio_test_iio_format_value_fixedpoint"
    ]
   },
   "iio-fraction-negative-zero": {
    "what": "IIO prints a FRACTIONAL value between -1 and 0 without its minus sign",
    "caught": true,
    "failed": [
-    "iio_test_iio_format_value_fractional"
+    "ferry-kunit-iio-test-format: iio_test_iio_format_value_fractional"
    ]
   },
   "sign-extend-off-by-one": {
@@ -82,8 +105,10 @@
   },
   "kstrto-rejects-newline": {
    "what": "kstrto* refuses the newline echo leaves on a value",
-   "caught": false,
-   "failed": []
+   "caught": true,
+   "failed": [
+    "ferry-selftest-test-kstrtox: test-kstrtox"
+   ]
   }
  }
 }

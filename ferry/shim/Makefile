@@ -22,13 +22,15 @@ bmp280-objs := bmp280-core bmp280-regmap bmp280-i2c
 SPLIT   := adxl313_core bme680_core mma7455_core bmg160_core sps30 fxos8700_core bmc150_magn hmc5843_core ms5611_core \
            adxl345_core kxsd9 fxas21002c_core st_uvis25_core mpl115
 LIBS    := hwmon-vid pmbus_core $(SPLIT)
-# Linux's own unit tests for the IIO core (drivers/iio/test), unmodified: each its own program
-# against the shim, its main() from kunit/test.h, so linked without the shim's main
-KUNIT   := iio-test-format
+# Linux's own unit tests (drivers/iio/test, lib), unmodified: each its own program against the
+# shim, linked without the shim's main. A KUnit test's main() is kunit/test.h's; a lib self-test's
+# is its module_init (FERRY_SELFTEST). Run on QNX by tools/kunit.py
+KUNIT   := iio-test-format test_bits
+SELFTEST := test-kstrtox
 DRIVERS := $(filter-out $(bmp280-objs) $(LIBS) $(KUNIT),$(notdir $(basename $(wildcard $(LINUX)/*/*.c $(LINUX)/*/*/*.c)))) bmp280
-vpath %.c $(sort $(dir $(wildcard $(LINUX)/*/*.c $(LINUX)/*/*/*.c)))
+vpath %.c $(sort $(dir $(wildcard $(LINUX)/*/*.c $(LINUX)/*/*/*.c))) ../third_party/linux/lib
 
-all: $(DRIVERS:%=$(OUT)/ferry-%) $(OUT)/ferry-tsl2563-v6.8 $(KUNIT:%=$(OUT)/ferry-kunit-%)
+all: $(DRIVERS:%=$(OUT)/ferry-%) $(OUT)/ferry-tsl2563-v6.8 $(KUNIT:%=$(OUT)/ferry-kunit-%) $(SELFTEST:%=$(OUT)/ferry-selftest-%)
 
 $(OUT)/shim/%.o: src/%.c $(wildcard include/ferry/*.h) Makefile | $(OUT)/shim
 	$(QCC) $(CFLAGS) -c -o $@ $<
@@ -48,8 +50,10 @@ $(OUT)/ferry-%: $(OUT)/drv/%.o $(SHIM) $(OUT)/libferry-linux.a
 $(OUT)/ferry-bmp280: $(bmp280-objs:%=$(OUT)/drv/%.o) $(SHIM) $(OUT)/libferry-linux.a
 	$(QCC) -o $@ $^ -lubsan
 
-$(OUT)/ferry-kunit-%: $(OUT)/drv/%.o $(filter-out $(OUT)/shim/main.o,$(SHIM)) $(OUT)/libferry-linux.a
+$(OUT)/ferry-kunit-% $(OUT)/ferry-selftest-%: $(OUT)/drv/%.o $(filter-out $(OUT)/shim/main.o,$(SHIM)) $(OUT)/libferry-linux.a
 	$(QCC) -o $@ $^ -lubsan
+
+$(SELFTEST:%=$(OUT)/drv/%.o): CFLAGS += -DFERRY_SELFTEST
 
 # the IIO core as v6.8 shipped it, without the backported fix: the fault-isolation demo's real bug
 $(OUT)/shim-v6.8/iio.o: src/iio.c $(wildcard include/ferry/*.h) Makefile | $(OUT)/shim-v6.8

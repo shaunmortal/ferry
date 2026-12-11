@@ -55,7 +55,7 @@ against the same drivers on Linux.
 | Reach | 256 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 232 of them are judged, and so is bmp280, which has three files |
 | Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
 | Maintainer's tests | the Linux hwmon maintainer's own driver tests, read as data: 93 chips from 49 scripts. QNX serves the files Linux serves in all 93; of the scripts' 2,691 checks, Linux v6.8 passes 2,529 and QNX the same 2,529, and each check that fails, fails on both ([The maintainer's tests](#the-hwmon-maintainers-tests)) |
-| Linux's unit test | the IIO core's own KUnit test (`iio-test-format.c`), unmodified, on QNX: 6 of 6 cases pass. It found a rounding bug in Ferry that no judged state reached, now fixed, and catches the planted bug the judge cannot |
+| Linux's unit tests | three of Linux v6.8's own tests for code the shim carries, unmodified, on QNX: IIO value formatting (KUnit, 6 of 6 cases), GENMASK (KUnit, 3 of 3) and kstrto* (477 strings, no warning). They found a rounding bug in Ferry that no judged state reached, now fixed, and catch 3 of the 14 planted bugs, among them one the judge cannot |
 | Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
 | Soak | 12,400 reads a side with 4 readers at once and 10 restarts a driver: no process died, no sanitizer report |
 
@@ -207,14 +207,25 @@ Planted bugs, each run on QNX with the write-back pass against every judged driv
 
 Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 233 drivers in any of their 11,650 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
 
-**Linux's own unit test.** `drivers/iio/test/iio-test-format.c`, the KUnit test with which Linux checks
-the IIO core's value formatting, builds unmodified against the shim (`ferry/shim/include/kunit/test.h`
-gives it a `main()` that prints KTAP) and runs on QNX: 6 of 6 cases pass (`results/kunit.json`). Its
-first run failed one case: Ferry shifted negative `IIO_VAL_FRACTIONAL_LOG2` values towards minus
-infinity, which the judge had never seen (now fixed; the 14 judged drivers that print such values
-give the same results as before). Run against each planted bug, it catches the two in the IIO
-core's formatting, `iio-negative-micro` and `iio-fraction-negative-zero`, the one no judged state
-reaches. The other twelve are in code it does not call.
+**Linux's own unit tests.** Three of Linux v6.8's tests check code the shim carries, and each
+builds unmodified against the shim into one QNX program (`python3 ferry/tools/kunit.py`, results in
+`results/kunit.json`):
+
+| Test | What it checks | On QNX |
+|---|---|---|
+| `drivers/iio/test/iio-test-format.c` (KUnit) | the IIO core's value formatting | 6 of 6 cases pass |
+| `lib/test_bits.c` (KUnit) | `GENMASK`, `GENMASK_ULL` and their compile-time check | 3 of 3 cases pass |
+| `lib/test-kstrtox.c` (self-test) | `kstrto*` on 477 strings | no warning, as on Linux |
+
+`ferry/shim/include/kunit/test.h` gives a KUnit test a `main()` that prints KTAP; the self-test's
+`module_init` becomes its program and each wrong answer is a `WARN`, as in Linux's log. The IIO
+test's first run failed one case: Ferry shifted negative `IIO_VAL_FRACTIONAL_LOG2` values towards
+minus infinity, which the judge had never seen (now fixed; the 14 judged drivers that print such
+values give the same results as before). For `test_bits.c` the shim took Linux's `GENMASK`, which
+refuses at build time a constant low bit above the high one; all 233 drivers still build. Run
+against each planted bug, the tests catch three: `iio-negative-micro`, `iio-fraction-negative-zero`
+(which no judged state reaches) and `kstrto-rejects-newline`. The other eleven are in code they do
+not call.
 
 ## The hwmon maintainer's tests
 
@@ -499,7 +510,7 @@ python3 ferry/tools/summary.py                      # the table above
 python3 ferry/tools/bench.py self                   # Linux against Linux; also: absent, pace, soak,
 python3 ferry/tools/bench.py mutants --every --write  # and planted bugs (see "Can the judge be trusted?")
 python3 ferry/tools/test_judge.py                   # checks for the judge's own logic
-python3 ferry/tools/kunit.py --mutants              # Linux's IIO unit test on QNX, and against each planted bug
+python3 ferry/tools/kunit.py --mutants              # Linux's own unit tests on QNX, and against each planted bug
 python3 ferry/tools/report.py                       # results/ferry-report.html: every state, Linux and QNX side by side
 python3 ferry/tools/crash_demo.py                   # fault isolation under SLM
 python3 ferry/tools/sensors_demo.py                 # one application, the same printout on both systems
