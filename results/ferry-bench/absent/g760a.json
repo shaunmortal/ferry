@@ -1,0 +1,34 @@
+{
+ "driver": "g760a",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:g760a\\n",
+  "client/name": "g760a\\n",
+  "hwmon/fan1_alarm": "0\\n",
+  "hwmon/fan1_input": "0\\n",
+  "hwmon/name": "g760a\\n",
+  "hwmon/pwm1": "5\\n"
+ },
+ "linux_bus": [
+  "n 3e",
+  "n 3e",
+  "n 3e"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:g760a\\n",
+  "client/name": "g760a\\n",
+  "hwmon/fan1_alarm": "0\\n",
+  "hwmon/fan1_input": "0\\n",
+  "hwmon/name": "g760a\\n",
+  "hwmon/pwm1": "5\\n"
+ },
+ "qnx_bus": [
+  "n 3e",
+  "n 3e",
+  "n 3e"
+ ]
+}

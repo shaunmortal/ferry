@@ -1,0 +1,451 @@
+{
+ "driver": "adc081c",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "348ba51e627054698fb023ba3fe751ad23d5f9344ffa1c3b70462ceccf8a6ad7c3135c3adf284974b358cc92ae13883cf64f5c2e0ff4bb01162dfc5bcd31f7f16346b3d18de49688472ce91f2664f0007b0610c53eaa3ed39344cf785628d0913ac7a685dea60a9ab0c40cb4b58061ba6bf77f87b3a197264c89dc32a025cf833d4520f35d864c9c631231570e40cb7a167cb4e38c6a79df2090398e1a2d3fc733577f8595f82ae4c88589c332ccbb259264de4971e9aea938e9c16f75bad9a682d4f79db125b4a0dc181f9b1601a37d0a55d696f789dec4095077e48974b45193e2132081860904df53b775b9d51d486c7e65e31e7315e323aff9c580395bee39c4959f9056403150cb2d4902ceb923dffde81db989c6cf6f0ae2e0a0d4705e3a03ba64adeb0eeb3885a564db9ff5b976973a3f8f8bc364bfec047ac0fe834aa24e8b396264d409c580ccb70e5083ce19e66179216def7abef66eb5dc026a4c7c7c66b0fb7734eba03a306d387d3f666b8efba49ddb61f4f20a7207f91b65810da91f317faf65012d868082d07d52db8352896b0ce04a3635c04100b0fdd461c43ef33829c8b7c017f4948602d1b7ab108378c075bb2664cd11bc0c30b8f484715addc12e8e9bee902fd05bf31de41393a265f128dbbcdf8e1ef80360468e1c7e432734ea465cd9dd431ba242f34a5e22654419a27a94e47cb6ac9c83ff068e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "72\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "72\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 34 8b",
+    "w 50 00",
+    "r 50 34 8b",
+    "w 50 00",
+    "r 50 34 8b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "e9867594e896ed10d1b22bcaee98af4e43f9ca225b135ef919ac0dfc6be3bb54c67efcbb1b8d05df3148a4d4759ca92670b5e53e08791bc0177629dffafd7be67c1b8ad4ad05f274e6b741db37d5699b03dfba1ed746f405c36e5154bb2cc9b32c9b040bfea86c452f1d1af2c4822d9b66a4f4d019ac50035eadcb0b806024dbca614b83a41ff77cbf7b3cd52b7aba858f61266b0d53b75d54309fd0370890cb503ff50515f4d488f528798a6793631c7027cb1ca4ee551a9b5309b4dc24d9a96b56702290e40d0437238f7e32c1212d9731585983b4aae0594b0f3d22fecf8b95da4326582674429e7f54e54672c765078d167b5c1389fa79fcc3c49dfafd3a5a9ea1b337a29790386bda5358a05dc3279efee3d5f5f8a0cc3d0cf857401361fc4e064a49ba1582921e491cd8f5cae6b565bc72b8df4e7b1a8df05d665429df361d6ffc2c6fd082b82eab5efde6f8a8598ef992378fd1ae22e2206158a053e0b5a2a19dbff76dd3c24dcb94e3b174d7f7f9cfaadc4f7663d4c60b572939a0a2732fbd08d64df47d2e6d5bf80ba0713d56bf2428d7faa0c16898e866bfcdc486d537f5482c18c4ca37bd8bb334fdf990cc61bb951491610f1f0da96f30cb6f73f701084fe513124e3abb0b3afe514bb373b882fd6f5a34179aed031eaccb92a44b3c454135826af379d36451ac0b8f73b618f942343a5e527a420dd4549a8def"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "152\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "152\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 e9 86",
+    "w 50 00",
+    "r 50 e9 86",
+    "w 50 00",
+    "r 50 e9 86"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "063a8f77c215017ba088b354042e40f9288adf0f338b7b4221043be931145457d238c85f7528e6cc58f6ac9c44b5047d081d5a7a099fddbba0f976f107828df16b1e16a835f09e8a32ab232a5486f41c114a2fe0fd615a4adb788a34c90958ba0357853fe802038e6ddb387510189547918719eeea76cc7b74b834334c6d1863a3c7bb09411697055528bce8050064aa6ba139b540a78f17d8f5bbbe6c290c28ef84c8795f6dfbd668d926e5743a1c6fdf3287ea5e7aed66cb9d598e7a985351f688e3d603a85becb796f2c583d76e4b13b25a2919e6b186849a22607f596b21d4728ef09fda19f01f7e8eb9e8911d14299d6756e4b222bce6ee463e44b40e24fb2ca7cfee63e49822be3f8fbcad9c7a5d847e75c5bcbe151d0bc82801ecd3011dc44f0dbdad3d6bd2de491311b8c2ca287d67c3ece42a7faa9b22509a8e3143038b32ff9d41637a6019b39a6728921e7773bb99803ae187c6c06da86fb49dac0c176c501203f869708b44c3b2561f3bf399ede5ea341c2fa16dfff2b241e49782eec935504a6cb29e0f9b8b198ca8e82e70a3ed895c25634d4984b1caef7700b537669a12c95985832f73774b0cdfb8dfa3b25c6267ee646c2e4a9b702d9ca6469d89d43af7f0bc52b921288e384e8ed8377ede9152cffd25c34e00419bd3b51a059ec32f014bba94d2a59053e90e29cd31b12c8c22bb87bfe714a550830fc1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "99\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "99\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 06 3a",
+    "w 50 00",
+    "r 50 06 3a",
+    "w 50 00",
+    "r 50 06 3a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "e3b7ad46086b27df6834be128cc0de6b8aad2b50a033c2d6f999a61fe4f043f872a457b3b70a8991d98e722fceb8ed58e319c38bedf475dec169c8ebfb4e84428a668e8b70f47b1fd6a557bc657ffe54c05e2dd80f883161a597013cb4f82418560362d2cc1586b2b46444376f12218700dc04c85550a53f3303b791f84417f495cb9e48548a52e501e9f73b890e7917ad8efa6ebd6f2f12d4cb45a8d4557d0b60873a4779061cfc29b82ca3e2b30ca69a9fe0ee5b110a9e1560f8e8c8175cf5031bfd44bf109336ea38cc53313a17e91d6886a8f4df4100abf198c93a79e06aca72a4ef742de47e2ab776509e9e6bf213673723b7ff024ac62cfa3737965c287702b505418185252bf7a931e08c890f850705328d62b1c230d763c8b3061cb91ac555b539d55b404d9734e2246568b13bb861f04962276ba2d83ab0e96bdda33d04e1d283523262b3448315fcbc17e2f49761700ef42c658fb85f314b0fd3d3dcb7001ba65007303e7a0402773ebd1eea1f26a480106157aad67ed8a284bc5fc89b1517e1478002e0ea599f9a2d2d0b81fc1ab0a4bd052bc5c9d84b3160061d26cd6fae224772c73fb86b7e9c9a65d5456049880de06fc06e3b4c82e5e5663918dbc23c21661a8949f831927cb3211a0e2f7edc91c106bc627ad37864027b748d199b0713d3e9a736a9972b3cfb069dee0f165beeb8e4b4cd340d48203c80ae"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "59\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "59\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 e3 b7",
+    "w 50 00",
+    "r 50 e3 b7",
+    "w 50 00",
+    "r 50 e3 b7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "91d405ea36293ed882effc4c091bdc60f7827f712834bd39b9929f6638a761292db8189851b30b56aa02feff3f5965b4d62520550d736ba2a4aa74851253ba1ca2cf212831d5ddf68d1210467ce9e0e406d52cb146f382b4ce89641eaae57092122d1692140372ff05319669c6c0839add2859961b04f2f094240b8bc4abb9295ab343387167e8dfd5839fb6faec80f693391414e615dd616c2287155c8a31bbec6b10d9b8da9c14dd95e79d20b2694cf4a3b92bbb832d52ee035ed6f628085a814a56e811c1dd2211202e0845b929549c54508d2a495d575da4bbf99c663a65036620ae48d7cf0d33a975423dd42ef68a561a96cc2978df14089581f1cfad88a2974bf0b7beb6ded7262bf19eb817cd46bbd18b2ee5d159f5448eabd0d4bb5647d3991e329debedaddfaba47e7f87bf0b3273051a23f926f134c03531a9c1032a0a2ecf91635b50f141be707604f77316aecc9674d134cdfe48503743a6fb4ca2da8b20061a0c57390107d47f398dd4b89cc1e8197f08687278fd353dfe27972aac6c5af0e2725cfd15d2f91eb21cdf4f000d91fe1d747ef50fb6490e789e5777e96749ed907207422e5ca25724e4a92e52f284139bf8cb4e82d398d9bcaa1f531af32f01d259e58ead0e841d0deece48a5eba299704c521a79bbc26eaecfa63daf9bceb2fb6880b0aaa98108d1a6b91fc6a107a01a56bd3df77907cd70c4a4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "29\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "29\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 91 d4",
+    "w 50 00",
+    "r 50 91 d4",
+    "w 50 00",
+    "r 50 91 d4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "0137ea1388270815c241d28dd5895e1a6ef96e50cf55b09f2ebb6a48b0b916d22fdbf9bc5a582433673e7be24844f46a57ad83ddec53fd14f7b7e6ee91178129bbc115341f6333f6784cd6754f742ea12d6d36db92cb22f9feb268be6107d0d56a1446d6bc5776c5c2739c65ff07fde9f46362c5104619f158fa7d4049ba1d6409e8242ef52d11348c822448e0a6a0989c8c8e4b6d9aebb0ef0c1e411d18ab7d802ac5c2ee33848fe38aeabb968e0fb150935ad04d8c6130d1058947a30ef114aef6924a53a743a18f9c9a2fcb7c14dcaee2893ecf442f608580a4823ed05aa4cb36d02b3b3a561f55c3a349715537ed6a9425c712468bed59e81c52aa4ed6170f4fbb065bcc196c7be300b5a1a64ecbc744c7d8446da2d1387b974a92c4349a700e3d1a3fc8008df936e87eec8f73dc2a98c2abecfdb182d079d3e7073e5d30aba21bf2e0e4cd1fdc6a88dfe53fa2721348a7f91712ef72970fb542a10d2f37d3665db3ae0b20547e45e7c1574e484369dde98924ca6e40527e0cc4ebff6312913393fb53400909b1bbf8a2923c43c5b012e3bf0bc62cb968c8b98fb3347752e27b75e3e27f62df53394f3a3fbde0d9b784d9f418d9a507f22b31d6f0bb263df3fcdb2d6448e1c1b679f4cd714ba5934d3fb1e59f4a81014f6e4d32c72486df0d63c22f90b57c04b20a8e79536f76128bfdb89ae08ec45f09405dfa3176bf38"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "19\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "19\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 01 37",
+    "w 50 00",
+    "r 50 01 37",
+    "w 50 00",
+    "r 50 01 37"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "56e82f1b343fa4aaa5714ca69c4528a07fda95953eb057bd0397cf6a622ea26e930fcd5044b140b57b5a3e9ca0907e81786ce5a17e069605811efe116761592759ee7f270a5732ee985ea71c1c87f76a2c258e0eed3070f1ed089950c0aca89551cfe0670d27f0a99f44b2487a926950d2a6a1f771287f1268efd9ea2487bc57b66797d74f543c0a2f28f94ed1239274e9502ffb7e55568223aa56e35f05e337f6a5b83e37737e5ca7fc41a93b1f0bad8d60bd2141944c9725113193125c103fa6f63e69a8fecff138d4066ae0880999bdadc11f31571e77bff6faf825ec2dd7c52f68d9c7642a2fe18ef8e6c396386310f203fbfc9a0b2716b1fdabc3506c06ade721b34118fa3fd25b5dab93b1f1b338915c44d2d43eac305feb45ccc3e231c565383ca2f6907c0ce205cd8f96a3124171d3aa1bb756ae0a2c0f670d17a9f92fea70512fccf7d4f57a727c15dcaed318ff810cd419cab179990d27af1872a34d3b6f27cc11f650b13d5127136eca238b45ced1ac08ce39ac65aa2779cd68a33b5dff15eb0ee5e38b05a7b21d91bc5df5db26c0beff6c6efc689dda30246a770fc41d2ad38a7692787f83772ab61fdd328159eaa2876febf74f100df14aaf01905f17d4b9f0b59c2082ec71718c231dc8c7a6213662abee54be21c07eca02032d24e7166d9e3b8fc11e28d8f3472efd49dd2bf7d28239602d8d27c8c8aef817"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "110\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "110\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 56 e8",
+    "w 50 00",
+    "r 50 56 e8",
+    "w 50 00",
+    "r 50 56 e8"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "2cf979eb4cc7188362ca5b3b7e1d8027603e3cfd57af2c0c60343165d4b0cdd46cc56747337e53562a1812116d2880e5c1634fa7c7a22e2f1aec4cd80a402775414cf7fe594cbf1041d2d0171da23ff4881b97e878766bdf7bc9db3efeede2cf674acae0a9e17d1d647dd28f83cf3a8ff02e54b13e1d1aaa7fe49247dbc467704ecc4232a930de96e3a016ede2d54bbba3a9f472ca9e2df8665e03a22c4cf783edb86f681485f1ed2647830ae7aef5243de5502590511ac0fb692ef77bb856729ad02e9f5c95c250da2aa93092449e2ff7d143712a435836ac865ffbb4ea237d1c72189341b6748125effdb0ab2981b83999adcfb23e38f7f86a651c693bf3935092c776ec4db68f71a0931906a1f2937393970a4ee36b251c8e3e99d4eacdf5f2ee2ea0c32f48ec1abdaa220a43b7f8e4402e4e502c27482e75d4ec800e3c3f97198eec8cf46c64faccbba319c9fcc9c7c9aa3e82d27ef8d9aeb53122af16648d297bf299f2f96e6da5e3e1b8d86bd28178bafb185848bcdf72ae0911d2fed0bee44bdf6fbe446e782fd9343ddc0d311f1c2e8112d10c40951bcfa0309d1bd17d207de11785e554c1fe68a6c12247f1bdadfd35152c764a0782bfd0e42cd9204a8a9f5dc29277f443cde796acd15a1e27edae762150ecef7adbe382837ef506b92d55ec94068abd034bc49476e3c62182d9988eb47aceb71b2fa61b49817c1f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "207\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "207\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 2c f9",
+    "w 50 00",
+    "r 50 2c f9",
+    "w 50 00",
+    "r 50 2c f9"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "1257883f25bf7ec009827439472c074253844abea4fe789ebd06143c8fd7c6b9573ff00e5c3b6c7704bed9b7fca7fbd7d01391de619b89848bf864e8d851039620322f7eae529bbc4cd2b2625624bfe2188118fbe566baf7f376f1679bb51db46538aa1be4aeecaf998dde7ceab0557ec25a9ca1290c5d7e206e68d878bc488070e6d0b3d7849b4fde228629f35df27692e377b551b93f581f06c00ea5fe54b425bb21fc142705d6a999d180716582b00e2c90b11f2e4b743c9d18e773ce7b2e566b3f93b2015b54047d8e443a0db291d117bfe0e9c788017b6a3297ef482e8fa14c36ddd11b26e8936ebaa9a40f482d542d0b588fd30254d41da03e7a4a0d25a95168e0bd277caca21bb43ee0f6f45e2ba7ff304852e37c35e6bd216bdb96cacf28cba7c09e4f5bff468e7980541c20d0003b7e156a248da4f77789b2c082d9b555524ea5debbf760d5261dab57fdf2cfc4795c70b93e903385cd7dfa05fa7a9486ce9b5b6bfbea0c0303976e46de2d724a7a8c20e3612a03c58cabaaafb04680095fea4789254006a3dfb59dd35ae569104831a0a1760b7597010291dee71de7e778f6533572337bd8e2ff319ff83e529fca7759ff5e6b20ec0e9248929abb5a179b4b267edef584ed0049cbd154976cdad4f3efe9012f63265ff1b523d4279b29cb61571ff996c16fabf1ffa04dbc9f2c69b456940f4aecde332f430bd558"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "37\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "37\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 12 57",
+    "w 50 00",
+    "r 50 12 57",
+    "w 50 00",
+    "r 50 12 57"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "50": "bc46d3e0e07b650f49497d7b27d797d92ff4506d63f60a9bf94a34252f6f1741e51b7cb747c9a8481d31aed6f8420c7efe5af2dfce23b984e71baeaa6c817e9286c78ec4aa817bde6b0fe63d67805dfe4a676362a90ceb8d03d1668052e5d1bbd93020047ebf0912e60fcb6d1c6a41e59007d079377fc887dbe6ae8de0f007af5a6fe44d9894a83473c9e897b1ba39cf3360147d0ab8811dfe39fe9974eefa27ec80161fe487ab1bc1183f8041135f13256843d8b05f95244cef887dd1d602b3480b1d860809d8e750c7a28cf66a73e6640b28ee4957a8155d8e7ba291d0552ae0e55acba771540120be9d7329ef64b6790c78efa7927abf047396ab9bcc481ed65d6994baa2db351369ea27bccddf514e167821fb575710bebd8c9b5adef6cd66767f3558ceb0633e2e9e8466284c728367b4f7846d8269833bbf0fcc93f6e9f3c5db7454aaf64215638f54085ab23325c69315210b53e3eb5175d52404c17d6e42a5fa3f7756e2172bc5ae0e3de3823e6f76704839a8df7f48cca031efa597cedab80ed78ad2e99a400668353d56d4f0d2c0c4c1d0d0cb50c60d6977814f422558691fb0c9cb1b038d590c2b01a50f46a64ead6f5eb35318fe4600b6ace2ebb335abb6808c62061382589ebac5099f24d7048be5d6cc5723eeebdd59881dba49a9e09b4cd41d05753adaeb455e9da072199fdaecc6521d677eb0124332052a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:adc081c\\n",
+    "client/name": "adc081c\\n",
+    "iio/in_voltage_raw": "196\\n",
+    "iio/in_voltage_scale": "!EINVAL",
+    "iio/name": "1-0050\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "after/client/modalias": "i2c:adc081c\\n",
+    "after/client/name": "adc081c\\n",
+    "after/iio/in_voltage_raw": "196\\n",
+    "after/iio/in_voltage_scale": "!EINVAL",
+    "after/iio/name": "1-0050\\n"
+   },
+   "linux_bus": [
+    "w 50 00",
+    "r 50 bc 46",
+    "w 50 00",
+    "r 50 bc 46",
+    "w 50 00",
+    "r 50 bc 46"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

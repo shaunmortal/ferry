@@ -1,0 +1,28 @@
+{
+ "driver": "vl53l0x",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:vl53l0x\\n",
+  "client/name": "vl53l0x\\n",
+  "iio/in_distance_raw": "!ENXIO",
+  "iio/in_distance_scale": "0.001000\\n",
+  "iio/name": "vl53l0x\\n"
+ },
+ "linux_bus": [
+  "n 29"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:vl53l0x\\n",
+  "client/name": "vl53l0x\\n",
+  "iio/in_distance_raw": "!ENXIO",
+  "iio/in_distance_scale": "0.001000\\n",
+  "iio/name": "vl53l0x\\n"
+ },
+ "qnx_bus": [
+  "n 29"
+ ]
+}

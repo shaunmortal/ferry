@@ -1,5 +1,7 @@
 # Ferry
 
+[![ci](https://github.com/shaunmortal/ferry/actions/workflows/ci.yml/badge.svg)](https://github.com/shaunmortal/ferry/actions/workflows/ci.yml)
+
 **Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
 byte for byte.**
 
@@ -26,29 +28,44 @@ against the same drivers on Linux.
 
 **See it without QNX (one file, works offline):** open `results/ferry-report.html` in a browser.
 
+![Ferry's report: tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0.](ferry/docs/report.png)
+
 1. Pick any driver on the left: every random chip state, every file and every I2C transaction,
    Linux and QNX side by side.
-2. **Findings**: four Linux v6.8 bugs (two still in torvalds/master), one QNX behaviour, and three
-   bugs the judge found in Ferry itself.
-3. **Can the judge be trusted?**: Linux against Linux, no chip, write-back, planted bugs, soak.
-4. **Fault isolation: replay**: a v6.8 kernel bug kills one driver; QNX's SLM restarts it while
-   the other two keep serving. Recorded on QNX.
+2. **Findings**: Linux v6.8 bugs in eight drivers and the IIO core (seven of them still in
+   torvalds/master), one QNX behaviour, and the bugs the judge found in Ferry itself.
+3. **Can the judge be trusted?** (`ferry-report.html#bench`): Linux against Linux, no chip,
+   write-back, planted bugs, soak, and one application printing the same readings on both systems.
+4. **Fault isolation: replay** (`ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
+   QNX's SLM restarts it while the other two keep serving. Recorded on QNX.
 
 **The evidence:**
 
 | | |
 |---|---|
-| Drivers | 95 unmodified Linux v6.8 drivers (hwmon and IIO), each its own QNX resource manager |
-| Judged states | 4750 random chip images: 4589 identical, 161 explained, 0 unexplained |
-| Write-back | 4802 writes to sysfs files on both sides: 940 of 950 states the same or explained; 10 lm63 states differ, and Linux's lm63 differs from itself the same way |
-| Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim on 94 drivers: no false alarm |
+| Drivers | 207 unmodified Linux v6.8 drivers (hwmon and IIO), each its own QNX resource manager |
+| Judged states | 10,350 random chip images: 10,053 identical, 297 explained, 0 unexplained |
+| Comparisons | 486,203 sysfs results and 1,680,602 I2C transactions compared, Linux against QNX, one by one (the judge and its write-back pass; `summary.py --checks`) |
+| Linux bugs | out-of-bounds reads, undefined shifts and an unbalanced regulator disable in nine drivers still in torvalds/master; fixes for six drafted, checkpatch-clean, each checked on Linux with and without it ([What the judge found](#what-the-judge-found)) |
+| Write-back | 16,643 writes to sysfs files on both sides: 2060 of 2070 states the same or explained; 10 lm63 states differ, and Linux's lm63 differs from itself the same way |
+| Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim, run the same way on all 206 drivers whose judge run is clean: no false alarm |
+| Reach | 230 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 206 of them are judged, and so is bmp280, which has three files |
+| Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
+| Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
 | Soak | 12,400 reads a side with 4 readers at once and 10 restarts a driver: no process died, no sanitizer report |
 
-**Why it matters:** a QNX system that needs a sensor driver today gets one from the vendor or has
-it written. Linux already has drivers for hundreds of I2C sensors, written against the datasheets
-and reviewed upstream. Ferry runs that code as it is, in an isolated, restartable process that
-drops its privileges after probe, and gives a way to check each driver before trusting it. The
-same check finds bugs in Linux.
+**Why it matters:** cars, factory machines, robots and medical devices carry many small I2C
+sensors: temperature, humidity, light, pressure, motion. Each sensor on a QNX product needs a QNX
+driver, so teams port or rewrite drivers that already exist, reviewed, in Linux: v6.8 has 376 I2C
+drivers in IIO and hwmon alone. Ferry runs the Linux driver as it is, and gives evidence, state by
+state, that it does on QNX what it does on Linux. 230 of those drivers already build against
+Ferry's shim without a change ([How far it reaches](#how-far-it-reaches)).
+
+**Why QNX is the right place for them:** on Linux a driver runs inside the kernel, so the v6.8
+IIO bug Ferry replays (a NULL callback in tsl2561) is a kernel oops. On QNX the same code is one
+user process among many: it can crash without touching the rest of the system, SLM restarts it,
+its secpol type limits what it may reach, and it gives up its abilities after probe. A real-time
+control loop on the same system does not share an address space with any sensor driver.
 
 **Where it uses QNX:** resource managers serve every sysfs file; the bus is a standard I2C DDK
 driver (`libi2c-master`); SLM supervises and restarts drivers; each driver runs in its own secpol
@@ -59,16 +76,19 @@ type; procmgr abilities are dropped once probe is done. Details in
 
 - No real hardware. The chips are simulated (one chip model, the same code on both sides) and the
   target is QEMU. Drivers use the standard QNX I2C devctls, so on a board only the bus process
-  should change; that has not been tried on a board.
+  should change. A second, separately written DDK bus driver carries bmp280 unchanged, but no
+  board has been tried.
 - Correctness only. Ferry publishes no timing or performance figures.
 - "Explained" covers four classes, defined under [Results](#results). The widest, "repeats only",
   allows a different number of polls; Linux differs from itself in the same way
   ([Linux against Linux](#can-the-judge-be-trusted)).
-- Two planted bugs escape the judge, for reasons given under the planted-bug table. Three fetched
-  drivers are not judged (see [Notes](#notes)).
-- secpol: `secpolgenerate` learned each driver's policy (`ferry/secpol/ferry-drivers.secpol`), but
-  the target image still runs in learning mode, so that policy is not enforced yet.
-- The tmp006/tmp007 fix is drafted but not yet sent upstream.
+- Two planted bugs escape the judge, for reasons given under the planted-bug table. 24 drivers that
+  build are not judged (see [Notes](#notes)).
+- secpol is enforced for the three drivers of the crash demo (si7020, tmp102, tsl2561), whose
+  policies `secpolgenerate` learned; the judge runs its drivers as root, unrestricted.
+- Fixes for six of the Linux bugs (tmp006, tmp007, adm1029, ads1100, tsl2583, lm93) are drafted in
+  `ferry/upstream/` and checked on Linux against a simulated chip, not on hardware; not yet sent
+  upstream.
 - Licence: the drivers are GPL-2.0, and so is each `ferry-<driver>` program, which links them with
   the shim. Other programs reach a driver only through its files and QNX messages, as with any
   other process.
@@ -77,13 +97,22 @@ type; procmgr abilities are dropped once probe is done. Details in
 
 | Finding | Where | Status upstream |
 |---|---|---|
-| `sampling_frequency` indexes a 5-row table with a 3-bit chip field (CR = 5, 6, 7): an out-of-bounds read of kernel memory into sysfs. Linux UBSAN and QNX UBSAN both report it at the same line. | `drivers/iio/temperature/tmp006.c:114`, `tmp007.c:137` (v6.8 lines) | still in torvalds/master (checked 10 Dec 2026); fix drafted, not sent |
-| Probe registers the IIO device before it loads its defaults. Registration makes the driver core resume the chip, so the chip is first powered with zeroed settings (ATIME `0xff`); this shows on the bus, on both sides. | `drivers/iio/light/tsl2583.c` (probe) | still in torvalds/master (checked 10 Dec 2026) |
+| `sampling_frequency` indexes a 5-row table with a 3-bit chip field (CR = 5, 6, 7): an out-of-bounds read of kernel memory into sysfs. Linux UBSAN and QNX UBSAN both report it at the same line. | `drivers/iio/temperature/tmp006.c:114`, `tmp007.c:137` (v6.8 lines) | still in torvalds/master (checked 10 Dec 2026); fixes drafted in `ferry/upstream/`, not sent |
+| Probe registers the IIO device before it loads its defaults. Registration makes the driver core resume the chip, so the chip is first powered with zeroed settings (ATIME `0xff`); this shows on the bus, on both sides. | `drivers/iio/light/tsl2583.c` (probe) | still in torvalds/master (checked 10 Dec 2026); fix drafted in `ferry/upstream/`, checked on Linux |
+| `fan1_min` and `fan2_min` share `fan1_input`'s `show()` with index 2 and 3, and that `show()` also indexes `fan_div[]`, a 2-entry array and the struct's last member: every read of either file, on any chip, reads past the end of the driver's data. Both UBSANs report it at the same line. | `drivers/hwmon/adm1029.c:175` | still in torvalds/master (checked 10 Dec 2026), present since the driver's first commit in 2007; fix drafted in `ferry/upstream/`, not sent |
+| Runtime suspend disables the `vdd` regulator, and the devm action registered at probe disables it again when the device is unbound after 2 s idle: Linux warns "unbalanced disables". Seen on Linux only, because the shim's regulators keep no count. | `drivers/iio/adc/ti-ads1100.c` (runtime suspend, probe) | still in torvalds/master (checked 10 Dec 2026); fix drafted in `ferry/upstream/`, checked on Linux |
+| A shift by a value read from the chip, unchecked: isl29501 shifts by `REG_PHASE_EXP`, w83773g shifts 16000 by its conversion-rate register, lm25066 shifts 1 by its `SAMPLES_FOR_AVG` register. 32 or more is undefined (the judge's random states gave values such as 161 and 189). Only a chip that returns such a value triggers it. Both UBSANs agree. | `drivers/iio/proximity/isl29501.c:289`, `drivers/hwmon/w83773g.c:151`, `drivers/hwmon/pmbus/lm25066.c:314` | still in torvalds/master (checked 10 Dec 2026) |
+| `prochot1_interval` and `prochot2_interval` index a 10-entry table with a 4-bit register field: a chip value of 10 to 15 reads kernel memory into sysfs (Linux printed `1685091679`). Both UBSANs report it at the same line. | `drivers/hwmon/lm93.c:706` | still in torvalds/master (checked 10 Dec 2026); fix drafted in `ferry/upstream/`, checked on Linux, not sent |
+| `temp3_auto_pwm_min` reads `block9[2]` of a 2-row array of PWM control registers (it gets the cached `TEMP_BASE(3)` that follows), and its store reads register `0xd3`, also `TEMP_BASE(3)`, as PWM control 4. Both UBSANs report the read. | `drivers/hwmon/lm93.c:1529`, `:1551` | still in torvalds/master (checked 10 Dec 2026) |
 | A negative temperature comes back as a read error (`read()` returns a value above `MAX_ERRNO`). | `drivers/iio/pressure/dps310.c` | fixed upstream in 9dd6b32e76ff, after v6.8 |
+| `vrm_show()` and `vrm_store()` take the hwmon device's drvdata, which is the I2C client, as `struct lm87_data`: `vrm` prints a byte of `struct i2c_client` (255 on Linux, 0 under Ferry), and a write to it writes into the client. The judge saw it because the two kernels' clients differ. | `drivers/hwmon/lm87.c:603` | fixed upstream in 5b51ff0887b9, after v6.8 |
 | The IIO core calls a missing `read_event_config` callback through a NULL pointer (tsl2561 without an IRQ). On Linux this is a kernel oops. Under Ferry it kills one process, which QNX's SLM restarts. | `drivers/iio/industrialio-event.c` | fixed upstream in c4ec8dedca96, after v6.8 |
 | Ferry's own `clamp()` took `min(max(v, lo), hi)`. With `lo > hi` (stts751 clamps a new minimum to its cached maximum) the kernel's `__clamp()` gives `lo` and Ferry gave `hi`, so a different byte went to the chip. Found by the write-back judge. | `ferry/shim/include/ferry/kernel.h` | Ferry bug, fixed: the shim now has the kernel's macro |
 | Ferry's IIO core did not resume the parent device when it registered an IIO device, as Linux's driver core does: tsl2580's first bus transactions differed. Found by the judge. | `ferry/shim/src/iio.c` | Ferry bug, fixed; the planted-bug benchmark puts it back, and the judge catches it |
 | Ferry's driver process wrote its probe status file in place, and `ferry-cat`, which waits for that file, could read it before it was whole: once in 950 write-back states (tmp108) the judge saw an empty probe result on QNX. | `ferry/shim/src/main.c` | Ferry bug, fixed: the file is written under another name, then renamed |
+| Ferry's regmap had no `regcache_hw_init()` and an empty `regcache_sync()`: isl29018, isl29028 and isl76682 read their registers back at init on Linux and not on QNX, and max6621's probe-time sync wrote three registers on Linux only. Found by the judge. | `ferry/shim/src/regmap.c` | Ferry bug, fixed: both now follow v6.8's `regcache.c` |
+| Ferry matched a client by the driver's id table only. Linux also matches a `new_device` client by its OF `compatible`, after the vendor's comma, so vcnl3020, which has no id table, bound on Linux and not on QNX. | `ferry/shim/src/main.c`, `i2c.c` | Ferry bug, fixed: `i2c_of_match_device()` as in v6.8 |
+| The judge unloaded the driver under test whenever its file name had a `-`: `modprobe -R` names the module `ti_adc081c`, the judge compared `ti-adc081c`. Seven drivers looked as if they failed probe on Linux. | `ferry/tools/judge.py` | Judge bug, fixed (`unload_others()`) |
 | QNX 8.0's I2C master framework answers a zero-length `DCMD_I2C_SEND` with `EOK` but never passes it to the bus driver. On hardware, hih6130's measurement request (a zero-length write) would be lost. | QNX I2C framework (`ferry-i2ctest` shows it) | QNX behaviour, documented here |
 
 ## Results
@@ -99,21 +128,33 @@ state is one random chip image, the same on both sides.
   driver re-reads before its cache or timeout expires depends on its clock. Linux does not
   agree with itself on this from run to run either.
 - **after UB both caught**: both sides' UBSAN reported the same check at the same line of the
-  driver, and the values read past it differ, as they may.
+  driver, and the values read past it differ, as they may. One more case goes here, named in the
+  driver's judge entry: lm87's `vrm` reads the I2C client as the driver's data (a v6.8 bug fixed
+  upstream in 5b51ff0887b9). That file alone may differ, and the bus must agree.
 - **zero-length writes**: everything else the same; see the QNX finding above.
 
 Seed 1, 50 states a driver:
 
 | driver | states | bound | identical | repeats only | after UB both caught | zero-length writes | differ | notes |
 |---|---|---|---|---|---|---|---|---|
+| adm1029 | 50 | 50 | 50 | 0 | 0 | 0 | 0 | index out of bounds at adm1029.c:175 |
 | dps310 | 50 | 23 | 28 | 22 | 0 | 0 | 0 | iio/in_temp_input: value returned as an error |
 | hih6130 | 50 | 50 | 0 | 0 | 0 | 50 | 0 |  |
+| hs3001 | 50 | 50 | 0 | 0 | 0 | 50 | 0 |  |
+| isl29501 | 50 | 50 | 50 | 0 | 0 | 0 | 0 | shift out of bounds at isl29501.c:289 |
+| lm25066 | 50 | 50 | 50 | 0 | 0 | 0 | 0 | shift out of bounds at lm25066.c:314 |
 | lm63 | 50 | 50 | 1 | 49 | 0 | 0 | 0 |  |
-| sht3x | 50 | 50 | 42 | 8 | 0 | 0 | 0 |  |
+| lm87 | 50 | 50 | 30 | 0 | 20 | 0 | 0 | hwmon/vrm: Linux bug fixed by 5b51ff0887b9 (vrm_show() reads struct i2c_client as struct lm87_data) |
+| lm93 | 50 | 50 | 17 | 0 | 33 | 0 | 0 | index out of bounds at lm93.c:1529; index out of bounds at lm93.c:706 |
+| lm95234 | 50 | 50 | 49 | 1 | 0 | 0 | 0 |  |
+| sht3x | 50 | 50 | 48 | 2 | 0 | 0 | 0 |  |
 | tmp006 | 50 | 50 | 34 | 0 | 16 | 0 | 0 | index out of bounds at tmp006.c:114; index out of bounds at tmp006.c:115 |
 | tmp007 | 50 | 50 | 34 | 0 | 16 | 0 | 0 | index out of bounds at tmp007.c:137; index out of bounds at tmp007.c:138 |
-| 89 other drivers | 4450 | | 4450 | 0 | 0 | 0 | 0 | every state identical |
-| **95 drivers** | 4750 | | 4589 | 79 | 32 | 50 | 0 | |
+| tsl2591 | 50 | 50 | 20 | 30 | 0 | 0 | 0 |  |
+| vcnl3020 | 50 | 50 | 42 | 8 | 0 | 0 | 0 |  |
+| w83773g | 50 | 50 | 50 | 0 | 0 | 0 | 0 | shift out of bounds at w83773g.c:151 |
+| 191 other drivers | 9550 | | 9550 | 0 | 0 | 0 | 0 | every state identical |
+| **207 drivers** | 10350 | | 10053 | 112 | 85 | 100 | 0 | |
 
 ## Can the judge be trusted?
 
@@ -122,13 +163,13 @@ report's "Can the judge be trusted?" page). Correctness only: nothing is timed.
 
 | Check | What it does | Result |
 |---|---|---|
-| **Linux against Linux** | every judged state run on Linux a second time | 4705 of 4750 states identical; 45 differ in repeats only (dps310 23, sht3x 22); none otherwise. Read with a 2 ms pause before each file, Linux differs from its own run in 49 of 50 lm63 states, in repeats only: the class the judge gives lm63 against QNX. |
-| **No chip** | each driver with nothing at its address, on both sides | 95 of 95 drivers the same on both sides (one in repeats only). 71 fail probe on both; 24 bind on both and serve errors, errno for errno. |
-| **Write-back** | each writable file written with what it reads, then everything read again | 950 states, 4802 writes (3208 accepted, 1594 refused with an errno; each the same on both sides). 922 states identical, 18 explained (10 zero-length writes, 4 repeats only, 4 after UB both caught), 10 differ: all lm63's, whose writes depend on when its cache runs out. Linux shows it on its own: with a 2 ms pause before each file, Linux's lm63 differs from its own run in 10 of 10 states. This check found a Ferry bug (`clamp()`, see above), since fixed. |
-| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 94 drivers whose judge run is clean: no difference in any state. |
+| **Linux against Linux** | every judged state run on Linux a second time | 10,274 of 10,350 states identical; 76 differ in repeats only (dps310 23, sht3x 22, vcnl3020 18, tsl2591 13); none otherwise. Read with a 2 ms pause before each file, Linux differs from its own run in 49 of 50 lm63 states, in repeats only: the class the judge gives lm63 against QNX. |
+| **No chip** | each driver with nothing at its address, on both sides | 207 of 207 drivers the same on both sides (one, lm63, in repeats only). 143 fail probe on both; 64 bind on both and serve errors, errno for errno. |
+| **Write-back** | each writable file written with what it reads, then everything read again | 2070 states, 16,643 writes (13,416 accepted, 3227 refused with an errno; each the same on both sides). 2013 states identical, 47 explained (20 zero-length writes, 12 repeats only, 15 after UB both caught), 10 differ: all lm63's, whose writes depend on when its cache runs out. Linux shows it on its own: with a 2 ms pause before each file, Linux's lm63 differs from its own run in 10 of 10 states. This check found a Ferry bug (`clamp()`, see above), since fixed. |
+| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 206 drivers whose judge run is clean (every one but lm63; 2060 states): no difference in any state. |
 | **Soak** | 6 drivers on one bus, 4 readers at once, 25 passes each, then 10 restarts of each driver; on QNX and on Linux | 12,400 reads on each side. The only values that changed: five `in*_alarm` files of adc128d818, on both sides (the driver clears an alarm once it has reported it). Every read after a restart as before it, no process died, no sanitizer report. |
 
-Planted bugs, each run on QNX with the write-back pass against every driver whose source uses the code it breaks (10 states a driver), and compared with the judge's Linux results:
+Planted bugs, each run on QNX with the write-back pass against every one of the first 95 drivers whose source uses the code it breaks (10 states a driver), and compared with the judge's Linux results:
 
 | Bug | What it breaks | Verdict | First difference |
 |---|---|---|---|
@@ -147,7 +188,140 @@ Planted bugs, each run on QNX with the write-back pass against every driver whos
 | `msleep-returns-at-once` | msleep does not sleep | **not caught** (25 drivers) |  |
 | `kstrto-rejects-newline` | kstrto* refuses the newline echo leaves on a value | caught by 16 of 17 | adc128d818: `write/hwmon/in0_max: linux 'ok' qnx '!EINVAL'` |
 
-Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 95 drivers in any of the judge's 4750 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
+Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the first 95 drivers in any of their 4750 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
+
+## How far it reaches
+
+`ferry/tools/reach.py` takes every I2C driver module in Linux v6.8's `drivers/iio` and
+`drivers/hwmon` that is built from one source file (371 of the 376 I2C driver files there), and
+compiles and links each one against the shim, unmodified. Results in `results/ferry-reach.json`.
+
+| | drivers |
+|---|---|
+| build and link unchanged | **230**: 206 of them judged, 24 not ([Notes](#notes)) |
+| stop at compile time | 107 |
+| compile, but need a function the shim lacks | 34 |
+
+Building is not working: only the judge shows that a driver behaves as on Linux. What it does
+show is how much of the kernel's driver API the shim already covers, and what to add next. The
+first thing each failing driver needs, by how many drivers need it:
+
+| needs | drivers |
+|---|---|
+| `field '…' has incomplete type` | 8 |
+| `sysfs_create_group` | 5 |
+| `header linux/fs.h` | 4 |
+| `ms_sensors_reset` | 4 |
+| `header linux/gpio/driver.h` | 3 |
+| `header linux/kthread.h` | 3 |
+
+The regulator, hwmon-vid and PMBus headers that stopped 62 drivers before are covered: the
+PMBus core and hwmon-vid are Linux's own sources, compiled unchanged into the shim's
+`libferry-linux.a` (see [Notes](#notes)). What is left is spread thin: no blocker stops more than
+eight drivers.
+
+## Bring a driver over
+
+1. **Check that it builds.** `python3 ferry/tools/reach.py` lists every I2C driver in v6.8's IIO and
+   hwmon and says whether it builds against the shim, or what it needs first.
+2. **Add it.** Copy its source, unchanged, under `ferry/third_party/linux/drivers/<subsystem>/` and
+   add one line to `DRIVERS` in `ferry/tools/judge.py`: its I2C id, its address, its register
+   layout, and any chip-ID bits its probe checks.
+3. **Prove it.** `python3 ferry/tools/judge.py <driver> -n 50` runs it on Linux and on QNX against the
+   same random chip states; `python3 ferry/tools/report.py` shows every difference, file by file
+   and byte by byte.
+4. **Run it.** On the target it is one program, `ferry-<driver> -b /dev/i2cN -a <address>`, which
+   serves the driver's files at their Linux paths. Put it under SLM with its own secpol type (the
+   [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) walks through it),
+   and read it with anything that reads Linux sysfs.
+
+## One application, both systems
+
+Applications come over too. `ferry/tools/ferry-sensors.c` prints every hwmon and IIO reading in SI
+units, the way lm-sensors' `sensors` does, using only the Linux sysfs ABI. Built once for Linux and
+once for QNX, it gives the same printout on both, character for character
+(`python3 ferry/tools/sensors_demo.py`: three drivers on one bus, the same chip state on both
+sides, its registers set to room conditions):
+
+```
+$ ferry-sensors        # on QNX 8.0; Linux prints the same
+tmp102-hwmon0
+  temp1                             +23.500 C
+
+1-0040-iio:device0
+  in_humidityrelative               +44.998 %RH
+  in_temp                           +24.228 C
+
+bh1750-iio:device1
+  in_illuminance                   +300.000 lux
+```
+
+## Another bus, the same driver
+
+On a board only the bus changes. Ferry's drivers speak the I2C DDK's standard `DCMD_I2C_SEND` and
+`DCMD_I2C_RECV`, so any QNX I2C master driver can carry them. To check this, Linux v6.8's bmp280
+driver, three files and unchanged, runs on a second bus driver: `target/i2c-sim.c`, which we wrote
+for another project, also on the I2C DDK. Its one chip is BMP280-compatible and computes its
+registers from a physical truth with the datasheet's formulas: 23.5 to 26.5 C over 15 minutes,
+996 to 1004 hPa over 10. So the driver is checked against the physics, not against Linux
+(`python3 ferry/tools/ddk_demo.py`):
+
+```
+bmp280  26.330 C   999.760 hPa   truth  26.33 C   999.76 hPa   error 0.000 C 0.000 hPa
+bmp280  26.330 C   999.760 hPa   truth  26.33 C   999.76 hPa   error 0.000 C 0.000 hPa
+bmp280  26.330 C   999.769 hPa   truth  26.33 C   999.77 hPa   error 0.000 C 0.001 hPa
+bmp280  26.330 C   999.769 hPa   truth  26.33 C   999.77 hPa   error 0.000 C 0.001 hPa
+bmp280  26.330 C   999.769 hPa   truth  26.33 C   999.77 hPa   error 0.000 C 0.001 hPa
+probe bound; through i2c-sim: 42 reads, 44 writes
+```
+
+Each reading is within 0.2 Pa (at most 0.14) and 0.001 C of the truth read just before or just after it. On
+Ferry's own bus the same driver is judged against Linux: 50 of 50 states identical.
+
+## Priorities, kept through the driver
+
+Under Linux a sysfs read runs in the reader's own context, at the reader's priority. Under Ferry
+the read is a QNX message to the driver's process, and QNX gives the server the client's priority:
+the driver's thread runs at the priority of the reader it serves. When a higher-priority reader
+waits behind a lower one, QNX raises the driver to the waiting reader's priority until the read
+is done, so a low-priority read cannot hold a high-priority one back at low priority. The I2C bus
+driver the driver calls inherits it as well. `python3 ferry/tools/prio_demo.py` shows this with
+bh1750, whose read sleeps about 120 ms in the driver. Readers at priority 50, then 5, then both
+together read `in_illuminance_raw`, while `pidin`, at priority 60, records every thread's priority:
+
+```
+idle: ferry-bh1750 at its own priority, 10
+readers at 5: 43 samples of ferry-bh1750 serving a reader, at the reader's priority
+readers at 5 50: 9 samples of ferry-bh1750 serving the priority-5 reader, at 50: the priority of the reader waiting
+readers at 5 50: 37 samples of ferry-bh1750 serving a reader, at the reader's priority
+readers at 50: 41 samples of ferry-bh1750 serving a reader, at the reader's priority
+readers at 50: i2c-ferry, the bus driver it calls, at 50
+readers at 5: i2c-ferry, the bus driver it calls, at 5
+readers at 5 50: i2c-ferry, the bus driver it calls, at 5, 50
+as QNX priority inheritance has it
+```
+
+No sample showed the driver at any other priority. Only priorities are recorded, not timing.
+`pidin` does not list all threads at one instant, so each sample is two listings, used only when
+they agree. Everything is in `results/prio-demo.json`.
+
+## secpol, enforced
+
+Each driver process has its own secpol type, and the policy `secpolgenerate` learned for it lets
+it attach its own sysfs paths and nothing else. `ferry/secpol/enforce.sh` makes the types of the
+crash demo's three drivers restricted on the target. `python3 ferry/tools/secpol_demo.py` then
+starts tmp102's driver in its own type, in si7020's, and as root:
+
+```
+si7020 in its own type           probe bound   read 6684
+tmp102 in its own type           probe bound   read 23500
+tmp102 in si7020's type          probe failed  ferry: cannot serve /sys/bus/i2c/devices/1-0048/name: Permission denied
+tmp102 as root (unrestricted)    probe bound   read 23500
+```
+
+The same program binds as root and is refused in another driver's type: the policy, not the
+program, is what stops it. The crash demo runs with the types restricted, and records each
+driver's type (`ferry-tmp102 runs as ferry_tmp102_t`). Results in `results/secpol-demo.json`.
 
 ## How it works
 
@@ -182,22 +356,25 @@ Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 95 dri
 
 ## QNX pieces it uses
 
-- **Resource managers**: every sysfs file of every driver is served by that driver's process.
-- **I2C DDK**: the bus is a standard QNX I2C master driver, so drivers use the standard
-  `DCMD_I2C_*` devctls. On a board only the bus process would change.
-- **SLM** (System Launch and Monitor): `ferry/tools/crash_demo.py` runs three drivers as SLM
-  components with `<SLM:repair>restart</SLM:repair>`. When the v6.8 IIO bug kills tsl2561,
-  SLM logs the signal and restarts it while the other two drivers keep serving.
-- **secpol**: each driver runs in its own type (`<SLM:type>ferry_<driver>_t`).
-  `secpolgenerate` learned what each one needs (`ferry/secpol/ferry-drivers.secpol`): attach its own
-  sysfs paths and connect to the bus process. A second IIO driver also connects to the process
-  that serves `iio:device0`, to find a free device number.
-- **procmgr abilities**: once probe is done, a driver process drops every ability it holds.
+| QNX technology | What Ferry does with it | Where |
+|---|---|---|
+| **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path | `ferry/shim/src/serve.c`: `dispatch_create()`, `iofunc_func_init()`, `resmgr_attach()` per file |
+| **I2C DDK** | the bus is a standard QNX I2C master driver, so drivers use the standard `DCMD_I2C_*` devctls; on a board only the bus process would change | `ferry/qnx/i2c-ferry.c` and `target/i2c-sim.c`: `i2c_master_getfuncs()` for `libi2c-master`; the client side in `ferry/shim/src/i2c.c` (`DCMD_I2C_SEND`, `DCMD_I2C_RECV`) |
+| **SLM** (System Launch and Monitor) | runs drivers as components with `<SLM:repair>restart</SLM:repair>`; when the v6.8 IIO bug kills tsl2561, SLM logs the signal and restarts it while the other drivers keep serving | `ferry/tools/crash_demo.py`: `slm_component()` writes the configuration |
+| **secpol** | each driver runs in its own type (`<SLM:type>ferry_<driver>_t</SLM:type>`); `secpolgenerate` learned what each one needs: attach its own sysfs paths and connect to the bus process (a second IIO driver also connects to the process that serves `iio:device0`, to find a free device number). `ferry/secpol/enforce.sh` makes those types restricted; then a driver started in another driver's type is refused its paths (`Permission denied`), and the crash demo runs as before, each driver in its own restricted type | `ferry/secpol/ferry-drivers.secpol`, `results/secpol-demo.json` |
+| **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to that of a higher-priority reader waiting; the bus driver behind it too | `ferry/shim/src/serve.c` (one `dispatch_block()` thread, no fixed-priority channel); `ferry/tools/prio_demo.py` |
+| **procmgr abilities** | once probe is done, a driver process drops every ability it holds | `ferry/shim/src/main.c`: `drop_abilities()` calls `procmgr_ability()` |
 
 ## Run it
 
-You need the QNX SDP 8.0 build container (`env/`), a QNX 8.0 aarch64 target reachable over ssh,
-and a Linux VM with headers for its kernel (Colima, Ubuntu 6.8 here).
+- **QNX**: QNX 8.0 (QNX Software Development Platform 8.0, the free non-commercial licence).
+- **Target**: QEMU, `aarch64le`: the `virt-7.2` machine with a Cortex-A57, booting an image made by
+  `mkqnximage --type=qemu --arch=aarch64le` (`env/build-image.sh`, `env/boot-qemu.sh`).
+- **Toolchain**: `qcc -Vgcc_ntoaarch64le` (gcc 12.2.0) from SDP 8.0, run in a `linux/amd64` Docker
+  container (`env/Dockerfile`), so it works on an Apple Silicon Mac too. The bus driver links
+  `libi2c-master` from the I2C DDK (package `com.qnx.qnx800.target.bsp.i2c`).
+- **Linux side** (the judge's reference): a Linux VM with headers for its kernel (Colima, Ubuntu,
+  kernel 6.8 here).
 
 ```sh
 env/create-container.sh                             # the qnx-build container (Docker, linux/amd64)
@@ -220,6 +397,10 @@ python3 ferry/tools/bench.py mutants --every --write  # and planted bugs (see "C
 python3 ferry/tools/test_judge.py                   # checks for the judge's own logic
 python3 ferry/tools/report.py                       # results/ferry-report.html: every state, Linux and QNX side by side
 python3 ferry/tools/crash_demo.py                   # fault isolation under SLM
+python3 ferry/tools/sensors_demo.py                 # one application, the same printout on both systems
+python3 ferry/tools/ddk_demo.py                     # bmp280 on a second DDK bus, against its physical truth
+python3 ferry/tools/prio_demo.py                    # the driver runs at its reader's priority (QNX only)
+ferry/secpol/enforce.sh && python3 ferry/tools/secpol_demo.py   # secpol enforced: each driver only its own paths
 ```
 
 Add a driver: put its v6.8 source under `ferry/third_party/linux/drivers/<subsystem>/` and add a line
@@ -230,7 +411,26 @@ its probe checks).
 
 - The comparison with Linux is about correctness only: the same files, the same bytes. Ferry
   publishes no timing or performance figures.
-- Three of the 98 drivers fetched are not judged: stk8312 (its probe waits for a bit no stored
-  register sets), si1133 (needs an interrupt) and tsl2591 (no I2C id table).
+- 24 of the 230 drivers that build are not judged. Nine because their probe needs what neither a
+  `new_device` client nor a stored chip image gives: an interrupt (si1133, cm36651), a device-tree
+  property (max9611), a regulator with a voltage (max5821, mcp4728), or a chip that answers a
+  handshake (stk8312, rfd77402, si1145, nau7802).
+- Thirteen are PMBus drivers. Eleven read the chip's identity with
+  SMBus block reads at probe (adm1275, bpa-rs600, fsp-3y, ir35221, ir36021, lt7182s, max16601,
+  pim4328, pxe1610, stpddc60, ucd9200). QNX 8.0's I2C master interface has no message for a block
+  read: `DCMD_I2C_RECV` takes its length up front, and an SMBus block read learns its length from
+  the chip's first byte. So Ferry does not offer `I2C_FUNC_SMBUS_READ_BLOCK_DATA`, the judge's
+  Linux adapter does not either, and these drivers fail probe on both sides. mpq7932 takes its
+  page count from device-tree match data. ltc4286 is left out because v6.8's driver does not import
+  the `PMBUS` symbol namespace and does not link as a module (fixed upstream in a9d2fbd3ad0e).
+- atxp1 asks `vid_which_vrm()` for the CPU's VRM version, which hwmon-vid reads from x86 CPU
+  identification; on ARM it is 0 and the driver refuses to probe, on both sides. max31760 builds
+  but has not been put in the judge yet.
+- The PMBus core (`pmbus_core.c`) and hwmon-vid are Linux's own libraries. On QNX they are compiled
+  unchanged into `libferry-linux.a`; on Linux they are built as modules from the same sources. The
+  reference kernel has `CONFIG_DEBUG_FS`, and the PMBus core's debugfs setup reads the chip, so on
+  QNX the core is built with debugfs too (the files are created, nothing serves them). The PMBus
+  drivers' regulator options, built into the reference kernel, are off on both sides: QNX has no
+  regulator framework, and registering a regulator reads the chip.
 - `ferry/third_party/linux` and `ferry/shim/` contain Linux kernel code and are GPL-2.0, as is the rest of
   `ferry/`. See `ferry/third_party/linux/COPYING`.

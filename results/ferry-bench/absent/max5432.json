@@ -1,0 +1,24 @@
+{
+ "driver": "max5432",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max5432\\n",
+  "client/name": "max5432\\n",
+  "iio/name": "max5432\\n",
+  "iio/out_resistance0_raw": "!EINVAL",
+  "iio/out_resistance_scale": "0.000000000\\n"
+ },
+ "linux_bus": [],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max5432\\n",
+  "client/name": "max5432\\n",
+  "iio/name": "max5432\\n",
+  "iio/out_resistance0_raw": "!EINVAL",
+  "iio/out_resistance_scale": "0.000000000\\n"
+ },
+ "qnx_bus": []
+}

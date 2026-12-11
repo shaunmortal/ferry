@@ -1,0 +1,45 @@
+# Fixes for Linux, not yet sent
+
+One series and four single patches:
+
+| Series | Patches | To | Cc |
+|---|---|---|---|
+| iio | `0001-iio-temperature-tmp006-…`, `0002-iio-temperature-tmp007-…` | Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
+| ads1100 | `0003-iio-adc-ti-ads1100-…` | Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
+| tsl2583 | `0004-iio-light-tsl2583-…` | Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
+| hwmon | `0001-hwmon-adm1029-…` | Guenter Roeck <linux@roeck-us.net> | Corentin Labbe <clabbe.montjoie@gmail.com>, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org |
+| lm93 | `0005-hwmon-lm93-…` | Guenter Roeck <linux@roeck-us.net> | linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org |
+
+The lists come from torvalds/master's `MAINTAINERS` (`get_maintainer.pl`, 11 Dec 2026). The patches were written with an AI coding assistant,
+and each says so. The kernel's rules for that (`Documentation/process/coding-assistants.rst`,
+`generated-content.rst`): only a person signs off, and the person who does must understand the
+patch and answer review for it. So the patches carry no `Signed-off-by:`. Before sending:
+
+1. Read each patch until you can explain the bug and the fix in your own words.
+2. In a clone of torvalds/master (or the subsystem's tree: iio.git `togreg`, hwmon-staging
+   `hwmon-next`), with `git config user.name`/`user.email` set to the `From:` name and address:
+   `git am --signoff ferry/upstream/<patch>` (this checks that it applies and adds your
+   `Signed-off-by:`), then `git format-patch -1 -o out` for each.
+3. Run `scripts/get_maintainer.pl out/<patch>` in that tree, since the lists above may have changed.
+4. Send with `git send-email --to=… --cc=… out/<patch>`. Send each row as its own mail thread.
+
+All six are regular bugs, not vulnerabilities, under `Documentation/process/threat-model.rst`:
+they need a chip that reports register values the driver's tables do not cover, which the threat
+model counts as a non-conforming device, or (adm1029) leak a few bytes that happen to lie past the
+driver's data, a random information leak.
+
+Both runtime PM fixes were checked on Linux (Ubuntu's 6.8 kernel, the driver built from v6.8 with
+and without the fix, on Ferry's simulated bus): without the ads1100 fix, unbinding after autosuspend
+prints "unbalanced disables for regulator-dummy" and a WARNING, and with it nothing; without the
+tsl2583 fix the first power-on writes ATIME 0xff, and with it 0xdb (100 ms).
+
+The lm93 fix was checked the same way, with the PROCHOT interval register at 0xfb: without it
+`prochot1_interval` and `prochot2_interval` read 1685091679 and 7105653 and UBSAN reports index 11
+out of range for `int [10]`, and with it both read 37200 and UBSAN is silent.
+
+The tmp006, tmp007 and adm1029 fixes were checked the same way, each with the chip state on which
+the judge first saw the bug (`tools/judge.py`, seed 1): without the fix UBSAN reports the index out
+of range in each, and tmp006's `sampling_frequency` reads -1460450344.020621, bytes from past the
+table; with it `sampling_frequency` fails with -EINVAL, adm1029's `fan1_min` and `fan2_min` read
+1002 and 12533, and UBSAN is silent. The adm1029 patch does not apply to v6.8 as it is, so the same
+change was made by hand there. None of the six was tested on hardware.

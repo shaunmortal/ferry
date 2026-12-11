@@ -1,0 +1,44 @@
+{
+ "driver": "vz89x",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:vz89x\\n",
+  "client/name": "vz89x\\n",
+  "iio/in_concentration_co2_offset": "44.250000\\n",
+  "iio/in_concentration_co2_raw": "!ENXIO",
+  "iio/in_concentration_co2_scale": "0.00000698689\\n",
+  "iio/in_concentration_voc_offset": "-13\\n",
+  "iio/in_concentration_voc_raw": "!EAGAIN",
+  "iio/in_concentration_voc_scale": "0.00000000436681223\\n",
+  "iio/in_concentration_voc_short_label": "short\\n",
+  "iio/in_concentration_voc_short_raw": "!EAGAIN",
+  "iio/in_resistance_raw": "!EAGAIN",
+  "iio/in_resistance_scale": "10\\n",
+  "iio/name": "1-0070\\n"
+ },
+ "linux_bus": [
+  "n 70"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:vz89x\\n",
+  "client/name": "vz89x\\n",
+  "iio/in_concentration_co2_offset": "44.250000\\n",
+  "iio/in_concentration_co2_raw": "!ENXIO",
+  "iio/in_concentration_co2_scale": "0.00000698689\\n",
+  "iio/in_concentration_voc_offset": "-13\\n",
+  "iio/in_concentration_voc_raw": "!EAGAIN",
+  "iio/in_concentration_voc_scale": "0.00000000436681223\\n",
+  "iio/in_concentration_voc_short_label": "short\\n",
+  "iio/in_concentration_voc_short_raw": "!EAGAIN",
+  "iio/in_resistance_raw": "!EAGAIN",
+  "iio/in_resistance_scale": "10\\n",
+  "iio/name": "1-0070\\n"
+ },
+ "qnx_bus": [
+  "n 70"
+ ]
+}

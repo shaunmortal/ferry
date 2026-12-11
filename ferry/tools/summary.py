@@ -3,6 +3,7 @@
 
     tools/summary.py            print the table
     tools/summary.py DIR        the same for other judge results (results/judge-write)
+    tools/summary.py --checks   how many readings and transactions the judge compared, in all
 """
 import json
 import sys
@@ -22,7 +23,22 @@ def row(j):
     return n, bound, counts, notes
 
 
+def checks():
+    """one line: every sysfs result and I2C transaction compared, Linux against QNX, in the judge's
+    results and its write-back pass's"""
+    files = bus = 0
+    for d in ("judge", "judge-write"):
+        for f in (RESULTS.parent / d).glob("*.json"):
+            for r in json.loads(f.read_text())["results"]:
+                files += len(r["linux"])
+                bus += len(r.get("linux_bus") or [])
+    return f"{files:,} sysfs results and {bus:,} I2C transactions compared, Linux against QNX"
+
+
 def main():
+    if sys.argv[1:] == ["--checks"]:
+        print(checks())
+        return
     where = Path(sys.argv[1]) if len(sys.argv) > 1 else RESULTS
     files = sorted(where.glob("*.json"))
     if not files:

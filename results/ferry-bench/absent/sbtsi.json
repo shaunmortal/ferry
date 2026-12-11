@@ -1,0 +1,38 @@
+{
+ "driver": "sbtsi",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sbtsi\\n",
+  "client/name": "sbtsi\\n",
+  "hwmon/name": "sbtsi\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_min": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 4c",
+  "n 4c",
+  "n 4c",
+  "n 4c",
+  "n 4c"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sbtsi\\n",
+  "client/name": "sbtsi\\n",
+  "hwmon/name": "sbtsi\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_min": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 4c",
+  "n 4c",
+  "n 4c",
+  "n 4c",
+  "n 4c"
+ ]
+}

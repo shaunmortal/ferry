@@ -41,7 +41,7 @@ Linux. A driver that crashes takes down its own process and nothing else.
 
 - QNX SDP 8.0 with a QNX Everywhere (non-commercial) licence, on a Linux host or container.
 - A QNX 8.0 aarch64 target you can reach over ssh. QEMU is enough; no sensor hardware is needed.
-- The Ferry sources: `git clone <ferry repository> ferry-src`.
+- The Ferry sources: `git clone https://github.com/shaunmortal/ferry ferry-src`.
 - Optional, for the last step: a Linux VM with headers for its running kernel.
 
 ## How a Linux I2C driver is shaped

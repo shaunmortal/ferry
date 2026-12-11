@@ -1,0 +1,34 @@
+{
+ "driver": "ams-iaq-core",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ams-iaq-core\\n",
+  "client/name": "ams-iaq-core\\n",
+  "iio/in_concentration_co2_input": "!ENXIO",
+  "iio/in_concentration_voc_input": "!ENXIO",
+  "iio/in_resistance_input": "!ENXIO",
+  "iio/name": "1-005a\\n"
+ },
+ "linux_bus": [
+  "n 5a",
+  "n 5a",
+  "n 5a"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ams-iaq-core\\n",
+  "client/name": "ams-iaq-core\\n",
+  "iio/in_concentration_co2_input": "!ENXIO",
+  "iio/in_concentration_voc_input": "!ENXIO",
+  "iio/in_resistance_input": "!ENXIO",
+  "iio/name": "1-005a\\n"
+ },
+ "qnx_bus": [
+  "n 5a",
+  "n 5a",
+  "n 5a"
+ ]
+}

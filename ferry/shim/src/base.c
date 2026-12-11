@@ -41,6 +41,13 @@ void *devm_kmalloc(struct device *dev, size_t size, gfp_t gfp) { (void)dev; retu
 void *devm_kzalloc(struct device *dev, size_t size, gfp_t gfp) { (void)dev; return kzalloc(size, gfp); }
 void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_t gfp) { (void)dev; return kcalloc(n, size, gfp); }
 void *devm_kmalloc_array(struct device *dev, size_t n, size_t size, gfp_t gfp) { (void)dev; return kcalloc(n, size, gfp); }
+void *devm_krealloc_array(struct device *dev, void *p, size_t n, size_t size, gfp_t gfp)
+{
+    (void)dev; (void)gfp;
+    if (size && n > SIZE_MAX / size)
+        return NULL;
+    return realloc(p, n * size);
+}
 void *devm_kmemdup(struct device *dev, const void *src, size_t len, gfp_t gfp) { (void)dev; return kmemdup(src, len, gfp); }
 char *devm_kstrdup(struct device *dev, const char *s, gfp_t gfp) { (void)dev; return kstrdup(s, gfp); }
 void devm_kfree(struct device *dev, const void *p) { (void)dev; kfree(p); }

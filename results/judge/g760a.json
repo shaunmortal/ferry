@@ -1,0 +1,1961 @@
+{
+ "driver": "g760a",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "377a002b2e334342375030238a1503e089df4d6f8596d38d7b8f956e6ffeb1e3af10520cdc85c7313f335ef114095f3e3e9f18fe553ea1b4d8f1dec83fc10cfd7ad2d3c2cbd0f10ad2843596884e05057ddc621f121f792b6d6aff4618d93918ade8a6fd663201c7196cdf0f08d8dee4943f21ab60fc09b9156f056f12d0ae02e028022505abf86ab6717987978e64ce554780f834a293a1bceda5e6ea314a7d7f0fe8f80d55b42f1bcfcc256cc23c910257ca08f9930cc03cecf220d04119fba29cfa792dc871c0d0156ef6738d9e0315e9221fbe1b1b1f065eaff3025b1e021c069d4db787b58ff2f9885db7c3197238b41ba2a1088c84816ca66163ddc977"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "4028\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "200\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 37",
+    "w 3e 01",
+    "r 3e 7a",
+    "w 3e 02",
+    "r 3e 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "6577fe872590146e1f93640d7e7e4dd5f9f38565ea55fad5bcfdc45426bb6cfb00aa38deaeabc5def9dab4e6cf62484e4a723a789768f9877666a07c14cd05179c0ba97a05c948be5244ec269e89fe7afed256e9f2b3022a13131c429677636b0791e1128e8ec69c6cddcd2acd69c06941fb0f258e1143db11852974f3467897da647cebfb11d279aa8e9e4d6a157a228c9cfe416b1eef611d45209da7c7e17686a6d84664f23ab92db931f04f9e52f01ff4915a13987be87961c94f5f51b3dcd238d07b1125d5489884402547c7946bcc2b0e00bb0c664cdd2a514dbff8e06def5626951db5b5d764370ffea5baf99d8a3691fc8a34ea120a66b529338fe163"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "154\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 65",
+    "w 3e 01",
+    "r 3e 77",
+    "w 3e 02",
+    "r 3e fe"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "72518cfc03479b75afc0b25f2736f3bb75893d43fafce5665a7c9d8f60105d6071c74019048bce567036c711afd9e1ce98d2ebfeb691f992206812f9f24fba8cc7e642b65387fc8ba1c62f8ce5cbd95f811b241ad76634823a1ee8ffa09f0ea0381aefeebebee891b58ba9008af00bc4ae2711fa6810a4c2334e591e343341fec6b3e9256869f23bdc2cfd06542d65a2716f6adf262de6c451bffa7deead09cbaac29aea98d4b3575361d9716d443d5ef08000da64a5cae60baa01c6fa57ae523abd761d37d34da39b0add58159103f928cd0bf0bde10bfb9a5db9c9344ca144a1de1eb14f6e959de23ef0891a09d3f4152512d337f657d0ebd906bc54ae3901"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "6068\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "141\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 72",
+    "w 3e 01",
+    "r 3e 51",
+    "w 3e 02",
+    "r 3e 8c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "85ce34c462261db68df9a7456d521566a4da18af8dc43b17dbade4c0b7b7f7e673a453d74ee711cdf5765b9f93bca8ab88c81c2f769300cdcd15e59fe769641957f06ed8ec67a923c102c029e4cd0ccfd173e2894dd86e18119dfe332269a5b2ddcaf1faabdb29f7231cf18af01dd49f7899735c07a7dcd606f57ab4c8f771d6d15eead518b44fa45a73a8749195e9a0941e51abb6982a55b1a41fc7685e5741c2221819e22f3beca774250db1502baadfc7535110615c1f61e6def43d34d5178043146921522374e64c91633a0f8acd10c6d4a84143d09b16c626d4b9717e9aed21f0ee0920781f2173110266cc89ebb03c0f4bf71849ce765676186b0da663"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "2386\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "122\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 85",
+    "w 3e 01",
+    "r 3e ce",
+    "w 3e 02",
+    "r 3e 34"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "1cd493a28099fffb76518eeb1f61af6c0eb6153abb026b00b4a52953bde0df59f8dd916cea40e7fd01a050799e20311456d2a1b723852b5afee81b3a9a6b2867768ba5ea3515b6d159a85c7e9c79d5384726b0dea5bd37b28b01b15c4c18eac23040dfab529b42078287d5d0550a2543f28544bc8d226a60562326d3a0db8c1bf822e589288105de02f5f574e9decfdd95bba2d8ef248b132a66acda08269585b7d65ea6ad2dbe31f498d819431922268ac0f8a81c49114ec03ceee60d0c2e1eda7cdfb6be574db4646f2d47a62d42ea37bc4a84c85251bb5ae3c08c09b943662071ed670e9fd244ab6c91d92222f1425d7337b0a88c898a0dd425e5cff08175"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "227\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 1c",
+    "w 3e 01",
+    "r 3e d4",
+    "w 3e 02",
+    "r 3e 93"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "73fb850187a8db0d5f45105a03a2730d78d434b6d4c9bc962ba14dd80d21c7b305cac5373ab03fd741bec18deb1e125427c947761ebeca6d1fb03cde7ebb179ceaff2adb3cf1223360dff3e40e60d9a4fc8184b4b7f96161fb4ff39c9a6bb74338a3470324899ef80efca8014eb0ff17270fa43296c7336a3548cb16a75e1e4b00e52de3076c00015d7ed6fb6d7451acd5cc9523f06b877db7a863bb4f63173b15b84028d1a9c344003668fa4717710acf2ef8e38751d9971d3f30eacddc8279716d00961a18e5d02b04f0e9ab006c97cfdc1b5b9668386615660a49a12c3e62fd8af70a3ff837e45a2bb7df8203124bd4849b4db230b845c82da035f72939c8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "1958\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "140\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 73",
+    "w 3e 01",
+    "r 3e fb",
+    "w 3e 02",
+    "r 3e 85"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "b988dddcdc27604377d99726a6388a6323ea9715da9858a3de45d4e6d90b46f34d75dc270a8e86d24fdbb8b8b3bd34199d876535bb691f0ac5b26a57e34849ad1c55b1e36c23f741a96166d6886c1ec8dcb7073bd73d98cf7c7d6fdc0c4d953f185a6d2473e59ce7aec11ee86fa41a764b5f31ccfe5a06919518e8561d819a61dc30d4272b9770f140f0da53379ce70b7f3191365071f8363aa01d0c9ca2a78ecc7967a0f3bf41bcd7a3cb386fd2d5570afe73397b7c574838299db91254ee100295e5ab343b1e3eb96a3202d3ea5d3c1ad4195786cf5f2bd3967584c7d017d12939b39c31f19be49d6f2456002f2cbff5b2041e83158e37a8ed963dd5e543b1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "3614\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "70\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e b9",
+    "w 3e 01",
+    "r 3e 88",
+    "w 3e 02",
+    "r 3e dd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "d02aed8a3f7a6a2877c14ad7e2089d1e3e4bc410a35c6c33a6d882a38b263565226349651eddec83eba6004c7a3fa16900705ef0f0af1e912b455a2f931107ee3270798887a5218198423866c8f912f0e8b983348b838fd4f019d1fd69b160f2dbf25705b81514b9f853116b05e691b979f5c3891eb1cba7b1ffae6977f86e10333519d1b6af4eb62aed63097366dd31dca0018f6de484f37078760ca088488cd42edd99e00e7053ef79f87e7ce882629266b538e1597e71356910dc7f3e3cf01f806d4c2238a8fa9284866e1fde545b1b70859ee4c55f8baf97ed99f830fb061bccd37faa2057dd91337d09fc86816a92461b15cf538b26ebdc87bd66ed922e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "11702\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "47\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e d0",
+    "w 3e 01",
+    "r 3e 2a",
+    "w 3e 02",
+    "r 3e ed"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "d26d775b913b0b98b181f45a54c6bf0a2d40049506685fd6790a836b4891a1f473b2722522578bbb3faec1cabed65a480770732b00b70a6a011966c25531f21e6ed487dfd98f364878279867c2f3f1f90f609f2dd7af06716f7b644c9ebc11a1b0a77f0e284ac966523f088c4e0e905c53e23be52f530ebcf23cd5530019a35548acf0a8960cc1af7ca12d2ae8573f5095b90e658e251aece04bb0ff3dfb98ff5aada57241139f238908774d0aedf0ad51928aca1b2a15683d872464f28ef86c486bb3823c6f71542256f36fd48b62d7383d7a93a44aeb477815e815318f450a7c013b7813438e20c6098008897f2c55cfd8fa043eb46f4a4c332009eded3359"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "45\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e d2",
+    "w 3e 01",
+    "r 3e 6d",
+    "w 3e 02",
+    "r 3e 77"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "8a886a48331b22e16fce5cc9f130920fb200fee7fe80b3bcc9cc9ae701fd427fadcb42fcc762790f1cbb0e2d8e8d92f68917c651403f0530e3d894ef4bf349d8bb84bc6e46cf784b511328c82c74df71227d3e48a013a9ed7467c29a3fff86b01f1e695fcd1bf1f5f5436a3ddd48d2df74a945846ed1e0424de1a426dc77096ab0b8d18d393e48a9afc3f1b5059b97be77b000f07a48e6010ec1fac7c62ff5602ffe28a3f449e0fae10a7599e4b3a886b75ef5fd3b50493d66a468e51902d963493024e48c78321f968afdd4b8dc1afa6d8fcd298ec58be57694680c8642f06e30554fd275ccaeb67b46e54d68e870d8fbad43a11fbfa60b123d002bc59f40e9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "117\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 8a",
+    "w 3e 01",
+    "r 3e 88",
+    "w 3e 02",
+    "r 3e 6a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "2ed06af37e442609c865b91a4d945a15e945daf37dfe17f1122e47a1ff9f172bd071b60b4b62bbd6be042cab650fab5069db96135a21a0def1b7452257f18169874234e69ec82fc2f8883545c284de73c8a0e2b75ee2b893e61dbeda6c492daec2d60084c5bcfaefb8c0339b70e0fe6689051570418e00bdcaadbc3603a1cdfcb9c241d27dd19a5e6e9b04789beed0d315d1bcac949410b3a6865a73cda1f5e4ac3f6d65c3ffb93ed3353d7af1158286100bd3ca4692bacd2ac81c807d3e9e5eddb00754a1587a8b90bf3c019de6149c44e19f30537259875fa9c6e0b54671743ebcc118b1917ad08c0de0250e4e26c46621371e47fdb4903fd7a6d9d173869e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "209\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 2e",
+    "w 3e 01",
+    "r 3e d0",
+    "w 3e 02",
+    "r 3e 6a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "090b61ca7dccce7a0b3d4bc862ddbbd9059e251191bf38137512ccfbd75ca9787f763d9b8b47f9f4db601a6df1f6b5e3adc0e2705567527228e340460cf5d7a9b6b6b66d00f9400e62cc766d5945d1d396e911a3e213065f3714f9dfb9facbd212d3ff3a5a76edcd511658a374d695dcd70b61958f9871999eaebe7d950362c5122d1f5a905a6f15e1615265751451005845168e661f6972c17b8d36f0dcffa3184f4651dad929f382a3c14bc5a91948544f56daa8b6feace9c148ac4cf7b21f9e23f67d8cdde601d3254f2e6cb2da8805611cdba18345f1d75e5e1d0e8a08c18af8856b49210bf4aae8fc4e46a595e19585a0c6184c26cbf11099e6566bff8f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "44683\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "246\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 09",
+    "w 3e 01",
+    "r 3e 0b",
+    "w 3e 02",
+    "r 3e 61"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "de0582fa26b3da4d8c4382905f7ae3feea53d077695b5b9f04fd1ba73c606095d67bcb50575e70d21818a91a592cf62c495ad92156dc687e6f69537522020ac99f2e1cd243d571b55894f5b843f88c2ea09b76b907bac39e0feeba4b8e9eeb8262cfe2119013c39ae3cc1308f73571ca625da80f96b5441fcc0eb675458fc2cec1349c5941b9a189a9f5be46e454b046414c87d5463ed05da49352bbe0042f925411ad01123470ee9582410d20cd658835deaf816fea974f3bc8882eac3912c4c7e17394776485894adb48c33ca491e3abb09554d675c3b583bb08e10a0ecd499d3c5d813b0cc1b44ce1028f9ecbf0e4807fab45c24af1a1e66499509d4a12b9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "33\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e de",
+    "w 3e 01",
+    "r 3e 05",
+    "w 3e 02",
+    "r 3e 82"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "6a2c0a8fd434fd89249b45449887d0e19bd39eb7fa5778d686271cd84427976f4294d9e7b55cdd1558ab5b126216d96f2c9f82628a7ae50f118b6417420b80f58029eefd9a74bafcf9025d478d26419112419e5ab3d80da97c42dfe06604b1677bc658527c1a5cf818a1f48dbc98e1fa31e61f8c52356a579234d2b7db79429331a24682fccb1dc6c6025dd4be8ee8f9367b18e04c4962131835d2052c85b22d054c55a1fbff8ce85a786994a354d6bfcf6706f90f6ffb648d696d3f7ce6f91019739b2424f5842d3558b603f3ca328b8ef9f9354bb0d99565b6242dfef5b942a5e88c7cf97f86a28b6e66e1bef25ebc7dcd390280377a3fc945d5f67dadc724"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "149\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 6a",
+    "w 3e 01",
+    "r 3e 2c",
+    "w 3e 02",
+    "r 3e 0a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "31baaec1324fc8c8e2fed73b9637bf36472c30759f9e2f9d1eb5da9ae83a565b8f0e7712825856e19b3eafafb47be790eb7f1463b2f8d9abf28675594c5c273931a4218ecb9fd033aeadd132411b36295d7010df801eab615e61152e5442516850f585067c69bd7b6fc31dfcfe9bd081c02d8884cedb7938c77804c30e91ddfead40b817801c321990a6553e22624b8841d2b1983cc0377536602d11d1cc94e3b4794bc643a8cbb4baf1f01a2d1e6709eccdadb8e41ad80a81a7bed6f8c53df73e45ad22f9cf89bc6208b43aeeba8dcfd21d3c26cd1f311a4331e75c70b325b5ecc2d0dcad30802f6c0e04cf16d1f11febebae83166aee77862985bcd8096335"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "206\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 31",
+    "w 3e 01",
+    "r 3e ba",
+    "w 3e 02",
+    "r 3e ae"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "c60436767c8d8febd507a486568e243851360fd19905299233380993093385fa60386e796ab6585b4256ca6f999e0528a70d1172d2e7ae2779dad467019f240f1ce9cee0e9404a5765c687e27bc271633d3a27a037ebf73572ca11cbd5b483b2fb3eeac97be8b16189ad0a752958c427da805a82ece6847665efa7d0b76378fc4a66c51b3ba41b58832a7bd61a0fa293cde7137f94379f875f369394b69ded594426913449b179e9c703e6656da7b52bf64995e8972f5493453b258ec199503bb3ecb03e91afcba22a68ad8980b5e5c63e0fbcd748e335326a96c958d29d7e99997f2039caae2c7e5d5dd5dc635157707a5e07dd52042dbd7795f073dac80820"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "57\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e c6",
+    "w 3e 01",
+    "r 3e 04",
+    "w 3e 02",
+    "r 3e 36"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "71dac4c239d75a609ff4ee570474d3374ff4c1d3768cc20ad04536b2c3eaafe83c042d21183cf7071b8228e4a38fe1dd6e1bd41a79903765075900b9ef0e2eb7bb2aaa6d17bbc34d613dc3e4bd3d8b31a283389e86bb8c2cba65e4d75e7fff046464618e9cad4fc0e77f6627e3aa66dd714b83f0f9805b7e186d000b8104d78326138fd836fd8d678ce2f1a5e04aa46667250aae2d8d7f1a95959dabfbbd436f4818fd8f512e58d54336af79f5431d8b24b6e9229bbfaf991e2064e5159fa30ffe65f27d77c5db1479994509882e0b19d713900ebda451b379e08e412e111a0626ef82833431213dd42a9af2dccc04e54d190d41d64c6cca5e739fde02887571"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "2254\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "142\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 71",
+    "w 3e 01",
+    "r 3e da",
+    "w 3e 02",
+    "r 3e c4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "1631fea7a02e53d1e25363538641a4e32c1168940f4db72eb02e7606f9e4ed76ec74657337de265d3643de9744bf2e16fac2629a731ff5b236da94ccff9cf63bfe9437a27403c0f1630fe002b318cdb8cc79f2b872ab241a5812654f48c409337ddf76ac6c16ae979c647cecbf6b9cbeb33f4c93986d3da744f75f873b142b9f941f18c6dabf69bc92c7073ef349cf4b0ff25243520b449d83e4a9ee2c8696b397dcedf170cb0a96c00b907cdf73fddf7ee88ea423bf3e51174cdbdc7257a62fc7e75a1afa36eb74f896cee80a15587da5745b4bfffb5d94cb010a5b046205bde01b52b15a6ccfb28805eb392d029ce1e0a6f351b0d25f08d9519c76a640f2f4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "233\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 16",
+    "w 3e 01",
+    "r 3e 31",
+    "w 3e 02",
+    "r 3e fe"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "fc8cb6fd6760cca7f4d1a88a2c295fdd985aec67e3b8c6cffedc0d509a7a27d869ad54590a4d7d19c808fc9fdf9f66ce712f97203ef9fd07cdd7f930bb01a0849db897f98cf6b46f4300637fd4b1c1cbecbdbc299f96c8a6ddd5007070f278146b9a7d5fff0e47f9de35b342c902f60c0898289af13b705fed731879336a095598485ad552d469f35bf2936a6befc6505924ee567c6512e2a9b81c3d142eb5727a4e6ceebc5d16db048c6c734acc2474662982e6441331538f9659edf07b10150c267616d9ac6bca2db363b8169e89fc8863f1d7e9e2ab65b6cb3b59ab140f00e1201d93e7a2ef395daffb1b5a24f1e5110d704651bd21a198a7663837dc6ae9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "3\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e fc",
+    "w 3e 01",
+    "r 3e 8c",
+    "w 3e 02",
+    "r 3e b6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "36058b1fa81f37c25b5461433cc59fcdfb6e57ca34fdf3149708339b6ea930407f108d0c4806785783031925486e94fa9f0db84d29265f559648d440e5acb65eb8a62fe62c5d789914c5fad37ca9adfae303dc25c05cda90a1810035222455c6dc662d06912584b655ddda531aa83f3655ea387c376b4e45a72143bf1296075b1cf3434d30da19b2d6ea3be115d82fbd68f0ba75f89ff2cef42198ac70c9121cf7eb051395a21b5b92724df6dd329c5be63eee219b5b8b6fcc4335b88cb710c29748b60258ab60a4fdc5f39bf60cd3d5f3523560dbf4fb34be44dccfd12267d2691ce6ad7d4f07fd4cb37eceafdd8a192f4b15cb240c526d315c8e5f3b4eebd8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "201\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 36",
+    "w 3e 01",
+    "r 3e 05",
+    "w 3e 02",
+    "r 3e 8b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "0a69288456eb59040a64c3e00b8558be7da524acec93d560a2635b1beff47ae3224bb100e739aaddfb5a336de59c66adc3284759154eff30b2e01636d4c35ed8d0f154775a62a8c39e741eb7994fc6128ed120ac12d621f5bb0f9855ead122cce3758944ebf93591e8181e194c1384679b23db357c0f6dfc3a3fd1a9cda6fc104afadfd3f63bfba01a638302c315b632b0439f209d9bb3768adac711b2677495e186ce66b5e761dc20cac3a6607247bc7a5ac2d1e6c18cb1ccfe6303c4a38d845529ea45f44acdf2af1346a9a2c749688eb7a8a261d95d1ce3976b01484df647f18fe0514d84c00380a21c9687c9356870a2dfa73db91f8ff20b626e7716e498"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "4681\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "245\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 0a",
+    "w 3e 01",
+    "r 3e 69",
+    "w 3e 02",
+    "r 3e 28"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "dba2b5f97f283d02c72603094de16d161805dc721fc8b6645ebfec2033ff6c957cdd45418dac8536fc21d4e9ae6d004cc26e7621da2b3fec6f3fabe4b7cfcc83b8aefe5faedc4b0f60cf303373a4b82dafbbd706f37840fda15753429606206a47d8c38bab52735f65e785f789bfc40f1058c5f5487dbf466ddd7692074d42293caa636d44bb112a45e6b67474258e840340d5a5b0d49381fd4823b066163c30bf4240233fb9edaf723404b6d8f81e8ec8c678db4b25b0378dacd7b08f3ba45d368bd638da0aebf62291438c5c352b67cfd5ffc5731e79a84acc71770014269706ed7aef52c0a0ce7e1db1755682992f6a2e1040b65b145666ba2fb143ed97d6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "3034\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "36\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e db",
+    "w 3e 01",
+    "r 3e a2",
+    "w 3e 02",
+    "r 3e b5"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "5353a66c8f8bbad50068768dd82372a97e8b18d140bafd93afbf152bb38d6767825713eeb57eec83052af499414d5cab2869f8e4c4c08a7c50b0819c7bda5154c6cf02d660390677a2267d1339d017919a568e23c0e31a6ce4754b38d9bf52e584b5b0f8f411247d8f96be6a8c0d5d88beaa8e3b97bf64fb7969acf1d9db6037c8a4bf74f303d18344a20cd9692f2dd12a64bb2f22d21eddf2803c5899eee8163ad04330b5c803ee10fba46987359f14f3798f973a8f66b43114541b2c3a6bc6c19bfb11b6cf15a4d7abe70165f25ce9438c6403bad054b2996c06f8d6c60fbe26c235bd2e6cdab10526dd5260ffcf24d85eaa41e1cd2dc73aa45a23c72a6e4c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "172\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 53",
+    "w 3e 01",
+    "r 3e 53",
+    "w 3e 02",
+    "r 3e a6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "6d7b6fd7a0c16598dc6dc396bec6270d172edb27a1704fc75979bc0435f1a55ae284e6af653bb7bcdd01a5be56f3a2e2175d072559618014ee92b4ff7b0eb0a10e43e30be40180af5e88ea83de2f647b530bcef227621f221bd8f7b180f8c83d0fa2e4ef27cf1643f9f53cfd92cc868ac980f33bf08762b9d9c6191a9e5c369a3bc9f7408ae8eae65a83720707a73ba178c35133b1fe9dab4acf5d995681bf707b426b32c82a7cdca92745bbd1682863319fd39e8154c7792df521b58d2fe0271d389f8790b5ed4e0727da21943b70e88c801bbb31fa9585df85798d3d9e3cf9f4dcf848d794c2e9133ebe000c5c3c8423258a4c9a029ffaeb9716c50c336334"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "146\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 6d",
+    "w 3e 01",
+    "r 3e 7b",
+    "w 3e 02",
+    "r 3e 6f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "ba70b8982bf61d48bc1c39e86e0e111f07a1692b316db049cfb84a63cfed1674651911794abb3b1e724d6eca4cd153ae27a467bc04b261537acc206a45e347fa767c34faf75f2d5979d11e92f0fe7747036ef207f9957043b21628759e0440c2e6a73b3421bed25344274b9363df046a28503dcffc7bad1bc20f740a2149be07ca8ddb2d6ce0b9c678308ad68daa336f918303b58142d0dadce9c0f6399b47ba936f0957b5b11e1da079e416bce65ec2867bf8a93f032795e57491df89fc718a17987c8137f4be36f5a9e6cd4e68be8c581b9ab701b22892d4a03f0372d1cfb3de00a5a4c4fcdc8c4598d5deaf1ae97503efbcb2ac65ce374647e1e1289e0bcf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "4388\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "69\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e ba",
+    "w 3e 01",
+    "r 3e 70",
+    "w 3e 02",
+    "r 3e b8"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "7f81fd2d5ef48d5b3059593b4abe8ca0cbb5784a4d430d516663d4367154aa8da9970d5b26c0ece3650ffd1474364424a6af5cb69587922ed6868fb872b1b1b11d04db30c381244317aac2079ebfc9b6dc579cc2e8b1039e1c160b345ec9463a025055fddc85ef9817f0be5a16c51e9ea2f661e27697f97b686dd7b782588a05d506ac74ccacea1827bf108279a14dbc6ae44dd75c367ca7df8d27faf632752ddc732c3ac9ed66d4949c21f51b116ec328c32d5eeaa517fc24659be7af01e33f6f92b8fa943b7e96af0f4be0ba3f708e69363bcceda5447b32661134d77d9ee1b072c367dba418453edd5e6b4b77a005dd35bf026e178af8191114fbbd02767c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "3810\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "128\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 7f",
+    "w 3e 01",
+    "r 3e 81",
+    "w 3e 02",
+    "r 3e fd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "fa75d6763be3134a7b596991c6185df318aba015bbf547c887cc5bcf503f93d4a8810b71067acb216fe23d2cbf2baff7d0a334a57359ae834364f1090a65e348c26b3ff9602f9f8f884d9143158b3f9ec3125ae74de4d63f086f9d65f847266817e90ee525f75c5c229819c038d89610952720df6f514b04a37392426f47f3d1fef623cecda04c76fcdc3ea38a1e7355a842ba0416c1e0da04aec2133310e6982c6a546cd5b8b9b28a5220bc50f098025910086dd840c712bb7342baa232bd5ae995434853555d9518e4f2c90c1e846d3f1fba40f4244965072c1b203a8d5004aa54f64a1dd9b0df184c25cc15379890bbc24b63c4c4804739301dcbc889ae52"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "5\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e fa",
+    "w 3e 01",
+    "r 3e 75",
+    "w 3e 02",
+    "r 3e d6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "febbd073fa0d4b7caf5d781e85aac992e9a4f8eb01ffce1a702c48fab803c64d384fdfc84c73104f9d9916b9a7f218c0cd3eb754b7579d0d57d980f0330f0b1afd3f77824d50654794833897294b10d714627531d2ecce0cfc832c7509c9b975203266701e2e63782c8df1f808d46084600611355eb864fe1de256d8795e7e5a076034ee0ff344aaa0887f1fc2064a3e016b8fcc79c1d3847181183a0a937bb91bb0404561202dd34649470bcb9fd2973d2e131da1b02dc767d9cfe1f12a19e22a6dc6976291d9d3408da14762c7b4ec7d453dd6291b848d46b7a880d749b628507f4ce979aaef5b0482b56f8f5eb70f8965fcd9f349af4a738a4c796aef84d5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "2628\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "1\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e fe",
+    "w 3e 01",
+    "r 3e bb",
+    "w 3e 02",
+    "r 3e d0"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "2458b4d3aa77e3a2791aa851e23e1d1cb60cb0035c79bff6d980da05b097985e8d4aafeedf33e17b30e0764683479a0c496bb7f739f408f11d5aabe8a1798faa5f7550a1aa3f90782056eff72dfc2a3ac4052ded0cbae8737e65e5e1a53805835f494924d446fc6ce1c28545e6db98c7c3d9b8803cc995326e1ae1d43b5843a8beaf74715085fc2cb1ed07226b1ec9bf5ee6acafbda557dec5e30bddfb52ad177879b70e03cd01c0baf91f3a5460c0125df4abc3c853d4dd56ca41d38e06525ce4c4bdd42de11346a290a930a4002307e3a5081318bccdc604be32c1d9a46e147a03d914862d4633472116e0cc1136de00fbb3c748945805341df31677f721db"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "5585\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "219\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 24",
+    "w 3e 01",
+    "r 3e 58",
+    "w 3e 02",
+    "r 3e b4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "5e28aca54ce3d4da58ca4a8d79ea7278eeec79783c9457f0bbda15ce7702cd8fe7edc9d8fc7b8f6e605e6921d2846bb6e8777a337c995661134431977687b582d8e0d546ff31a1bfa8cfd641976f585cd9859c7564a716b319fc555fb7a1d9dd741f84ac46860ab19e196c49f85a9dbeb164e98e611ed64799093fe09897918ef6fe79e39782e0fb7ee19d8ee413107c021fcb0732083e88af461aa647f6447389bc662658bd791b097393751e38b86b72bf170f005d27f9d6c5c207f8833edc2d6c16fa173ff69f95384d5fba5ef2f275d11a843586d84c589e66437384bdfea49140294774bd589ece148aef28f4c091b0d5210aa9b3c861a2d2e93764266f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "12288\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "161\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 5e",
+    "w 3e 01",
+    "r 3e 28",
+    "w 3e 02",
+    "r 3e ac"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "21c5bd1d150a82da96de8bbd0293417e57949335fc9af6b3d8eb1fbe9f731c8500f016d53e85f8e90e74b3fb7badb6b17e505ca43b6fc5388e9d7c14383b337be6ac2ff6738ed1ec5088b5203cd26b1438f362807e85702374f479f5c3ce8a84df67638da062c315914a83ccd1dc5efe35f59c146c4217451a926c8c161461e46499ae264f8c353b8edf877169935f6b0c28c013910d71886318a68b4b657d3123434c71259438616e376e541f178d76959ac3e51e5b4da82675d7e7b8e705e0e4d81f994b12a790f9218a0964a1c1b8945676b67639b8c82fc2cf2ddd39a84f6ec6b0f560d243ba750a6617dda45c3ddb64ab9a69ecfcddcf8f7097cbf315dc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "2495\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "222\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 21",
+    "w 3e 01",
+    "r 3e c5",
+    "w 3e 02",
+    "r 3e bd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "37613078f4d90ff9bd00c4b2e3a5706af08379feca43c6357a785d07643230c88f95cc8be901c30fa7beba49372eb23c581d37423d57d927d88760d383a0f721bd59a248a26e3b5a9d7a124922ef3e69a97699ef61d33e838605a51647c0597c3da775036f120919804084456ea64ddef3b4f25fabd1e24a8e050249dd668837a862176446e99334c129d79383f55189d9ab9065ce70c8b149702e577909c9b8454801ad278444890960c5f40cc5a5b76ccd0500964f98dbe10356d6a7e5e52b3b06b6ec74375dbb53ede633d015b65bdf7fabc301af1885cef78a30f80123a2aac819f39a73503d8d9764fbd001986cfeca2e12c9070c7d5ed959b50d90dfac"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "5067\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "200\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 37",
+    "w 3e 01",
+    "r 3e 61",
+    "w 3e 02",
+    "r 3e 30"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "b03102721945e74e49af2de56388fa0f55e7b714b5974775eadb4cb89e247a132a45f83941a46a6ef9e3640c07a3856fb8e1b3616db97dbccae7346599071d4c801a9ef077f8154a3d98fecc7e665aebd3d1c3c0ad4bbbadf74c0d93296210f845c2c08466f1cf408294d37a7303199a131dab7f54068ece4eb779a62d3c0b61a5133c14ff5875f5fcd1294754d9c325904090386c7690d7b39a3e80f1c903efebaf207224e10f48e767de94b69da6792ba73b7c051aafa199b37f1b55cbc501ebacdcf5facd958295449befa7d537ee9b02e79d0b1f3032c37108a827fb5de07539d20e3613cd2f6a9506f7710e6e6056477a51759a1c6dc99e63d10dfd7dd3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "79\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e b0",
+    "w 3e 01",
+    "r 3e 31",
+    "w 3e 02",
+    "r 3e 02"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "f7ef4b6d1a276295cfd1f069f833b4a6fef7afe8cb5aab0a40e15579ac679cd3803a3465c7550f71e0c8b84c1aa965f2a9afe136631002e4a7337438d3db87e61424db7523f037967944aae7a1cb26cfc60ea47e0efbade222cc5bb5494d9ec37fa90b17fffa9d049f357a4a825aa851e2ae05dd0a49f0e5d00ba2c84697e11139a50e10a046321791ded5dde0d1e20df3500f1e50d418fdcf5827d0be3b554d9c0f1b7b6f1c08c99b409ba2abad61fb2f8f12ab1cbe616ba0855d4e422715f02c5cffaa1cef526181bc4d6ddc85fc9bcf9bbeb797bffcd56cc4190bd4ec5523f586727fe53f021d2b8060b9fdd98b494fc3a37bbac75323766f0c6ea3cf0878"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "8\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e f7",
+    "w 3e 01",
+    "r 3e ef",
+    "w 3e 02",
+    "r 3e 4b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "89f7856414f92d0aee9014712b821803871aec011259eec27c294bd9f80b6df78e0977cdc0c19ffa6ff5128d6c3066ebb93a369bce11c43304902a60e3689f971777a9cdd2584fc937a0cfd4d222ccca56436e3bc353d1424119834d82daa43243be5f18a62d85798b398fa16138bce588a940a7839c60690ec45a1d54415b67efdc82edb62f981a246864b4c4a39699e2f1f8da402d74997c9568242f69377b32ae35226a7a69ac1cc5238e6ae95aa2dddea10355fc138a000effb2bf45ea5eabbce3e9cb136c755969fe7db219ffdfb8a52648aeb20f2f601570fb63cb151110ca51d432e8e630536ec2e2452ca57ebc081050df4b466d3092fbfe7b113fda"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "1989\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "118\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 89",
+    "w 3e 01",
+    "r 3e f7",
+    "w 3e 02",
+    "r 3e 85"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "08d1c2bb117b31ce49c2898b5b8d664f9083c2662d76d712d0c66d13ca770a288b797816e2807046726d77cf486254f2b8e39b287427d23608a9fe48e31ddd0d2f435b718686b61940e2931485c6d304d780cc012aeb4d0f1c7278a38c85dd85475031f5a25583451a4d35dca641d6ad45edddc39af8686aad4f4e8893685153d9c6905d8bc2997553bad26b990d4f78348cb3ecb9d7f077d88f2a5de046a6c1bead009eb587ceb28bee55d60dfc938dcded6a497efa7c0e01e49e3fd89bc51d93de826b2db582bd1371dac6db6ada119e950eaeb7e6e6150ecf503213365deb38a4ccb50d2c29378a0000ab6254a6e61d1ed2bc774d5de0651b8865944155a8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "247\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 08",
+    "w 3e 01",
+    "r 3e d1",
+    "w 3e 02",
+    "r 3e c2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "335d8da5e9f922190a1d23f6217a80a1930167fbf096f508f104a47b15b19773445fabb5eeab3ba31b111469abb4dc43a6c6f1861358e7d7a1e551b3d538615ebce399d3766e469e84ed0c13681280d0b6de3027c1178243ed35e7bc20f54f5658a26c8af1e619d57cc73f30eb482263578f27269a6d2db5a9dfce4a03633bc6eb0477199e778d6c71f19e22a277da056bb8df7490370cec509f6cd4fa64398b33acc4d1c23d3db5d4ee2fb9f50d644da598c1bd55c3b69b85af8b73f09760206e9bbc0caa9a7664417a699c981bc5919c32261d938912bb856e440bc6870b9f465657e9b0960e65497297ae8a04fc770eca0ee689c74862fd5c1dff0cdf163c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "5285\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "204\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 33",
+    "w 3e 01",
+    "r 3e 5d",
+    "w 3e 02",
+    "r 3e 8d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "4082530bbc859ed63cdb230bf8baf7ef75b7b7c94c01811d4ff6e554ff625145337b9f88705a08852a0b29f977638e1378fc2178018a69d704dc0700b3f8e05ce434e8dee2dc90a716cb12e72865bb2b75015b9c9ba9178649de3c881edfe238d4ea4a195e36b8c6b616f1fdd651cedd0bcd3d48a205dc3b0537a718da6b9809970201c8ae39476a669a730f6a55a23d4a5c8724b4ca4fba1c7993a3ae61ed08678393a26ee0c85a482a79f6d3d321220dad32a4a78fdf4b194aa2510f4366b0a5b19cae7ee17726bf79443a123e2be436dc8bb6e2eb6eebec7d1c887dbd461b6e8e13aabe08837fc30ecacd61e6eda8078ba4277d66ca4d4e81d3d312c58b6b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "191\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 40",
+    "w 3e 01",
+    "r 3e 82",
+    "w 3e 02",
+    "r 3e 53"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "d8110767ab45ec6ba2a94bf84f1fd63e6b440d249ca6999870f6441d10313ff6090c399d7ea0c52625c8b72ff03de4524f02f61182f5594b8074aaa396a5808714165fb4bbeb9c66cd248039b07cc419db72fb9e880c27c1d0d49b91c8096c11ae60379e0d46f3cadb4c4e938ecdc9351c0819b870aef6ce1572b77ff50a81b1fef9a32f6517b61c68210a550e8fe636659bdaa7d6ca5df82009ac85c6f4c8b289f35cdb29c9d498c8f0264b745e35f1191777f9c2fd94f947bce18993887a414db756300504de783a50d0ec1ab8efb5b25900818c47be95102e16aa6257058bb5ded874151b02a42339218a9ba22bcbe67551bec86942f808fc0c52479c8a49"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "39\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e d8",
+    "w 3e 01",
+    "r 3e 11",
+    "w 3e 02",
+    "r 3e 07"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "9aaac7b78ec3fad81cc517244829f5c05aea4d9bb820447dadfcff85e746deff333ad86e059c5dc66af69955940126a523f268a68e5f15aead8ff9743d66dd9733ce3dfd994e2150c35bc0fea618bab8290d2fe23f9fe5d8ee57f788cfdbaa75612566381b94c30f6bd515890cbd1619bc655fb6baabc31ce861eecc4a26911a83951dad0254ae26178414e41d761c0d58ea3c2962948138e332fcf68381e5b9dfd8666863f9c581256d9920350c7c9439303225deac839188effbf4127babb3e3ffeb6463548442f88b7a57e8f8bcaec7ad7faf5b9c5bb80754031b9a9265748d94683468ffee45be421d0f4112848576994b122bf2010267fe5797287128e6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "101\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 9a",
+    "w 3e 01",
+    "r 3e aa",
+    "w 3e 02",
+    "r 3e c7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "c074f638e49df5828e2cb2512d093af6d7b8bb13d197449cadfbffb10a057c040b4e45b12b7ebe0e869a7911b391b607580e430dcd8b87cbf3ae59def2b44e38dd8995677b7dd1b0cdf211e59bf9cc03ce61e3c79a54efd6b033897f40dcb92991c558abf293a750562ebef2d507620b9ce020a011628bc5326cd6718c63c92ced8ef1be6ce1101ea05919f0c36995e895db1f0d2aa96e5a28caa00bd2e23f92b81f259965a06fbf96bd05aa34574b82e3e47cb4d640e7bcc633732ddfdf013286da63261687b78b4b3bd9c0ecefab950e4c1b5cc543fb367c64a3a5be01d9168b3782fad704175b630c4438801ddd4029d6aac224d68d60d657453817465065"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "63\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e c0",
+    "w 3e 01",
+    "r 3e 74",
+    "w 3e 02",
+    "r 3e f6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "e856d750375b3e948e53b952c5ec7c85ef57baa184835259b0854f64e6ebe80687144eb31575ddbb786f7654e99eac025ba664eed101824021e20da4fddc21fcc169a8e0cbefe59f356b21f02c57236427394c300f13ad1812fcef9b5c3cf325d8199d9ae7401d11dd2d781c75ba30b20de36df623accdcf8955da11d6c3ff7d1a28d0df0dfbea963b9dcdf3a233027659a183dadd6128ab5058696cff2b8ce3d01084eedee325f4a2b57d5bcd9bc705d7e6622b2562005d43602beea9d04793cdb5c20f4f13aed6ed493761a17930c934a07bb40cd28cedf53ef259600b4b962bdde67e32d1a595ddcb58047b43847f10b907a2a39056a1e4003c05cef6ccbf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "23\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e e8",
+    "w 3e 01",
+    "r 3e 56",
+    "w 3e 02",
+    "r 3e d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "ffda8fada4e2083d01540f03a0a4a004070e79b12c8c7490f40c442bbfd3d182a8026d6609f461dba0db36c2aec55f989790c0408e921c27b0ec36913b424c8084dc8c98a5074b4d8617afde2e2d7d0842b7ee468433dc0d704f83c519ffb34d702ea8f49def2d72072a699664332d6769086b0730c2e086a89f261aaa0a19e390049c1152f17b8b1e00cd255a440969f33f26332d069697e8c65295e5e1fc5a913d634b8503ab2fd665d9ff378226bdaf7fee468de8d896d13df6c528666fb41f2a4c9f5dbc13b7ddb80c03a70bbd609529290ce1747e9d083b35801455043f9b9fe4db9300aa4fc9842569d03bffa8f437b8ef00639257a0f976b2d0faeb3f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "0\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e ff",
+    "w 3e 01",
+    "r 3e da",
+    "w 3e 02",
+    "r 3e 8f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "42bcab51f835490e591f52b6f362ce38790b50cc33fbe8a21a44e765f1282fd2b5d8e0937f22435921535cc47a81d04a66f095c1c715099322062c9b3e4136906ac43605f0b4a5f20b76d1a467806e59866ea59c918ed786c36bacdf1f9d0dbd0287a333ac513dee344d461df11d816f8f93bcf3f2da5b9f9505cc2ed39739252a075c72be9be1fdddce2c77d7ba2264ae2e555f1e8604f83d5c3ce56c41d682c10329052e0ce1fd29b138002d71365ec480447e71a2418a96451280c9a75033fd8e8e462207bdce63cf1b03b44e5e4960b723883bd16ae8a11f36e30042e38abd486aa4789d951cf4974036168c48f97541b86af65d97334afb36ca0cae5835"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "189\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 42",
+    "w 3e 01",
+    "r 3e bc",
+    "w 3e 02",
+    "r 3e ab"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "91c230001c04c5e46fbf627193cfb2b565387dfbb13455dd99d223a6caee2a12d645927dee2d313f7f0d7f1e1b74f0913019cf09d625b890f556d6d1a084b263bde6813f546ff0fa8e27ee6f3a5c4ef18cc6a0ff7f2d342805ef7dfac60daccb1d282b1d6ac10fbb7363abfc524b43530316b0a841814e4d98255f6c0b8f0a07593b68e67892dca404ab621afa05b9697b19c0f732f7d5bafd7db89ff2a7e8d185837287cc01aacd120f0a6df4a3566f87b0f0babf2f109a9878bc5050a0acc4c1500d396d4917f06f17b140cdd4572f5da10dd3edf9953925e163f2ac2e61d2d3120c9b15fe7bc57557953f84e22be046c3f5534bc4d0b33734c2985f8d22b9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "2533\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "110\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 91",
+    "w 3e 01",
+    "r 3e c2",
+    "w 3e 02",
+    "r 3e 30"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "cdbb9bafa6366bee41e4d2dbfe473154cefbd7d1bcbf8ab00ea16e814fa2e29701eaef9727b1200c2e6572c660096fefcb25b0065a99a15c9365fd981e246821eb517b4309b41b27cb461f313fc2e0a6476214a805453f1e8928a4bfbefa5773fc808736d22dea7321637deace028856b8106dba91f73cc947f95792c76d2c522bd4d55a2ddcc6f97997bd1abb2997834e9a0933a166305f407f0abe1de51341e9ea07a06dbe39154e1892165493f8fdc935596c0583f6c48a1822031d6018baaf051548bb0c5cc0d9ff38b9d12724797e07caa33937506c075509e06ded0c4ce1b3ae4a07e60c9ddcbaf911aaa02ddd9350007a9a098b0dd7dc9937be9087e3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "50\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e cd",
+    "w 3e 01",
+    "r 3e bb",
+    "w 3e 02",
+    "r 3e 9b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "921e237d1e77ca8c7c5ff1cc3575c070411b9f089e58979eefbd89672ad727d7d8569ce4fb2c1cf5db7b920af093545be54436f4a51f8f837cd79c222a90ca09a5ac36e43d324377d3b880d20d5b4b33d01d3b5c6e7c71d7b42686cb4e1a43dc870158aee8260abbc5b038e70c1938d7dbff96fef40111787b6911b1fa48c160a1a081c38890d0c625202f8ce479369b3a75c13fcbb28843428b802a52190b3571929df4de6c1cdcd01dea41befbfa08d869b5c9fef1ac9bbbdca8c02c3c1e9796f8ddbad256ccb06e87eb5aa16785211e8a0e216167d5222d89f724a63d589c68c33a0d686c5d3dbcd86b639d470e4c6a758b225e9bceea50d86d4efb7a5903"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "1\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "109\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 92",
+    "w 3e 01",
+    "r 3e 1e",
+    "w 3e 02",
+    "r 3e 23"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "8a5b1a772a76cc358136aff9e90189384e388de5a74edc5ea82614b096913ba138f9199302329a81a9fdea7024a0a59bdea84115a1ca4d40f890a528249d0ff7b9c8cca740e4cd5a1530e1112079fa3f6a5959abad07989ad356a5dbbabf5826d0e33a214c1831b7bbf8229e785537ebe86267d4c5874f6851d859aa2f7e1739098bffe9595862519ebd650c8e753a9509a5ceabdc662d627729a632baca5565f5223dfa760df179666299608041ec1f94750a077fd2cb143f1ae1817d933da084a220efc9cd25b4113221b8e20ab5e00d4f3db9f9447ba905fdcdef4b43775a18d1a4bc5522d35979b719198231f92c71aaef3358c15ff4ba3b8663ee2727c9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "117\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 8a",
+    "w 3e 01",
+    "r 3e 5b",
+    "w 3e 02",
+    "r 3e 1a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "4a573664786e39e4e1032e1398a9d398e3e207f3a70207f6e422f88a5572ecb22fbae9ba08f58cac5a1cf9474727f00fe4d638ca01dfaaacb2d513f43cc3c86abc65fa7f028f379c9b2351cb85ac27320e5720606cbcaff583c13cca1d7ac862d554d8bd69a5f3b86b30e871b3b9718058ff76db4841d77cbf999c45a39007b3fd8fcc6e4227d0cd37883ec6ec83d976a6852cdbc6be9dd8fd2c41ada1731ea8a3646ee4abf7ec71b5054c2b8c76329f322056277fbd48487abd2e8d44c912f965a61c7c6c091177bc4cfd0a67e7c6e5dd7c9fbc1bda22a9d69412333a9fc7939cbaac9fd0abceeb67533cf3b56c9606d958c40e78c77e3564e329bd0efa002d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "0\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "181\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 4a",
+    "w 3e 01",
+    "r 3e 57",
+    "w 3e 02",
+    "r 3e 36"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 6,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "3e": "2c22e86bd43efc6c01b2f353542e0d0530869a2226a018dd8d207e1a980f900747e4f81cc3f23b6b49ce58c5e1e8235df354c7bac99406dc744370105e29e9c4c29940c7ab9335c5b32c184c26a30b76e4082d5a061c4d87334fdbe54fe6bb427e2019bdef47002b7fe185d61c08536e865e6e6048baeef7b571585f86b704154f77452180bb1b2bc7bc1618561e9acd9bd0aea185a82a00f74529c5c8cd17fa1ea4686ade24685fa33bf196ac31e8dfc1d176488fe5611fab37627154a1ddd0158f2b429400ce6204b8bbd7b519b5ee1d02ad9d300bf8dd1b3f1a5ddeb749384abfbf924df9b2b507efd365d634e0330560f23932fd224b35b705c303ab297a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:g760a\\n",
+    "client/name": "g760a\\n",
+    "hwmon/fan1_alarm": "0\\n",
+    "hwmon/fan1_input": "14456\\n",
+    "hwmon/name": "g760a\\n",
+    "hwmon/pwm1": "211\\n"
+   },
+   "linux_bus": [
+    "w 3e 00",
+    "r 3e 2c",
+    "w 3e 01",
+    "r 3e 22",
+    "w 3e 02",
+    "r 3e e8"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

@@ -13,17 +13,26 @@ else
 KDIR ?= /lib/modules/$(shell uname -r)/build
 BUILD ?= $(CURDIR)/build
 DRIVERS := $(wildcard ../third_party/linux/drivers/*/*.c ../third_party/linux/drivers/*/*/*.c)
+# a driver built from several files becomes one module named for it, as on QNX (Kbuild itself
+# makes bmp280 two: bmp280.ko, core and regmap, and bmp280-i2c.ko)
+BMP280_OBJS := bmp280-core.o bmp280-regmap.o bmp280-i2c.o
+# the PMBus drivers' regulator options, which the reference kernel builds in, are off here as on
+# QNX, which has no regulator framework (registering a regulator reads the chip)
+REGULATOR_OFF := $(sort $(shell grep -ho 'CONFIG_SENSORS_[A-Z0-9_]*_REGULATOR' $(DRIVERS)))
 
-all: ferry_i2c drivers $(BUILD)/ferry-cat
+all: ferry_i2c drivers $(BUILD)/ferry-cat $(BUILD)/ferry-sensors
 
-$(BUILD)/ferry-cat: ../tools/ferry-cat.c
+$(BUILD)/ferry-cat $(BUILD)/ferry-sensors: $(BUILD)/%: ../tools/%.c
 	mkdir -p $(BUILD)
-	$(CC) -O2 -Wall -o $@ $<
+	$(CC) -O2 -Wall -Wextra -Werror -o $@ $<
 
 drivers:
 	mkdir -p $(BUILD)/drivers
-	cp $(DRIVERS) $(wildcard ../third_party/linux/drivers/*/*.h) $(BUILD)/drivers/
-	echo 'obj-m := $(notdir $(DRIVERS:.c=.o))' > $(BUILD)/drivers/Makefile
+	cp $(DRIVERS) $(wildcard ../third_party/linux/drivers/*/*.h ../third_party/linux/drivers/*/*/*.h) $(BUILD)/drivers/
+	echo 'obj-m := $(filter-out $(BMP280_OBJS),$(notdir $(DRIVERS:.c=.o))) bmp280.o' > $(BUILD)/drivers/Makefile
+	echo 'bmp280-objs := $(BMP280_OBJS)' >> $(BUILD)/drivers/Makefile
+	printf '#undef %s\n' $(REGULATOR_OFF) > $(BUILD)/drivers/ferry-config.h
+	echo 'ccflags-y := -include $$(src)/ferry-config.h' >> $(BUILD)/drivers/Makefile
 	$(MAKE) -C $(KDIR) M=$(BUILD)/drivers modules
 
 ferry_i2c:

@@ -19,6 +19,11 @@ from judge import DRIVERS, RESULTS, transactions  # noqa: E402
 OUT = RESULTS.parent / "ferry-report.html"
 CRASH = RESULTS.parent / "crash-demo.json"     # tools/crash_demo.py's recording, if there is one
 BENCH = RESULTS.parent / "ferry-bench"         # tools/bench.py's results, if there are any
+REACH = RESULTS.parent / "ferry-reach.json"     # tools/reach.py's: which v6.8 drivers build against the shim
+DDK = RESULTS.parent / "ddk-demo.json"          # tools/ddk_demo.py's: bmp280 on a second DDK bus
+SECPOL = RESULTS.parent / "secpol-demo.json"    # tools/secpol_demo.py's: restricted driver types, enforced
+PRIO = RESULTS.parent / "prio-demo.json"        # tools/prio_demo.py's: priority inheritance through a driver
+SENSORS = RESULTS.parent / "sensors-demo.json"  # tools/sensors_demo.py's: one application on both systems
 SHOWN = 12                      # states embedded per driver: every one that is not identical first
 
 FINDINGS = [
@@ -29,6 +34,28 @@ FINDINGS = [
          text="Registering the IIO device resumes the chip through the driver core before probe loads its "
               "defaults: the first power-on writes ATIME 0xff. Both sides show it on the bus.",
          driver="tsl2580", cls="same"),
+    dict(kind="bug", title="adm1029: fan1_min reads past the end of its data",
+         text="fan1_min and fan2_min share fan1_input's show() with index 2 and 3, which also index "
+              "fan_div[2], a 2-entry array and the struct's last member: every read on any chip reads past "
+              "the struct. Linux UBSAN and QNX UBSAN report it at the same line. Still in torvalds/master.",
+         driver="adm1029", cls="same"),
+    dict(kind="bug", title="ads1100: unbalanced regulator disable at unbind",
+         text="Runtime suspend disables vdd, and the devm action disables it again when the device is "
+              "unbound after 2 s idle: Linux warns \"unbalanced disables\". Seen on Linux only: the "
+              "shim's regulators keep no count. Still in torvalds/master.", driver="ads1100", cls="same"),
+    dict(kind="bug", title="isl29501, w83773g, lm25066: shifts by a chip value",
+         text="isl29501 shifts by REG_PHASE_EXP, w83773g shifts 16000 by its conversion-rate register and lm25066 1 by SAMPLES_FOR_AVG, "
+              "unchecked: a value of 32 or more (161, 189 in random states) is undefined. Only a chip "
+              "that returns such a value triggers it. Both UBSANs agree. Still in torvalds/master.",
+         driver="w83773g", cls="same"),
+    dict(kind="bug", title="lm93: prochot_interval reads past its table",
+         text="A 4-bit register field indexes a 10-entry table: chip values 10 to 15 read kernel memory into "
+              "sysfs (Linux printed 1685091679). temp3_auto_pwm_min also reads row 2 of a 2-row array. Both "
+              "UBSANs report both. Still in torvalds/master; the interval fix is drafted and checked on Linux.", driver="lm93", cls="undefined"),
+    dict(kind="fixed", title="lm87: vrm reads the I2C client as driver data",
+         text="vrm_show() takes the hwmon device's drvdata, the I2C client, as struct lm87_data and prints a "
+              "byte of it: 255 on Linux, 0 under Ferry. Fixed upstream after v6.8 (5b51ff0887b9).",
+         driver="lm87", cls="undefined"),
     dict(kind="fixed", title="dps310: a negative temperature read as an error",
          text="read() fails with a value above MAX_ERRNO. Fixed upstream after v6.8 (9dd6b32e76ff).",
          driver="dps310", cls="finding"),
@@ -144,7 +171,13 @@ def bench_view():
                 mutants=[dict(id=m["id"], what=m["what"], drivers=list(m["drivers"]), caught_by=m["caught_by"],
                               first=next(((x, r["first"]) for x, r in m["drivers"].items() if r["first"]), None))
                          for m in mutants],
-                soak=json.loads(soak.read_text()) if soak.exists() else None)
+                soak=json.loads(soak.read_text()) if soak.exists() else None,
+                reach=json.loads(REACH.read_text())["counts"] if REACH.exists() else None,
+                sensors=json.loads(SENSORS.read_text()) if SENSORS.exists() else None,
+                ddk=json.loads(DDK.read_text()) if DDK.exists() else None,
+                prio=({k: v for k, v in json.loads(PRIO.read_text()).items() if k != "phases"}
+                      if PRIO.exists() else None),
+                secpol=json.loads(SECPOL.read_text()) if SECPOL.exists() else None)
 
 
 def main():
@@ -388,13 +421,35 @@ function drawBench() {
     real.length ? tile("Bugs planted in the shim", caught.length, real.length, `caught by the judge${control ? `; the unchanged shim, run the same way: ${control.caught_by.length ? "differences!" : "no difference"}` : ""}`) : "",
     k ? tile("Soak", k.qnx.reads + k.qnx.restart_reads - Object.values(k.qnx.changed).reduce((x, y) => x + y, 0), k.qnx.reads + k.qnx.restart_reads,
       `reads on QNX that gave the first read's value (${k.drivers.length} drivers, ${k.readers} readers at once, ${k.restarts} restarts each). The rest: ${Object.keys(k.qnx.changed).map(esc).join(", ") || "none"}; on Linux the same files change: ${Object.keys(k.linux.changed).sort().join() === Object.keys(k.qnx.changed).sort().join() ? "yes" : "no"}. ${k.qnx.died.length} processes died.`) : "",
+    B.reach ? tile("Builds against the shim", B.reach.links, Object.values(B.reach).reduce((x, y) => x + y, 0),
+      `single-file I2C drivers in Linux v6.8's IIO and hwmon that compile and link unchanged (tools/reach.py); building is not working, the judge shows that`) : "",
   ].join("");
+  const sn = B.sensors, pre = (t) => `<pre style="margin:0;padding:12px;background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius-sm);overflow:auto;font:12px var(--mono)">${esc(t)}</pre>`;
+  const app = sn ? `<div class="section">One application, both systems</div><p class="explain" style="padding:0 0 12px;border:0">tools/ferry-sensors.c, built once for Linux and once for QNX, reading ${esc(sn.drivers.join(", "))} on one bus with the same chip state: <b>${sn.same ? "the same printout, character for character" : "the printouts differ"}</b>.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><p class="label">Linux</p>${pre(sn.linux)}</div><div><p class="label">QNX 8.0</p>${pre(sn.qnx)}</div></div>` : "";
+  const dk = B.ddk, worst = (k) => Math.max(...dk.readings.map((r) => r[k]));
+  const bus = dk ? `<div class="section">Another bus, the same driver</div><p class="explain" style="padding:0 0 12px;border:0">Linux's bmp280 (three files, unchanged) on target/i2c-sim.c, a second I2C DDK bus driver written for another project, whose chip computes its registers from a physical truth. Every reading within <b>${(worst("pressure_err") * 100).toFixed(2)} Pa and ${worst("temp_err").toFixed(3)} C</b> of the truth read just before or after it; ${dk.bus_reads} reads and ${dk.bus_writes} writes through i2c-sim.</p>
+    ${pre(dk.readings.map((r) => `bmp280 ${r.temp_c.toFixed(3).padStart(7)} C ${r.pressure_hpa.toFixed(3).padStart(9)} hPa   truth ${r.truth[0][0].toFixed(2).padStart(6)} C ${r.truth[0][1].toFixed(2).padStart(8)} hPa`).join("\\n"))}` : "";
+  const pr = B.prio, n = (k) => (pr.cases[k] || 0);
+  const prio = pr ? `<div class="section">Priorities, kept through the driver</div><p class="explain" style="padding:0 0 12px;border:0">A sysfs read is a QNX message to the driver's process, and QNX runs the driver at its reader's priority, raised to that of a higher-priority reader waiting. ${esc(pr.driver)} (a read sleeps ~120 ms in the driver), readers at priority 50, 5 and both; pidin at 60 records priorities only, nothing is timed. ${pr.ok ? "<b>No sample showed the driver at any other priority.</b>" : "<b>Some samples did not match: see results/prio-demo.json.</b>"}</p>
+    ${pre([`idle                 driver at its own priority, ${pr.own}`,
+           `reader at 50         ${n("50/served")} samples: driver at 50`,
+           `reader at 5          ${n("5/served")} samples: driver at 5`,
+           `readers at 5 and 50  ${n("5 50/served")} samples: driver at the priority of the reader it serves`,
+           `                     ${n("5 50/boosted")} samples: driver at 50 serving the 5, while the 50 waits`].join("\\n"))}` : "";
+  const sp = B.secpol;
+  const secpol = sp ? `<div class="section">secpol, enforced</div><p class="explain" style="padding:0 0 12px;border:0">Each driver's secpol type may attach only its own sysfs paths. With the types restricted, QNX refuses a driver started in another driver's type; as root, unrestricted, the same program binds. <b>${sp.ok ? "Every case as the policy says." : "Not as the policy says."}</b></p>
+    ${pre(sp.cases.map((c) => `${c.case.padEnd(32)} probe ${(c.probe || "?").padEnd(6)}  ${c.probe === "bound" ? "read " + (c.read || "") : (c.err || "")}`).join("\\n"))}` : "";
   const rows = real.map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(m.what)}</td>${m.caught_by.length
     ? `<td class="ok">caught by ${esc(m.caught_by.join(", "))}<br><span class="small">${esc(m.first[0] + ": " + m.first[1].diffs[0].slice(0, 140))}</span></td>`
     : `<td class="miss">not caught by ${esc(m.drivers.join(", "))}</td>`}</tr>`).join("");
   $("detail").innerHTML = `<div class="head"><h2>can the judge be trusted?</h2><span class="small">tools/bench.py; correctness only, nothing is timed</span></div>
     <p class="explain" style="padding:12px 0;border:0">Checks on the judge itself: does Linux agree with itself, do the drivers' store() paths agree too, do they fail the same way when their chip is missing, does the judge catch bugs planted in Ferry's shim, and do drivers keep their answers under parallel readers and restarts.</p>
     <div class="tiles four">${tiles}</div>
+    ${app}
+    ${bus}
+    ${prio}
+    ${secpol}
     ${rows ? `<div class="section">Planted bugs, one at a time</div><table><colgroup><col style="width:24%"><col style="width:36%"><col></colgroup><tr><th>bug</th><th>what it breaks</th><th>verdict</th></tr>${rows}</table>` : ""}`;
 }
 function drawDemo() {
@@ -438,7 +493,10 @@ function play() {
 }
 $("theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "" : "dark"; };
 drawFilters(); drawDemoPick();
-select(DATA.findings[0].driver, DATA.findings[0].cls);
+// report.html#bench and #demo open those pages, so the README can link straight to them
+const deep = { "#bench": "[data-bench]", "#demo": "[data-demo]" }[location.hash];
+if (deep && document.querySelector(deep)) document.querySelector(deep).click();
+else select(DATA.findings[0].driver, DATA.findings[0].cls);
 </script>
 </body>
 </html>

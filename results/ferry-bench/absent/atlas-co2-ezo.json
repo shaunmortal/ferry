@@ -1,0 +1,28 @@
+{
+ "driver": "atlas-co2-ezo",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:atlas-co2-ezo\\n",
+  "client/name": "atlas-co2-ezo\\n",
+  "iio/in_concentration_co2_raw": "!ENXIO",
+  "iio/in_concentration_co2_scale": "0.000100\\n",
+  "iio/name": "atlas-ezo-sensor\\n"
+ },
+ "linux_bus": [
+  "n 69"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:atlas-co2-ezo\\n",
+  "client/name": "atlas-co2-ezo\\n",
+  "iio/in_concentration_co2_raw": "!ENXIO",
+  "iio/in_concentration_co2_scale": "0.000100\\n",
+  "iio/name": "atlas-ezo-sensor\\n"
+ },
+ "qnx_bus": [
+  "n 69"
+ ]
+}

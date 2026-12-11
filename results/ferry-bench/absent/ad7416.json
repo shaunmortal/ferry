@@ -1,0 +1,36 @@
+{
+ "driver": "ad7416",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ad7416\\n",
+  "client/name": "ad7416\\n",
+  "hwmon/name": "ad7416\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_max_hyst": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ad7416\\n",
+  "client/name": "ad7416\\n",
+  "hwmon/name": "ad7416\\n",
+  "hwmon/temp1_input": "!ENXIO",
+  "hwmon/temp1_max": "!ENXIO",
+  "hwmon/temp1_max_hyst": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ]
+}

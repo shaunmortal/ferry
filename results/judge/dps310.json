@@ -158,8 +158,6 @@
     "r 77 8f",
     "w 77 08",
     "r 77 8f",
-    "w 77 08",
-    "r 77 8f",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -174,6 +172,8 @@
     "r 77 8f",
     "w 77 32",
     "r 77 86",
+    "w 77 08",
+    "r 77 8f",
     "w 77 08",
     "r 77 8f",
     "w 77 08",
@@ -681,17 +681,15 @@
   },
   {
    "state": 2,
-   "same": false,
-   "timing": true,
+   "same": true,
+   "timing": false,
    "undefined": false,
    "ub": [],
-   "cls": "timing",
-   "diffs": [
-    "bus: the same but for repeats: linux 28 messages, qnx 24"
-   ],
+   "cls": "same",
+   "diffs": [],
    "probe": "failed\\n",
    "files": 2,
-   "bus": 28,
+   "bus": 24,
    "findings": [],
    "san": {
     "linux": [],
@@ -729,54 +727,19 @@
     "r 77 2f",
     "w 77 08",
     "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
     "w 77 0c 09"
    ],
-   "qnx": {
-    "probe": "failed\\n",
-    "client/modalias": "i2c:dps310\\n",
-    "client/name": "dps310\\n"
-   },
-   "qnx_bus": [
-    "w 77 06 00",
-    "w 77 07 80",
-    "w 77 09",
-    "r 77 c7",
-    "w 77 09 c7",
-    "w 77 08",
-    "r 77 2d",
-    "w 77 08 28",
-    "w 77 08",
-    "r 77 28",
-    "w 77 08 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 08",
-    "r 77 2f",
-    "w 77 0c 09"
-   ]
+   "qnx": null,
+   "qnx_bus": null
   },
   {
    "state": 3,
-   "same": false,
-   "timing": true,
+   "same": true,
+   "timing": false,
    "undefined": false,
    "ub": [],
-   "cls": "timing",
-   "diffs": [
-    "bus: the same but for repeats: linux 24 messages, qnx 22"
-   ],
+   "cls": "same",
+   "diffs": [],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -819,35 +782,8 @@
     "r 77 67",
     "w 77 0c 09"
    ],
-   "qnx": {
-    "probe": "failed\\n",
-    "client/modalias": "i2c:dps310\\n",
-    "client/name": "dps310\\n"
-   },
-   "qnx_bus": [
-    "w 77 06 00",
-    "w 77 07 80",
-    "w 77 09",
-    "r 77 91",
-    "w 77 09 81",
-    "w 77 08",
-    "r 77 64",
-    "w 77 08 60",
-    "w 77 08",
-    "r 77 60",
-    "w 77 08 67",
-    "w 77 08",
-    "r 77 67",
-    "w 77 08",
-    "r 77 67",
-    "w 77 08",
-    "r 77 67",
-    "w 77 08",
-    "r 77 67",
-    "w 77 08",
-    "r 77 67",
-    "w 77 0c 09"
-   ]
+   "qnx": null,
+   "qnx_bus": null
   },
   {
    "state": 4,
@@ -1014,11 +950,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 279 messages, qnx 263"
+    "bus: the same but for repeats: linux 277 messages, qnx 261"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 279,
+   "bus": 277,
    "findings": [],
    "san": {
     "linux": [],
@@ -1162,6 +1098,8 @@
     "r 77 cf",
     "w 77 08",
     "r 77 cf",
+    "w 77 08",
+    "r 77 cf",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -1181,10 +1119,6 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
-    "w 77 08",
-    "r 77 cf",
-    "w 77 08",
-    "r 77 cf",
     "w 77 08",
     "r 77 cf",
     "w 77 08",
@@ -1593,19 +1527,19 @@
     "w 77 08",
     "r 77 cf",
     "w 77 08",
-    "r 77 cf",
-    "w 77 08",
     "r 77 cf"
    ]
   },
   {
    "state": 7,
-   "same": true,
-   "timing": false,
+   "same": false,
+   "timing": true,
    "undefined": false,
    "ub": [],
-   "cls": "same",
-   "diffs": [],
+   "cls": "timing",
+   "diffs": [
+    "bus: the same but for repeats: linux 24 messages, qnx 22"
+   ],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -1648,8 +1582,35 @@
     "r 77 6f",
     "w 77 0c 09"
    ],
-   "qnx": null,
-   "qnx_bus": null
+   "qnx": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:dps310\\n",
+    "client/name": "dps310\\n"
+   },
+   "qnx_bus": [
+    "w 77 06 00",
+    "w 77 07 80",
+    "w 77 09",
+    "r 77 4c",
+    "w 77 09 44",
+    "w 77 08",
+    "r 77 6b",
+    "w 77 08 68",
+    "w 77 08",
+    "r 77 68",
+    "w 77 08 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 0c 09"
+   ]
   },
   {
    "state": 8,
@@ -2004,6 +1965,8 @@
     "r 77 af",
     "w 77 08",
     "r 77 af",
+    "w 77 08",
+    "r 77 af",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -2018,8 +1981,6 @@
     "r 77 af",
     "w 77 32",
     "r 77 3b",
-    "w 77 08",
-    "r 77 af",
     "w 77 08",
     "r 77 af",
     "w 77 08",
@@ -2217,8 +2178,6 @@
     "r 77 af",
     "w 77 08",
     "r 77 af",
-    "w 77 08",
-    "r 77 af",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -2233,6 +2192,8 @@
     "r 77 af",
     "w 77 32",
     "r 77 3b",
+    "w 77 08",
+    "r 77 af",
     "w 77 08",
     "r 77 af",
     "w 77 08",
@@ -2934,11 +2895,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 277 messages, qnx 261"
+    "bus: the same but for repeats: linux 295 messages, qnx 261"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 277,
+   "bus": 295,
    "findings": [],
    "san": {
     "linux": [],
@@ -3088,6 +3049,10 @@
     "r 77 8f",
     "w 77 08",
     "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -3107,6 +3072,20 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
+    "w 77 08",
+    "r 77 8f",
     "w 77 08",
     "r 77 8f",
     "w 77 08",
@@ -3522,7 +3501,7 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 205 messages, qnx 195"
+    "bus: the same but for repeats: linux 205 messages, qnx 193"
    ],
    "probe": "bound\\n",
    "files": 9,
@@ -3958,8 +3937,6 @@
     "r 77 a7",
     "w 77 08",
     "r 77 a7",
-    "w 77 08",
-    "r 77 a7",
     "w 77 03",
     "r 77 ec e8 8f"
    ]
@@ -4071,11 +4048,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 217 messages, qnx 205"
+    "bus: the same but for repeats: linux 215 messages, qnx 205"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 217,
+   "bus": 215,
    "findings": [],
    "san": {
     "linux": [],
@@ -4311,8 +4288,6 @@
     "w 77 08",
     "r 77 9f",
     "w 77 08",
-    "r 77 9f",
-    "w 77 08",
     "r 77 9f"
    ],
    "qnx": {
@@ -4388,8 +4363,6 @@
     "r 77 9f",
     "w 77 00",
     "r 77 24 e7 5a",
-    "w 77 08",
-    "r 77 9f",
     "w 77 08",
     "r 77 9f",
     "w 77 08",
@@ -4532,19 +4505,19 @@
     "w 77 08",
     "r 77 9f",
     "w 77 08",
+    "r 77 9f",
+    "w 77 08",
     "r 77 9f"
    ]
   },
   {
    "state": 18,
-   "same": false,
-   "timing": true,
+   "same": true,
+   "timing": false,
    "undefined": false,
    "ub": [],
-   "cls": "timing",
-   "diffs": [
-    "bus: the same but for repeats: linux 24 messages, qnx 22"
-   ],
+   "cls": "same",
+   "diffs": [],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -4587,35 +4560,8 @@
     "r 77 1f",
     "w 77 0c 09"
    ],
-   "qnx": {
-    "probe": "failed\\n",
-    "client/modalias": "i2c:dps310\\n",
-    "client/name": "dps310\\n"
-   },
-   "qnx_bus": [
-    "w 77 06 00",
-    "w 77 07 80",
-    "w 77 09",
-    "r 77 b5",
-    "w 77 09 a5",
-    "w 77 08",
-    "r 77 1d",
-    "w 77 08 18",
-    "w 77 08",
-    "r 77 18",
-    "w 77 08 1f",
-    "w 77 08",
-    "r 77 1f",
-    "w 77 08",
-    "r 77 1f",
-    "w 77 08",
-    "r 77 1f",
-    "w 77 08",
-    "r 77 1f",
-    "w 77 08",
-    "r 77 1f",
-    "w 77 0c 09"
-   ]
+   "qnx": null,
+   "qnx_bus": null
   },
   {
    "state": 19,
@@ -5065,12 +5011,14 @@
   },
   {
    "state": 26,
-   "same": true,
-   "timing": false,
+   "same": false,
+   "timing": true,
    "undefined": false,
    "ub": [],
-   "cls": "same",
-   "diffs": [],
+   "cls": "timing",
+   "diffs": [
+    "bus: the same but for repeats: linux 24 messages, qnx 22"
+   ],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -5113,8 +5061,35 @@
     "r 77 07",
     "w 77 0c 09"
    ],
-   "qnx": null,
-   "qnx_bus": null
+   "qnx": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:dps310\\n",
+    "client/name": "dps310\\n"
+   },
+   "qnx_bus": [
+    "w 77 06 00",
+    "w 77 07 80",
+    "w 77 09",
+    "r 77 ea",
+    "w 77 09 e2",
+    "w 77 08",
+    "r 77 06",
+    "w 77 08 00",
+    "w 77 08",
+    "r 77 00",
+    "w 77 08 07",
+    "w 77 08",
+    "r 77 07",
+    "w 77 08",
+    "r 77 07",
+    "w 77 08",
+    "r 77 07",
+    "w 77 08",
+    "r 77 07",
+    "w 77 08",
+    "r 77 07",
+    "w 77 0c 09"
+   ]
   },
   {
    "state": 27,
@@ -5124,11 +5099,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 213 messages, qnx 203"
+    "bus: the same but for repeats: linux 217 messages, qnx 199"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 213,
+   "bus": 217,
    "findings": [],
    "san": {
     "linux": [],
@@ -5274,6 +5249,8 @@
     "r 77 af",
     "w 77 08",
     "r 77 af",
+    "w 77 08",
+    "r 77 af",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -5293,6 +5270,8 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
+    "w 77 08",
+    "r 77 af",
     "w 77 08",
     "r 77 af",
     "w 77 08",
@@ -5574,27 +5553,21 @@
     "r 77 af",
     "w 77 08",
     "r 77 af",
-    "w 77 08",
-    "r 77 af",
-    "w 77 08",
-    "r 77 af",
     "w 77 03",
     "r 77 dc 87 57"
    ]
   },
   {
    "state": 28,
-   "same": false,
-   "timing": true,
+   "same": true,
+   "timing": false,
    "undefined": false,
    "ub": [],
-   "cls": "timing",
-   "diffs": [
-    "bus: the same but for repeats: linux 26 messages, qnx 22"
-   ],
+   "cls": "same",
+   "diffs": [],
    "probe": "failed\\n",
    "files": 2,
-   "bus": 26,
+   "bus": 24,
    "findings": [],
    "san": {
     "linux": [],
@@ -5632,39 +5605,10 @@
     "r 77 47",
     "w 77 08",
     "r 77 47",
-    "w 77 08",
-    "r 77 47",
     "w 77 0c 09"
    ],
-   "qnx": {
-    "probe": "failed\\n",
-    "client/modalias": "i2c:dps310\\n",
-    "client/name": "dps310\\n"
-   },
-   "qnx_bus": [
-    "w 77 06 00",
-    "w 77 07 80",
-    "w 77 09",
-    "r 77 89",
-    "w 77 09 81",
-    "w 77 08",
-    "r 77 44",
-    "w 77 08 40",
-    "w 77 08",
-    "r 77 40",
-    "w 77 08 47",
-    "w 77 08",
-    "r 77 47",
-    "w 77 08",
-    "r 77 47",
-    "w 77 08",
-    "r 77 47",
-    "w 77 08",
-    "r 77 47",
-    "w 77 08",
-    "r 77 47",
-    "w 77 0c 09"
-   ]
+   "qnx": null,
+   "qnx_bus": null
   },
   {
    "state": 29,
@@ -5674,11 +5618,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 207 messages, qnx 195"
+    "bus: the same but for repeats: linux 205 messages, qnx 195"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 207,
+   "bus": 205,
    "findings": [],
    "san": {
     "linux": [],
@@ -5825,10 +5769,6 @@
     "r 77 97",
     "w 77 08",
     "r 77 97",
-    "w 77 08",
-    "r 77 97",
-    "w 77 08",
-    "r 77 97",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -5843,6 +5783,8 @@
     "r 77 97",
     "w 77 32",
     "r 77 a6",
+    "w 77 08",
+    "r 77 97",
     "w 77 08",
     "r 77 97",
     "w 77 08",
@@ -6040,6 +5982,8 @@
     "r 77 97",
     "w 77 08",
     "r 77 97",
+    "w 77 08",
+    "r 77 97",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -6113,8 +6057,6 @@
     "w 77 08",
     "r 77 97",
     "w 77 08",
-    "r 77 97",
-    "w 77 08",
     "r 77 97"
    ]
   },
@@ -6126,11 +6068,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 209 messages, qnx 197"
+    "bus: the same but for repeats: linux 201 messages, qnx 193"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 209,
+   "bus": 201,
    "findings": [],
    "san": {
     "linux": [],
@@ -6277,8 +6219,6 @@
     "r 77 9f",
     "w 77 08",
     "r 77 9f",
-    "w 77 08",
-    "r 77 9f",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -6293,12 +6233,6 @@
     "r 77 9f",
     "w 77 32",
     "r 77 ea",
-    "w 77 08",
-    "r 77 9f",
-    "w 77 08",
-    "r 77 9f",
-    "w 77 08",
-    "r 77 9f",
     "w 77 08",
     "r 77 9f",
     "w 77 08",
@@ -6567,21 +6501,19 @@
     "w 77 08",
     "r 77 9f",
     "w 77 08",
-    "r 77 9f",
-    "w 77 08",
-    "r 77 9f",
-    "w 77 08",
     "r 77 9f"
    ]
   },
   {
    "state": 31,
-   "same": true,
-   "timing": false,
+   "same": false,
+   "timing": true,
    "undefined": false,
    "ub": [],
-   "cls": "same",
-   "diffs": [],
+   "cls": "timing",
+   "diffs": [
+    "bus: the same but for repeats: linux 24 messages, qnx 22"
+   ],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -6624,8 +6556,35 @@
     "r 77 77",
     "w 77 0c 09"
    ],
-   "qnx": null,
-   "qnx_bus": null
+   "qnx": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:dps310\\n",
+    "client/name": "dps310\\n"
+   },
+   "qnx_bus": [
+    "w 77 06 00",
+    "w 77 07 80",
+    "w 77 09",
+    "r 77 65",
+    "w 77 09 65",
+    "w 77 08",
+    "r 77 77",
+    "w 77 08 70",
+    "w 77 08",
+    "r 77 70",
+    "w 77 08 77",
+    "w 77 08",
+    "r 77 77",
+    "w 77 08",
+    "r 77 77",
+    "w 77 08",
+    "r 77 77",
+    "w 77 08",
+    "r 77 77",
+    "w 77 08",
+    "r 77 77",
+    "w 77 0c 09"
+   ]
   },
   {
    "state": 32,
@@ -6688,11 +6647,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 277 messages, qnx 263"
+    "bus: the same but for repeats: linux 279 messages, qnx 263"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 277,
+   "bus": 279,
    "findings": [],
    "san": {
     "linux": [],
@@ -6838,6 +6797,10 @@
     "r 77 cf",
     "w 77 08",
     "r 77 cf",
+    "w 77 08",
+    "r 77 cf",
+    "w 77 08",
+    "r 77 cf",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -6857,8 +6820,6 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
-    "w 77 08",
-    "r 77 cf",
     "w 77 08",
     "r 77 cf",
     "w 77 08",
@@ -7331,11 +7292,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 275 messages, qnx 263"
+    "bus: the same but for repeats: linux 279 messages, qnx 259"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 275,
+   "bus": 279,
    "findings": [],
    "san": {
     "linux": [],
@@ -7479,10 +7440,6 @@
     "r 77 c7",
     "w 77 08",
     "r 77 c7",
-    "w 77 08",
-    "r 77 c7",
-    "w 77 08",
-    "r 77 c7",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -7502,6 +7459,14 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
+    "w 77 08",
+    "r 77 c7",
+    "w 77 08",
+    "r 77 c7",
+    "w 77 08",
+    "r 77 c7",
+    "w 77 08",
+    "r 77 c7",
     "w 77 08",
     "r 77 c7",
     "w 77 08",
@@ -7783,10 +7748,6 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
-    "w 77 08",
-    "r 77 c7",
-    "w 77 08",
-    "r 77 c7",
     "w 77 08",
     "r 77 c7",
     "w 77 08",
@@ -8284,12 +8245,14 @@
   },
   {
    "state": 43,
-   "same": true,
-   "timing": false,
+   "same": false,
+   "timing": true,
    "undefined": false,
    "ub": [],
-   "cls": "same",
-   "diffs": [],
+   "cls": "timing",
+   "diffs": [
+    "bus: the same but for repeats: linux 24 messages, qnx 22"
+   ],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -8332,8 +8295,35 @@
     "r 77 6f",
     "w 77 0c 09"
    ],
-   "qnx": null,
-   "qnx_bus": null
+   "qnx": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:dps310\\n",
+    "client/name": "dps310\\n"
+   },
+   "qnx_bus": [
+    "w 77 06 00",
+    "w 77 07 80",
+    "w 77 09",
+    "r 77 bc",
+    "w 77 09 a4",
+    "w 77 08",
+    "r 77 6c",
+    "w 77 08 68",
+    "w 77 08",
+    "r 77 68",
+    "w 77 08 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 08",
+    "r 77 6f",
+    "w 77 0c 09"
+   ]
   },
   {
    "state": 44,
@@ -8343,11 +8333,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 217 messages, qnx 207"
+    "bus: the same but for repeats: linux 221 messages, qnx 205"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 217,
+   "bus": 221,
    "findings": [],
    "san": {
     "linux": [],
@@ -8497,6 +8487,12 @@
     "r 77 df",
     "w 77 08",
     "r 77 df",
+    "w 77 08",
+    "r 77 df",
+    "w 77 08",
+    "r 77 df",
+    "w 77 08",
+    "r 77 df",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -8516,8 +8512,6 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
-    "w 77 08",
-    "r 77 df",
     "w 77 08",
     "r 77 df",
     "w 77 08",
@@ -8804,8 +8798,6 @@
     "w 77 08",
     "r 77 df",
     "w 77 08",
-    "r 77 df",
-    "w 77 08",
     "r 77 df"
    ]
   },
@@ -8817,11 +8809,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 217 messages, qnx 203"
+    "bus: the same but for repeats: linux 213 messages, qnx 203"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 217,
+   "bus": 213,
    "findings": [],
    "san": {
     "linux": [],
@@ -8965,6 +8957,8 @@
     "r 77 a7",
     "w 77 08",
     "r 77 a7",
+    "w 77 08",
+    "r 77 a7",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -8984,12 +8978,6 @@
     "w 77 62 02",
     "w 77 0e 00",
     "w 77 0f 00",
-    "w 77 08",
-    "r 77 a7",
-    "w 77 08",
-    "r 77 a7",
-    "w 77 08",
-    "r 77 a7",
     "w 77 08",
     "r 77 a7",
     "w 77 08",
@@ -9281,12 +9269,14 @@
   },
   {
    "state": 46,
-   "same": true,
-   "timing": false,
+   "same": false,
+   "timing": true,
    "undefined": false,
    "ub": [],
-   "cls": "same",
-   "diffs": [],
+   "cls": "timing",
+   "diffs": [
+    "bus: the same but for repeats: linux 24 messages, qnx 22"
+   ],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -9329,8 +9319,35 @@
     "r 77 1f",
     "w 77 0c 09"
    ],
-   "qnx": null,
-   "qnx_bus": null
+   "qnx": {
+    "probe": "failed\\n",
+    "client/modalias": "i2c:dps310\\n",
+    "client/name": "dps310\\n"
+   },
+   "qnx_bus": [
+    "w 77 06 00",
+    "w 77 07 80",
+    "w 77 09",
+    "r 77 ad",
+    "w 77 09 a5",
+    "w 77 08",
+    "r 77 1e",
+    "w 77 08 18",
+    "w 77 08",
+    "r 77 18",
+    "w 77 08 1f",
+    "w 77 08",
+    "r 77 1f",
+    "w 77 08",
+    "r 77 1f",
+    "w 77 08",
+    "r 77 1f",
+    "w 77 08",
+    "r 77 1f",
+    "w 77 08",
+    "r 77 1f",
+    "w 77 0c 09"
+   ]
   },
   {
    "state": 47,
@@ -9340,11 +9357,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 205 messages, qnx 191"
+    "bus: the same but for repeats: linux 203 messages, qnx 193"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 205,
+   "bus": 203,
    "findings": [
     "iio/in_temp_input: read() failed with 6203722, past MAX_ERRNO: a value returned as an error"
    ],
@@ -9487,6 +9504,8 @@
     "r 77 ef",
     "w 77 08",
     "r 77 ef",
+    "w 77 08",
+    "r 77 ef",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -9501,10 +9520,6 @@
     "r 77 ef",
     "w 77 32",
     "r 77 ab",
-    "w 77 08",
-    "r 77 ef",
-    "w 77 08",
-    "r 77 ef",
     "w 77 08",
     "r 77 ef",
     "w 77 08",
@@ -9776,20 +9791,20 @@
     "r 77 ef",
     "w 77 08",
     "r 77 ef",
+    "w 77 08",
+    "r 77 ef",
     "w 77 03",
     "r 77 35 f9 b5"
    ]
   },
   {
    "state": 48,
-   "same": false,
-   "timing": true,
+   "same": true,
+   "timing": false,
    "undefined": false,
    "ub": [],
-   "cls": "timing",
-   "diffs": [
-    "bus: the same but for repeats: linux 24 messages, qnx 22"
-   ],
+   "cls": "same",
+   "diffs": [],
    "probe": "failed\\n",
    "files": 2,
    "bus": 24,
@@ -9832,35 +9847,8 @@
     "r 77 6f",
     "w 77 0c 09"
    ],
-   "qnx": {
-    "probe": "failed\\n",
-    "client/modalias": "i2c:dps310\\n",
-    "client/name": "dps310\\n"
-   },
-   "qnx_bus": [
-    "w 77 06 00",
-    "w 77 07 80",
-    "w 77 09",
-    "r 77 ce",
-    "w 77 09 c6",
-    "w 77 08",
-    "r 77 69",
-    "w 77 08 68",
-    "w 77 08",
-    "r 77 68",
-    "w 77 08 6f",
-    "w 77 08",
-    "r 77 6f",
-    "w 77 08",
-    "r 77 6f",
-    "w 77 08",
-    "r 77 6f",
-    "w 77 08",
-    "r 77 6f",
-    "w 77 08",
-    "r 77 6f",
-    "w 77 0c 09"
-   ]
+   "qnx": null,
+   "qnx_bus": null
   },
   {
    "state": 49,
@@ -9870,11 +9858,11 @@
    "ub": [],
    "cls": "timing",
    "diffs": [
-    "bus: the same but for repeats: linux 273 messages, qnx 241"
+    "bus: the same but for repeats: linux 265 messages, qnx 245"
    ],
    "probe": "bound\\n",
    "files": 9,
-   "bus": 273,
+   "bus": 265,
    "findings": [],
    "san": {
     "linux": [],
@@ -10013,12 +10001,6 @@
     "r 77 cf",
     "w 77 08",
     "r 77 cf",
-    "w 77 08",
-    "r 77 cf",
-    "w 77 08",
-    "r 77 cf",
-    "w 77 08",
-    "r 77 cf",
     "w 77 0c 09",
     "w 77 06 00",
     "w 77 07 80",
@@ -10033,8 +10015,6 @@
     "r 77 cf",
     "w 77 32",
     "r 77 0a",
-    "w 77 08",
-    "r 77 cf",
     "w 77 08",
     "r 77 cf",
     "w 77 08",
@@ -10234,6 +10214,10 @@
     "r 77 4a",
     "w 77 32",
     "r 77 0a",
+    "w 77 08",
+    "r 77 cf",
+    "w 77 08",
+    "r 77 cf",
     "w 77 08",
     "r 77 cf",
     "w 77 08",

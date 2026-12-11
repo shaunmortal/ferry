@@ -1,0 +1,89 @@
+{
+ "driver": "bmp280 (Linux v6.8, unmodified)",
+ "bus": "/dev/i2c1: target/i2c-sim, QNX I2C DDK",
+ "probe": "bound",
+ "readings": [
+  {
+   "temp_c": 26.33,
+   "pressure_hpa": 999.7599,
+   "truth": [
+    [
+     26.33,
+     999.76
+    ],
+    [
+     26.33,
+     999.76
+    ]
+   ],
+   "temp_err": 0.0,
+   "pressure_err": 0.0001
+  },
+  {
+   "temp_c": 26.33,
+   "pressure_hpa": 999.7599,
+   "truth": [
+    [
+     26.33,
+     999.76
+    ],
+    [
+     26.33,
+     999.77
+    ]
+   ],
+   "temp_err": 0.0,
+   "pressure_err": 0.0001
+  },
+  {
+   "temp_c": 26.33,
+   "pressure_hpa": 999.7686,
+   "truth": [
+    [
+     26.33,
+     999.77
+    ],
+    [
+     26.33,
+     999.77
+    ]
+   ],
+   "temp_err": 0.0,
+   "pressure_err": 0.0014
+  },
+  {
+   "temp_c": 26.33,
+   "pressure_hpa": 999.7686,
+   "truth": [
+    [
+     26.33,
+     999.77
+    ],
+    [
+     26.33,
+     999.77
+    ]
+   ],
+   "temp_err": 0.0,
+   "pressure_err": 0.0014
+  },
+  {
+   "temp_c": 26.33,
+   "pressure_hpa": 999.7686,
+   "truth": [
+    [
+     26.33,
+     999.77
+    ],
+    [
+     26.33,
+     999.77
+    ]
+   ],
+   "temp_err": 0.0,
+   "pressure_err": 0.0014
+  }
+ ],
+ "bus_reads": 42,
+ "bus_writes": 44
+}

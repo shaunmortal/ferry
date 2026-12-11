@@ -1,0 +1,481 @@
+{
+ "driver": "dac5571",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "14853064ee8f5aa1de483b22dad377509ddce6cec1b32a19625d731d7fc7c3e932a1dfed00d15aea5c5203ec99cd0676a4a85870f3ee226e4d7830708440bd01dbe4ed7dfb571e774734b2efd01d2408ed5251571781a96017ee6e14f61586bd676eba55b21298807ed56a7cf2b25587cdd19c28fb284c8d3342fc860aaa386557cd12f3f3d6724e7b55def4992f75fa9e6ad7a805a7e4af6eb9c6f8b80f69b8fa329a0ac14b6d17db0b03384aeb7d3cd23edaf41601c803392596f9e356b0aaa7cc51fbae60f428606469077a8c2ffe96190c68e4e6d9e1029afbf0cb03d238c825cd6c6d6b4a904b0a6c9155faa839c7cc31a7d040ebf448efa50951e8c5fc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "f01fcc9b7bbf15f364eef31c29c8d274ec5e1688c95aeba093987e4d0e152ace42b1c6b95081267fd439a3c3508bf7b3d1f2079dc30bc04d3da9e6a70789b865e778faec3a0dfbbb45969efb3edb83bae3d93d2739442855dae396024cf87fd9725e7a73e3afeed1f7359a864e20cfe045567329dea7b5c6829e64d0b3b0ac0024669e2450bde78d705e8887d981cdd45973ffaaf5cd05da659c8f803e3f946452252f561027da5179f4df3192d00472b98cfae395cda5452deaac1bba3c4635901bc264a94d2b9b4077d255e84524e7f38cef783ecffe3ea430d8a1cc89ee216e0ae4fe0c0039171abc7e526fcf35457c7534050a8a3d72c7534f975345a1d6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "cc2209a4c659bbd3fd1ad0058c2f7c98406c5b17a1a387f1cc501cf1bdb17afa1dfeeebf30372b47bcd0e7e5975cb40826a8e70403e9df4bcb88018165ded53225b068c4629bc9feafbb44c23517cc06509459d56fb6ce5372580750b512ae547bc17bb6c179a6e49eb51418a2c3bc703c2b6c3a36544f29281043f955400f58b21cef32eab1074cb713f223e17f6e46ff9ed61bbaeb6b9592e3b653b84862a3fdce7ef25cd2c779ddedf376abc06b21432c3709f1e973c88ac1a3ed1cb642eeabc3beb6e2272bec1b17dd1916d4c1d6124e98450926881c7e0c44b8c4a43072a3a54734039d1d4b980f62690cc0c203f0676b25ccc8c456c22a5e453ae94506"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "af9672af9ccc5d42a61746c3deebb93fd1da330e3506751e31e7e714f69b8cdd3633e396676ff6d3148b922269c7897dbc96e9ec1f32df28c2af54c02a0e682c9f6c199e3324019a74c95699a14a8b573799a53c1d00a3678291f5c9ff1c5677955507bfcd686eb66628f3d583052d3d422d5b0cc773feefbe1d30201ac2d37e9e204595a2ffd7903c67fdeefb233d6dd6f03bc5395be18467e63786063098a03f7c6977ec6c478f4b4064a686fb13b157133f1a951b6a1f97322e2e6f9d8a06edbbf53c51ea20cf87f787649901075d2774360efa080e38c207d84c62a7036c72fa6ffe60010d7538c82aa9d90281f62205b31515f779adedd1b1cc479264bc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "807b756331a6796b2ea45a880a1e54cd3649ec3caa15a79af3ef5d11b82737022ce63aa457aa3b485f17ce928c7abbed8e948a28e38c6140c6651eda0423e6032710dcedf0ef7b43fe4ddeba43abcc5afd7c6b125a9f3ad8488fbe10ae9a8e7b0f4db98af9f30161c092748b872e68dd35d4bcd82d6a967b5cf3166ca9845d39164072f85a6e6cfd148e3fa9323366c4152d4ef916f3a7fcc7c8812517f9d829cb7d2440ce3273ee21be337d7fbaebad3c3cce11966070a90d5c23fa249808310cab83bdd52c8160c9a3565d34a468af08bfb503b2169bd2e8142b10a5d1bf9e386f0858a25039a2e430510d7030eee3dea13274ec5781460bc29591c4218c1d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "718dbd0c33677dcd6e33ba7a0a7981661c6493ed1b8a9128681264e6c63f157e758c4ed1990a74c4ac056219ef7996a2e137e63255d443cb2eedbcb62f301d5831da4ab9f4fe08da2b375dddc9a118fcb30db81e0f41feaddd066c5db44f786e78a750e165d44d9b95c7f8380bc54854f2f906ea652084b7418079827b58e549b73b81edc8c68558db02598dfe393ad46d50d7eb4fd5a049e976901b7102a8d9aeb19bf6c9e8f5b84b71fd9d10e26e0b79c6e8e206fe831ae8b3db0be51951dd26922767e236959a110dc2b63a8704a949689c4c2d37311ef9920a5af6721858feb6920431ebbc607cee9d3165e511e9fdea86be4fbffc3409de4f1ef2f5966d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "b5417008ded49ab1f10554714c5abea97e7185236147cc263fba5d9795a0fed2b95e9870ed988c9383494db3ebbc65e4eb305ed0501a0504e844cf271bd8592515e5cd7397beed2ac319e7ea9db6d9ecb21d9f190bf3fd9d50c5c1fba709579663b1976afe615ffc0fc5ff861614802f0b9b37d9abe37ebb6a4bdf34c8d761b17778d54a880aaba118b2e56cdecb67768e6fb5c20ebb169eb0a2c110573c3f85a30e9de8ee64700a6470ec470effa0245828887a1c5c1d1a6c073f2487775843faee8a02358043c90f62ac01c48c03bd87431befca8417ab7d004dbd88bed6f6592e3358debe02e665e81814a82c6afefc0d06ed94215e889f257367fd9fa402"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "5fd3abf255c3f59a047ee823108675daa62704604a744047307dd76e929e304ee6711a649bed28c1c5412776b8d50fb03a9252c943ea435660c5e8363df09fabc11a0bc17a91f3df8698cd7cf8460b05c6d0790a9fb5ad77298e764263ad6dffb21b43c3b2d617373acd97e539246d186b74118781a2afba538b6b0e3c7d5116314d29d8ece34ad152ef1dd079b00a09d07692d375aeb3ea0f2cf538b7e994873bdaa31261404d912695be1b0dda02fcf0cc0d0c654efd30718262a5c585bf74b9a6e19a3d40c69f391c474866bb806cc89c6e8cc014fc82e51e1163c89691ad6442a5e5ee401f79a48d97323dd2f981a85e4b0ffbd6a1f7b4ee217279995ad7"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "b4db31be5e3055bcf47aea3bdcfe91d3eb8a6f0a78600da437592e83d16caae778e9db2463d982d7d01ea7f6b569e4ee95c1375b75ec992d13f7758e2ede3c8f862b640ce55a9671754e3ca358902f8834f70c919f07177a52c381c30e01018a2591662f83f6ac1ea92cd9746758ba30f977f377260d8b60fd82e7a0020df51e417945b030acc5de7797ececadeea77de2561db64bb9b256279169214c9b14d8c4d640339895a38881e66e5c481355df8c0a4ba743ad7ac2b19cd0fb6a2f6ac5ff9c0244806293cda5449f0f474e2afe81ff606ed1e668e36512d58602c15633ace3d2662cf90932ec09256f12abbe4c936a77a1bf6c7271b4967d503a2c8f5e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 1,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "3577c047580554c378de1167962c9ca083c18c29b4fe3a52d188547889eeb0444bd1bc51b06ddf30b4476432dceaacaecf1742aa6a9cc8e1a390b6a4df9208f03e6c0fb9a78861e49ff6d78b81a136d946c5bed315b8068fa8c340e206a1a20016b576a37522bc434f13e0a5d8bc52907d301aafc1ac9927948a9b36919425e291ece97541c53f9be31feb49fe7bfce70ccde49779c4283f514f5ff7cb437816fa0dc64615a75231bd9ee79dfa222198b3d156ecbde1dc27ce74d81ce9477b5f3d2e36bd6fdbd171f3f0be50f4431cad3755de16034f0e32fd620bc05a0db9cf3555e27f70adb87645e10a6356130ce6af1636d781007fb22b738f2ce7fe7603"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:dac5571\\n",
+    "client/name": "dac5571\\n",
+    "iio/name": "dac5571\\n",
+    "iio/out_voltage0_powerdown": "0\\n",
+    "iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "iio/out_voltage0_raw": "0\\n",
+    "iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "iio/out_voltage_scale": "!EINVAL",
+    "write/iio/out_voltage0_powerdown": "ok",
+    "write/iio/out_voltage0_powerdown_mode": "ok",
+    "write/iio/out_voltage0_raw": "ok",
+    "after/client/modalias": "i2c:dac5571\\n",
+    "after/client/name": "dac5571\\n",
+    "after/iio/name": "dac5571\\n",
+    "after/iio/out_voltage0_powerdown": "0\\n",
+    "after/iio/out_voltage0_powerdown_mode": "1kohm_to_gnd\\n",
+    "after/iio/out_voltage0_raw": "0\\n",
+    "after/iio/out_voltage_powerdown_mode_available": "1kohm_to_gnd 100kohm_to_gnd three_state\\n",
+    "after/iio/out_voltage_scale": "!EINVAL"
+   },
+   "linux_bus": [
+    "w 4c 00 00"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

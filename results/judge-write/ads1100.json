@@ -1,0 +1,556 @@
+{
+ "driver": "ads1100",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.697687] WARNING: CPU: 1 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "4f4fe791b50a30f99d0435e0a7dfa09f8d2fcebadb7f5e2def62ee3f6133c317316bff4dc8e5fb1fe610d60fb3967d007d4fcaae4846cc3c597ec5dac064de7df884bccb73fe881f1ad028a5ba9f7893d773dd6bc659e93d27556dc04ef8cc123588c7e0d7beb187b76dfbdb66396f179d48c420cfa5d2cd5b18659c053233a0ed11d69be380f7714c3f619db7b3e7291b517d3241d0995cdd25fdef792f2c5946fd57c604a8cb46e68e4143c7d26576ad126e4bd09df3adc21b53c5ac6d208e2776e50d5f9e8d46a7e2cbd8f02bcdf93ba92ed6902e4cae9053b75b14e5e469ce95583fe5933d08c7225e6a1454652006d99f919af81f659aa415f8c67c10d4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "5808\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "38797.311981201\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "-29104\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "38797.311981201\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 a7 df a0",
+    "w 48 30",
+    "w 48 20",
+    "r 48 31 6b",
+    "r 48 ff 4d",
+    "r 48 c8 e5"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.707339] WARNING: CPU: 1 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "0a74e323d713f7b7df944dce301323c23070be2dc57c9551baca20794d13a2ee56f6081ba4449c5d041080006ab8995354af6dccd943955a5d7a9b1c55b43ae5f40e057e01cedfc39e714957c47370e9a640054e5aa6778d116b5ffb1269b66d7e5f6b5be137f2ccef8dc61fa2588f0614c755866ba82d8b517d41d8b527b720179bca8d5cbdfd5fd01409714cbf2e1e0a86905ba4c21b11330e5d9b53f4f10ea83e78806b1a4ce95b8316695ddd23ea2a7611e57d63df3ff78937d908b33321a704e3c3951861244563fd3d4e74a1582220a7f0abac0aaf5de3a75190166600d60fa117a1880562b02fdf326a51bc7d5e07e2855595343c02004a3ca7b51063"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "-17856\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "4849.663997650\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "-12224\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "4849.663997650\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 30 13 23",
+    "w 48 33",
+    "w 48 23",
+    "r 48 1b a4",
+    "r 48 44 9c",
+    "r 48 5d 04"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.713720] WARNING: CPU: 2 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "94cb9e6dfda8138480f880df33409078f6b335e3b4c8aac806a509a4110f149a444a62da354d348458eee2f161f5c433643fdf93970849d4ec2217b811467b453df1ff5e2e10846a80d30047cac500438dfec066250a021130502f1160a91757d5b5982d6f51603e65262f019367ac76e9bcf932e3d4830b6888872579d338a7cffd0f78e2db67fe8934119e5f86fcdbb62e88ffe65938ad862a0e2bfcf072d73b0d40f9f2bb2ece3c2ff424dfeeed081bf47cb44778b70d05f40000436c1ef72d910e75b4046cba13b8a68623e01ca3aa97530f0d20615e68b72e63695086448ca66c32bb86b83638c8a93d023b8f2da79f287443095e81b400075ce4cd6080"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "19632\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "38797.311981201\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "-9600\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "38797.311981201\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 33 40 90",
+    "w 48 00",
+    "r 48 94 cb",
+    "r 48 9e 6d",
+    "r 48 fd a8"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.719589] WARNING: CPU: 3 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "c79bff319176dc73fdf27350bddff2fdfbd9a23d59b6ad212e139e21e23386c740861b7928aa3e5660a8556ecbb5af33e269d77f92f2a511f0f30650dd00111e7a056bb4bf3a324a20be618db0b34fa8417e52b5ab837856ae05b821feffee2d250e00c012702159cf1ae95702c7c55c6ee6e6766fafa65b010a4be084b6de43ffcb9df866f55241d3ec0eea6d1b5a2f70dd18244e0d878069acb56ce76588d59dd3fdcebdee1b266c3fb7cd41dd8ed3eb092cb1dba36b30a57a1a991ed14fb201ec1b271f7f2a266671400a64af0893f3c8c50d3d3cd66ebde00637a2439374fa326b586aa004ec85b1e9a0bca6348417777122eb1adc63885cda05a87d6450"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "3072\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "9699.327995300\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "5520\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "9699.327995300\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 bd df f2",
+    "w 48 62",
+    "r 48 00 c0",
+    "r 48 12 70",
+    "r 48 21 59"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.725481] WARNING: CPU: 3 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "0e667100da166d11c57784378c28c525f677af7e2b9625cd7aff40b163d1a34181b6cab1cf9b71f3ddb10e795b3fc4e4dc8a5716683ae0b62c0403b0dc065c569b7df805a8ccf220161f2b768d3f040fd672461d80d74c419ea3bc265d180ec094b0d55c0e111ef922d152fda90413c4e9af51f12a1aa5cd865667625dbf017042c9a374cdd4e5238eacf244c80cd709c756d0c34aaa4f1e325f2676d52b004e4537efaf5fc10fcedd6405accf85782fa45ac2669ffbbbdd6020efcba76a74de4a69b80dd2e260a538197cee8ddbbbf4cb7d2cde4ec00341bb726734d9a35494691f71cff093aafa3669002fe747e5fa3cffffe658af6879fbdb58cac536d956"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "13256\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "32\\n",
+    "iio/sampling_frequency_available": "128 32 16 8\\n",
+    "iio/scale": "19398.655990600\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "31916\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "32\\n",
+    "after/iio/sampling_frequency_available": "128 32 16 8\\n",
+    "after/iio/scale": "19398.655990600\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 8c 28 c5",
+    "w 48 55",
+    "w 48 45",
+    "r 48 cc f2",
+    "r 48 20 16",
+    "r 48 1f 2b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.733288] WARNING: CPU: 0 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "eb162046cad070789e063a4ccef3727a9f3c491c0067f9900207b8d80bba63b0030d4142261e23fb2b6f7bf653828744bc8c50b112d14795dfdfb8d3fe1483395e9ef774c4042f227327f0b0e2156db13a9a50817997f1f25f6876d2d233f327fdb3616f3660b68def0e518824306bed898263663f4b4c44bfd6a56a2397fb3cb08d50cadf6c051cfcc8b76b26261292834d94d6a8e6af36df30c2e81a62483f8b9f36effcce10f472e39ca2515166ef869fa079407905ae8887ddcf0d4dfeccc07153425865ee2dfaa68c23b15426bd4e111298fda7777b876f147ec0741ef5921c8e117edd680f8c47eca1e41c21ab21f82593be7c48001addf1e5055c9cc9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "5872\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "9699.327995300\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "26832\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "9699.327995300\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 ce f3 72",
+    "w 48 62",
+    "r 48 61 6f",
+    "r 48 36 60",
+    "r 48 b6 8d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.739620] WARNING: CPU: 0 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "c1b2a1a789be8664db3964035bbdd187c00c630923198d1c85e8814683c9e68c8cd5577b298e9ca0a0adcf6f86ec05ae2987db8a47bea63ec97d85c21f643a70252c1345d5e87d965fdde32f895d8396daecf40a4dc539cfc9c40fabebcaab4bc67b4562e2deac558f04cea1e4c05b984299dc5a710ffe7ebaacd0cfdc645ae2c0921feb8f3d77dc214531ea55b925de0c503b19668992ed0f3e9e4eef88500e834811692d91d6b2dec28310b668b893991a9289eeb0a9339980e890aab9f52e4c680c904fcd249c8c4ee05cd3c3007fe7276d2a79206c0a0b5b90b8e5048c6079fe66a0e1ad23f0509edd46d48c83966d7089d6081e4330543ee5bbcde207c0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "-16080\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "128\\n",
+    "iio/sampling_frequency_available": "128\\n",
+    "iio/scale": "19398.655990600\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "-30768\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "128\\n",
+    "after/iio/sampling_frequency_available": "128\\n",
+    "after/iio/scale": "19398.655990600\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 5b bd d1",
+    "w 48 41",
+    "r 48 2c 13",
+    "r 48 45 d5",
+    "r 48 e8 7d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.745348] WARNING: CPU: 1 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "c8bbf738283ef2a6fa9a32a8a150cd97e024423090cb36eda02c2639e37f6c4b746b77eeb55fa69e38c7d60a90c8b4ff39d8df7f7e4f7ed607ff9f2a7a39c5dfa55ab3b7a332ff6d50fc6ddf57659deb5c56692db2a8d78043db4a81cc55a28707fdd514829262331978a62c0b098bfcf3a4a22aeca92311f91524c9d2764b35aeac2e81e04b01622762a75d1ed37d5eeb3113edd78d70005209b2ecd482b4bcd393d0a91b49901b1ed462820c90e523e9dc10e306f639d491a13b2b3e69b0c3e98a58082926d6ecacf36159231a7634b9c51a2360906cfcadb98e33c9dea0f6fb4c7cfa8e63785d6b40be8006d6d3b8db792f73d201fdeea31d2f256ccd828c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "26013\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "8\\n",
+    "iio/sampling_frequency_available": "128 32 16 8\\n",
+    "iio/scale": "19398.655990600\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "22121\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "8\\n",
+    "after/iio/sampling_frequency_available": "128 32 16 8\\n",
+    "after/iio/scale": "19398.655990600\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 a1 50 cd",
+    "w 48 5d",
+    "w 48 4d",
+    "r 48 65 9d",
+    "r 48 eb 5c",
+    "r 48 56 69"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 6,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.751703] WARNING: CPU: 2 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "162efecd8501918d5caa911c0139dadffbd0ab7838f4d18d6d6230c1a8a2d99c42f005f16c763f8531e693ebca80ad2d0a5da312041c590be96305baa8814691893985d3b52309d2dceda417c6259a568652ba82a6a74dbfabe64437a4283dea7f5cb098c86dd6ffe6e2feee40818113d187ced0044770376082a2eb12b0865e667b9766526deb71b18b1e62e2bab27f02d8025ec5422690a96341b8b6085af657cf7948d6fb747cb06942d27dc7701c6b9a0c14ab4cd81a499b2d2d5503944a848270cad92cccac375edd54b0e21be7b68f369d1b647df0f700c6467aa6ac9fcddc81b83d99dd2b254f8533d100d0bd3771dbb97c338f917b47ea3d20744f16"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "18478\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "16\\n",
+    "iio/sampling_frequency_available": "128 32 16 8\\n",
+    "iio/scale": "9699.327995300\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "13484\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "16\\n",
+    "after/iio/sampling_frequency_available": "128 32 16 8\\n",
+    "after/iio/scale": "9699.327995300\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 01 39 da",
+    "w 48 4a",
+    "r 48 a4 17",
+    "r 48 c6 25",
+    "r 48 9a 56"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 19,
+   "bus": 7,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[82946.757801] WARNING: CPU: 2 PID: 226894 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8"
+    ],
+    "qnx": []
+   },
+   "images": {
+    "48": "131860b446c99c382ec82e12d05ee888915f71080f3443f0e901172c3d2f56da32df0992c3dd891568b22bd87545e0e6d32b9b9b9d574e254199d06223aefb7c784c811bee650e0455b3c4187a59bed21dfbcd16b8b3b514bc8b50e490a7b05fe54e62393d108f9bacc058ceb9eacdb0362c4fb65e1ea1e89eac48f57af6e748a173ad3df78de5a405307fabfc89e2a0b0704775f4ddf715fa50f3a601035a797e92d66462de26ed7833ff323b39cd674466112255cd221cc1a2cd511920f2dd37e69923b1736a5228186a9ed75d4d11207cf8c1db48d3688b94ff9a0bc785daca9c6147b1316de8eee7bb839f36a8d5acd8a9f519d535048a2b5fc6a7973597"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ads1100\\n",
+    "client/name": "ads1100\\n",
+    "iio/in_voltage_raw": "22912\\n",
+    "iio/name": "ads1100\\n",
+    "iio/sampling_frequency": "16\\n",
+    "iio/sampling_frequency_available": "128 32 16 8\\n",
+    "iio/scale": "38797.311981201\\n",
+    "iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/sampling_frequency": "ok",
+    "write/iio/scale": "!EINVAL",
+    "after/client/modalias": "i2c:ads1100\\n",
+    "after/client/name": "ads1100\\n",
+    "after/iio/in_voltage_raw": "29652\\n",
+    "after/iio/name": "ads1100\\n",
+    "after/iio/sampling_frequency": "16\\n",
+    "after/iio/sampling_frequency_available": "128 32 16 8\\n",
+    "after/iio/scale": "38797.311981201\\n",
+    "after/iio/scale_available": "38797.311981201 19398.655990600 9699.327995300 4849.663997650\\n"
+   },
+   "linux_bus": [
+    "w 48 0c",
+    "r 48 d0 5e e8",
+    "w 48 78",
+    "w 48 68",
+    "r 48 ac c0",
+    "r 48 58 ce",
+    "r 48 b9 ea"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

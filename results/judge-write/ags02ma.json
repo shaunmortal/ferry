@@ -1,0 +1,481 @@
+{
+ "driver": "ags02ma",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d7ddd5e44265069af44c7a1dce00000000d71c45c10fa5dcb44e8a405feb647dae59f32e3630e7fb85d9208c9507d402ba4e620866cde3ed32da0db6360aa246bbb4aa3dce168d909c52f78e46b08414900e664e2c20b3b35f4025cd49be56afc16aaac30de38d1dd6558bd3331086a99e6e7995a2021fe32e1aed2d6d720a45b8ce9b0b67b7e1e1365bd5c4cf54bd3f7b08723ea0f8281d02044b8039ea85d5578b776630df21b19f48c6f769b88885dff524a0add48aa9d54d804443409f17d633f819d96e34707b708c1c2c3c681f1d96208d89f84bb57f2a13b1df26749621878e72a81c5c3701cff5097f97e0191f44065198dfeeab1aefdfbf"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d7503e0c0a389ba1164d0890fb00000000d70eb83676145902a226af7c18f804aab68a726f34f198a56715c629393b3443788ea299c3bdb96909601c66f549eafee62f7ac5b8d4bd6556a1392cf589c09469f648d58b52ddf3f56a976fca82f30a854813e6223456fb68649af91b6cea090ad56f95cd8146af2bd30201214accdb56b20198b517db486fbccf93157355cdc17cc44a192178e0e7e242464187d92672c1976388b4c5d99a3b6bd4e64c79ec6cb22cc88e07a5c72ea84bf7d5f0e5ed909034292c105a74b27379a38452e16fba0ed1c257750eb48a71ec99c718d85851d7642b3fbc369058f8f59192bd6a1ee2258127e6fddd67d686b5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d7bbd9c4372943e573269aa1e900000000d78a832ce2d7ee2235791847a02349006c176571351e09f610990e77c7605b0e8e2fe625e78d8ecf9ea2d8312fac7974f86bf21d5c2d7d5a9a3592d3a470df062d41a3918ea6e1a8857f270143c77e8e80447b09fc96da57c84a695e0b294e1932bddb3dac6af6915f0f0adfe23d9d52123790647124cd299bfb3384fa9df047d69e34c35a6e446ea20d4ca61a16c2e8c314369e63cb767498a22f16a3d51b23cdfb3dcab42f9c875970a5533ee02527ef7a88590ecd780e9714ba98ca13807998b17cec8e28dd60ecfa15176d79f0925f071091eeccb3ccb0e01d733fc2dd46ecf10bec3413fbf43a2dc3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d718da899d7b4dbda01c4e563500000000d7587870e53bcd9392094741a7a6de70fd2674a569e2c2396e5818ef1fb6f1c4b5df1e1f6a11ff98d0d0dcc33add39ac83194731a306926946437eada2d07a6cfe20bb1cb4a83684dcc9db0735a04a3b205868d452230cedd03eb83771c5905d90e699b72f4052a52b5311152a4adf3b6e6fc51bee1f72c2460d5f28e414a2955d5cf11279e4628909cc1f80d339615a7e0400182fbd1bed5ff280a2f6801bcb810da4de64d984c3677a308dcf05f59b2ebd35447cbb9fff31683b1d2a695dccd0ce7d075e7b0b0027fca5af9fe01903db2d3dc7994fe9b62b795f0aa88f5cc15491b039024c3f5d614ed9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d76127c2df17094a7226ad8df100000000d72c0f1e12b19b8de12b34da90ede009a8ea7ac64ff51dec9acaf0e25b65edf6418e4b042285096d21b797e3679195f9099e114881d780527f31e15679401f51c70253609536e7e906ed61740d5dec1abdaeac0202061084e143fde449a026f42ecc22ff3479df633728ac4676ec49db65bf8c6fc439720268053d8bc277aebb18cbb117f1e7f57d8915692c3f712110e5627990a469f5e4875efa64b7543c28ae58f200978d3cd88a8fdb5c9b820d61a33d88bd3a009cf207ac053fec37ccc6ba3d7e91fc7b61e1f5081cdf0138a42d5e38741a8b8cd86fe87e5ea18f66281a0643bfd760d4798f213954"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d7ad9535f25b494effbb5a14c800000000d733f0ddb0f464272aa9455a5a6cfc22a585a554f126cdb1f456bbd478b88db2b2241d7184fb253d6badf44c68125512741b13b7ad9ad6fd01e17fb39fd55a0c26e1b3259793aaf39c30eb9c2976a0dc3b824d4656c8d80e434b4446bb7ba35114d054b231c9f4aca94c20b09ba850f888414859f6bd8113b30fd181500e513df16d404f420bc81945bb76a92b7f036c1088635594c16fad38561dd90a66ae1269d1ebf6a6be31641196800e0fd848b0f796596c1f64da08cb36b6f0b16f238ddf295dbcac562ef22576f1129b77c77b574a471e06d5e58fe1adbfc34e59e06ca7fb6b7a015bca12f8ea43"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d72151542e7eef4cc5e0f6df8300000000d716db76a1cfd39b1c066c797a2c64879a5940ee4f9383ca7053e493e6d702228aff59bac84c5873b41bec47579562c1860188ab6473f5696a896dae1e837905d814548c94d4389931e3aa8c555728defda7fd680ccf82b02e8d87c881ab834047e4a2d37eee37ffbe53a7ff03c60dbddc542b5a5c263cd8f7e5954b884e05571e525202bfd7e9cbad9af3348bafb5d2c7a8d0d53ed9679caaa343caa2115eaa7bd44b23ec8a436affc68fd3a36a68bcd3a6f19c6b807c6bf4aa1ea56a8f93229e1aa88828ba5527226c6da7d8de9272d2e285cdcf6e447c7361caaca2d14a46c621bda9e9544afd6bbcbd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d74cf9628a7d9c3d2d821ab71700000000d798e3230bd7e5fb558d8420cdd860330a2e9d7c22eba8ecd5d2f910bbc057c537c2b63ab083b1eeae9bb66fa6778f69a9c3f8b6e1a16a98dc112ed5a053fabde3fb3dbafc87116f8d549722ce72d11a99f615f18951092588ca87af96a454b3b018077f676335bf49f8825fc83e90637c13f0ae7302875e66d8124d809284328e042d63447805e0950573fb3040b957996f05bea96a68540180a6eba1ddc323b41793b2dcda234ee0a1d4af81c8755c45f237e00872e7ec9970496562f4c39355bf43cd54c66e25c730fe288ffd34973ed68d36f1706b9ec90ab7188b8db96cbee290ebcf9d0f23a90b6c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d75a42ff909608c51581f1cbad00000000d7430b95250f9d55a84448f37d835a0989e474c36ffa2488b5db026682be0ecc08759cabdbca9dbbba067d515831eb50af258f21e2b88d0660213e6f62cccee4d9a9efd5364f761059842c90d2bf32393a5539a37b39f0b978a7b6dc7833448e8d94dedea5cf99a999a91fbbc539265b08ed379d56e2d1d3fb8d14ebc68aec2ce47b0dec268decbb1dcb7b0654de888523b811611b14436edc4057d73916a757f8c0421f3cfb4aff684c14d874d358001d36e46a196ff823a320c5a9a9ba861354ebb35de07e4e47111bc83745082f115729a89a575fd02d8014071825771ea45e8c4906a370a14b98be4b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 8,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "1a": "00000000d7ef8dcc67b99b1cd64d3019a500000000d75adf5f5801ba5a1f750e22c3da79f582e5cda909fea7c12f27bc02231f1f5b6614e48e2cd263c380bd0977f7be939da894e2fd761229311fec211472e9ac1dc8b093fd32a1dd19f9b69a025db336f2fe3cd550b29e0ad745a70df7ccf7e16810fba4cac69340584e022d15829fc871509a35aabcf0a5bbfb7a2f462b23d6ea73b52c4f94d1d7ded5473acdeb8eafe0325587296d9ce802a6f8ebd9cb2bc99744a05addc4afa1168914e9b04b1b99564b9a3ffd3909208d3f3380e41d6e9a9d556c3fd2544f87e148ee89ca6d2035cb5fe064874e638a68d451c2119712d6ae0be708de21b7359a3d73d4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ags02ma\\n",
+    "client/name": "ags02ma\\n",
+    "iio/in_concentration_raw": "0\\n",
+    "iio/in_concentration_scale": "0.000000100\\n",
+    "iio/name": "ags02ma\\n",
+    "write/iio/in_concentration_raw": "!EINVAL",
+    "write/iio/in_concentration_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ags02ma\\n",
+    "after/client/name": "ags02ma\\n",
+    "after/iio/in_concentration_raw": "0\\n",
+    "after/iio/in_concentration_scale": "0.000000100\\n",
+    "after/iio/name": "ags02ma\\n"
+   },
+   "linux_bus": [
+    "w 1a 11",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7",
+    "w 1a 00",
+    "r 1a 00 00 00 00 d7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

@@ -1,0 +1,3400 @@
+{
+ "linux": "v6.8 (e8f897f4afef)",
+ "drivers": [
+  {
+   "driver": "abp060mg",
+   "source": "drivers/iio/pressure/abp060mg.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/io.h"
+   ]
+  },
+  {
+   "driver": "acbel-fsg032",
+   "source": "drivers/hwmon/pmbus/acbel-fsg032.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/fs.h"
+   ]
+  },
+  {
+   "driver": "ad5064",
+   "source": "drivers/iio/dac/ad5064.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/spi/spi.h"
+   ]
+  },
+  {
+   "driver": "ad5110",
+   "source": "drivers/iio/potentiometer/ad5110.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad5272",
+   "source": "drivers/iio/potentiometer/ad5272.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad5380",
+   "source": "drivers/iio/dac/ad5380.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/spi/spi.h"
+   ]
+  },
+  {
+   "driver": "ad5446",
+   "source": "drivers/iio/dac/ad5446.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/list.h"
+   ]
+  },
+  {
+   "driver": "ad5593r",
+   "source": "drivers/iio/dac/ad5593r.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/cache.h"
+   ]
+  },
+  {
+   "driver": "ad5696-i2c",
+   "source": "drivers/iio/dac/ad5696-i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/cache.h"
+   ]
+  },
+  {
+   "driver": "ad7091r5",
+   "source": "drivers/iio/adc/ad7091r5.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ad7091r_events",
+    "ad7091r_probe",
+    "ad7091r_volatile_reg",
+    "ad7091r_writeable_reg"
+   ]
+  },
+  {
+   "driver": "ad7150",
+   "source": "drivers/iio/cdc/ad7150.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function fwnode_irq_get"
+   ]
+  },
+  {
+   "driver": "ad7291",
+   "source": "drivers/iio/adc/ad7291.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad7414",
+   "source": "drivers/hwmon/ad7414.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad7418",
+   "source": "drivers/hwmon/ad7418.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad7746",
+   "source": "drivers/iio/cdc/ad7746.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ad799x",
+   "source": "drivers/iio/adc/ad799x.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' has no member named '\u2026'"
+   ]
+  },
+  {
+   "driver": "adc128d818",
+   "source": "drivers/hwmon/adc128d818.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adjd_s311",
+   "source": "drivers/iio/light/adjd_s311.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1021",
+   "source": "drivers/hwmon/adm1021.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1025",
+   "source": "drivers/hwmon/adm1025.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1026",
+   "source": "drivers/hwmon/adm1026.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1029",
+   "source": "drivers/hwmon/adm1029.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1031",
+   "source": "drivers/hwmon/adm1031.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1177",
+   "source": "drivers/hwmon/adm1177.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adm1266",
+   "source": "drivers/hwmon/pmbus/adm1266.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/gpio/driver.h"
+   ]
+  },
+  {
+   "driver": "adm1275",
+   "source": "drivers/hwmon/pmbus/adm1275.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "adm9240",
+   "source": "drivers/hwmon/adm9240.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ads7828",
+   "source": "drivers/hwmon/ads7828.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adt7410",
+   "source": "drivers/hwmon/adt7410.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "adt7x10_dev_pm_ops",
+    "adt7x10_probe"
+   ]
+  },
+  {
+   "driver": "adt7411",
+   "source": "drivers/hwmon/adt7411.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adt7462",
+   "source": "drivers/hwmon/adt7462.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adt7470",
+   "source": "drivers/hwmon/adt7470.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/kthread.h"
+   ]
+  },
+  {
+   "driver": "adt7475",
+   "source": "drivers/hwmon/adt7475.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "adux1020",
+   "source": "drivers/iio/light/adux1020.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "array type has incomplete element type '\u2026'"
+   ]
+  },
+  {
+   "driver": "adxl313_i2c",
+   "source": "drivers/iio/accel/adxl313_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "adxl312_readable_regs_table",
+    "adxl312_writable_regs_table",
+    "adxl313_core_probe",
+    "adxl313_readable_regs_table",
+    "adxl313_writable_regs_table",
+    "adxl314_readable_regs_table",
+    "adxl314_writable_regs_table",
+    "adxl31x_chip_info"
+   ]
+  },
+  {
+   "driver": "adxl345_i2c",
+   "source": "drivers/iio/accel/adxl345_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "adxl345_core_probe"
+   ]
+  },
+  {
+   "driver": "adxl355_i2c",
+   "source": "drivers/iio/accel/adxl355_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "adxl355_core_probe",
+    "adxl355_readable_regs_tbl",
+    "adxl355_writeable_regs_tbl",
+    "adxl35x_chip_info"
+   ]
+  },
+  {
+   "driver": "adxl367_i2c",
+   "source": "drivers/iio/accel/adxl367_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function regmap_noinc_read"
+   ]
+  },
+  {
+   "driver": "adxl372_i2c",
+   "source": "drivers/iio/accel/adxl372_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "adxl372_probe",
+    "adxl372_readable_noinc_reg"
+   ]
+  },
+  {
+   "driver": "afe4404",
+   "source": "drivers/iio/health/afe4404.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "array type has incomplete element type '\u2026'"
+   ]
+  },
+  {
+   "driver": "ags02ma",
+   "source": "drivers/iio/chemical/ags02ma.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "aht10",
+   "source": "drivers/hwmon/aht10.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ak8974",
+   "source": "drivers/iio/magnetometer/ak8974.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "ak8975",
+   "source": "drivers/iio/magnetometer/ak8975.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "al3010",
+   "source": "drivers/iio/light/al3010.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "al3320a",
+   "source": "drivers/iio/light/al3320a.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "am2315",
+   "source": "drivers/iio/humidity/am2315.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "amc6821",
+   "source": "drivers/hwmon/amc6821.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ams-iaq-core",
+   "source": "drivers/iio/chemical/ams-iaq-core.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "apds9300",
+   "source": "drivers/iio/light/apds9300.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "apds9960",
+   "source": "drivers/iio/light/apds9960.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function devm_iio_kfifo_buffer_setup"
+   ]
+  },
+  {
+   "driver": "as73211",
+   "source": "drivers/iio/light/as73211.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function __i2c_smbus_xfer"
+   ]
+  },
+  {
+   "driver": "asb100",
+   "source": "drivers/hwmon/asb100.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_create_group"
+   ]
+  },
+  {
+   "driver": "asc7621",
+   "source": "drivers/hwmon/asc7621.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ferry_i2c_driver"
+   ]
+  },
+  {
+   "driver": "atlas-ezo-sensor",
+   "source": "drivers/iio/chemical/atlas-ezo-sensor.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "atlas-sensor",
+   "source": "drivers/iio/chemical/atlas-sensor.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/irq_work.h"
+   ]
+  },
+  {
+   "driver": "atxp1",
+   "source": "drivers/hwmon/atxp1.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "bel-pfe",
+   "source": "drivers/hwmon/pmbus/bel-pfe.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "bh1750",
+   "source": "drivers/iio/light/bh1750.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "bh1780",
+   "source": "drivers/iio/light/bh1780.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "bma180",
+   "source": "drivers/iio/accel/bma180.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "bma400_i2c",
+   "source": "drivers/iio/accel/bma400_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bma400_probe",
+    "bma400_regmap_config"
+   ]
+  },
+  {
+   "driver": "bmc150-accel-i2c",
+   "source": "drivers/iio/accel/bmc150-accel-i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "bmc150_magn_i2c",
+   "source": "drivers/iio/magnetometer/bmc150_magn_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bmc150_magn_pm_ops",
+    "bmc150_magn_probe",
+    "bmc150_magn_regmap_config",
+    "bmc150_magn_remove"
+   ]
+  },
+  {
+   "driver": "bme680_i2c",
+   "source": "drivers/iio/chemical/bme680_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bme680_core_probe",
+    "bme680_regmap_config"
+   ]
+  },
+  {
+   "driver": "bmg160_i2c",
+   "source": "drivers/iio/gyro/bmg160_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bmg160_core_probe",
+    "bmg160_core_remove",
+    "bmg160_pm_ops"
+   ]
+  },
+  {
+   "driver": "bmi160_i2c",
+   "source": "drivers/iio/imu/bmi160/bmi160_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "bmi323_i2c",
+   "source": "drivers/iio/imu/bmi323/bmi323_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "variable '\u2026' has initializer but incomplete type"
+   ]
+  },
+  {
+   "driver": "bmp280-i2c",
+   "source": "drivers/iio/pressure/bmp280-i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bme280_chip_info",
+    "bmp180_chip_info",
+    "bmp280_chip_info",
+    "bmp280_common_probe",
+    "bmp280_dev_pm_ops",
+    "bmp380_chip_info",
+    "bmp580_chip_info"
+   ]
+  },
+  {
+   "driver": "bno055_i2c",
+   "source": "drivers/iio/imu/bno055/bno055_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "bno055_probe",
+    "bno055_regmap_config"
+   ]
+  },
+  {
+   "driver": "bpa-rs600",
+   "source": "drivers/hwmon/pmbus/bpa-rs600.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ccs811",
+   "source": "drivers/iio/chemical/ccs811.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "cm32181",
+   "source": "drivers/iio/light/cm32181.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function i2c_acpi_new_device"
+   ]
+  },
+  {
+   "driver": "cm3232",
+   "source": "drivers/iio/light/cm3232.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "cm3323",
+   "source": "drivers/iio/light/cm3323.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "cm36651",
+   "source": "drivers/iio/light/cm36651.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "da280",
+   "source": "drivers/iio/accel/da280.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "da311",
+   "source": "drivers/iio/accel/da311.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "delta-ahe50dc-fan",
+   "source": "drivers/hwmon/pmbus/delta-ahe50dc-fan.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dlhl60d",
+   "source": "drivers/iio/pressure/dlhl60d.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dmard06",
+   "source": "drivers/iio/accel/dmard06.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dmard09",
+   "source": "drivers/iio/accel/dmard09.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dmard10",
+   "source": "drivers/iio/accel/dmard10.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dme1737",
+   "source": "drivers/hwmon/dme1737.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/io.h"
+   ]
+  },
+  {
+   "driver": "dps310",
+   "source": "drivers/iio/pressure/dps310.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "dps920ab",
+   "source": "drivers/hwmon/pmbus/dps920ab.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "invalid use of undefined type '\u2026'"
+   ]
+  },
+  {
+   "driver": "ds1621",
+   "source": "drivers/hwmon/ds1621.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ds1803",
+   "source": "drivers/iio/potentiometer/ds1803.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ds4424",
+   "source": "drivers/iio/dac/ds4424.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/driver.h"
+   ]
+  },
+  {
+   "driver": "ds620",
+   "source": "drivers/hwmon/ds620.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "emc1403",
+   "source": "drivers/hwmon/emc1403.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "emc2103",
+   "source": "drivers/hwmon/emc2103.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "emc2305",
+   "source": "drivers/hwmon/emc2305.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/platform_data/emc2305.h"
+   ]
+  },
+  {
+   "driver": "emc6w201",
+   "source": "drivers/hwmon/emc6w201.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "f75375s",
+   "source": "drivers/hwmon/f75375s.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/f75375s.h"
+   ]
+  },
+  {
+   "driver": "fschmd",
+   "source": "drivers/hwmon/fschmd.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/dmi.h"
+   ]
+  },
+  {
+   "driver": "fsp-3y",
+   "source": "drivers/hwmon/pmbus/fsp-3y.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ftsteutates",
+   "source": "drivers/hwmon/ftsteutates.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/watchdog.h"
+   ]
+  },
+  {
+   "driver": "fxas21002c_i2c",
+   "source": "drivers/iio/gyro/fxas21002c_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "fxas21002c_core_probe",
+    "fxas21002c_core_remove",
+    "fxas21002c_pm_ops"
+   ]
+  },
+  {
+   "driver": "fxls8962af-i2c",
+   "source": "drivers/iio/accel/fxls8962af-i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/dev_printk.h"
+   ]
+  },
+  {
+   "driver": "fxos8700_i2c",
+   "source": "drivers/iio/imu/fxos8700_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "fxos8700_core_probe",
+    "fxos8700_regmap_config"
+   ]
+  },
+  {
+   "driver": "g760a",
+   "source": "drivers/hwmon/g760a.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "g762",
+   "source": "drivers/hwmon/g762.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/clk.h"
+   ]
+  },
+  {
+   "driver": "gl518sm",
+   "source": "drivers/hwmon/gl518sm.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "gl520sm",
+   "source": "drivers/hwmon/gl520sm.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "gp2ap002",
+   "source": "drivers/iio/light/gp2ap002.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/consumer.h"
+   ]
+  },
+  {
+   "driver": "gp2ap020a00f",
+   "source": "drivers/iio/light/gp2ap020a00f.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/irq_work.h"
+   ]
+  },
+  {
+   "driver": "hdc100x",
+   "source": "drivers/iio/humidity/hdc100x.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hdc2010",
+   "source": "drivers/iio/humidity/hdc2010.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hdc3020",
+   "source": "drivers/iio/humidity/hdc3020.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hih6130",
+   "source": "drivers/hwmon/hih6130.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hmc5843_i2c",
+   "source": "drivers/iio/magnetometer/hmc5843_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "hp03",
+   "source": "drivers/iio/pressure/hp03.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function devm_gpiod_get_index"
+   ]
+  },
+  {
+   "driver": "hp206c",
+   "source": "drivers/iio/pressure/hp206c.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hs3001",
+   "source": "drivers/hwmon/hs3001.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "hsc030pa_i2c",
+   "source": "drivers/iio/pressure/hsc030pa_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "hsc_common_probe"
+   ]
+  },
+  {
+   "driver": "hts221_i2c",
+   "source": "drivers/iio/humidity/hts221_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "hts221_pm_ops",
+    "hts221_probe"
+   ]
+  },
+  {
+   "driver": "htu21",
+   "source": "drivers/iio/humidity/htu21.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ms_sensors_ht_read_humidity",
+    "ms_sensors_ht_read_temperature",
+    "ms_sensors_read_serial",
+    "ms_sensors_reset",
+    "ms_sensors_show_battery_low",
+    "ms_sensors_show_heater",
+    "ms_sensors_write_heater",
+    "ms_sensors_write_resolution"
+   ]
+  },
+  {
+   "driver": "ibm-cffps",
+   "source": "drivers/hwmon/pmbus/ibm-cffps.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/fs.h"
+   ]
+  },
+  {
+   "driver": "icp10100",
+   "source": "drivers/iio/pressure/icp10100.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ina209",
+   "source": "drivers/hwmon/ina209.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/bug.h"
+   ]
+  },
+  {
+   "driver": "ina238",
+   "source": "drivers/hwmon/ina238.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ina2xx",
+   "source": "drivers/hwmon/ina2xx.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ina2xx-adc",
+   "source": "drivers/iio/adc/ina2xx-adc.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/kthread.h"
+   ]
+  },
+  {
+   "driver": "ina3221",
+   "source": "drivers/hwmon/ina3221.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function hweight16"
+   ]
+  },
+  {
+   "driver": "inspur-ipsps",
+   "source": "drivers/hwmon/pmbus/inspur-ipsps.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/fs.h"
+   ]
+  },
+  {
+   "driver": "ir35221",
+   "source": "drivers/hwmon/pmbus/ir35221.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ir36021",
+   "source": "drivers/hwmon/pmbus/ir36021.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ir38064",
+   "source": "drivers/hwmon/pmbus/ir38064.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "irps5401",
+   "source": "drivers/hwmon/pmbus/irps5401.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "irsd200",
+   "source": "drivers/iio/proximity/irsd200.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' undeclared here (not in a function)"
+   ]
+  },
+  {
+   "driver": "isl29018",
+   "source": "drivers/iio/light/isl29018.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "isl29028",
+   "source": "drivers/iio/light/isl29028.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "isl29125",
+   "source": "drivers/iio/light/isl29125.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "isl29501",
+   "source": "drivers/iio/proximity/isl29501.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "isl68137",
+   "source": "drivers/hwmon/pmbus/isl68137.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "isl76682",
+   "source": "drivers/iio/light/isl76682.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "jc42",
+   "source": "drivers/hwmon/jc42.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "jsa1212",
+   "source": "drivers/iio/light/jsa1212.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "kionix-kx022a-i2c",
+   "source": "drivers/iio/accel/kionix-kx022a-i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' undeclared here (not in a function)"
+   ]
+  },
+  {
+   "driver": "kmx61",
+   "source": "drivers/iio/imu/kmx61.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "kxcjk-1013",
+   "source": "drivers/iio/accel/kxcjk-1013.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/accel/kxcjk_1013.h"
+   ]
+  },
+  {
+   "driver": "kxsd9-i2c",
+   "source": "drivers/iio/accel/kxsd9-i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "kxsd9_common_probe",
+    "kxsd9_common_remove",
+    "kxsd9_dev_pm_ops"
+   ]
+  },
+  {
+   "driver": "lineage-pem",
+   "source": "drivers/hwmon/lineage-pem.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm25066",
+   "source": "drivers/hwmon/pmbus/lm25066.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm63",
+   "source": "drivers/hwmon/lm63.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm73",
+   "source": "drivers/hwmon/lm73.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm75",
+   "source": "drivers/hwmon/lm75.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm77",
+   "source": "drivers/hwmon/lm77.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm78",
+   "source": "drivers/hwmon/lm78.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ferry_i2c_driver"
+   ]
+  },
+  {
+   "driver": "lm80",
+   "source": "drivers/hwmon/lm80.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm83",
+   "source": "drivers/hwmon/lm83.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm85",
+   "source": "drivers/hwmon/lm85.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm87",
+   "source": "drivers/hwmon/lm87.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm90",
+   "source": "drivers/hwmon/lm90.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm92",
+   "source": "drivers/hwmon/lm92.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm93",
+   "source": "drivers/hwmon/lm93.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm95234",
+   "source": "drivers/hwmon/lm95234.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm95241",
+   "source": "drivers/hwmon/lm95241.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lm95245",
+   "source": "drivers/hwmon/lm95245.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "lmp91000",
+   "source": "drivers/iio/potentiostat/lmp91000.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/consumer.h"
+   ]
+  },
+  {
+   "driver": "lt7182s",
+   "source": "drivers/hwmon/pmbus/lt7182s.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2309",
+   "source": "drivers/iio/adc/ltc2309.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2471",
+   "source": "drivers/iio/adc/ltc2471.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2485",
+   "source": "drivers/iio/adc/ltc2485.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2497",
+   "source": "drivers/iio/adc/ltc2497.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/driver.h"
+   ]
+  },
+  {
+   "driver": "ltc2945",
+   "source": "drivers/hwmon/ltc2945.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2947-i2c",
+   "source": "drivers/hwmon/ltc2947-i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ltc2947_core_probe",
+    "ltc2947_of_match",
+    "ltc2947_pm_ops"
+   ]
+  },
+  {
+   "driver": "ltc2978",
+   "source": "drivers/hwmon/pmbus/ltc2978.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2990",
+   "source": "drivers/hwmon/ltc2990.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc2991",
+   "source": "drivers/hwmon/ltc2991.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function device_for_each_child_node"
+   ]
+  },
+  {
+   "driver": "ltc2992",
+   "source": "drivers/hwmon/ltc2992.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/gpio/driver.h"
+   ]
+  },
+  {
+   "driver": "ltc3815",
+   "source": "drivers/hwmon/pmbus/ltc3815.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4151",
+   "source": "drivers/hwmon/ltc4151.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4215",
+   "source": "drivers/hwmon/ltc4215.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4222",
+   "source": "drivers/hwmon/ltc4222.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4245",
+   "source": "drivers/hwmon/ltc4245.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/platform_data/ltc4245.h"
+   ]
+  },
+  {
+   "driver": "ltc4260",
+   "source": "drivers/hwmon/ltc4260.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4261",
+   "source": "drivers/hwmon/ltc4261.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltc4286",
+   "source": "drivers/hwmon/pmbus/ltc4286.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "ltr390",
+   "source": "drivers/iio/light/ltr390.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltr501",
+   "source": "drivers/iio/light/ltr501.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ltrf216a",
+   "source": "drivers/iio/light/ltrf216a.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function regmap_reinit_cache"
+   ]
+  },
+  {
+   "driver": "lv0104cs",
+   "source": "drivers/iio/light/lv0104cs.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "m62332",
+   "source": "drivers/iio/dac/m62332.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/driver.h"
+   ]
+  },
+  {
+   "driver": "mag3110",
+   "source": "drivers/iio/magnetometer/mag3110.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max127",
+   "source": "drivers/hwmon/max127.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max1363",
+   "source": "drivers/iio/adc/max1363.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/list.h"
+   ]
+  },
+  {
+   "driver": "max15301",
+   "source": "drivers/hwmon/pmbus/max15301.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' redeclared as different kind of symbol"
+   ]
+  },
+  {
+   "driver": "max16064",
+   "source": "drivers/hwmon/pmbus/max16064.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max16065",
+   "source": "drivers/hwmon/max16065.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max1619",
+   "source": "drivers/hwmon/max1619.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max16601",
+   "source": "drivers/hwmon/pmbus/max16601.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "max1668",
+   "source": "drivers/hwmon/max1668.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max20730",
+   "source": "drivers/hwmon/pmbus/max20730.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function of_property_read_u32_array"
+   ]
+  },
+  {
+   "driver": "max20751",
+   "source": "drivers/hwmon/pmbus/max20751.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max30100",
+   "source": "drivers/iio/health/max30100.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function iio_device_claim_buffer_mode"
+   ]
+  },
+  {
+   "driver": "max30102",
+   "source": "drivers/iio/health/max30102.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function bitmap_weight"
+   ]
+  },
+  {
+   "driver": "max30208",
+   "source": "drivers/iio/temperature/max30208.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max31730",
+   "source": "drivers/hwmon/max31730.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max31760",
+   "source": "drivers/hwmon/max31760.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "max31785",
+   "source": "drivers/hwmon/pmbus/max31785.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max31790",
+   "source": "drivers/hwmon/max31790.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max31827",
+   "source": "drivers/hwmon/max31827.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function fwnode_property_read_bool"
+   ]
+  },
+  {
+   "driver": "max34408",
+   "source": "drivers/iio/adc/max34408.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function device_for_each_child_node"
+   ]
+  },
+  {
+   "driver": "max34440",
+   "source": "drivers/hwmon/pmbus/max34440.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max44000",
+   "source": "drivers/iio/light/max44000.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max44009",
+   "source": "drivers/iio/light/max44009.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max517",
+   "source": "drivers/iio/dac/max517.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max5432",
+   "source": "drivers/iio/potentiometer/max5432.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max5821",
+   "source": "drivers/iio/dac/max5821.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "max6620",
+   "source": "drivers/hwmon/max6620.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max6621",
+   "source": "drivers/hwmon/max6621.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max6639",
+   "source": "drivers/hwmon/max6639.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max6642",
+   "source": "drivers/hwmon/max6642.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max6650",
+   "source": "drivers/hwmon/max6650.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max6697",
+   "source": "drivers/hwmon/max6697.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/platform_data/max6697.h"
+   ]
+  },
+  {
+   "driver": "max8688",
+   "source": "drivers/hwmon/pmbus/max8688.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "max9611",
+   "source": "drivers/iio/adc/max9611.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "mb1232",
+   "source": "drivers/iio/proximity/mb1232.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function wait_for_completion_killable_timeout"
+   ]
+  },
+  {
+   "driver": "mc3230",
+   "source": "drivers/iio/accel/mc3230.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mc34vr500",
+   "source": "drivers/hwmon/mc34vr500.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/dev_printk.h"
+   ]
+  },
+  {
+   "driver": "mcp3021",
+   "source": "drivers/hwmon/mcp3021.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mcp3422",
+   "source": "drivers/iio/adc/mcp3422.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mcp4018",
+   "source": "drivers/iio/potentiometer/mcp4018.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mcp4531",
+   "source": "drivers/iio/potentiometer/mcp4531.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mcp4725",
+   "source": "drivers/iio/dac/mcp4725.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mcp4728",
+   "source": "drivers/iio/dac/mcp4728.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "mcp9600",
+   "source": "drivers/iio/temperature/mcp9600.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mlx90614",
+   "source": "drivers/iio/temperature/mlx90614.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mlx90632",
+   "source": "drivers/iio/temperature/mlx90632.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function int_sqrt64"
+   ]
+  },
+  {
+   "driver": "mlx90635",
+   "source": "drivers/iio/temperature/mlx90635.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function int_sqrt64"
+   ]
+  },
+  {
+   "driver": "mma7455_i2c",
+   "source": "drivers/iio/accel/mma7455_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "mma7455_core_probe",
+    "mma7455_core_regmap",
+    "mma7455_core_remove"
+   ]
+  },
+  {
+   "driver": "mma7660",
+   "source": "drivers/iio/accel/mma7660.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mma8452",
+   "source": "drivers/iio/accel/mma8452.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/of_irq.h"
+   ]
+  },
+  {
+   "driver": "mma9551",
+   "source": "drivers/iio/accel/mma9551.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function devm_gpiod_get_index"
+   ]
+  },
+  {
+   "driver": "mma9553",
+   "source": "drivers/iio/accel/mma9553.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "mma9551_app_reset",
+    "mma9551_gpio_config",
+    "mma9551_read_accel_chan",
+    "mma9551_read_accel_scale",
+    "mma9551_read_config_word",
+    "mma9551_read_config_words",
+    "mma9551_read_status_word",
+    "mma9551_read_status_words",
+    "mma9551_read_version",
+    "mma9551_set_device_state",
+    "mma9551_set_power_state",
+    "mma9551_sleep",
+    "mma9551_write_config_word",
+    "mma9551_write_config_words"
+   ]
+  },
+  {
+   "driver": "mmc35240",
+   "source": "drivers/iio/magnetometer/mmc35240.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mp2856",
+   "source": "drivers/hwmon/pmbus/mp2856.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mp2888",
+   "source": "drivers/hwmon/pmbus/mp2888.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mp2975",
+   "source": "drivers/hwmon/pmbus/mp2975.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mp5023",
+   "source": "drivers/hwmon/pmbus/mp5023.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mp5990",
+   "source": "drivers/hwmon/pmbus/mp5990.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mpl115_i2c",
+   "source": "drivers/iio/pressure/mpl115_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "mpl115_dev_pm_ops",
+    "mpl115_probe"
+   ]
+  },
+  {
+   "driver": "mpl3115",
+   "source": "drivers/iio/pressure/mpl3115.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mpq7932",
+   "source": "drivers/hwmon/pmbus/mpq7932.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "mprls0025pa",
+   "source": "drivers/iio/pressure/mprls0025pa.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ms5611_i2c",
+   "source": "drivers/iio/pressure/ms5611_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ms5611_probe"
+   ]
+  },
+  {
+   "driver": "ms5637",
+   "source": "drivers/iio/pressure/ms5637.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ms_sensors_read_temp_and_pressure",
+    "ms_sensors_reset",
+    "ms_sensors_tp_read_prom"
+   ]
+  },
+  {
+   "driver": "msa311",
+   "source": "drivers/iio/accel/msa311.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/string_choices.h"
+   ]
+  },
+  {
+   "driver": "mxc4005",
+   "source": "drivers/iio/accel/mxc4005.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "mxc6255",
+   "source": "drivers/iio/accel/mxc6255.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "nau7802",
+   "source": "drivers/iio/adc/nau7802.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "nct6775-i2c",
+   "source": "drivers/hwmon/nct6775-i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "nct6775_probe",
+    "nct6775_reg_is_word_sized"
+   ]
+  },
+  {
+   "driver": "nct7802",
+   "source": "drivers/hwmon/nct7802.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function of_node_cmp"
+   ]
+  },
+  {
+   "driver": "nct7904",
+   "source": "drivers/hwmon/nct7904.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/watchdog.h"
+   ]
+  },
+  {
+   "driver": "noa1305",
+   "source": "drivers/iio/light/noa1305.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "opt3001",
+   "source": "drivers/iio/light/opt3001.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "opt4001",
+   "source": "drivers/iio/light/opt4001.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function regmap_reinit_cache"
+   ]
+  },
+  {
+   "driver": "pa12203001",
+   "source": "drivers/iio/light/pa12203001.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "pcf8591",
+   "source": "drivers/hwmon/pcf8591.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_create_group"
+   ]
+  },
+  {
+   "driver": "pim4328",
+   "source": "drivers/hwmon/pmbus/pim4328.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "pli1209bc",
+   "source": "drivers/hwmon/pmbus/pli1209bc.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "pm6764tr",
+   "source": "drivers/hwmon/pmbus/pm6764tr.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "pmbus",
+   "source": "drivers/hwmon/pmbus/pmbus.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "powr1220",
+   "source": "drivers/hwmon/powr1220.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "pulsedlight-lidar-lite-v2",
+   "source": "drivers/iio/proximity/pulsedlight-lidar-lite-v2.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "pxe1610",
+   "source": "drivers/hwmon/pmbus/pxe1610.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "q54sj108a2",
+   "source": "drivers/hwmon/pmbus/q54sj108a2.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function bin2hex"
+   ]
+  },
+  {
+   "driver": "rfd77402",
+   "source": "drivers/iio/proximity/rfd77402.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "rm3100-i2c",
+   "source": "drivers/iio/magnetometer/rm3100-i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "rm3100_common_probe",
+    "rm3100_readable_table",
+    "rm3100_volatile_table",
+    "rm3100_writable_table"
+   ]
+  },
+  {
+   "driver": "rohm-bm1390",
+   "source": "drivers/iio/pressure/rohm-bm1390.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' has no member named '\u2026'"
+   ]
+  },
+  {
+   "driver": "rohm-bu27008",
+   "source": "drivers/iio/light/rohm-bu27008.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/iio-gts-helper.h"
+   ]
+  },
+  {
+   "driver": "rohm-bu27034",
+   "source": "drivers/iio/light/rohm-bu27034.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/iio-gts-helper.h"
+   ]
+  },
+  {
+   "driver": "rpr0521",
+   "source": "drivers/iio/light/rpr0521.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function iio_trigger_using_own"
+   ]
+  },
+  {
+   "driver": "rtq6056",
+   "source": "drivers/iio/adc/rtq6056.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function devm_regmap_field_bulk_alloc"
+   ]
+  },
+  {
+   "driver": "sbrmi",
+   "source": "drivers/hwmon/sbrmi.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sbtsi_temp",
+   "source": "drivers/hwmon/sbtsi_temp.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "scd30_i2c",
+   "source": "drivers/iio/chemical/scd30_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "scd30_pm_ops",
+    "scd30_probe"
+   ]
+  },
+  {
+   "driver": "scd4x",
+   "source": "drivers/iio/chemical/scd4x.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function __stringify"
+   ]
+  },
+  {
+   "driver": "sgp30",
+   "source": "drivers/iio/chemical/sgp30.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/kthread.h"
+   ]
+  },
+  {
+   "driver": "sgp40",
+   "source": "drivers/iio/chemical/sgp40.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sht21",
+   "source": "drivers/hwmon/sht21.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sht3x",
+   "source": "drivers/hwmon/sht3x.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sht4x",
+   "source": "drivers/hwmon/sht4x.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "shtc1",
+   "source": "drivers/hwmon/shtc1.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "si1133",
+   "source": "drivers/iio/light/si1133.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "si1145",
+   "source": "drivers/iio/light/si1145.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "si7005",
+   "source": "drivers/iio/humidity/si7005.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "si7020",
+   "source": "drivers/iio/humidity/si7020.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "smsc47m192",
+   "source": "drivers/hwmon/smsc47m192.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sps30_i2c",
+   "source": "drivers/iio/chemical/sps30_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "sps30_probe"
+   ]
+  },
+  {
+   "driver": "srf08",
+   "source": "drivers/iio/proximity/srf08.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "st_accel_i2c",
+   "source": "drivers/iio/accel/st_accel_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/common/st_sensors_i2c.h"
+   ]
+  },
+  {
+   "driver": "st_gyro_i2c",
+   "source": "drivers/iio/gyro/st_gyro_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/common/st_sensors.h"
+   ]
+  },
+  {
+   "driver": "st_lsm6dsx_i2c",
+   "source": "drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "st_lsm9ds0_i2c",
+   "source": "drivers/iio/imu/st_lsm9ds0/st_lsm9ds0_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/common/st_sensors_i2c.h"
+   ]
+  },
+  {
+   "driver": "st_magn_i2c",
+   "source": "drivers/iio/magnetometer/st_magn_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/common/st_sensors.h"
+   ]
+  },
+  {
+   "driver": "st_pressure_i2c",
+   "source": "drivers/iio/pressure/st_pressure_i2c.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/iio/common/st_sensors.h"
+   ]
+  },
+  {
+   "driver": "st_uvis25_i2c",
+   "source": "drivers/iio/light/st_uvis25_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "st_uvis25_pm_ops",
+    "st_uvis25_probe"
+   ]
+  },
+  {
+   "driver": "stk3310",
+   "source": "drivers/iio/light/stk3310.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "stk8312",
+   "source": "drivers/iio/accel/stk8312.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "stk8ba50",
+   "source": "drivers/iio/accel/stk8ba50.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "stpddc60",
+   "source": "drivers/hwmon/pmbus/stpddc60.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "stts751",
+   "source": "drivers/hwmon/stts751.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "sunrise_co2",
+   "source": "drivers/iio/chemical/sunrise_co2.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/time64.h"
+   ]
+  },
+  {
+   "driver": "sx9310",
+   "source": "drivers/iio/proximity/sx9310.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "expected declaration specifiers or '\u2026' before numeric constant"
+   ]
+  },
+  {
+   "driver": "sx9324",
+   "source": "drivers/iio/proximity/sx9324.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "expected declaration specifiers or '\u2026' before numeric constant"
+   ]
+  },
+  {
+   "driver": "sx9360",
+   "source": "drivers/iio/proximity/sx9360.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "expected declaration specifiers or '\u2026' before numeric constant"
+   ]
+  },
+  {
+   "driver": "sx9500",
+   "source": "drivers/iio/proximity/sx9500.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function wait_for_completion_interruptible"
+   ]
+  },
+  {
+   "driver": "t5403",
+   "source": "drivers/iio/pressure/t5403.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tc654",
+   "source": "drivers/hwmon/tc654.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tc74",
+   "source": "drivers/hwmon/tc74.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tcs3414",
+   "source": "drivers/iio/light/tcs3414.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tcs3472",
+   "source": "drivers/iio/light/tcs3472.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tda38640",
+   "source": "drivers/hwmon/pmbus/tda38640.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "thmc50",
+   "source": "drivers/hwmon/thmc50.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ti-adc081c",
+   "source": "drivers/iio/adc/ti-adc081c.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ti-ads1015",
+   "source": "drivers/iio/adc/ti-ads1015.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "expected specifier-qualifier-list before '\u2026'"
+   ]
+  },
+  {
+   "driver": "ti-ads1100",
+   "source": "drivers/iio/adc/ti-ads1100.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "ti-ads7924",
+   "source": "drivers/iio/adc/ti-ads7924.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function device_for_each_child_node"
+   ]
+  },
+  {
+   "driver": "ti-dac5571",
+   "source": "drivers/iio/dac/ti-dac5571.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmag5273",
+   "source": "drivers/iio/magnetometer/tmag5273.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "array type has incomplete element type '\u2026'"
+   ]
+  },
+  {
+   "driver": "tmp006",
+   "source": "drivers/iio/temperature/tmp006.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp007",
+   "source": "drivers/iio/temperature/tmp007.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp102",
+   "source": "drivers/hwmon/tmp102.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp103",
+   "source": "drivers/hwmon/tmp103.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp108",
+   "source": "drivers/hwmon/tmp108.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp117",
+   "source": "drivers/iio/temperature/tmp117.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp401",
+   "source": "drivers/hwmon/tmp401.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp421",
+   "source": "drivers/hwmon/tmp421.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp464",
+   "source": "drivers/hwmon/tmp464.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tmp513",
+   "source": "drivers/hwmon/tmp513.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/bug.h"
+   ]
+  },
+  {
+   "driver": "tpl0102",
+   "source": "drivers/iio/potentiometer/tpl0102.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tps23861",
+   "source": "drivers/hwmon/tps23861.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "invalid use of undefined type '\u2026'"
+   ]
+  },
+  {
+   "driver": "tps40422",
+   "source": "drivers/hwmon/pmbus/tps40422.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tps53679",
+   "source": "drivers/hwmon/pmbus/tps53679.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tps546d24",
+   "source": "drivers/hwmon/pmbus/tps546d24.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tsl2563",
+   "source": "drivers/iio/light/tsl2563.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tsl2583",
+   "source": "drivers/iio/light/tsl2583.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tsl2591",
+   "source": "drivers/iio/light/tsl2591.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tsl2772",
+   "source": "drivers/iio/light/tsl2772.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/platform_data/tsl2772.h"
+   ]
+  },
+  {
+   "driver": "tsl4531",
+   "source": "drivers/iio/light/tsl4531.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "tsys01",
+   "source": "drivers/iio/temperature/tsys01.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ms_sensors_convert_and_read",
+    "ms_sensors_read_prom_word",
+    "ms_sensors_reset"
+   ]
+  },
+  {
+   "driver": "tsys02d",
+   "source": "drivers/iio/temperature/tsys02d.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "ms_sensors_ht_read_temperature",
+    "ms_sensors_read_serial",
+    "ms_sensors_reset",
+    "ms_sensors_show_battery_low",
+    "ms_sensors_write_resolution"
+   ]
+  },
+  {
+   "driver": "ucd9000",
+   "source": "drivers/hwmon/pmbus/ucd9000.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/gpio/driver.h"
+   ]
+  },
+  {
+   "driver": "ucd9200",
+   "source": "drivers/hwmon/pmbus/ucd9200.c",
+   "judged": false,
+   "result": "links"
+  },
+  {
+   "driver": "us5182d",
+   "source": "drivers/iio/light/us5182d.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "vcnl3020",
+   "source": "drivers/iio/proximity/vcnl3020.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "vcnl4000",
+   "source": "drivers/iio/light/vcnl4000.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function ktime_set"
+   ]
+  },
+  {
+   "driver": "vcnl4035",
+   "source": "drivers/iio/light/vcnl4035.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' undeclared here (not in a function)"
+   ]
+  },
+  {
+   "driver": "veml6030",
+   "source": "drivers/iio/light/veml6030.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "veml6070",
+   "source": "drivers/iio/light/veml6070.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "veml6075",
+   "source": "drivers/iio/light/veml6075.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "vl53l0x-i2c",
+   "source": "drivers/iio/proximity/vl53l0x-i2c.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "vl6180",
+   "source": "drivers/iio/light/vl6180.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "vz89x",
+   "source": "drivers/iio/chemical/vz89x.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "w83773g",
+   "source": "drivers/hwmon/w83773g.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "w83781d",
+   "source": "drivers/hwmon/w83781d.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_create_group"
+   ]
+  },
+  {
+   "driver": "w83791d",
+   "source": "drivers/hwmon/w83791d.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_create_group"
+   ]
+  },
+  {
+   "driver": "w83792d",
+   "source": "drivers/hwmon/w83792d.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_create_group"
+   ]
+  },
+  {
+   "driver": "w83793",
+   "source": "drivers/hwmon/w83793.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "header linux/fs.h"
+   ]
+  },
+  {
+   "driver": "w83795",
+   "source": "drivers/hwmon/w83795.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "function sysfs_chmod_file"
+   ]
+  },
+  {
+   "driver": "w83l785ts",
+   "source": "drivers/hwmon/w83l785ts.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "w83l786ng",
+   "source": "drivers/hwmon/w83l786ng.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "xdpe12284",
+   "source": "drivers/hwmon/pmbus/xdpe12284.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "xdpe152c4",
+   "source": "drivers/hwmon/pmbus/xdpe152c4.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "yamaha-yas530",
+   "source": "drivers/iio/magnetometer/yamaha-yas530.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "field '\u2026' has incomplete type"
+   ]
+  },
+  {
+   "driver": "zl6100",
+   "source": "drivers/hwmon/pmbus/zl6100.c",
+   "judged": false,
+   "result": "compile fails",
+   "missing": [
+    "'\u2026' redeclared as different kind of symbol"
+   ]
+  },
+  {
+   "driver": "zopt2201",
+   "source": "drivers/iio/light/zopt2201.c",
+   "judged": true,
+   "result": "links"
+  },
+  {
+   "driver": "zpa2326_i2c",
+   "source": "drivers/iio/pressure/zpa2326_i2c.c",
+   "judged": false,
+   "result": "link fails",
+   "missing": [
+    "zpa2326_isreg_precious",
+    "zpa2326_isreg_readable",
+    "zpa2326_isreg_writeable",
+    "zpa2326_pm_ops",
+    "zpa2326_probe",
+    "zpa2326_remove"
+   ]
+  }
+ ],
+ "counts": {
+  "compile fails": 107,
+  "links": 230,
+  "link fails": 34
+ },
+ "blockers": [
+  [
+   "field '\u2026' has incomplete type",
+   8
+  ],
+  [
+   "function sysfs_create_group",
+   5
+  ],
+  [
+   "header linux/fs.h",
+   4
+  ],
+  [
+   "ms_sensors_reset",
+   4
+  ],
+  [
+   "header linux/gpio/driver.h",
+   3
+  ],
+  [
+   "header linux/kthread.h",
+   3
+  ],
+  [
+   "array type has incomplete element type '\u2026'",
+   3
+  ],
+  [
+   "header linux/iio/driver.h",
+   3
+  ],
+  [
+   "'\u2026' undeclared here (not in a function)",
+   3
+  ],
+  [
+   "function device_for_each_child_node",
+   3
+  ],
+  [
+   "header linux/iio/common/st_sensors.h",
+   3
+  ],
+  [
+   "expected declaration specifiers or '\u2026' before numeric constant",
+   3
+  ],
+  [
+   "header linux/io.h",
+   2
+  ],
+  [
+   "header linux/spi/spi.h",
+   2
+  ],
+  [
+   "header linux/list.h",
+   2
+  ],
+  [
+   "header linux/cache.h",
+   2
+  ],
+  [
+   "'\u2026' has no member named '\u2026'",
+   2
+  ],
+  [
+   "ferry_i2c_driver",
+   2
+  ],
+  [
+   "header linux/irq_work.h",
+   2
+  ],
+  [
+   "invalid use of undefined type '\u2026'",
+   2
+  ],
+  [
+   "header linux/watchdog.h",
+   2
+  ],
+  [
+   "header linux/dev_printk.h",
+   2
+  ],
+  [
+   "header linux/iio/consumer.h",
+   2
+  ],
+  [
+   "function devm_gpiod_get_index",
+   2
+  ],
+  [
+   "ms_sensors_ht_read_temperature",
+   2
+  ],
+  [
+   "ms_sensors_read_serial",
+   2
+  ],
+  [
+   "ms_sensors_show_battery_low",
+   2
+  ],
+  [
+   "ms_sensors_write_resolution",
+   2
+  ],
+  [
+   "header linux/bug.h",
+   2
+  ],
+  [
+   "function regmap_reinit_cache",
+   2
+  ],
+  [
+   "'\u2026' redeclared as different kind of symbol",
+   2
+  ],
+  [
+   "function int_sqrt64",
+   2
+  ],
+  [
+   "header linux/iio/iio-gts-helper.h",
+   2
+  ],
+  [
+   "header linux/iio/common/st_sensors_i2c.h",
+   2
+  ],
+  [
+   "ad7091r_events",
+   1
+  ],
+  [
+   "ad7091r_probe",
+   1
+  ],
+  [
+   "ad7091r_volatile_reg",
+   1
+  ],
+  [
+   "ad7091r_writeable_reg",
+   1
+  ],
+  [
+   "function fwnode_irq_get",
+   1
+  ],
+  [
+   "adt7x10_dev_pm_ops",
+   1
+  ],
+  [
+   "adt7x10_probe",
+   1
+  ],
+  [
+   "adxl312_readable_regs_table",
+   1
+  ],
+  [
+   "adxl312_writable_regs_table",
+   1
+  ],
+  [
+   "adxl313_core_probe",
+   1
+  ],
+  [
+   "adxl313_readable_regs_table",
+   1
+  ],
+  [
+   "adxl313_writable_regs_table",
+   1
+  ],
+  [
+   "adxl314_readable_regs_table",
+   1
+  ],
+  [
+   "adxl314_writable_regs_table",
+   1
+  ],
+  [
+   "adxl31x_chip_info",
+   1
+  ],
+  [
+   "adxl345_core_probe",
+   1
+  ],
+  [
+   "adxl355_core_probe",
+   1
+  ],
+  [
+   "adxl355_readable_regs_tbl",
+   1
+  ],
+  [
+   "adxl355_writeable_regs_tbl",
+   1
+  ],
+  [
+   "adxl35x_chip_info",
+   1
+  ],
+  [
+   "function regmap_noinc_read",
+   1
+  ],
+  [
+   "adxl372_probe",
+   1
+  ],
+  [
+   "adxl372_readable_noinc_reg",
+   1
+  ],
+  [
+   "function devm_iio_kfifo_buffer_setup",
+   1
+  ],
+  [
+   "function __i2c_smbus_xfer",
+   1
+  ],
+  [
+   "bma400_probe",
+   1
+  ],
+  [
+   "bma400_regmap_config",
+   1
+  ],
+  [
+   "bmc150_magn_pm_ops",
+   1
+  ],
+  [
+   "bmc150_magn_probe",
+   1
+  ],
+  [
+   "bmc150_magn_regmap_config",
+   1
+  ],
+  [
+   "bmc150_magn_remove",
+   1
+  ],
+  [
+   "bme680_core_probe",
+   1
+  ],
+  [
+   "bme680_regmap_config",
+   1
+  ],
+  [
+   "bmg160_core_probe",
+   1
+  ],
+  [
+   "bmg160_core_remove",
+   1
+  ],
+  [
+   "bmg160_pm_ops",
+   1
+  ],
+  [
+   "variable '\u2026' has initializer but incomplete type",
+   1
+  ],
+  [
+   "bme280_chip_info",
+   1
+  ],
+  [
+   "bmp180_chip_info",
+   1
+  ],
+  [
+   "bmp280_chip_info",
+   1
+  ],
+  [
+   "bmp280_common_probe",
+   1
+  ],
+  [
+   "bmp280_dev_pm_ops",
+   1
+  ],
+  [
+   "bmp380_chip_info",
+   1
+  ],
+  [
+   "bmp580_chip_info",
+   1
+  ],
+  [
+   "bno055_probe",
+   1
+  ],
+  [
+   "bno055_regmap_config",
+   1
+  ],
+  [
+   "function i2c_acpi_new_device",
+   1
+  ],
+  [
+   "header linux/platform_data/emc2305.h",
+   1
+  ],
+  [
+   "header linux/f75375s.h",
+   1
+  ],
+  [
+   "header linux/dmi.h",
+   1
+  ],
+  [
+   "fxas21002c_core_probe",
+   1
+  ],
+  [
+   "fxas21002c_core_remove",
+   1
+  ],
+  [
+   "fxas21002c_pm_ops",
+   1
+  ],
+  [
+   "fxos8700_core_probe",
+   1
+  ],
+  [
+   "fxos8700_regmap_config",
+   1
+  ],
+  [
+   "header linux/clk.h",
+   1
+  ],
+  [
+   "hsc_common_probe",
+   1
+  ],
+  [
+   "hts221_pm_ops",
+   1
+  ],
+  [
+   "hts221_probe",
+   1
+  ],
+  [
+   "ms_sensors_ht_read_humidity",
+   1
+  ],
+  [
+   "ms_sensors_show_heater",
+   1
+  ],
+  [
+   "ms_sensors_write_heater",
+   1
+  ],
+  [
+   "function hweight16",
+   1
+  ],
+  [
+   "header linux/iio/accel/kxcjk_1013.h",
+   1
+  ],
+  [
+   "kxsd9_common_probe",
+   1
+  ],
+  [
+   "kxsd9_common_remove",
+   1
+  ],
+  [
+   "kxsd9_dev_pm_ops",
+   1
+  ],
+  [
+   "ltc2947_core_probe",
+   1
+  ],
+  [
+   "ltc2947_of_match",
+   1
+  ],
+  [
+   "ltc2947_pm_ops",
+   1
+  ],
+  [
+   "header linux/platform_data/ltc4245.h",
+   1
+  ],
+  [
+   "function of_property_read_u32_array",
+   1
+  ],
+  [
+   "function iio_device_claim_buffer_mode",
+   1
+  ],
+  [
+   "function bitmap_weight",
+   1
+  ],
+  [
+   "function fwnode_property_read_bool",
+   1
+  ],
+  [
+   "header linux/platform_data/max6697.h",
+   1
+  ],
+  [
+   "function wait_for_completion_killable_timeout",
+   1
+  ],
+  [
+   "mma7455_core_probe",
+   1
+  ],
+  [
+   "mma7455_core_regmap",
+   1
+  ],
+  [
+   "mma7455_core_remove",
+   1
+  ],
+  [
+   "header linux/of_irq.h",
+   1
+  ],
+  [
+   "mma9551_app_reset",
+   1
+  ],
+  [
+   "mma9551_gpio_config",
+   1
+  ],
+  [
+   "mma9551_read_accel_chan",
+   1
+  ],
+  [
+   "mma9551_read_accel_scale",
+   1
+  ],
+  [
+   "mma9551_read_config_word",
+   1
+  ],
+  [
+   "mma9551_read_config_words",
+   1
+  ],
+  [
+   "mma9551_read_status_word",
+   1
+  ],
+  [
+   "mma9551_read_status_words",
+   1
+  ],
+  [
+   "mma9551_read_version",
+   1
+  ],
+  [
+   "mma9551_set_device_state",
+   1
+  ],
+  [
+   "mma9551_set_power_state",
+   1
+  ],
+  [
+   "mma9551_sleep",
+   1
+  ],
+  [
+   "mma9551_write_config_word",
+   1
+  ],
+  [
+   "mma9551_write_config_words",
+   1
+  ],
+  [
+   "mpl115_dev_pm_ops",
+   1
+  ],
+  [
+   "mpl115_probe",
+   1
+  ],
+  [
+   "ms5611_probe",
+   1
+  ],
+  [
+   "ms_sensors_read_temp_and_pressure",
+   1
+  ],
+  [
+   "ms_sensors_tp_read_prom",
+   1
+  ],
+  [
+   "header linux/string_choices.h",
+   1
+  ],
+  [
+   "nct6775_probe",
+   1
+  ],
+  [
+   "nct6775_reg_is_word_sized",
+   1
+  ],
+  [
+   "function of_node_cmp",
+   1
+  ],
+  [
+   "function bin2hex",
+   1
+  ],
+  [
+   "rm3100_common_probe",
+   1
+  ],
+  [
+   "rm3100_readable_table",
+   1
+  ],
+  [
+   "rm3100_volatile_table",
+   1
+  ],
+  [
+   "rm3100_writable_table",
+   1
+  ],
+  [
+   "function iio_trigger_using_own",
+   1
+  ],
+  [
+   "function devm_regmap_field_bulk_alloc",
+   1
+  ],
+  [
+   "scd30_pm_ops",
+   1
+  ],
+  [
+   "scd30_probe",
+   1
+  ],
+  [
+   "function __stringify",
+   1
+  ],
+  [
+   "sps30_probe",
+   1
+  ],
+  [
+   "st_uvis25_pm_ops",
+   1
+  ],
+  [
+   "st_uvis25_probe",
+   1
+  ],
+  [
+   "header linux/time64.h",
+   1
+  ],
+  [
+   "function wait_for_completion_interruptible",
+   1
+  ],
+  [
+   "expected specifier-qualifier-list before '\u2026'",
+   1
+  ],
+  [
+   "header linux/platform_data/tsl2772.h",
+   1
+  ],
+  [
+   "ms_sensors_convert_and_read",
+   1
+  ],
+  [
+   "ms_sensors_read_prom_word",
+   1
+  ],
+  [
+   "function ktime_set",
+   1
+  ],
+  [
+   "function sysfs_chmod_file",
+   1
+  ],
+  [
+   "zpa2326_isreg_precious",
+   1
+  ],
+  [
+   "zpa2326_isreg_readable",
+   1
+  ],
+  [
+   "zpa2326_isreg_writeable",
+   1
+  ],
+  [
+   "zpa2326_pm_ops",
+   1
+  ],
+  [
+   "zpa2326_probe",
+   1
+  ],
+  [
+   "zpa2326_remove",
+   1
+  ]
+ ]
+}

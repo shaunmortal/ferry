@@ -260,7 +260,10 @@ static int __init ferry_init(void)
 	log_buf = vmalloc(LOG_SIZE);
 	if (!log_buf)
 		return -ENOMEM;
-	ret = i2c_add_adapter(&ferry_adap);
+	/* bus 1, as on QNX (/sys/bus/i2c/devices/1-<addr>): drivers that name themselves after
+	 * their client (si7020: "1-0040") then print the same name on both sides */
+	ferry_adap.nr = 1;
+	ret = i2c_add_numbered_adapter(&ferry_adap);
 	if (ret) {
 		vfree(log_buf);
 		return ret;

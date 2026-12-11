@@ -1,0 +1,28 @@
+{
+ "driver": "adc081c",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:adc081c\\n",
+  "client/name": "adc081c\\n",
+  "iio/in_voltage_raw": "!ENXIO",
+  "iio/in_voltage_scale": "!EINVAL",
+  "iio/name": "1-0050\\n"
+ },
+ "linux_bus": [
+  "n 50"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:adc081c\\n",
+  "client/name": "adc081c\\n",
+  "iio/in_voltage_raw": "!ENXIO",
+  "iio/in_voltage_scale": "!EINVAL",
+  "iio/name": "1-0050\\n"
+ },
+ "qnx_bus": [
+  "n 50"
+ ]
+}

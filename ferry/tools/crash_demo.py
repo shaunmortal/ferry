@@ -109,6 +109,7 @@ pids() {{
   if [ $n -gt $seen ]; then tail -n +$((seen + 1)) $D/slm.log | sed 's/^/LOG /'; seen=$n; fi
 }}
 pids
+echo "TYPES $(pidin -F '%N %_' | grep ferry- | tr '\\n' ';')"
 
 k=0
 while [ $k -lt {FRAMES} ]; do
@@ -125,6 +126,8 @@ while [ $k -lt {FRAMES} ]; do
 done
 kill $S 2>/dev/null
 slay -f slm ferry-si7020 ferry-tmp102 ferry-tsl2563-v6.8 i2c-ferry >/dev/null 2>&1
+# dumper keeps the crash's core (about 11 MB); the demo needs only SLM's log, and /data is small
+rm -f /var/dumper/ferry-tsl2563-v6.8.core
 true
 """
 
@@ -162,6 +165,9 @@ def events(line):
         SLM_SEEN.clear()
         SLM_SEEN.update(now)
         return out
+    if tag == "TYPES":      # pidin's secpol type of each driver process
+        found = [e.split() for e in rest.split(";") if len(e.split()) == 2]
+        return [dict(kind="note", text="secpol: " + ", ".join(f"{p.rsplit('/', 1)[-1]} runs as {t}" for p, t in found))]
     if tag == "LOG":
         return [dict(kind="log", text=rest.removeprefix("slm: "))]
     if tag == "BUG":

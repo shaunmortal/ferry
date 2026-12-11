@@ -1,0 +1,30 @@
+{
+ "driver": "hs3001",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hs3001\\n",
+  "client/name": "hs3001\\n",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "hs3001\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "linux_bus": [
+  "n 44",
+  "n 44"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:hs3001\\n",
+  "client/name": "hs3001\\n",
+  "hwmon/humidity1_input": "!ENXIO",
+  "hwmon/name": "hs3001\\n",
+  "hwmon/temp1_input": "!ENXIO"
+ },
+ "qnx_bus": [
+  "n 44",
+  "n 44"
+ ]
+}

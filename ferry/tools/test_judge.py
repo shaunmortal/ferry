@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench import verdict  # noqa: E402
-from judge import collapse, compare  # noqa: E402
+from judge import DRIVERS, collapse, compare, fixed_upstream  # noqa: E402
 from report import qnx_side  # noqa: E402
 
 DRV = dict(file="tmp006")
@@ -57,6 +57,17 @@ def test_report_rebuilds_qnx_side_from_diff_lines():
              diffs=["bus: the same but for repeats: linux 2 messages, qnx 1"])
     assert qnx_side(r) == ({"a": "1"}, None)
 
+
+
+def test_fixed_upstream_explains_only_its_own_files_and_never_the_bus():
+    lm87 = DRIVERS["lm87"]
+    assert fixed_upstream(lm87, ["hwmon/vrm: linux '255' qnx '0'"])
+    assert not fixed_upstream(lm87, ["hwmon/vrm: linux '255' qnx '0'", "bus: linux [] qnx []"])
+    assert not fixed_upstream(lm87, ["hwmon/in0_input: linux '1' qnx '2'"])
+    assert not fixed_upstream(DRIVERS["tmp102"], ["hwmon/vrm: linux '255' qnx '0'"])
+    # the write-back pass reads each file again after writing it, as after/<file>
+    assert fixed_upstream(lm87, ["after/hwmon/vrm: linux '255' qnx '0'", "hwmon/vrm: linux '255' qnx '0'"])
+    assert not fixed_upstream(lm87, ["after/hwmon/in0_input: linux '1' qnx '2'"])
 
 if __name__ == "__main__":
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_")]

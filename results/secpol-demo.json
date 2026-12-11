@@ -1,0 +1,51 @@
+{
+ "seed": 1,
+ "restricted": [
+  "type ferry_si7020_t restricted",
+  "type ferry_tmp102_t restricted",
+  "type ferry_tsl2561_t restricted"
+ ],
+ "cases": [
+  {
+   "case": "si7020 in its own type",
+   "driver": "si7020",
+   "type": "ferry_si7020_t",
+   "want": "bound",
+   "probe": "bound",
+   "runs-as": "ferry_si7020_t",
+   "read": "6684",
+   "err": "/tmp/ferry/ferry-si7020: si7020 bound to /dev/i2c9 at 0x40"
+  },
+  {
+   "case": "tmp102 in its own type",
+   "driver": "tmp102",
+   "type": "ferry_tmp102_t",
+   "want": "bound",
+   "probe": "bound",
+   "runs-as": "ferry_tmp102_t",
+   "read": "23500",
+   "err": "1-0048: initialized"
+  },
+  {
+   "case": "tmp102 in si7020's type",
+   "driver": "tmp102",
+   "type": "ferry_si7020_t",
+   "want": "failed",
+   "probe": "failed",
+   "runs-as": "type",
+   "read": "cat: /sys/class/hwmon/hwmon0/temp1_input: No such file or directory",
+   "err": "ferry: cannot serve /sys/bus/i2c/devices/1-0048/name: Permission denied"
+  },
+  {
+   "case": "tmp102 as root (unrestricted)",
+   "driver": "tmp102",
+   "type": null,
+   "want": "bound",
+   "probe": "bound",
+   "runs-as": "user_root_t",
+   "read": "23500",
+   "err": "1-0048: initialized"
+  }
+ ],
+ "ok": true
+}

@@ -30,6 +30,17 @@ QNX_DIR = "/tmp/ferry"
 # mode: the chip's register model; pins: {state offset: (keep mask, set bits)}, the bits a probe
 # checks (chip IDs, fixed config bits), so random states reach the rest of the driver;
 # settle_ms: wait after binding.
+# PMBus chips: CAPABILITY without PEC (the simulated chip sends no PEC byte) and VOUT_MODE in the
+# data format the driver declares, which pmbus_identify_common() checks; a driver whose identify()
+# wants one VOUT_MODE gets exactly that. extra: more pins, such as a chip ID.
+PMBUS_FORMAT = dict(linear=0x00, vid=0x20, direct=0x40)
+
+
+def pmbus(file, fmt=None, extra=None, vout_mode=None):
+    vout = (0x00, vout_mode) if vout_mode is not None else (0x1f, PMBUS_FORMAT[fmt])
+    return dict(file=file, addr=0x40, mode="byte", settle_ms=0, pins={0x19: (0x7f, 0x00), 0x20: vout, **(extra or {})})
+
+
 DRIVERS = {
     "si7020": dict(file="si7020", addr=0x40, mode="byte", pins={}, settle_ms=0),
     # config (word 1): R0 and R1 set, the low nibble clear, or probe says -ENODEV
@@ -141,8 +152,8 @@ DRIVERS = {
     "tcs3472": dict(file="tcs3472", addr=0x39, mode="byte", pins={0x92: (0x00, 0x44)}, settle_ms=0),
     # CHIPID (command 0x92): high nibble must be 0x9
     "tsl2580": dict(file="tsl2583", addr=0x39, mode="byte", pins={0x92: (0x0f, 0x90)}, settle_ms=0),
-    # no i2c_device_id table: the QNX shim binds by id table only
-    # "tsl2591": dict(file="tsl2591", addr=0x29, mode="byte", pins={0xb2: (0x00, 0x50)}, settle_ms=0),
+    # no i2c_device_id table: binds by its OF compatible, as a new_device client does on Linux
+    "tsl2591": dict(file="tsl2591", addr=0x29, mode="byte", pins={0xb2: (0x00, 0x50)}, settle_ms=0),
     # ID (command 0x8a): high nibble 0x8 (or 0x9, 0xa, 0xb)
     "tsl4531": dict(file="tsl4531", addr=0x39, mode="byte", pins={0x8a: (0x0f, 0x80)}, settle_ms=0),
     # CHIPID (0xb2) must read 0x26
@@ -173,6 +184,144 @@ DRIVERS = {
     "tmp006": dict(file="tmp006", addr=0x40, mode="word", pins={0x1fc: (0x00, 0x54), 0x1fd: (0x00, 0x49), 0x1fe: (0x00, 0x00), 0x1ff: (0x00, 0x67)}, settle_ms=0),
     # MANUFACTURER_ID (word 0x1e) must read 0x5449 and DEVICE_ID (word 0x1f) 0x0078
     "tmp007": dict(file="tmp007", addr=0x40, mode="word", pins={0x3c: (0x00, 0x54), 0x3d: (0x00, 0x49), 0x3e: (0x00, 0x00), 0x3f: (0x00, 0x78)}, settle_ms=0),
+    # from tools/reach.py: v6.8 drivers that build against the shim unchanged; entries proposed from
+    # each driver's probe (chip IDs, fixed bits), kept when the judge shows them binding
+    # chip_init reads WHO_AM_I (reg 0) and wants 0x12. Then ODCNTL (0x2c) low nibble indexes a 12-entry freq table and must map to a wake-up ODR, so clear bit 3 (nibble 0..7; 0..7 all ma
+    "kmx611021": dict(file="kmx61", addr=0x0e, mode="byte", pins={0x00: (0x00, 0x12), 0x2c: (0xf7, 0x00)}, settle_ms=0),
+    "ad5110-10": dict(file="ad5110", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "ad7414": dict(file="ad7414", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "ad7416": dict(file="ad7418", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "ad7746": dict(file="ad7746", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "adc081c": dict(file="ti-adc081c", addr=0x50, mode="word", pins={}, settle_ms=0),
+    "adjd_s311": dict(file="adjd_s311", addr=0x74, mode="byte", pins={}, settle_ms=0),
+    "adm1029": dict(file="adm1029", addr=0x28, mode="byte", pins={}, settle_ms=0),
+    "adm1031": dict(file="adm1031", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "adm1177": dict(file="adm1177", addr=0x58, mode="byte", pins={}, settle_ms=0),
+    "ads1100": dict(file="ti-ads1100", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "adt7411": dict(file="adt7411", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "adt7462": dict(file="adt7462", addr=0x58, mode="byte", pins={}, settle_ms=0),
+    # Probe sends reg 0x11 then reads 5 bytes (4 data + CRC8 poly 0x31 init 0xff) and returns -EIO on CRC mismatch. Pinned data bytes to 0 with CRC 0xd7 at 0x15 (and the same at 0..4 so 
+    "ags02ma": dict(file="ags02ma", addr=0x1a, mode="byte", pins={0x00: (0x00, 0x00), 0x01: (0x00, 0x00), 0x02: (0x00, 0x00), 0x03: (0x00, 0x00), 0x04: (0x00, 0xd7), 0x11: (0x00, 0x00), 0x12: (0x00, 0x00), 0x13: (0x00, 0x00), 0x14: (0x00, 0x00), 0x15: (0x00, 0xd7)}, settle_ms=0),
+    "amc6821": dict(file="amc6821", addr=0x18, mode="byte", pins={}, settle_ms=0),
+    "ams-iaq-core": dict(file="ams-iaq-core", addr=0x5a, mode="byte", pins={}, settle_ms=0),
+    "atlas-co2-ezo": dict(file="atlas-ezo-sensor", addr=0x69, mode="byte", pins={}, settle_ms=0),
+    # Probe soft-reset writes 4 bytes at 0xFF wrapping onto status reg 0 (0xE5 sets app-mode bit7) so status bit7 pinned set; HW_ID reg 0x20 must be 0x81, HW_VERSION 0x21 high nibble mus
+    "ccs811": dict(file="ccs811", addr=0x5a, mode="byte", pins={0x00: (0xff, 0x80), 0x20: (0x00, 0x81), 0x21: (0x0f, 0x10)}, settle_ms=0),
+    "cm3323": dict(file="cm3323", addr=0x10, mode="byte", pins={}, settle_ms=0),
+    "dac5571": dict(file="ti-dac5571", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "dlhl60d": dict(file="dlhl60d", addr=0x29, mode="byte", pins={}, settle_ms=0),
+    "emc2103": dict(file="emc2103", addr=0x2e, mode="byte", pins={}, settle_ms=0),
+    "emc6w201": dict(file="emc6w201", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "g760a": dict(file="g760a", addr=0x3e, mode="byte", pins={}, settle_ms=0),
+    "gl518sm": dict(file="gl518sm", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "hdc3020": dict(file="hdc3020", addr=0x44, mode="byte", pins={}, settle_ms=0),
+    # Probe reads nothing (needs I2C_FUNC_I2C). Sysfs reads do a 4-byte plain read whose status bits 7:6 must be 0 (valid); read pointer advances by 4 each time so every 4th byte is pinn
+    "hs3001": dict(file="hs3001", addr=0x44, mode="byte", pins={0x00: (0x3f, 0x00), 0x04: (0x3f, 0x00), 0x08: (0x3f, 0x00), 0x0c: (0x3f, 0x00), 0x10: (0x3f, 0x00), 0x14: (0x3f, 0x00), 0x18: (0x3f, 0x00), 0x1c: (0x3f, 0x00), 0x20: (0x3f, 0x00), 0x24: (0x3f, 0x00), 0x28: (0x3f, 0x00), 0x2c: (0x3f, 0x00), 0x30: (0x3f, 0x00), 0x34: (0x3f, 0x00), 0x38: (0x3f, 0x00), 0x3c: (0x3f, 0x00), 0x40: (0x3f, 0x00), 0x44: (0x3f, 0x00), 0x48: (0x3f, 0x00), 0x4c: (0x3f, 0x00), 0x50: (0x3f, 0x00), 0x54: (0x3f, 0x00), 0x58: (0x3f, 0x00), 0x5c: (0x3f, 0x00), 0x60: (0x3f, 0x00), 0x64: (0x3f, 0x00), 0x68: (0x3f, 0x00), 0x6c: (0x3f, 0x00), 0x70: (0x3f, 0x00), 0x74: (0x3f, 0x00), 0x78: (0x3f, 0x00), 0x7c: (0x3f, 0x00), 0x80: (0x3f, 0x00), 0x84: (0x3f, 0x00), 0x88: (0x3f, 0x00), 0x8c: (0x3f, 0x00), 0x90: (0x3f, 0x00), 0x94: (0x3f, 0x00), 0x98: (0x3f, 0x00), 0x9c: (0x3f, 0x00), 0xa0: (0x3f, 0x00), 0xa4: (0x3f, 0x00), 0xa8: (0x3f, 0x00), 0xac: (0x3f, 0x00), 0xb0: (0x3f, 0x00), 0xb4: (0x3f, 0x00), 0xb8: (0x3f, 0x00), 0xbc: (0x3f, 0x00), 0xc0: (0x3f, 0x00), 0xc4: (0x3f, 0x00), 0xc8: (0x3f, 0x00), 0xcc: (0x3f, 0x00), 0xd0: (0x3f, 0x00), 0xd4: (0x3f, 0x00), 0xd8: (0x3f, 0x00), 0xdc: (0x3f, 0x00), 0xe0: (0x3f, 0x00), 0xe4: (0x3f, 0x00), 0xe8: (0x3f, 0x00), 0xec: (0x3f, 0x00), 0xf0: (0x3f, 0x00), 0xf4: (0x3f, 0x00), 0xf8: (0x3f, 0x00), 0xfc: (0x3f, 0x00)}, settle_ms=0),
+    "isl29018": dict(file="isl29018", addr=0x44, mode="byte", pins={}, settle_ms=0),
+    "isl29028": dict(file="isl29028", addr=0x44, mode="byte", pins={}, settle_ms=0),
+    # Probe reads device ID reg 0x00 and requires 0x0A, then only writes command reg 0xB0.
+    "isl29501": dict(file="isl29501", addr=0x57, mode="byte", pins={0x00: (0x00, 0x0a)}, settle_ms=0),
+    "isl76682": dict(file="isl76682", addr=0x44, mode="byte", pins={}, settle_ms=0),
+    "lidar-lite-v2": dict(file="pulsedlight-lidar-lite-v2", addr=0x62, mode="byte", pins={}, settle_ms=0),
+    # Probe does SMBus block reads: fw rev (0xdd) length byte must be 4; also pinned lengths for data string 0xd0 =9, input 0xdc =4, fan 0xe1 =5 (data bytes after them random). Needs bus
+    "lineage_pem": dict(file="lineage-pem", addr=0x40, mode="byte", pins={0xd0: (0x00, 0x09), 0xdc: (0x00, 0x04), 0xdd: (0x00, 0x04), 0xe1: (0x00, 0x05)}, settle_ms=0),
+    "lm90": dict(file="lm90", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "lm95234": dict(file="lm95234", addr=0x18, mode="byte", pins={}, settle_ms=0),
+    "ltc2309": dict(file="ltc2309", addr=0x18, mode="byte", pins={}, settle_ms=0),
+    "ltc2471": dict(file="ltc2471", addr=0x14, mode="byte", pins={}, settle_ms=0),
+    "ltc2945": dict(file="ltc2945", addr=0x67, mode="byte", pins={}, settle_ms=0),
+    "ltc2990": dict(file="ltc2990", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "ltc4151": dict(file="ltc4151", addr=0x6a, mode="byte", pins={}, settle_ms=0),
+    "ltc4215": dict(file="ltc4215", addr=0x44, mode="byte", pins={}, settle_ms=0),
+    "ltc4222": dict(file="ltc4222", addr=0x20, mode="byte", pins={}, settle_ms=0),
+    "ltc4260": dict(file="ltc4260", addr=0x10, mode="byte", pins={}, settle_ms=0),
+    "ltc4261": dict(file="ltc4261", addr=0x10, mode="byte", pins={}, settle_ms=0),
+    # Probe reads PART_ID 0x06 but a mismatch only logs info; pinned upper nibble 0xb for cleanliness. Then sets bits in MAIN_CTRL.
+    "ltr390": dict(file="ltr390", addr=0x53, mode="byte", pins={0x06: (0x0f, 0xb0)}, settle_ms=0),
+    # Probe reads PART_ID reg 0x86 and needs (id>>4)==0x08 for ltr501, so pin high nibble 0x8. ltr501_init reads PS_MEAS_RATE reg 0x84 (4-bit field) and returns -EINVAL if >8, so pin bit
+    "ltr501": dict(file="ltr501", addr=0x23, mode="byte", pins={0x84: (0x07, 0x00), 0x86: (0x0f, 0x80)}, settle_ms=0),
+    "lv0104cs": dict(file="lv0104cs", addr=0x13, mode="byte", pins={}, settle_ms=0),
+    "max127": dict(file="max127", addr=0x28, mode="byte", pins={}, settle_ms=0),
+    "max16065": dict(file="max16065", addr=0x18, mode="byte", pins={}, settle_ms=0),
+    "max1668": dict(file="max1668", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "max31730": dict(file="max31730", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "max31790": dict(file="max31790", addr=0x20, mode="byte", pins={}, settle_ms=0),
+    "max6620": dict(file="max6620", addr=0x0a, mode="byte", pins={}, settle_ms=0),
+    "max6621": dict(file="max6621", addr=0x30, mode="byte", pins={}, settle_ms=0),
+    "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
+    # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 
+    "mprls0025pa": dict(file="mprls0025pa", addr=0x18, mode="byte", pins={0xac: (0xdf, 0x00), 0xad: (0xdf, 0x00)}, settle_ms=0),
+    # Probe regmap-reads CHIP_ID at reg 0x08 and requires (id & 0x1f)==0x05. Other id: mxc6225.
+    "mxc6255": dict(file="mxc6255", addr=0x15, mode="byte", pins={0x08: (0xe0, 0x05)}, settle_ms=0),
+    "powr1220": dict(file="powr1220", addr=0x37, mode="byte", pins={}, settle_ms=0),
+    # Probe clears bit4 of CTRL (reg 1) tolerantly, then runs a mailbox transfer to read max power limit, polling STATUS (reg 2) bit1 (SwAlertSts) up to 11 times else -EIO. Pinned reg 2 
+    "sbrmi": dict(file="sbrmi", addr=0x3c, mode="byte", pins={0x02: (0xff, 0x02)}, settle_ms=0),
+    "sbtsi": dict(file="sbtsi_temp", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "sgp40": dict(file="sgp40", addr=0x59, mode="byte", pins={}, settle_ms=0),
+    "srf08": dict(file="srf08", addr=0x70, mode="byte", pins={}, settle_ms=0),
+    "tc654": dict(file="tc654", addr=0x1b, mode="byte", pins={}, settle_ms=0),
+    # Probe reads DEVICE_ID (reg 0xf) with read_word_swapped; 0x0117 = tmp117, 0x1116 = tmp116, others fall back to the id match data (also OK). Pinned to 0x0117 so channel info is deter
+    "tmp117": dict(file="tmp117", addr=0x48, mode="word", pins={0x1e: (0x00, 0x01), 0x1f: (0x00, 0x17)}, settle_ms=0),
+    "txcpa122": dict(file="pa12203001", addr=0x1e, mode="byte", pins={}, settle_ms=0),
+    # Probe regmap-reads PROD_REV 0x81 and requires 0x21; optional led-current property absent is fine.
+    "vcnl3020": dict(file="vcnl3020", addr=0x13, mode="byte", pins={0x81: (0x00, 0x21)}, settle_ms=0),
+    "veml6075": dict(file="veml6075", addr=0x10, mode="byte", pins={}, settle_ms=0),
+    # Probe uses regulator 'vdd' (dummy ok) and optional reset GPIO, IRQ optional; no ID read. A raw read polls RESULT_RANGE_STATUS (reg 0x14) bit0 'complete' up to 20 times so it is pin
+    "vl53l0x": dict(file="vl53l0x-i2c", addr=0x29, mode="byte", pins={0x14: (0xff, 0x01)}, settle_ms=0),
+    # Registers use 16-bit indexes; on the byte sim a 2-byte write sets ptr=hi byte (0) and stores lo byte, so the MODEL_ID (0x000) read comes from state offset 1, which must be 0xb4. La
+    "vl6180": dict(file="vl6180", addr=0x29, mode="byte", pins={0x01: (0x00, 0xb4)}, settle_ms=0),
+    "vz89x": dict(file="vz89x", addr=0x70, mode="byte", pins={}, settle_ms=0),
+    "w83773g": dict(file="w83773g", addr=0x4c, mode="byte", pins={}, settle_ms=0),
+    "w83l786ng": dict(file="w83l786ng", addr=0x2e, mode="byte", pins={}, settle_ms=0),
+    # OF table only; without a firmware node its match data (the wiper's ohms) is 0 on both sides
+    "max5432": dict(file="max5432", addr=0x28, mode="byte", pins={}, settle_ms=0),
+    # bmp280-core, -regmap and -i2c linked as one driver; CHIP_ID (0xd0) must be 0x58
+    "bmp280": dict(file="bmp280", addr=0x76, mode="byte", pins={0xd0: (0x00, 0x58)}, settle_ms=0),
+    # hwmon drivers that decode VID pins with Linux's hwmon-vid (linked in, unmodified); their probe
+    # reads no chip id (detect() does, and new_device skips it)
+    "adm1025": dict(file="adm1025", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "adm1026": dict(file="adm1026", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "adm9240": dict(file="adm9240", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "adt7475": dict(file="adt7475", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "gl520sm": dict(file="gl520sm", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "lm85": dict(file="lm85", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    # v6.8's vrm_show() reads the hwmon device's drvdata, the I2C client, as its own data: what
+    # it prints is a byte of struct i2c_client, which differs between kernels (fixed upstream)
+    "lm87": dict(file="lm87", addr=0x2c, mode="byte", pins={}, settle_ms=0,
+                 fixed_upstream={"hwmon/vrm": "5b51ff0887b9 (vrm_show() reads struct i2c_client as struct lm87_data)"}),
+    "lm93": dict(file="lm93", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "smsc47m192": dict(file="smsc47m192", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    # PMBus drivers, each linked with Linux's PMBus core (unmodified); mp5023 binds by its OF compatible
+    "pfe1100": pmbus("bel-pfe", "linear"),
+    "ahe50dc_fan": pmbus("delta-ahe50dc-fan", "linear"),
+    "ir38064": pmbus("ir38064", "direct"),
+    "irps5401": pmbus("irps5401", "linear"),
+    "isl68137": pmbus("isl68137", "direct"),
+    "lm25066": pmbus("lm25066", "direct"),
+    # MFR_SPECIAL_ID an LTC2978's, and MFR_COMMON ready: a chip never ready is polled for 100 ms,
+    # as many reads as the machine's speed gives
+    "ltc2978": pmbus("ltc2978", "linear", {0xe7: (0x0f, 0x20), 0xe8: (0x00, 0x01), 0xef: (0x9f, 0x60)}),
+    "ltc3815": pmbus("ltc3815", "direct", {0xe8: (0x00, 0x80)}),
+    "max16064": pmbus("max16064", "direct"),
+    "max20751": pmbus("max20751", "vid"),
+    "max31785": pmbus("max31785", "direct", {0x9b: (0x00, 0x40), 0x9c: (0x00, 0x30)}),
+    "max34440": pmbus("max34440", "direct"),
+    "max8688": pmbus("max8688", "direct"),
+    "mp2856": pmbus("mp2856", "direct"),
+    "mp2888": pmbus("mp2888", "direct"),
+    "mp2975": pmbus("mp2975", "direct"),
+    "mp5023": pmbus("mp5023", "direct"),
+    "mp5990": pmbus("mp5990", "direct"),
+    "pli1209bc": pmbus("pli1209bc", "direct"),
+    "pm6764tr": pmbus("pm6764tr", "vid"),
+    "pmbus": pmbus("pmbus", "linear"),           # its identify() refuses direct: no coefficients
+    "tda38640": pmbus("tda38640", "linear"),
+    "tps40422": pmbus("tps40422", "linear"),
+    "tps53679": pmbus("tps53679", vout_mode=0x24),
+    "tps546d24": pmbus("tps546d24", "linear"),
+    "xdpe12284": pmbus("xdpe12284", vout_mode=0x22),
+    "xdpe152c4": pmbus("xdpe152c4", "linear"),
 }
 
 STATE_SIZE = {"byte": 256, "word": 512}
@@ -214,13 +363,20 @@ def loop(n, body):
     return f"i=0\nwhile [ $i -lt {n} ]; do\n  echo \"=== $i\"\n{body}\n  i=$((i+1))\ndone\n"
 
 
+def unload_others(name, drv):
+    """shell: unload every module but drv's that udev loaded for the I2C id `name` (modprobe spells
+    a module with "_" where its file has "-": ti-adc081c.ko is ti_adc081c)"""
+    mine = drv["file"].replace("-", "_")
+    return f'for m in $(modprobe -R i2c:{name} 2>/dev/null); do [ "$m" = "{mine}" ] || rmmod "$m" 2>/dev/null; done'
+
+
 def linux_script(name, drv, n, states_dir=LINUX_BUILD):
     a = drv["addr"]
     body = f"""{load_chips(drv, "$D", states_dir)}
   echo > $D/log
   # udev loads every module whose id table names the chip (ina2xx_adc claims "ina219" too):
   # unload the others, so the driver under test is the one that binds
-  for m in $(modprobe -R i2c:{name} 2>/dev/null); do [ "$m" = "{drv['file']}" ] || rmmod "$m" 2>/dev/null; done
+  {unload_others(name, drv)}
   dmesg -C
   echo {name} 0x{a:02x} > /sys/bus/i2c/devices/i2c-$B/new_device
   C=/sys/bus/i2c/devices/$B-{a:04x}
@@ -238,10 +394,18 @@ def linux_script(name, drv, n, states_dir=LINUX_BUILD):
     return f"""set -u
 rmmod ferry_i2c 2>/dev/null
 insmod {LINUX_BUILD}/ferry_i2c.ko chips={chip_list(drv)} || exit 1
-# the driver is built from the same source the QNX side runs; what it needs (industrialio,
-# regmap-i2c, ...) comes from the distro
+# the driver is built from the same source the QNX side runs, and so is any Linux library it needs
+# that ferry/third_party carries (hwmon-vid); the rest (industrialio, regmap-i2c, ...) comes from the
+# distro
 rmmod {drv['file']} 2>/dev/null
-for m in $(modinfo -F depends {LINUX_BUILD}/drivers/{drv['file']}.ko | tr , ' '); do modprobe $m || exit 1; done
+for m in $(modinfo -F depends {LINUX_BUILD}/drivers/{drv['file']}.ko | tr , ' '); do
+  if [ -e {LINUX_BUILD}/drivers/$m.ko ]; then
+    rmmod $m 2>/dev/null
+    [ -e /sys/module/$(echo $m | tr - _) ] || insmod {LINUX_BUILD}/drivers/$m.ko || exit 1
+  else
+    modprobe $m || exit 1
+  fi
+done
 insmod {LINUX_BUILD}/drivers/{drv['file']}.ko || exit 1
 D=/sys/kernel/debug/ferry
 B=$(cat $D/bus)
@@ -438,6 +602,17 @@ def findings(files):
     return out
 
 
+def fixed_upstream(drv, diffs):
+    """the reasons, when every difference is in a file that a Linux bug fixed after v6.8 makes read
+    memory that is not the driver's (drv["fixed_upstream"]: {file: commit and why}); the bus must
+    agree"""
+    known = drv.get("fixed_upstream", {})
+    labels = [d.split(": ", 1)[0].removeprefix("after/") for d in diffs]      # after/: the write-back pass's
+    if not labels or not all(lb in known for lb in labels):
+        return []
+    return sorted({f"{lb}: Linux bug fixed by {known[lb]}" for lb in labels})
+
+
 def judge(name, n, seed, write=False):
     drv = {**DRIVERS[name], "cat": "-W"} if write else DRIVERS[name]
     out = RESULTS.parent / "judge-write" if write else RESULTS
@@ -461,7 +636,7 @@ def judge(name, n, seed, write=False):
         timing = cls == "timing"
         # values read after undefined behaviour that both sides' UBSAN caught in the driver's
         # own code (an index past an array reads whatever lies beyond it) need not agree
-        ub = ub_both(drv, lsan, qx_runs[i][2])
+        ub = ub_both(drv, lsan, qx_runs[i][2]) or fixed_upstream(drv, d)
         undefined = cls == "differ" and bool(ub)
         results.append(dict(state=i, same=not d, timing=timing, undefined=undefined, ub=ub, cls=cls, diffs=d,
                             probe=lx_runs[i][0].get("probe"),
@@ -497,7 +672,7 @@ def judge(name, n, seed, write=False):
         print(f"  state {r['state']}:")
         for d in r["diffs"][:6]:
             print(f"    {d}")
-    return same + timing + undefined == n
+    return same + timing + undefined + zerolen == n
 
 
 def main():

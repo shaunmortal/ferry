@@ -1,0 +1,42 @@
+# Ferry's checks that need no QNX SDP. Building for QNX and running the judge need a licensed SDP
+# and a QNX target (README: Run it); this runs everything any machine can.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Judge, benchmark and report logic
+        run: python3 ferry/tools/test_judge.py
+      - name: The report rebuilds from the stored results, and its script parses
+        run: |
+          python3 ferry/tools/report.py
+          python3 -c "import re, sys; h = open('results/ferry-report.html').read(); open(sys.argv[1], 'w').write('\n'.join(re.findall(r'<script>(.*?)</script>', h, re.S)))" "$RUNNER_TEMP/report.js"
+          node --check "$RUNNER_TEMP/report.js"
+      - name: The README's totals are the stored results' totals
+        run: |
+          total="$(python3 ferry/tools/summary.py | tail -1)"
+          echo "$total"
+          grep -qF "$total" README.md
+          checks="$(python3 ferry/tools/summary.py --checks)"
+          echo "$checks"
+          grep -qF "$checks" README.md
+      - name: Linux-side tools build without warnings
+        run: |
+          for t in ferry-cat ferry-sensors; do
+            gcc -O2 -Wall -Wextra -Werror -o "$RUNNER_TEMP/$t" "ferry/tools/$t.c"
+          done
+      - name: Upstream patches pass the kernel's checkpatch
+        run: |
+          base=https://raw.githubusercontent.com/torvalds/linux/v6.8/scripts
+          mkdir -p "$RUNNER_TEMP/scripts"
+          for f in checkpatch.pl spelling.txt const_structs.checkpatch; do
+            curl -fsSL "$base/$f" -o "$RUNNER_TEMP/scripts/$f"
+          done
+          # no kernel history here to resolve Fixes: ids; quoted kernel log lines keep their length;
+          # the submitter adds Signed-off-by when sending (an AI assistant must not: coding-assistants.rst)
+          perl "$RUNNER_TEMP/scripts/checkpatch.pl" --no-tree \
+            --ignore UNKNOWN_COMMIT_ID,COMMIT_LOG_LONG_LINE,MISSING_SIGN_OFF ferry/upstream/*.patch

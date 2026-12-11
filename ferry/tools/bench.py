@@ -26,8 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from judge import (DRIVERS, FERRY, LINUX_BUILD, QNX_DIR, REPO, RESULTS, RunError, compare,  # noqa: E402
-                   linux_script, make_states, parse, qnx_script, run, san_sites, to_qnx, ub_both,
-                   write_states)
+                   fixed_upstream, linux_script, make_states, parse, qnx_script, run, san_sites, to_qnx, ub_both,
+                   unload_others, write_states)
 
 OUT = REPO / "results" / "ferry-bench"
 LINUX = ["colima", "ssh", "--", "sudo", "sh"]
@@ -52,7 +52,7 @@ def verdict(drv, a, b, lsan):
     if b is None:
         return "incomplete", ["run incomplete"]
     diffs, cls = compare(a, b)
-    if cls == "differ" and ub_both(drv, lsan, b[2]):
+    if cls == "differ" and (ub_both(drv, lsan, b[2]) or fixed_upstream(drv, diffs)):
         cls = "undefined"
     return cls, diffs
 
@@ -161,8 +161,9 @@ MUTANTS = [
 ]
 
 
-def source(drv):
-    return next(DRIVER_SRC.glob(f"**/{drv['file']}.c"))
+def sources(drv):
+    """the driver's source files: one, or for a driver of several files (bmp280) each <file>-*.c"""
+    return sorted(DRIVER_SRC.glob(f"**/{drv['file']}.c")) or sorted(DRIVER_SRC.glob(f"**/{drv['file']}-*.c"))
 
 
 def targets(m, most=PER_MUTANT):
@@ -173,10 +174,10 @@ def targets(m, most=PER_MUTANT):
         drv = DRIVERS[name]
         if drv["file"] in seen:
             continue
-        src = source(drv)
-        if m.get("where") and f"/{m['where']}/" not in str(src):
+        srcs = sources(drv)
+        if m.get("where") and f"/{m['where']}/" not in str(srcs[0]):
             continue
-        if re.search(m["uses"], src.read_text()):
+        if re.search(m["uses"], "".join(f.read_text() for f in srcs)):
             seen.add(drv["file"])
             names.append(name)
     if most is None:
@@ -205,15 +206,19 @@ def clean(path):
     return all(r.get("cls") != "differ" or r.get("undefined") for r in json.loads(path.read_text())["results"])
 
 
-def bench_mutant(m, n, every=False, write=False):
+def bench_mutant(m, n, every=False, write=False, new=False):
     """every: run m against every driver that uses the code it breaks; write: with the judge's
-    write-back pass, against its results/judge-write"""
+    write-back pass, against its results/judge-write; new: only the drivers m's saved result lacks,
+    added to it"""
     names = targets(m, None if every else PER_MUTANT)
+    saved = OUT / "mutants" / f"{m['id']}.json"
+    old = json.loads(saved.read_text())["drivers"] if new and saved.exists() else {}
+    names = [x for x in names if x not in old]
     where = RESULTS.parent / "judge-write" if write else RESULTS
     # a driver whose own judge run has an unexplained difference (lm63 with the write-back pass: its
     # writes depend on when its cache runs out) cannot tell a planted bug from that
     names = [x for x in names if (where / f"{x}.json").exists() and clean(where / f"{x}.json")]
-    if m["file"]:           # the control runs the drivers installed in /tmp/ferry, built from the same shim
+    if m["file"] and names:     # the control runs the drivers installed in /tmp/ferry, built from the same shim
         build(m, names)
     per = {}
     for name in names:
@@ -228,7 +233,8 @@ def bench_mutant(m, n, every=False, write=False):
         first = next(((i, d) for i, (c, d) in enumerate(v) if c in ("differ", "incomplete")), None)
         per[name] = dict(counts=tally(v), first=dict(state=first[0], diffs=first[1][:3]) if first else None)
         print(f"  {name}: {tally(v)}" + (f"  first at state {first[0]}: {first[1][0][:150]}" if first else ""), flush=True)
-    caught = [x for x, r in per.items() if r["first"]]
+    per = {**old, **per}
+    caught = sorted(x for x, r in per.items() if r["first"])
     out = dict(id=m["id"], what=m["what"], states=n, every=every, write=write, drivers=per, caught_by=caught)
     save("mutants", m["id"], out)
     return out
@@ -317,7 +323,7 @@ def soak_linux(names):
         lines += [f"rmmod {drv['file']} 2>/dev/null",
                   f"for m in $(modinfo -F depends {LINUX_BUILD}/drivers/{drv['file']}.ko | tr , ' '); do modprobe $m || exit 1; done",
                   f"insmod {LINUX_BUILD}/drivers/{drv['file']}.ko || exit 1",
-                  f"for m in $(modprobe -R i2c:{n} 2>/dev/null); do [ \"$m\" = \"{drv['file']}\" ] || rmmod \"$m\" 2>/dev/null; done",
+                  unload_others(n, drv),
                   f"dd if={d}/soak-{a:02x}.bin of=$F/chip-0x{a:02x} bs={512 if drv['mode'] == 'word' else 256} count=1 2>/dev/null",
                   f"start{i}() {{ echo {n} 0x{a:02x} > /sys/bus/i2c/devices/i2c-$B/new_device; C=/sys/bus/i2c/devices/$B-{a:04x}; "
                   f"sleep {max(1, -(-drv['settle_ms'] // 1000))}; A{i}=; for x in $C/iio:device* $C/hwmon/hwmon*; do [ -d $x ] && case $x in *iio*) A{i}=iio=$x;; *) A{i}=hwmon=$x;; esac; done; }}",
@@ -396,6 +402,7 @@ def main():
     ap.add_argument("--ms", type=int, default=5, help="pace: the pause before each file")
     ap.add_argument("--every", action="store_true", help="mutants: every driver that uses the code, not %d" % PER_MUTANT)
     ap.add_argument("--write", action="store_true", help="mutants, pace: with the write-back pass (results/judge-write)")
+    ap.add_argument("--new", action="store_true", help="mutants: only the drivers a saved result lacks, added to it")
     ap.add_argument("names", nargs="*", help="drivers (self, absent) or mutant ids (mutants); all by default")
     ap.add_argument("-n", type=int, default=50, help="states per driver (self, mutants)")
     args = ap.parse_args()
@@ -407,7 +414,7 @@ def main():
         for m in [m for m in MUTANTS if not args.names or m["id"] in args.names]:
             print(f"{m['id']}: {m['what']}", flush=True)
             try:
-                r = bench_mutant(m, args.n, args.every, args.write)
+                r = bench_mutant(m, args.n, args.every, args.write, args.new)
                 print(f"  -> {'caught by ' + ', '.join(r['caught_by']) if r['caught_by'] else 'not caught'}", flush=True)
             except (RunError, subprocess.CalledProcessError) as e:
                 print(f"  -> not run: {e}", flush=True)

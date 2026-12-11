@@ -1,0 +1,28 @@
+{
+ "driver": "lidar-lite-v2",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:lidar-lite-v2\\n",
+  "client/name": "lidar-lite-v2\\n",
+  "iio/in_distance_raw": "!EINVAL",
+  "iio/in_distance_scale": "0.010000\\n",
+  "iio/name": "lidar\\n"
+ },
+ "linux_bus": [
+  "n 62"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:lidar-lite-v2\\n",
+  "client/name": "lidar-lite-v2\\n",
+  "iio/in_distance_raw": "!EINVAL",
+  "iio/in_distance_scale": "0.010000\\n",
+  "iio/name": "lidar\\n"
+ },
+ "qnx_bus": [
+  "n 62"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "driver": "sgp40",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sgp40\\n",
+  "client/name": "sgp40\\n",
+  "iio/in_concentration_input": "!EIO",
+  "iio/in_resistance_calibbias": "30000\\n",
+  "iio/in_resistance_raw": "!EIO",
+  "iio/name": "sgp40\\n",
+  "iio/out_humidityrelative_raw": "50000\\n",
+  "iio/out_temp_raw": "25000\\n"
+ },
+ "linux_bus": [
+  "n 59",
+  "n 59"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:sgp40\\n",
+  "client/name": "sgp40\\n",
+  "iio/in_concentration_input": "!EIO",
+  "iio/in_resistance_calibbias": "30000\\n",
+  "iio/in_resistance_raw": "!EIO",
+  "iio/name": "sgp40\\n",
+  "iio/out_humidityrelative_raw": "50000\\n",
+  "iio/out_temp_raw": "25000\\n"
+ },
+ "qnx_bus": [
+  "n 59",
+  "n 59"
+ ]
+}

@@ -21,8 +21,11 @@ struct regmap {
     bool cache_only;
     bool cache_bypass;
     bool cache_dirty;
+    bool no_sync_defaults;              /* set by regcache_mark_dirty(): the chip was reset */
     bool present[FERRY_REGMAP_REGS];
     unsigned int cache[FERRY_REGMAP_REGS];
+    bool has_default[FERRY_REGMAP_REGS];    /* map->reg_defaults, given or read back at init */
+    unsigned int def[FERRY_REGMAP_REGS];
 };
 
 static bool regmap_reg_in_ranges(unsigned int reg, const struct regmap_range *r, unsigned int n)
@@ -212,6 +215,51 @@ static int _regmap_write(struct regmap *map, unsigned int reg, unsigned int val)
     return _regmap_bus_raw_write(map, reg, val);
 }
 
+/* regcache_hw_init(): a config with num_reg_defaults_raw but no reg_defaults has its defaults read
+ * back from the chip at init: one raw read from register 0 if the bus allows it, else register by
+ * register. regcache_get_val() parses the raw bytes in the bus's format. */
+static int regcache_hw_init(struct regmap *map)
+{
+    unsigned int n = map->cfg.num_reg_defaults_raw, count = 0;
+    u8 raw[FERRY_REGMAP_REGS * 2];
+    bool bypass = map->cache_bypass, have_raw;
+
+    if (n > FERRY_REGMAP_REGS)
+        return -EINVAL;
+    for (unsigned int reg = 0; reg < n; reg++)
+        count += regmap_readable(map, reg) && !regmap_volatile(map, reg);
+    if (!count) {                       /* all unreadable or volatile: no cache at all */
+        map->cache_bypass = true;
+        return 0;
+    }
+    dev_warn(map->dev, "No cache defaults, reading back from HW\n");
+    map->cache_bypass = true;
+    have_raw = regmap_raw_read(map, 0, raw, n * map->val_bytes) == 0;
+    map->cache_bypass = bypass;
+    for (unsigned int reg = 0; reg < n; reg++) {
+        unsigned int val;
+
+        if (!regmap_readable(map, reg) || regmap_volatile(map, reg))
+            continue;
+        if (have_raw) {
+            val = parse_val(map, raw + reg * map->val_bytes);
+        } else {
+            int ret;
+
+            map->cache_bypass = true;
+            ret = regmap_read(map, reg, &val);
+            map->cache_bypass = bypass;
+            if (ret != 0) {
+                dev_err(map->dev, "Failed to read %d: %d\n", reg, ret);
+                return ret;
+            }
+        }
+        map->cache[reg] = map->def[reg] = val;
+        map->present[reg] = map->has_default[reg] = true;
+    }
+    return 0;
+}
+
 /* __regmap_init(), for the configs the shim supports */
 static struct regmap *ferry_regmap_init(struct device *dev, struct i2c_client *i2c, void *context,
                                         const struct regmap_config *config)
@@ -249,10 +297,21 @@ static struct regmap *ferry_regmap_init(struct device *dev, struct i2c_client *i
         unsigned int reg = config->reg_defaults[i].reg;
 
         if (reg < FERRY_REGMAP_REGS) {
-            map->cache[reg] = config->reg_defaults[i].def;
-            map->present[reg] = true;
+            map->cache[reg] = map->def[reg] = config->reg_defaults[i].def;
+            map->present[reg] = map->has_default[reg] = true;
         }
     }
+    /* regcache_init(): with no defaults given, read them from the chip */
+    if (config->cache_type != REGCACHE_NONE && !config->reg_defaults && config->num_reg_defaults_raw) {
+        int ret = regcache_hw_init(map);
+
+        if (ret < 0)
+            return ERR_PTR(ret);
+        if (map->cache_bypass)
+            return map;
+    }
+    if (config->cache_type != REGCACHE_NONE && !map->cfg.max_register && config->num_reg_defaults_raw)
+        map->cfg.max_register = config->num_reg_defaults_raw - 1;
     return map;
 }
 
@@ -411,25 +470,115 @@ void regcache_mark_dirty(struct regmap *map)
 {
     mutex_lock(&map->lock);
     map->cache_dirty = true;
+    map->no_sync_defaults = true;
     mutex_unlock(&map->lock);
 }
 
-/* ponytail: only suspend/resume paths call this, and a QNX driver process is never suspended;
- * writing the dirty registers back in Linux's order comes when a driver needs it. */
+/* regcache_reg_needs_sync() */
+static bool regcache_reg_needs_sync(struct regmap *map, unsigned int reg, unsigned int val)
+{
+    if (!regmap_writeable(map, reg))
+        return false;
+    if (!map->no_sync_defaults)         /* not known to be reset: sync everything */
+        return true;
+    return !(map->has_default[reg] && val == map->def[reg]);
+}
+
+static bool regcache_sync_wanted(struct regmap *map, unsigned int reg)
+{
+    /* regcache_default_sync() (flat, where every register is cached) skips volatile ones; the
+     * sparse caches never hold them, short of a default */
+    if (!map->present[reg] || (map->cfg.cache_type == REGCACHE_FLAT && regmap_volatile(map, reg)))
+        return false;
+    return regcache_reg_needs_sync(map, reg, map->cache[reg]);
+}
+
+/* registers first..last as one raw write (_regmap_raw_write(): one message, or one per register
+ * with use_single_write) */
+static int regcache_sync_raw(struct regmap *map, unsigned int first, unsigned int last)
+{
+    u8 buf[1 + FERRY_REGMAP_REGS * 4];
+    size_t len = 1;
+
+    if (map->cfg.use_single_write) {
+        int ret = 0;
+
+        for (unsigned int reg = first; reg <= last && ret == 0; reg++)
+            ret = _regmap_write(map, reg, map->cache[reg]);
+        return ret;
+    }
+    buf[0] = (u8)first;
+    for (unsigned int reg = first; reg <= last; reg++, len += map->val_bytes)
+        format_val(map, buf + len, map->cache[reg]);
+    return regmap_i2c_write(map, buf, len);
+}
+
+/* the cache ops' sync: regcache_default_sync() for flat writes each register on its own;
+ * regcache_rbtree_sync() and regcache_maple_sync() write each run of consecutive registers as one
+ * raw write when the map has a bus.
+ * ponytail: an rbtree run also ends where one rbtree node ends; nodes span max_dist (12 or more)
+ * registers, so only a run across two nodes built far apart would split on Linux */
+static int regcache_sync_range(struct regmap *map, unsigned int min, unsigned int max)
+{
+    bool runs = map->client && map->cfg.cache_type != REGCACHE_FLAT;
+    int ret = 0;
+
+    if (max >= FERRY_REGMAP_REGS)
+        max = FERRY_REGMAP_REGS - 1;
+    map->cache_bypass = true;
+    for (unsigned int reg = min; reg <= max && ret == 0; reg++) {
+        unsigned int last = reg;
+
+        if (!regcache_sync_wanted(map, reg))
+            continue;
+        while (runs && last < max && regcache_sync_wanted(map, last + 1))
+            last++;
+        ret = last > reg ? regcache_sync_raw(map, reg, last) : _regmap_write(map, reg, map->cache[reg]);
+        if (ret)
+            dev_err(map->dev, "Unable to sync registers %#x-%#x. %d\n", reg, last, ret);
+        reg = last;
+    }
+    map->cache_bypass = false;
+    return ret;
+}
+
+/* regcache_sync(): a dirty cache is written back to the chip, from register 0 to max_register */
 int regcache_sync(struct regmap *map)
 {
+    bool bypass;
+    int ret = 0;
+
+    if (map->cfg.cache_type == REGCACHE_NONE)
+        return -EINVAL;
     mutex_lock(&map->lock);
-    map->cache_dirty = false;
+    bypass = map->cache_bypass;
+    if (map->cache_dirty) {
+        ret = regcache_sync_range(map, 0, map->cfg.max_register);
+        if (ret == 0)
+            map->cache_dirty = false;
+    }
+    map->cache_bypass = bypass;
+    map->no_sync_defaults = false;
     mutex_unlock(&map->lock);
-    return 0;
+    return ret;
 }
 
-/* ponytail: resume paths only, like regcache_sync() above */
+/* regcache_sync_region(): the same for min..max; the cache stays dirty */
 int regcache_sync_region(struct regmap *map, unsigned int min, unsigned int max)
 {
-    (void)min;
-    (void)max;
-    return regcache_sync(map);
+    bool bypass;
+    int ret = 0;
+
+    if (map->cfg.cache_type == REGCACHE_NONE)
+        return -EINVAL;
+    mutex_lock(&map->lock);
+    bypass = map->cache_bypass;
+    if (map->cache_dirty)
+        ret = regcache_sync_range(map, min, max);
+    map->cache_bypass = bypass;
+    map->no_sync_defaults = false;
+    mutex_unlock(&map->lock);
+    return ret;
 }
 
 struct regmap_field {

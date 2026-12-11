@@ -3,17 +3,21 @@
   {
    "kind": "slm",
    "driver": "si7020",
-   "text": "si7020 running as pid 1058476059"
+   "text": "si7020 running as pid 3452952"
   },
   {
    "kind": "slm",
    "driver": "tsl2561",
-   "text": "tsl2561 running as pid 1058476060"
+   "text": "tsl2561 running as pid 3452954"
   },
   {
    "kind": "slm",
    "driver": "tmp102",
-   "text": "tmp102 running as pid 1058476061"
+   "text": "tmp102 running as pid 3452955"
+  },
+  {
+   "kind": "note",
+   "text": "secpol: ferry-si7020 runs as ferry_si7020_t, ferry-tsl2563-v6.8 runs as ferry_tsl2561_t, ferry-tmp102 runs as ferry_tmp102_t"
   },
   {
    "kind": "frame",
@@ -68,11 +72,11 @@
   {
    "kind": "slm",
    "driver": "tsl2561",
-   "text": "tsl2561 restarted: pid 1058476060 -> 1058926618 (waiting)"
+   "text": "tsl2561 restarted: pid 3452954 -> 3928089 (waiting)"
   },
   {
    "kind": "log",
-   "text": "Component 'tsl2561' (pid 1058476060) terminated by uncaught signal 11"
+   "text": "Component 'tsl2561' (pid 3452954) terminated by uncaught signal 11"
   },
   {
    "kind": "frame",

@@ -1,0 +1,28 @@
+{
+ "driver": "mcp4017-502",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp4017-502\\n",
+  "client/name": "mcp4017-502\\n",
+  "iio/name": "mcp4017-502\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance_scale": "39.370078740\\n"
+ },
+ "linux_bus": [
+  "n 2f"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:mcp4017-502\\n",
+  "client/name": "mcp4017-502\\n",
+  "iio/name": "mcp4017-502\\n",
+  "iio/out_resistance0_raw": "!ENXIO",
+  "iio/out_resistance_scale": "39.370078740\\n"
+ },
+ "qnx_bus": [
+  "n 2f"
+ ]
+}

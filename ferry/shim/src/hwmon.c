@@ -13,7 +13,6 @@
 #define trace_hwmon_attr_show(...) do { } while (0)
 #define trace_hwmon_attr_show_string(...) do { } while (0)
 #define trace_hwmon_attr_store(...) do { } while (0)
-#define sysfs_attr_init(a) do { } while (0)
 #define sysfs_notify(...) do { } while (0)
 #define kobject_uevent_env(...) do { } while (0)
 #define hwmon_thermal_notify(...) do { } while (0)

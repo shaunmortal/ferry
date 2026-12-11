@@ -1,0 +1,34 @@
+{
+ "driver": "ltc4151",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ltc4151\\n",
+  "client/name": "ltc4151\\n",
+  "hwmon/curr1_input": "!ENXIO",
+  "hwmon/in1_input": "!ENXIO",
+  "hwmon/in2_input": "!ENXIO",
+  "hwmon/name": "ltc4151\\n"
+ },
+ "linux_bus": [
+  "n 6a",
+  "n 6a",
+  "n 6a"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ltc4151\\n",
+  "client/name": "ltc4151\\n",
+  "hwmon/curr1_input": "!ENXIO",
+  "hwmon/in1_input": "!ENXIO",
+  "hwmon/in2_input": "!ENXIO",
+  "hwmon/name": "ltc4151\\n"
+ },
+ "qnx_bus": [
+  "n 6a",
+  "n 6a",
+  "n 6a"
+ ]
+}

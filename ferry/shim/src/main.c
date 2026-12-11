@@ -103,16 +103,18 @@ int main(int argc, char **argv)
     client.dev.parent = &adap.dev;
     client.dev.driver = &drv->driver;
 
-    /* i2c_device_probe(): a client the id table does not name is not this driver's */
-    if (!i2c_match_id(drv->id_table, &client)) {
-        fprintf(stderr, "%s: %s is not in the %s driver's id table\n", argv[0], name, drv->driver.name);
+    /* i2c_device_match(): a client neither the OF table nor the id table names is not this driver's */
+    if (!i2c_of_match_device(drv->driver.of_match_table, &client) && !i2c_match_id(drv->id_table, &client)) {
+        fprintf(stderr, "%s: %s is not in the %s driver's id or OF tables\n", argv[0], name, drv->driver.name);
         return 1;
     }
     /* i2c_new_client_device(): the client and its core attributes exist before any probe */
     snprintf(dir, sizeof(dir), "/sys/bus/i2c/devices/%s", dev_name(&client.dev));
     client.dev.ferry_dir = dir;
-    if (ferry_i2c_publish_client(&client, dir))
+    if (ferry_i2c_publish_client(&client, dir)) {
+        report(status_file, "failed");      /* e.g. secpol refuses the paths: say so, do not leave -o waiting */
         return 1;
+    }
     ret = drv->probe(&client);
     if (ret) {
         fprintf(stderr, "%s %s: probe with driver %s failed with error %d\n",

@@ -1,0 +1,52 @@
+{
+ "driver": "ltc4260",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ltc4260\\n",
+  "client/name": "ltc4260\\n",
+  "hwmon/curr1_input": "!ENXIO",
+  "hwmon/curr1_max_alarm": "!ENXIO",
+  "hwmon/in1_input": "!ENXIO",
+  "hwmon/in1_max_alarm": "!ENXIO",
+  "hwmon/in1_min_alarm": "!ENXIO",
+  "hwmon/in2_alarm": "!ENXIO",
+  "hwmon/in2_input": "!ENXIO",
+  "hwmon/name": "ltc4260\\n"
+ },
+ "linux_bus": [
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:ltc4260\\n",
+  "client/name": "ltc4260\\n",
+  "hwmon/curr1_input": "!ENXIO",
+  "hwmon/curr1_max_alarm": "!ENXIO",
+  "hwmon/in1_input": "!ENXIO",
+  "hwmon/in1_max_alarm": "!ENXIO",
+  "hwmon/in1_min_alarm": "!ENXIO",
+  "hwmon/in2_alarm": "!ENXIO",
+  "hwmon/in2_input": "!ENXIO",
+  "hwmon/name": "ltc4260\\n"
+ },
+ "qnx_bus": [
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10",
+  "n 10"
+ ]
+}

@@ -175,7 +175,10 @@ static inline int fls64(u64 x) { return x ? 64 - __builtin_clzll(x) : 0; }
 static inline unsigned long __ffs(unsigned long w) { return (unsigned long)__builtin_ctzl(w); }
 static inline unsigned long __fls(unsigned long w) { return BITS_PER_LONG - 1 - (unsigned long)__builtin_clzl(w); }
 #define ffs(x) __builtin_ffs(x)
-static inline unsigned ilog2(u64 n) { return (unsigned)(63 - __builtin_clzll(n)); }
+/* ilog2(): a constant expression for a constant argument (drivers use it in static initializers),
+ * and an int, as in include/linux/log2.h; __ilog2_u64(0) is fls64(0) - 1 = -1 */
+static inline int ferry_ilog2(u64 n) { return n ? 63 - __builtin_clzll(n) : -1; }
+#define ilog2(n) (__builtin_constant_p(n) ? ((n) < 2 ? 0 : 63 - __builtin_clzll(n)) : ferry_ilog2(n))
 static inline bool is_power_of_2(unsigned long n) { return n != 0 && (n & (n - 1)) == 0; }
 static inline unsigned long roundup_pow_of_two(unsigned long n) { return 1UL << fls64(n - 1); }
 static inline u32 int_sqrt(unsigned long x) { unsigned long r = 0; while ((r + 1) * (r + 1) <= x) r++; return (u32)r; }
@@ -300,6 +303,8 @@ const char *dev_name(const struct device *dev);
 #define dev_dbg(dev, ...) do { (void)(dev); } while (0)
 #define dev_vdbg dev_dbg
 #define dev_err_once dev_err
+#define dev_dbg_once dev_dbg
+#define sysfs_attr_init(a) do { } while (0)
 #define dev_warn_once dev_warn
 #define dev_info_once dev_info
 #define dev_err_ratelimited dev_err
@@ -330,6 +335,7 @@ void *devm_kmalloc(struct device *dev, size_t size, gfp_t gfp);
 void *devm_kzalloc(struct device *dev, size_t size, gfp_t gfp);
 void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_t gfp);
 void *devm_kmalloc_array(struct device *dev, size_t n, size_t size, gfp_t gfp);
+void *devm_krealloc_array(struct device *dev, void *p, size_t n, size_t size, gfp_t gfp);
 void *devm_kmemdup(struct device *dev, const void *src, size_t len, gfp_t gfp);
 char *devm_kstrdup(struct device *dev, const char *s, gfp_t gfp);
 char *devm_kasprintf(struct device *dev, gfp_t gfp, const char *fmt, ...) __printf(3, 4);
@@ -354,6 +360,17 @@ int kstrtoull(const char *s, unsigned int base, unsigned long long *res);
 int kstrtou8(const char *s, unsigned int base, u8 *res);
 int kstrtou16(const char *s, unsigned int base, u16 *res);
 int kstrtos32(const char *s, unsigned int base, s32 *res);
+static inline int kstrtos64(const char *s, unsigned int base, s64 *res) { return kstrtoll(s, base, (long long *)res); }
+/* lib/string.c */
+static inline char *strreplace(char *str, char old, char new)
+{
+    char *s = str;
+
+    for (; *s; ++s)
+        if (*s == old)
+            *s = new;
+    return s;
+}
 int kstrtou32(const char *s, unsigned int base, u32 *res);
 int kstrtobool(const char *s, bool *res);
 int kstrtos16(const char *s, unsigned int base, s16 *res);
@@ -639,6 +656,7 @@ int pm_runtime_force_resume(struct device *dev);
 #define DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i) \
     const struct dev_pm_ops name = { SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume) RUNTIME_PM_OPS(s, r, i) }
 #define EXPORT_GPL_RUNTIME_DEV_PM_OPS(name, s, r, i) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
+#define EXPORT_RUNTIME_DEV_PM_OPS(name, s, r, i) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
 #define UNIVERSAL_DEV_PM_OPS(name, s, r, i) const struct dev_pm_ops name = { SYSTEM_SLEEP_PM_OPS(s, r) RUNTIME_PM_OPS(s, r, i) }
 
 /* runtime PM: drivers/base/power/runtime.c's rules, in shim/src/pm.c */
@@ -694,8 +712,45 @@ static inline void pm_runtime_dont_use_autosuspend(struct device *d) { __pm_runt
 static inline void pm_runtime_irq_safe(struct device *d) { (void)d; }
 static inline void pm_runtime_no_callbacks(struct device *d) { (void)d; }
 struct dentry;
+/* the file operations a debugfs file names: compiled, never served */
+typedef long long loff_t;
+struct inode;
+struct file { void *private_data; loff_t f_pos; };
+struct file_operations {
+    struct module *owner;
+    loff_t (*llseek)(struct file *, loff_t, int);
+    ssize_t (*read)(struct file *, char __user *, size_t, loff_t *);
+    ssize_t (*write)(struct file *, const char __user *, size_t, loff_t *);
+    int (*open)(struct inode *, struct file *);
+};
+static inline loff_t noop_llseek(struct file *f, loff_t o, int w) { (void)o; (void)w; return f->f_pos; }
+static inline int simple_open(struct inode *i, struct file *f) { (void)i; (void)f; return 0; }
+static inline ssize_t simple_read_from_buffer(void __user *to, size_t count, loff_t *ppos, const void *from,
+    size_t available)
+{
+    loff_t pos = *ppos;
+
+    if (pos < 0)
+        return -EINVAL;
+    if ((size_t)pos >= available || !count)
+        return 0;
+    if (count > available - pos)
+        count = available - pos;
+    memcpy(to, (const char *)from + pos, count);
+    *ppos = pos + count;
+    return count;
+}
+#define DEFINE_DEBUGFS_ATTRIBUTE(fops, get, set, fmt) static const struct file_operations fops = { .owner = THIS_MODULE }
+#ifdef CONFIG_DEBUG_FS
+/* built with debugfs, as the reference kernel is (only the PMBus core: its debugfs setup reads the
+ * chip): directories and files are created, and nothing serves them */
+static inline struct dentry *debugfs_create_dir(const char *n, struct dentry *p)
+{ static char dir; (void)n; (void)p; return (struct dentry *)&dir; }
+#define debugfs_create_file(n, m, p, d, f) ((void)(d), (void)(f), debugfs_create_dir(n, p))
+#else
 static inline struct dentry *debugfs_create_dir(const char *n, struct dentry *p) { (void)n; (void)p; return ERR_PTR(-ENODEV); }
 #define debugfs_create_file(n, m, p, d, f) ((void)(d), ERR_PTR(-ENODEV))
+#endif
 static inline void debugfs_remove_recursive(struct dentry *d) { (void)d; }
 struct thermal_cooling_device { void *devdata; };
 struct thermal_cooling_device_ops {
@@ -706,6 +761,14 @@ struct thermal_cooling_device_ops {
 static inline struct thermal_cooling_device *devm_thermal_of_cooling_device_register(struct device *d, struct device_node *n,
     const char *t, void *data, const struct thermal_cooling_device_ops *ops)
 { (void)d; (void)n; (void)t; (void)data; (void)ops; return ERR_PTR(-ENODEV); }
+/* thermal zones: registration finds no zone, as v6.8's thermal_of_zone_register() does on a system
+ * without a devicetree "thermal-zones" node (PMBus core then goes on without one) */
+struct thermal_zone_device;
+struct thermal_zone_device_ops { int (*get_temp)(struct thermal_zone_device *, int *); };
+static inline void *thermal_zone_device_priv(struct thermal_zone_device *tz) { (void)tz; return NULL; }
+static inline struct thermal_zone_device *devm_thermal_of_zone_register(struct device *d, int id, void *data,
+    const struct thermal_zone_device_ops *ops)
+{ (void)d; (void)id; (void)data; (void)ops; return ERR_PTR(-ENODEV); }
 struct regulator { int unused; };
 static inline struct regulator *devm_regulator_get(struct device *d, const char *id) { (void)d; (void)id; static struct regulator r; return &r; }
 static inline struct regulator *devm_regulator_get_optional(struct device *d, const char *id) { (void)d; (void)id; return ERR_PTR(-ENODEV); }
@@ -718,6 +781,8 @@ static inline int regulator_get_voltage(struct regulator *r) { (void)r; return -
 struct regulator_bulk_data { const char *supply; struct regulator *consumer; };
 static inline int devm_regulator_bulk_get(struct device *d, int n, struct regulator_bulk_data *c) { (void)d; (void)n; (void)c; return 0; }
 static inline int devm_regulator_bulk_get_enable(struct device *d, int n, const char * const *id) { (void)d; (void)n; (void)id; return 0; }
+static inline void regulator_bulk_set_supply_names(struct regulator_bulk_data *c, const char *const *names, unsigned int n)
+{ for (unsigned int i = 0; i < n; i++) c[i].supply = names[i]; }
 static inline int regulator_bulk_enable(int n, struct regulator_bulk_data *c) { (void)n; (void)c; return 0; }
 static inline int regulator_bulk_disable(int n, struct regulator_bulk_data *c) { (void)n; (void)c; return 0; }
 struct gpio_desc;
@@ -906,6 +971,7 @@ static inline struct i2c_adapter *i2c_verify_adapter(struct device *d) { (void)d
 u32 i2c_get_functionality(struct i2c_adapter *adap);
 static inline int i2c_check_functionality(struct i2c_adapter *adap, u32 func) { return (func & i2c_get_functionality(adap)) == func; }
 const struct i2c_device_id *i2c_match_id(const struct i2c_device_id *id, const struct i2c_client *client);
+const struct of_device_id *i2c_of_match_device(const struct of_device_id *matches, struct i2c_client *client);
 const struct i2c_device_id *i2c_client_get_device_id(const struct i2c_client *client);
 const void *i2c_get_match_data(const struct i2c_client *client);
 int i2c_transfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num);
@@ -946,7 +1012,9 @@ extern struct i2c_driver *ferry_i2c_driver;
 #define builtin_i2c_driver(drv) module_i2c_driver(drv)
 #define i2c_add_driver(drv) 0
 #define i2c_del_driver(drv) do { } while (0)
-#define module_init(fn) int (*ferry_module_init)(void) = fn
-#define module_exit(fn) void (*ferry_module_exit)(void) = fn
+/* a library's init (the PMBus core's) runs when the program starts, as a module's runs at load,
+ * before any probe */
+#define module_init(fn) static void __attribute__((constructor)) ferry_module_init_##fn(void) { (void)fn(); }
+#define module_exit(fn) static void (*ferry_module_exit_##fn)(void) __attribute__((unused)) = fn
 
 #endif

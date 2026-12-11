@@ -9,6 +9,9 @@
 # Regenerate: run tools/crash_demo.py on a target booted with secpolgenerate, then
 #   cat /dev/secpolgenerate/policy   (and keep the ferry_* types)
 
+# root's type in an image that runs secpolgenerate in open mode; the I2C bus driver runs as root
+type user_root_t;
+
 type ferry_si7020_t;
 type ferry_tmp102_t;
 type ferry_tsl2561_t;

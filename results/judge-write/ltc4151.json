@@ -1,0 +1,521 @@
+{
+ "driver": "ltc4151",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "6d6a50ac6e1cad3a3fc7c64a6f24c46c7b977240173b6420b8887028e1fbf90895d911b83d515874e8c8a2abd0e7496fc8ad4bf468ebd8ccc7d740e1e550fe262a511aa6685bcb58912cc9bf2179efb9be8726c5fbf49f2aff235d93c782c528f09bdfb8ee4241fd314eb35e60e9ecfb9d230b139cde18c8377a7d9e59cc2e9d987c0555d1e4cd2f6298608fcca0000d061c303a8187fb64e4cc8abd31f5ed5a38f5cf2492738946ea3d6cbe5890ca7501d037f7a5542a1f36385cb1ca90200b7d915a99dc385a1e6d5a0fe7839f26e45d286fbb6c925fc2718b3ed8b9cd0db3e1b0a8a25e6a653f9d6ea6a89f3d046945b9b251932c02135688b3863d5841be"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "35000\\n",
+    "hwmon/in1_input": "32250\\n",
+    "hwmon/in2_input": "880\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "35000\\n",
+    "after/hwmon/in1_input": "32250\\n",
+    "after/hwmon/in2_input": "880\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 6d",
+    "w 6a 01",
+    "r 6a 6a",
+    "w 6a 02",
+    "r 6a 50",
+    "w 6a 03",
+    "r 6a ac",
+    "w 6a 04",
+    "r 6a 6e",
+    "w 6a 05",
+    "r 6a 1c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "5364be0b2b2a86581f67d305b299d7e14ef47016adb3c997c653f78aaf3bc72241ddb156132c22d2ed87359d519d04228e0267863966203c6d9c1c8ae7141f90da13bd32f272b16bf2f2b1777120128cae0bec5dc9eb85e8110e7ac578e24fcc749fd4ba144a82c04fb141a370fca9ab0e6f3a1d8f3a906aea3f0955d52c9d3741a8c4570b7749b2e072c82474c1e9d3e910fb72cdad96ac67c7243edf34177ae8b95fc209ef77cd03401e5735d3da3d8853e4fc9aa5ff23b903ca46342e456056e8d703919e2f4f374ae8e0b70c87929b15794fada0b2c560b7c50e3d2e101106a307608720ec928b952188b41d7575d6ad290e7028f949be8d7d1bc6734c8a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "26680\\n",
+    "hwmon/in1_input": "76000\\n",
+    "hwmon/in2_input": "345\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "26680\\n",
+    "after/hwmon/in1_input": "76000\\n",
+    "after/hwmon/in2_input": "345\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 53",
+    "w 6a 01",
+    "r 6a 64",
+    "w 6a 02",
+    "r 6a be",
+    "w 6a 03",
+    "r 6a 0b",
+    "w 6a 04",
+    "r 6a 2b",
+    "w 6a 05",
+    "r 6a 2a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "d064872121af90c31409cb1be8847f8329fd8c642fba55fe486f985a92c2b33ad104dc1d119fc9d118220f7382a45671e3135d28192e7ffdfad5c99170c34c1c99911c0f9ebd60333fee237d2594ad46db5c5d06a8abdedfa5bfd47bf02a81abd13d51304cf1970bf405d4730236533f404e322d3cd1233f52d522871e2f4134055f0c787d0d53d1438081c8914098730380e405eba8765f76aa600a179d47f4857b123141c9036ba7776e83f84028aae3f94aff53c06c942a02dbf7de3fb4ccbbaa73aa0f9760e34debf9226b032ba7a658c1a1996a00101b57abd6ea66145313f175a51e1b586eb8ada5412a6d34fa9004765274753fb4ccd00b2f3e82a1fa"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "66680\\n",
+    "hwmon/in1_input": "54050\\n",
+    "hwmon/in2_input": "269\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "66680\\n",
+    "after/hwmon/in1_input": "54050\\n",
+    "after/hwmon/in2_input": "269\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a d0",
+    "w 6a 01",
+    "r 6a 64",
+    "w 6a 02",
+    "r 6a 87",
+    "w 6a 03",
+    "r 6a 21",
+    "w 6a 04",
+    "r 6a 21",
+    "w 6a 05",
+    "r 6a af"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "264a7b4b10d5b9d2035fb7d6ed4e3a969a2ec15e173c30a3a72c482dfc95fd1c6b828db8ff03b270ededb0fb52cb884955ac3ba5df276502e51dfc7d14fe65c422059dcd2ad25464d07977e4b30d4681f2c7932b72ba798880f41d0c5b3e20176bcbcd4c2a3e34937eda45d7351dcfe5cf5014e441cdf09f5386d957f70e8f73df90ff65ca49fa592e3ac0605ad867bd325df89f18fde3d5cae7df94f4bab8bc728cbd315ab90b0e94efe558575ec8c5697c2e20f58c5473e6326b18e732391e784ffab018a7c1ad1b4752ae4c958c831903dbf34c458d2ec80a54aca3eac7a951f1188faaf0dc0b84ae2e560ef3e5db2213ef0361e1ec846b89147afcfd2af5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "12240\\n",
+    "hwmon/in1_input": "49300\\n",
+    "hwmon/in2_input": "134\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "12240\\n",
+    "after/hwmon/in1_input": "49300\\n",
+    "after/hwmon/in2_input": "134\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 26",
+    "w 6a 01",
+    "r 6a 4a",
+    "w 6a 02",
+    "r 6a 7b",
+    "w 6a 03",
+    "r 6a 4b",
+    "w 6a 04",
+    "r 6a 10",
+    "w 6a 05",
+    "r 6a d5"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "01b8f7844f37492a1c99f9f9ae7352d81817b89227f44af6f82ac4928868166a8f16b7a0cd4b38a0794703a5269e78489bffc5f6010c4e96536ef4b8aa942f8f946a5b6acc1a4cb0b246e1b811bbbfb97db1cca92128b8c1262a76e32e30d01ea3d6241cb75e73405691f7387432baba22b5252af223a926852a5d48552b0baaf377f7d1043f7c6e5b4ef718a2e0d918b5938ece9fa5af906a149bfd0fcc63785cdf86bf65cf52975815ce8320483109b25826fff16728bb1ccc1f00ee1fa6216e9f9f2ddc7bdeaf52454cce256c26f97335bc072ad9e8b2fa57637247f8a173a7b5a8a8d983abf52c9d8d2c01a9c510cec3337f4d14b5ef2f583f020bf3670d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "540\\n",
+    "hwmon/in1_input": "99000\\n",
+    "hwmon/in2_input": "633\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "540\\n",
+    "after/hwmon/in1_input": "99000\\n",
+    "after/hwmon/in2_input": "633\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 01",
+    "w 6a 01",
+    "r 6a b8",
+    "w 6a 02",
+    "r 6a f7",
+    "w 6a 03",
+    "r 6a 84",
+    "w 6a 04",
+    "r 6a 4f",
+    "w 6a 05",
+    "r 6a 37"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "7d98821ae47165ed25bd5ae1e22ac568a7382a4282d5f0cae87253405bc5e88347a35f3a53b67033c8d1f805140daae1ec5c11098f87620c260f60f1962d3587afa72295c003ee791a6793ab53ab724b4e5e1517b26a5e4c8591d66f5e8ffb7beee26868dc16853ce6f51295c372ae1e422e4c194cd2786c923b82bf05765944395e09abe0fe2f6408dbb12ffb35ac520abae1d4cdb17b25447fb9bb3d9665b6852d93542d58a84eeda1865145be6655d0f60642c9093c3b3a5791c542680a3711dff14b909e827d66231d7f868715250ffdf1683fb4fcd041ec1082255a4cd6d6c73d8045b7ba4233bd142fab44f30d39621da62d06826091b3abb56e1f510c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "40180\\n",
+    "hwmon/in1_input": "52025\\n",
+    "hwmon/in2_input": "1827\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "40180\\n",
+    "after/hwmon/in1_input": "52025\\n",
+    "after/hwmon/in2_input": "1827\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 7d",
+    "w 6a 01",
+    "r 6a 98",
+    "w 6a 02",
+    "r 6a 82",
+    "w 6a 03",
+    "r 6a 1a",
+    "w 6a 04",
+    "r 6a e4",
+    "w 6a 05",
+    "r 6a 71"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "aac2a0b13c09f6f37a9ca5e78c77496401e668c2a2f1e69822c29831f8e496006e3e8a72fa276d062810dacec0550f7de9eda435abf8ed3f2d3c816ca68238f43d82afe94a05a9175f12aa1436447903327b195f649ad5bc1d1e992efc180a398afd732c15617c75e089a8298803855193df1d1fc527580eb56c0370638a104b04c89efe89316ad7a7279611aa8929e3653ccf99cc2c88a55411d84b3c7e1cdd5667419c2d1afc0b007a2daa5d47ca9327ac4c0ae792f5cab8a321ebb01bdf5077cd1e34b7fbe9eafb3ab11ab0c7b7cc0fb6ea7609e17817d4f6b16d519afeafc5316e9c75e7fcc52092333fe0d1555b6066097024f3e7ec40edfa94eea88cd0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "54640\\n",
+    "hwmon/in1_input": "64275\\n",
+    "hwmon/in2_input": "480\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "54640\\n",
+    "after/hwmon/in1_input": "64275\\n",
+    "after/hwmon/in2_input": "480\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a aa",
+    "w 6a 01",
+    "r 6a c2",
+    "w 6a 02",
+    "r 6a a0",
+    "w 6a 03",
+    "r 6a b1",
+    "w 6a 04",
+    "r 6a 3c",
+    "w 6a 05",
+    "r 6a 09"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "04274fc8e23f5bcb17766e0b7fbee8c70f7a7fc269b545a17ed69967d823ef75687c10515596e776ab156e9ced6d30fbd4719d6e41d6da68ac10f93590b2ea7a11bc38ab5954a8cd7f1c61ec8844a153a0fc2b6e326fd52d2cd33221103eb641185acda38117aca006b0acda327f0ea2bb9f6326ad28d97946765de113db4e1d457d42e9762318c1ca3c90e7e3315dfd4fff121aa8d813e338e32c4bf99536d0f9a572be93db2485ff1d21f362cf955037765ed40ae50918c8f96b50774ac5ba3b532a8e2fa6ed83283fb46d8caccbec9aa35bd1e32c4fea4baaae51e0ce4ede48a22327e71e9366b306897305ff151585e27802ad9684e6d59cec0d26d5b1b9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "1320\\n",
+    "hwmon/in1_input": "31900\\n",
+    "hwmon/in2_input": "1809\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "1320\\n",
+    "after/hwmon/in1_input": "31900\\n",
+    "after/hwmon/in2_input": "1809\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 04",
+    "w 6a 01",
+    "r 6a 27",
+    "w 6a 02",
+    "r 6a 4f",
+    "w 6a 03",
+    "r 6a c8",
+    "w 6a 04",
+    "r 6a e2",
+    "w 6a 05",
+    "r 6a 3f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "c007e98b4e9eb6da69cbeb645d68a4c5a2379a3131f2a4e7d1302729ffb8f4de0bd5719225d02056f5ae23b74d19f733bf84041b60ecd325bbfb75a1b3300ef68fe4c9e81ccc80958666c1c1dacbf58128c627d4271b43e5e3dc90356547c2206ff5d0671fd8e3e628a42667f632df78772742e532e57d6213eaa658898ec3f1e03bda99e2476942bd7542b35515463f9dfe22446b777f59cfa2f59f12d442e92665fddd189147ea1ad4ed23cc6f6b4bc57228e1b7ca612554ede984d5626cc92295692c6f47a59db4feebf234b529ec025164c39dc0a01b7c66236a6ec043f214934ea6fbec4984703ef1b4b38b5344f27c86d710bb5a668120094dce514164"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "61440\\n",
+    "hwmon/in1_input": "93400\\n",
+    "hwmon/in2_input": "628\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "61440\\n",
+    "after/hwmon/in1_input": "93400\\n",
+    "after/hwmon/in2_input": "628\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a c0",
+    "w 6a 01",
+    "r 6a 07",
+    "w 6a 02",
+    "r 6a e9",
+    "w 6a 03",
+    "r 6a 8b",
+    "w 6a 04",
+    "r 6a 4e",
+    "w 6a 05",
+    "r 6a 9e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 12,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "6a": "4446f57179fe78f05532f1fa7df5775535599e8bf760b1cbc6186dd17806e88f04bfafdf39339d27366d5cac17fa775047f9e7aeabd77a6612c63765393ce9848f19a59095c89d9d3df26903b6479b0bfa9537f73c0340ddda749c06444c01c0625216fd185be5feebd5951d16eebfae08895573fe1f79f5d17a1f9abfcbd1a36d081f9be4fc3378810653cdf002a239dfda41bce23f626f3b0d61291444d6ce1aaedba48b1ca4d7127029f845c59ad0c76a8b46d735687cae42eab913f934319a73bb81af5d5af1d4a39ec8d26cd467e1ea46793b732f57e894a1fe1a37ba6c5f83b372d36e67a98b39b256e5ea634839354d80aaf7ffeaa3fe49d71438d4ef"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc4151\\n",
+    "client/name": "ltc4151\\n",
+    "hwmon/curr1_input": "21840\\n",
+    "hwmon/in1_input": "98175\\n",
+    "hwmon/in2_input": "975\\n",
+    "hwmon/name": "ltc4151\\n",
+    "after/client/modalias": "i2c:ltc4151\\n",
+    "after/client/name": "ltc4151\\n",
+    "after/hwmon/curr1_input": "21840\\n",
+    "after/hwmon/in1_input": "98175\\n",
+    "after/hwmon/in2_input": "975\\n",
+    "after/hwmon/name": "ltc4151\\n"
+   },
+   "linux_bus": [
+    "w 6a 00",
+    "r 6a 44",
+    "w 6a 01",
+    "r 6a 46",
+    "w 6a 02",
+    "r 6a f5",
+    "w 6a 03",
+    "r 6a 71",
+    "w 6a 04",
+    "r 6a 79",
+    "w 6a 05",
+    "r 6a fe"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

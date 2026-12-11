@@ -1,0 +1,3335 @@
+{
+ "driver": "w83773g",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [
+     "[98279.976200] UBSAN: shift-out-of-bounds in /Users/Happy/qnx/ferry/linux/build/drivers/w83773g.c:151:15"
+    ],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 189 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "c197de24bd12131edf2d76780e7c2fb4a32ec2c28d575cd19f2abf4d8f0dcfd5ecd7cec44ef3c862fc74f03e4d8556432bc2b24619da331acab771197a558f8c5a702e3bfa77fec505559ad6c212228d523d22cbfe906b0cfa144aebd3423edf873b5c0352892eb126e92a6b9df0cdf4871c90dce044b0df2d11d052eaf93ddb68c4bb0932166d5d05f285f5afa4c30d30320788d7b622a890c8458df1aaacd4d7aa226484320c806a12e0b9e03558cde00a7a25a9bbd937a839d441f119f9a25894daf7b96755fc183608e594107a6ea76d83f67ae6e0c5ae75847ac79408ec16189d3d41110c7b3109423a699e59a9a0637a48b99cae43b7884b1c31be9352"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-63000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-104375\\n",
+    "hwmon/temp2_offset": "46750\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "78875\\n",
+    "hwmon/temp3_offset": "87250\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c c1",
+    "w 4c 02",
+    "r 4c de",
+    "w 4c 01",
+    "r 4c 97",
+    "w 4c 10",
+    "r 4c a3",
+    "w 4c 11",
+    "r 4c 2e",
+    "w 4c 12",
+    "r 4c c2",
+    "w 4c 17",
+    "r 4c d1",
+    "w 4c 24",
+    "r 4c 4e",
+    "w 4c 25",
+    "r 4c f3",
+    "w 4c 15",
+    "r 4c 57",
+    "w 4c 16",
+    "r 4c 5c",
+    "w 4c 04",
+    "r 4c bd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 239 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "ddda9fc5ef8ad07ed173188b16865ca23de994030deefdfe46c24de0dc5a34eaaf0710a107c1664daad2ac2f493e9bf6c30c8cd1d7fd0f78bdebdc8e4fca48d951131d0d9f62fd6994bbc87b97ba3dbbd2d31f36d39fc29dba813d0507a1b8e0702093fd0af906f0eb11aad531a2b7087feec8282f36f684b374282a9c5ecf2cfd862a9250850d977926573cd514a4c5fba2eacd9129393ff60311271a38fb16cf234182514bd1d32730ba934c0cb03dade59e2671679d8674cd99f6c06c14b56817d11c9cb1096893368eb09879259b9d71a8b3e931a1b91c0f3d8129825055b1d16b983f7977478d2dec09277ba36ee4e5a746eb40c736fba28e2a6b93c685"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-35000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-37875\\n",
+    "hwmon/temp2_offset": "-22500\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "7750\\n",
+    "hwmon/temp3_offset": "-17125\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c dd",
+    "w 4c 02",
+    "r 4c 9f",
+    "w 4c 01",
+    "r 4c da",
+    "w 4c 10",
+    "r 4c 3d",
+    "w 4c 11",
+    "r 4c e9",
+    "w 4c 12",
+    "r 4c 94",
+    "w 4c 17",
+    "r 4c fe",
+    "w 4c 24",
+    "r 4c 07",
+    "w 4c 25",
+    "r 4c c1",
+    "w 4c 15",
+    "r 4c ee",
+    "w 4c 16",
+    "r 4c fd",
+    "w 4c 04",
+    "r 4c ef"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 99 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "f38065dc631d35be3b1e64acc4ce41d9ab9660cf7c046228c9de156146e088eed00647338bfabd8be1945fbb934fd6845bdf099f5ce80029e17f0c491c9bc31a4c08454d1aef53a2538f6832f9ad59adc25ef95020a318b48e358999814d7abc8f3b4fdc771ca5114791da9437e155be147264dcc873f5a71c85638e2136b98282dc1a799e4fe58690da34cb9ecc2ac6e975570c6a43453ee4b31d838df0f4c038b4b92eefcd8651140081c8fddb3309a5acf65bfcc58dc5789d0908cce946832c62397d5e9b3d7b81ec404360ccc60e077ef5efff3ed683763dfbfd5b8a9cc7d2991324d9e9bdce4c455bf067663daa6d06bc627177c81ad72b58e8c78c9818"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-13000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-127375\\n",
+    "hwmon/temp2_offset": "-105625\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-116125\\n",
+    "hwmon/temp3_offset": "4375\\n",
+    "hwmon/update_interval": "2000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c f3",
+    "w 4c 02",
+    "r 4c 65",
+    "w 4c 01",
+    "r 4c 80",
+    "w 4c 10",
+    "r 4c ab",
+    "w 4c 11",
+    "r 4c 96",
+    "w 4c 12",
+    "r 4c 60",
+    "w 4c 17",
+    "r 4c 28",
+    "w 4c 24",
+    "r 4c 8b",
+    "w 4c 25",
+    "r 4c fa",
+    "w 4c 15",
+    "r 4c 04",
+    "w 4c 16",
+    "r 4c 62",
+    "w 4c 04",
+    "r 4c 63"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 143 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "3ff198ef8f7d758e6b148eb542f1abba8c220659d78e4797227d47f1d0e51efd0c001305bf339f1c8e9709cf624c0cc8a3da54930716a1b23abcbeab1076fdfce3df207834f5d9d3296593e0b27f678f39f645c910916587bd3928e4de64dda4fc41e8551b38ebaa23ff2addd7a1f1208d5357c3542259e89f5aa5d63a71b2d026256681cba01113b1cbfd1ef8c2f86e6f449a3b3c43814baf20b0eed62620975f85be12902af97809f7ef215077721966747d0db050fbc745ef7a3bc5f27d5af807305a00ec9fd169b48e6f7c0b163a6aceda098d49698b254a6315fec926515c4e01d1fab373943453e6ddc0bfe885b83f0ede69224a80ad2f61eed5f43b94"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "63000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-14500\\n",
+    "hwmon/temp2_offset": "34000\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-64875\\n",
+    "hwmon/temp3_offset": "-113750\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 3f",
+    "w 4c 02",
+    "r 4c 98",
+    "w 4c 01",
+    "r 4c f1",
+    "w 4c 10",
+    "r 4c 8c",
+    "w 4c 11",
+    "r 4c 22",
+    "w 4c 12",
+    "r 4c 06",
+    "w 4c 17",
+    "r 4c 97",
+    "w 4c 24",
+    "r 4c bf",
+    "w 4c 25",
+    "r 4c 33",
+    "w 4c 15",
+    "r 4c 8e",
+    "w 4c 16",
+    "r 4c 47",
+    "w 4c 04",
+    "r 4c 8f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 237 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "f688924bedf1da4252e3ac62ccdeafb5f567f6f4dd907150f37b625ff4857d2c4029f9ee992f17308d741dec2d75a1627441fbcf549feffd2a7d44dcd624ba970334a38ba32517e4f64f8b9636486c0fb1beee371f74a5a9bb9f56a7275b480ed47772b1c994ceb7dc1bae0d0c85a328be2355ebc2b7f04261d623c1276a37b1ef1b9ba52f92da71c395f1c6d627b9d80f380f6cfa2575b1462902c9ff8c45f2a102cb73524c330f6eddce2a201ab9ae6a6d294bf3b6ad22281fd4a116c419a500e9ac02362d12669998a7bc0f132972e85f87ff204a057f12778768383f28070015df80c3053de3012a705c75f78b61353079b66bcc8ee4a5bedec370c6eea0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-10000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-119125\\n",
+    "hwmon/temp2_offset": "103875\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-102875\\n",
+    "hwmon/temp3_offset": "-111625\\n",
+    "hwmon/update_interval": "1\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c f6",
+    "w 4c 02",
+    "r 4c 92",
+    "w 4c 01",
+    "r 4c 88",
+    "w 4c 10",
+    "r 4c f5",
+    "w 4c 11",
+    "r 4c 67",
+    "w 4c 12",
+    "r 4c f6",
+    "w 4c 17",
+    "r 4c 50",
+    "w 4c 24",
+    "r 4c 99",
+    "w 4c 25",
+    "r 4c 2f",
+    "w 4c 15",
+    "r 4c 90",
+    "w 4c 16",
+    "r 4c 71",
+    "w 4c 04",
+    "r 4c ed"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 141 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "ee8cbe498d0d5235169aa77f3a530bd00262a41145a16b910dcd52ec75be933ae67249fb93428249ae4d4c28d474999001acc03131b70d58e9f0e3c8255ffa5607d25607c06f84e4aa891d99cfef91585118cc1b6f13d49b6ab38d67d6676e5e4878bc17b203877bc52c97724d8604de7d125fd8a6598cd2c2ee2b15f31d06c759f6c75949b13248fa689242e7cec8f4f458562645da2f21e1692472869c79d8dfc8ba03ef01f5a3c9187503763dd53939d32dd61d8e1a0212ea6b7fd9e0c204e7832029c58eae43c5ae3197f86f7b692320b23713aae78bfc03a96a0b79a5a65702ba13480933e7d359dd64ecfcd270721afa887d47afd37b41fbc07d70b8ee"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-18000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-116000\\n",
+    "hwmon/temp2_offset": "98625\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-108750\\n",
+    "hwmon/temp3_offset": "-94625\\n",
+    "hwmon/update_interval": "1\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c ee",
+    "w 4c 02",
+    "r 4c be",
+    "w 4c 01",
+    "r 4c 8c",
+    "w 4c 10",
+    "r 4c 02",
+    "w 4c 11",
+    "r 4c 62",
+    "w 4c 12",
+    "r 4c a4",
+    "w 4c 17",
+    "r 4c 91",
+    "w 4c 24",
+    "r 4c 93",
+    "w 4c 25",
+    "r 4c 42",
+    "w 4c 15",
+    "r 4c a1",
+    "w 4c 16",
+    "r 4c 6b",
+    "w 4c 04",
+    "r 4c 8d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 58 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "295ca0bc3a36716342ff0ac451c2700c8b7a104ce4812d6e47782084d499769d9f2c7b7a564e3c3723bd93671fa64db1d354599ca2f3f7bac4f859f7313c79cb6368ddd4a5b37c332e0638d1dc3a75b4314cafae3d597b2d1cf1fdc2a0c0453fd46e3dace38a2adeb2abe0f26cfb4a769e0153b0130ba33503db763869372e3218fef91e3f4648515b506bf48876c5b5c07dd851ff2b0f70c60dbe45e20761129dcf60242862849b319d4b833628b26c64db71b9cc6f8016c2a58b8ebbf06a9dc365546c96767fd77dc28818b96b3ec14449e2607a7f0b36e6cc6b424845e00ad428264a790ab3c70e2712686d64bdee69b2d2be6b2fb967ec7e626253b9a051"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "41000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "92500\\n",
+    "hwmon/temp2_offset": "122000\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "86250\\n",
+    "hwmon/temp3_offset": "-126875\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 29",
+    "w 4c 02",
+    "r 4c a0",
+    "w 4c 01",
+    "r 4c 5c",
+    "w 4c 10",
+    "r 4c 8b",
+    "w 4c 11",
+    "r 4c 7a",
+    "w 4c 12",
+    "r 4c 10",
+    "w 4c 17",
+    "r 4c 6e",
+    "w 4c 24",
+    "r 4c 56",
+    "w 4c 25",
+    "r 4c 4e",
+    "w 4c 15",
+    "r 4c 81",
+    "w 4c 16",
+    "r 4c 2d",
+    "w 4c 04",
+    "r 4c 3a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 164 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "70b3d668a49dd3c323e05bc60dc11e8dcb7f73ad527ed981e9eeeb75791f8cf8c372173d95fc305140c95ac969a7f65f0f5819ef9adb41c6d4b41a9eb4fee30e169ee73bc9a131b2d36e821fe0dde750d872bfe201f21760d174ed4d833bf1d9604e81fc4029353c7be6c904ef60078e07126d4953439020253def58424c6b8ea44111678e2f410394472efaded5afd8a1e664b3a847f5e32293e403a8091a45ae9d35b54d40a86d10ab87b100cb2745876731f15ddfbb0607b33548f3af75736170d8ee595b2b92ddfbbe2a0127003908954e5f73d86eb7491e03409fee38a97fc0d30be7f4ec706aa00cb0b714e35a91b9eeac4909ff83cad278544f18df0b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "112000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-76250\\n",
+    "hwmon/temp2_offset": "127375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-106125\\n",
+    "hwmon/temp3_offset": "126750\\n",
+    "hwmon/update_interval": "1000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 70",
+    "w 4c 02",
+    "r 4c d6",
+    "w 4c 01",
+    "r 4c b3",
+    "w 4c 10",
+    "r 4c cb",
+    "w 4c 11",
+    "r 4c 7f",
+    "w 4c 12",
+    "r 4c 73",
+    "w 4c 17",
+    "r 4c 81",
+    "w 4c 24",
+    "r 4c 95",
+    "w 4c 25",
+    "r 4c fc",
+    "w 4c 15",
+    "r 4c 7e",
+    "w 4c 16",
+    "r 4c d9",
+    "w 4c 04",
+    "r 4c a4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 247 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "8a675106f771b2c037fd092535ffc65ae663332a7ec991ccf4486c8978808eafb3df52f3ef01c3ab152e002ce8849fa1ecb6da195b9c873f910ca378ba5bbbb0c921f82fda0ae8cff682b6f383159f17f4303843eb7ffb53a6d37affda6c478c08bf009b15f645316462f3956b7a1ae794a6964ed3d72be0750172629647eef8d05e5dd84196252fdf5a634dd8190c393f7a4d7269f9cb2431d61b7613771570d3db15f32815bdb242ce956fdc38cfad6e81c6a1fe08288ef592724a4132190326b427e28e20d793466233fd3ec9da01ede936eed84ead996d6d96147def8be340f21281ed114241d9edc07a583f6bf9d17105a6094466691214f54818dbd3d5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-118000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "103875\\n",
+    "hwmon/temp2_offset": "99125\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-17000\\n",
+    "hwmon/temp3_offset": "-54500\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 8a",
+    "w 4c 02",
+    "r 4c 51",
+    "w 4c 01",
+    "r 4c 67",
+    "w 4c 10",
+    "r 4c e6",
+    "w 4c 11",
+    "r 4c 63",
+    "w 4c 12",
+    "r 4c 33",
+    "w 4c 17",
+    "r 4c cc",
+    "w 4c 24",
+    "r 4c ef",
+    "w 4c 25",
+    "r 4c 01",
+    "w 4c 15",
+    "r 4c c9",
+    "w 4c 16",
+    "r 4c 91",
+    "w 4c 04",
+    "r 4c f7"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 75 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "38648b484b7d9ef50c98562e8579f370ea236a03970337e26375dd1c70a3308528eb7e43804cc92cb780f26d8e621a84a3a6c1a98f815a94c2fdc0cbdda0b7642bb1135e062968523d7cce3c199b6d383ad66e7c03a2078124ba464f723909b7726ebb6ab875609644627520c198d6f423b444a20c85c985e7b9a41a540a8104b51a3b0b2251a02aa8aa97ea22429bd0c26832645b293a5133d53b72f002e14c24904a64b0c4afddd14e76a9750d9f2e1075b3c229b0c8cf77f92d8c74de45841720445b57e6c1990d1732abf0644b293779b08490307c9e94574fb042b179167d67dfd0ebe6253aeb6f95826f93fb576ac22c7fd38721ed273b20f317ca982a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "56000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "100875\\n",
+    "hwmon/temp2_offset": "35375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-127750\\n",
+    "hwmon/temp3_offset": "3125\\n",
+    "hwmon/update_interval": "7\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 38",
+    "w 4c 02",
+    "r 4c 8b",
+    "w 4c 01",
+    "r 4c 64",
+    "w 4c 10",
+    "r 4c ea",
+    "w 4c 11",
+    "r 4c 23",
+    "w 4c 12",
+    "r 4c 6a",
+    "w 4c 17",
+    "r 4c e2",
+    "w 4c 24",
+    "r 4c 80",
+    "w 4c 25",
+    "r 4c 4c",
+    "w 4c 15",
+    "r 4c 03",
+    "w 4c 16",
+    "r 4c 37",
+    "w 4c 04",
+    "r 4c 4b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 40 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "a4bfd2f6288fcbc379e46419c2c2776c1a92eae78a584b5e024b5704230c01dcf3fbcdfa265d6eb5911414ae90a0d5ecbff14a8692e63469ab09267781f9a4ff934495896bfeee24e0772f69d0eb3854280d55310fb91daac8f7a1d047ae134707d3b0ff4f84afbffdb29e0a175eb9548f33b3efde932a4ba2e74a7ac8503dc786c29500c07ffb7129ac15c8add220b9576d6fd2d7aa29d1fa65b4337804b085ec76a7aacc5ffba0b3868c4c7d00d4fdf1b89c16adc7dc0a8788c69e2b514269f7a366d369b431fa445ac14aa7c0135852f62ef21cd860197dcf85754901156883761fe55a22170046e0e48784623425187060a4703d93b7ff6cc266bb1789b4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-92000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-65000\\n",
+    "hwmon/temp2_offset": "-109125\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "38250\\n",
+    "hwmon/temp3_offset": "88250\\n",
+    "hwmon/update_interval": "62\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c a4",
+    "w 4c 02",
+    "r 4c d2",
+    "w 4c 01",
+    "r 4c bf",
+    "w 4c 10",
+    "r 4c 1a",
+    "w 4c 11",
+    "r 4c 92",
+    "w 4c 12",
+    "r 4c ea",
+    "w 4c 17",
+    "r 4c 5e",
+    "w 4c 24",
+    "r 4c 26",
+    "w 4c 25",
+    "r 4c 5d",
+    "w 4c 15",
+    "r 4c 58",
+    "w 4c 16",
+    "r 4c 4b",
+    "w 4c 04",
+    "r 4c 28"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 145 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "64539bc891be511321f95cffed8f08b5db6ab1de07acf3b3ae3c5172f6dd58d6ded3f3b5f8b86070f1a704d0be41931d1a96508ba6c77eaef475742c4fcc9cbf608811ebcd4aed1e624efcb0a30f26f9eeda4ad6fcf2da1cdd3448a2ab10999d812da98912780cbc58a0796e1a87236cf36d4c0862b9bcba98de6524278b20c368073c1bd5d47b2b12f02a960f4ae254f7784a9f66e3a29b8420d1f369acdfb82a9e795c60f9b26845fd196f28c053c0b5fa59e639a07800c2cfbaed907f7384062fb03e5e038d51eea5c61f320569c457d2b3050b865da35a18e733e48ea34ff2edc5de4e4a6e21dc39e57a9b8104dd6aaf6193d30bbdeb6b169a39bbd074c9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "100000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "83750\\n",
+    "hwmon/temp2_offset": "106625\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-7375\\n",
+    "hwmon/temp3_offset": "-83125\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 64",
+    "w 4c 02",
+    "r 4c 9b",
+    "w 4c 01",
+    "r 4c 53",
+    "w 4c 10",
+    "r 4c db",
+    "w 4c 11",
+    "r 4c 6a",
+    "w 4c 12",
+    "r 4c b1",
+    "w 4c 17",
+    "r 4c b3",
+    "w 4c 24",
+    "r 4c f8",
+    "w 4c 25",
+    "r 4c b8",
+    "w 4c 15",
+    "r 4c ac",
+    "w 4c 16",
+    "r 4c f3",
+    "w 4c 04",
+    "r 4c 91"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 108 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "d0fadfbb6c8b199c05a2890c1e6bd27a56203d10358bb022bc1b5f6968dfe63808edf708a915b0711ce66629fee039957b51e879f152d0a0c138a5a262bbb296191d548f424b2e686d6843098beaac19b35620d6dbb42cd9603c77468235238590f165a5604845ac19e7cc6d2418272fa9a04d90aa4b30e6b8d0974cb0f6096fafdf04300379bc86a141be154522a954a377bf153bc6e03554cea414d4314bf3e3b91b7b30ed6993ca0521c1e4111066b32fdcb848261a89385eb6a81177450febce73867f969b6e49413219f29c9d3b5f415a648ff870631b8d1e935b333a83d81ddc2ffc274f5b849756585d20ff989ada878d4380f1fb28f07f92c98ec7ee"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-48000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-5750\\n",
+    "hwmon/temp2_offset": "32125\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-87000\\n",
+    "hwmon/temp3_offset": "-116375\\n",
+    "hwmon/update_interval": "3\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c d0",
+    "w 4c 02",
+    "r 4c df",
+    "w 4c 01",
+    "r 4c fa",
+    "w 4c 10",
+    "r 4c 56",
+    "w 4c 11",
+    "r 4c 20",
+    "w 4c 12",
+    "r 4c 3d",
+    "w 4c 17",
+    "r 4c 22",
+    "w 4c 24",
+    "r 4c a9",
+    "w 4c 25",
+    "r 4c 15",
+    "w 4c 15",
+    "r 4c 8b",
+    "w 4c 16",
+    "r 4c b0",
+    "w 4c 04",
+    "r 4c 6c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 48 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "079738893083041d90de43db573b8ea46775b54627b42fa9e327c0015ee1ddae90ab1093eebfc4533b7f5e13d069d17a389e266023adef66c23529b6b71674190ab626ccc5151136f54d9d5de3ea8ef61d4f81925d5dc7135e7306e191914c689608f2f72accd8b5348f3b324dc7860ea4b68c17df4a33c4c4ae6ff1b9254c837f545267c8a4f7d2fea078eed77b501b90807149e06848d5c232fd24ff149a5866149b41b6e569670b9cc2de83ab45212204fea5116cc24e54b1fd7f5eeea4a6aedc1245d7bc08805d8eb7ffca13fb5e8ba139d86022a2209672878debfd71e6734b9a02ec10b2648c707679937628345cdafc88e0cf519c78bffa0efd575b10"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "7000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-104625\\n",
+    "hwmon/temp2_offset": "117625\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-17375\\n",
+    "hwmon/temp3_offset": "-75875\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 07",
+    "w 4c 02",
+    "r 4c 38",
+    "w 4c 01",
+    "r 4c 97",
+    "w 4c 10",
+    "r 4c 67",
+    "w 4c 11",
+    "r 4c 75",
+    "w 4c 12",
+    "r 4c b5",
+    "w 4c 17",
+    "r 4c a9",
+    "w 4c 24",
+    "r 4c ee",
+    "w 4c 25",
+    "r 4c bf",
+    "w 4c 15",
+    "r 4c b4",
+    "w 4c 16",
+    "r 4c 2f",
+    "w 4c 04",
+    "r 4c 30"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 149 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "2f7629d695969b56b075b6f046d1a30588287c58cfc42bf5482add00931bdd53d3d0a8a9c66b32d79721697a537ddea545dba7d854b45cd6c0d6021972e1e29bdd48dd4416ed302248205e3c79c5013b463f082ac147b109078ec035ae29a46292c47523f8d5f6b2a4299a44cdbe7d087511eebd6027cc0f0b0e525040cb276331a08d204b9b8565b2433920b45a6c408330a481264503999daaa846c905eb3a8240c0a441073c534f1a03ff3d487a70c1a11db98b43cf75a181ad98c10e3c8bbfac518e3cc9fee5b66c2693f22eab0184a9563edc0c3297f0447efa76936146878f01a98fe18a0aae709897dcb7c3cbe62893e57f950dd5241d3f41a00739ce"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "47000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "118500\\n",
+    "hwmon/temp2_offset": "40375\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-57625\\n",
+    "hwmon/temp3_offset": "-59875\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 2f",
+    "w 4c 02",
+    "r 4c 29",
+    "w 4c 01",
+    "r 4c 76",
+    "w 4c 10",
+    "r 4c 88",
+    "w 4c 11",
+    "r 4c 28",
+    "w 4c 12",
+    "r 4c 7c",
+    "w 4c 17",
+    "r 4c f5",
+    "w 4c 24",
+    "r 4c c6",
+    "w 4c 25",
+    "r 4c 6b",
+    "w 4c 15",
+    "r 4c c4",
+    "w 4c 16",
+    "r 4c 2b",
+    "w 4c 04",
+    "r 4c 95"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 85 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "ed2636fb55d2fc5fd512c317428dbd9fe94fa936da221c3ee167381d60e92989fe3ae2d8b3dccc6cb9c2e324bfe4862ce8af166337a0facc546613610bdfb2a98d1c26a0db6b6c80762c2f25cf953c7664c2e6256ef208b9cdabda3bc0750c09c32e67d0d5f28eb0a1c3a5a25d00ee7b0b08e732e2c66afbe1cf3fac64d529c95d6fd87eaf15853c92b5f6fb6f6907225e54ddfabe4b00209ff1dfccef195413c7e6d1ac82b4a5a52da58ca7ef214c99adda3eb886f302104f9757b2326c467125f6260045a9d7ba52c3b133a406083a38f5d3b56cb81997c2d9cb481fa05afa5803c8db9a0c3fc7a890b0f84f64bf112ff603039a4a9650f8548509bba2ba4a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-19000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "38875\\n",
+    "hwmon/temp2_offset": "79625\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-76250\\n",
+    "hwmon/temp3_offset": "34000\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c ed",
+    "w 4c 02",
+    "r 4c 36",
+    "w 4c 01",
+    "r 4c 26",
+    "w 4c 10",
+    "r 4c e9",
+    "w 4c 11",
+    "r 4c 4f",
+    "w 4c 12",
+    "r 4c a9",
+    "w 4c 17",
+    "r 4c 3e",
+    "w 4c 24",
+    "r 4c b3",
+    "w 4c 25",
+    "r 4c dc",
+    "w 4c 15",
+    "r 4c 22",
+    "w 4c 16",
+    "r 4c 1c",
+    "w 4c 04",
+    "r 4c 55"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 242 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "f89d8b0cf201ca383a2e619847908a3dfd72920dc5042a1fe63fe9f0d1d0d9b48aabba96fd8513924a47b5b9f89467dbe1e95185bb4f4ec9de1b0e6edec807fc74b917031036ee4f2d304b3252e23122d58f9b2d1a78291bdb88a441d41ac8737d8e0fc48ace78c6f6a82a6a7d02f1f9d5a3184d0b31f6f6c9c1f298c21e763151bd01c92aad9fa74e1725f87b9a426be28a55024a90cacc4a1bfbb172eccce7f2017494e1826e29638a2af3b330b7a059b984c2b2d825aa49b5693db0668aaa7311395915e32149f94fe747e6ddba67c22e60f4ec1c2824c8c8b503300ba15130653c9541188396e3d392d649f696f668bcca554f96a376fb3dd73d4e103b7a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-8000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-98125\\n",
+    "hwmon/temp2_offset": "114500\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-2500\\n",
+    "hwmon/temp3_offset": "4125\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c f8",
+    "w 4c 02",
+    "r 4c 8b",
+    "w 4c 01",
+    "r 4c 9d",
+    "w 4c 10",
+    "r 4c fd",
+    "w 4c 11",
+    "r 4c 72",
+    "w 4c 12",
+    "r 4c 92",
+    "w 4c 17",
+    "r 4c 1f",
+    "w 4c 24",
+    "r 4c fd",
+    "w 4c 25",
+    "r 4c 85",
+    "w 4c 15",
+    "r 4c 04",
+    "w 4c 16",
+    "r 4c 2a",
+    "w 4c 04",
+    "r 4c f2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 126 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "7383c41a7e2a14bd528d78fb94d3098691688c72f5a2946cab1a1a11861fac8bcccff53aaa68580a1d6ec7616cba6dbae73b9050ba81487f2739be27fa484f75d1fde570fcb42c0a39da8a2fd4b0028e357a301e1bba37c83d7b3f911001fcdc2d33979004c25a8f496c4167121b648480e665d0c8cc5fc569d85a27d591c2ad26ab0bfffd405074219e14868e2370f489af6bd7f6fc4110a92c6170931fe80058b8d3a1791d552c8d0f5141d5d3ff450bdeb16cb985d1289bc1331594ec131ab72ce4ffd5fc82646c85ad1fde8b3b6ac60d279e41b194a4a1a9a255bf4d709c321dde2f45c0eba05617447ed964220f61b2843ca79926935fa86415a6b03a32"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "115000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-124500\\n",
+    "hwmon/temp2_offset": "104500\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-85625\\n",
+    "hwmon/temp3_offset": "-93500\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 73",
+    "w 4c 02",
+    "r 4c c4",
+    "w 4c 01",
+    "r 4c 83",
+    "w 4c 10",
+    "r 4c 91",
+    "w 4c 11",
+    "r 4c 68",
+    "w 4c 12",
+    "r 4c 8c",
+    "w 4c 17",
+    "r 4c 6c",
+    "w 4c 24",
+    "r 4c aa",
+    "w 4c 25",
+    "r 4c 68",
+    "w 4c 15",
+    "r 4c a2",
+    "w 4c 16",
+    "r 4c 94",
+    "w 4c 04",
+    "r 4c 7e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 90 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "a829cad05af0dc8c4a7abc6ea87ff92b3637a8d76148f8a0259cc344baf13f6cc9625d3282f205f6f5d0a56fc06bba54ac6f799a4f27679420b69dab5723bac9f1395317d849c0f6b03351c56df2518b5953eaa325112f5a1aae658aafb336663e0d670ba29d9623463f8c024219b9f25a216e01e9308f1308868b2ad389f5826c584377a036f7c3e4d15cfc588f798d4d8520baef4d25811343b76f9fffe9d76c0ce8bf8d1b81434770cb8acdb9efee920dfc0265a1648d686b83d3a1768500df002fbf20fb36e05c5a1dc42d28a4152675a5d368e764210ea1fdfbb52dc7612d15246689ae258999fe2afae648502b0eb3b0b40aba14ec1b5659ec396f021d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-88000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "41125\\n",
+    "hwmon/temp2_offset": "55625\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-125125\\n",
+    "hwmon/temp3_offset": "72875\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c a8",
+    "w 4c 02",
+    "r 4c ca",
+    "w 4c 01",
+    "r 4c 29",
+    "w 4c 10",
+    "r 4c 36",
+    "w 4c 11",
+    "r 4c 37",
+    "w 4c 12",
+    "r 4c a8",
+    "w 4c 17",
+    "r 4c a0",
+    "w 4c 24",
+    "r 4c 82",
+    "w 4c 25",
+    "r 4c f2",
+    "w 4c 15",
+    "r 4c 48",
+    "w 4c 16",
+    "r 4c f8",
+    "w 4c 04",
+    "r 4c 5a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 126 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "711a81f27ed717cc0be5cf23eea384d472f2079a698b34e56da6e9f5d5c7692530b8e2ad5d9f51df20914697d1c3943d34896a70b5446b5c3bae76832316a3e67ed3645a6719f82d0051c92b1da4af4c99a1514d0825ae1ffc83ff79e5f80e6729053593dd0e37d38a2bb3c5f4a498e7a0ac64478b5cdb5e67037649cd200f1722e9effd5c3cae85c74b6b53f07768a2874af100ca17b5e362a45df35939e3396a851d82fc7d0d9fc8ac63ca6f0277cbfcb59d1e5e77b8e0dbff5c956fbef809e7d52ef88beda6a49c55c333124d83c53d36590d334af1c3510ebab843b8d75e02c6f0ac150f406ffeb0bf6867390bdf581ea94797539a6e1e3e44e60a62448c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "113000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "26375\\n",
+    "hwmon/temp2_offset": "-14000\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "93500\\n",
+    "hwmon/temp3_offset": "-116875\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 71",
+    "w 4c 02",
+    "r 4c 81",
+    "w 4c 01",
+    "r 4c 1a",
+    "w 4c 10",
+    "r 4c 72",
+    "w 4c 11",
+    "r 4c f2",
+    "w 4c 12",
+    "r 4c 07",
+    "w 4c 17",
+    "r 4c e5",
+    "w 4c 24",
+    "r 4c 5d",
+    "w 4c 25",
+    "r 4c 9f",
+    "w 4c 15",
+    "r 4c 8b",
+    "w 4c 16",
+    "r 4c 34",
+    "w 4c 04",
+    "r 4c 7e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "334783a711e334174de04224ab3e53794a2718356a51d270e09144dd820da5cf6053f21733031fe36838fdce82a468fe614f6270dde8802eda3b520a7c8b73420d6e0a900709385ae7d69c7c3b847329c754a7092b810d8fc1b19650cdb051e32265918021dd6bdb85739142b9b020acf2ee275d48d3e0f55de9f2f3faafb7fc34251c49fb63793a94edea8258efe936cf1b0f3a614d07cc4a8c15737492988fd49c99a7d785d56d680203fd4e29fddb64db5ae415ea0a65bfa83e47bb61e17b91b656f22fdc9f8d46a88352c31fffbd201610e1afd178e61039ae39e70b871d8b6956d1ffab6bd2b0abc43639b688a562fef3eaa160a735e626f9d1043f2735"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "51000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "71250\\n",
+    "hwmon/temp2_offset": "39000\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "51000\\n",
+    "hwmon/temp3_offset": "81750\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 33",
+    "w 4c 02",
+    "r 4c 83",
+    "w 4c 01",
+    "r 4c 47",
+    "w 4c 10",
+    "r 4c 4a",
+    "w 4c 11",
+    "r 4c 27",
+    "w 4c 12",
+    "r 4c 18",
+    "w 4c 17",
+    "r 4c 70",
+    "w 4c 24",
+    "r 4c 33",
+    "w 4c 25",
+    "r 4c 03",
+    "w 4c 15",
+    "r 4c 51",
+    "w 4c 16",
+    "r 4c d2",
+    "w 4c 04",
+    "r 4c 11"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 201 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "6f310d63c9ed32d72fe3587713934b7c50b04a02fb984304128d523f9c8e17eead4bd8ebb0acfdb9bd5e78cd58a1b46b08cc9edb4c623448d123671e1d120d15065f78213c78b73a26b5eb7ff47f26cf50e1728d76c99284fe8aa948d5a28fe2aeee8e170df82c916f1d7ae801e6027e28e2f88568ae216e22fcb6e9cd772554e5c0721e48630daaa8129b4331912cf161336ea51725263d700c0380febf08b0e66f1f2a1dcefab779348379f2aa9e31c41a4e9c2014f51041c6f907abea41dd0447d5a47e8e9aa9a82f142d17973c6592c3fb7c73e0f9cca1d2a952e320d17e52175fac7edda0cd7babe3b808ad8a8edc255f6375cc72c3b1cc2b1c05eb5272"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "111000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "49250\\n",
+    "hwmon/temp2_offset": "-79750\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-79375\\n",
+    "hwmon/temp3_offset": "-103750\\n",
+    "hwmon/update_interval": "31\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 6f",
+    "w 4c 02",
+    "r 4c 0d",
+    "w 4c 01",
+    "r 4c 31",
+    "w 4c 10",
+    "r 4c 50",
+    "w 4c 11",
+    "r 4c b0",
+    "w 4c 12",
+    "r 4c 4a",
+    "w 4c 17",
+    "r 4c 04",
+    "w 4c 24",
+    "r 4c b0",
+    "w 4c 25",
+    "r 4c ac",
+    "w 4c 15",
+    "r 4c 98",
+    "w 4c 16",
+    "r 4c 43",
+    "w 4c 04",
+    "r 4c c9"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 121 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "38571366791f307576f3aad3e0c59587f7eda570c65c0d71fe84c9fad1ca5b9beb5d08bfe44c7157a62039f9f442fb6d4653af64f0a72853c50e4149eae42c3805957ec066e2d67bcb40b2d2198e975070d4ce233b736c0398dae66d2a1c842e9eba9a4ba7a73b3bf2f7a2f7aff5516a0d8cdfe7deeb71b7c3bee15a3c25e6188da7d39a90eb0fbb24287338e0e13b46ff4fd8a260f1e72560112f1a417c400ae1bd59038092d9816d76e8f5bc5d6d416429acbc0b7750e7ccc8a3caf04f7664fdcd84af4518767328288289a1860590bbc0fc8b970f3ebc8850b435aabeef0c1c9f1edb32db0ecac1ae26fba8d36f1bc89e78da6cb49fbc45fae745c895f9cd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "56000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "87875\\n",
+    "hwmon/temp2_offset": "-18375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-27750\\n",
+    "hwmon/temp3_offset": "92000\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 38",
+    "w 4c 02",
+    "r 4c 13",
+    "w 4c 01",
+    "r 4c 57",
+    "w 4c 10",
+    "r 4c f7",
+    "w 4c 11",
+    "r 4c ed",
+    "w 4c 12",
+    "r 4c a5",
+    "w 4c 17",
+    "r 4c 71",
+    "w 4c 24",
+    "r 4c e4",
+    "w 4c 25",
+    "r 4c 4c",
+    "w 4c 15",
+    "r 4c 5c",
+    "w 4c 16",
+    "r 4c 0d",
+    "w 4c 04",
+    "r 4c 79"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 238 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "30a5b5f9ee3e34881d074b9ad66895e7224e234159fba040b8fc11cdd074aae96e261e59701fb3f13c9a007485421c018e29a6724a85e1a94ffe0052863a0d0205aeaa93127990699e003423936a0470f961f9d58bbd3a95845d9224c84656dd0e8897abf00b29135c7f21e4545eab3dfa0f3cbebb0d7b1ce62b07db104bccd0595e1225ae569ba5e4835171020e578ea78081b48cbd8a0d3c6a87d671c0c4184727b61da0831fd129940d7b1763fa1bf5b27d658bb09d13d8c1db2a5d3b32fa045d2345302b65b315aaeedc871a74dec0e3da361a5d11015db90e8e76c5458f69d48bf63194407a551e749cd358cf07cb1dfad3b155f71f23b0372336088daa"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "48000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-90875\\n",
+    "hwmon/temp2_offset": "78125\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "112000\\n",
+    "hwmon/temp3_offset": "-4375\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 30",
+    "w 4c 02",
+    "r 4c b5",
+    "w 4c 01",
+    "r 4c a5",
+    "w 4c 10",
+    "r 4c 22",
+    "w 4c 11",
+    "r 4c 4e",
+    "w 4c 12",
+    "r 4c 23",
+    "w 4c 17",
+    "r 4c 40",
+    "w 4c 24",
+    "r 4c 70",
+    "w 4c 25",
+    "r 4c 1f",
+    "w 4c 15",
+    "r 4c fb",
+    "w 4c 16",
+    "r 4c a0",
+    "w 4c 04",
+    "r 4c ee"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 251 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "52391659fbdfe2d9b154637b253caed572b049187cf8a97f79735437d59d6dabfe9ff87aac538f89cdbe1c6d2f2d3fcacd3cd4f63d94b649c3db4d3651668b0bcee7a731a49638543c881e8e4c697e4b4fb61823e24b9c795e4ea41d83be6cb7664ce343636dbc5d6a2a567daa3b41791b3dded0a39dc1a6526bba8d68d7b957e3af76bc625b49c4883cea5060d64ef93bd7f3345c7c878d928b58d0587563f389827a81bb34602c696e1a590148764c7299b3e629df82d66f600b8759429414009b4cbb19a9ea10685f757993f0e406afb88c1aabb252154c94a8273056cbed6351c70e00e27d93c25a6937c7914920b894a99f28a0976e4d2efa7caa02e690"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "82000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "57375\\n",
+    "hwmon/temp2_offset": "-79750\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-83750\\n",
+    "hwmon/temp3_offset": "-7375\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 52",
+    "w 4c 02",
+    "r 4c 16",
+    "w 4c 01",
+    "r 4c 39",
+    "w 4c 10",
+    "r 4c 72",
+    "w 4c 11",
+    "r 4c b0",
+    "w 4c 12",
+    "r 4c 49",
+    "w 4c 17",
+    "r 4c 7f",
+    "w 4c 24",
+    "r 4c ac",
+    "w 4c 25",
+    "r 4c 53",
+    "w 4c 15",
+    "r 4c f8",
+    "w 4c 16",
+    "r 4c a9",
+    "w 4c 04",
+    "r 4c fb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 32 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "b1df9e4820bfb981401a6243e27434a2eefa74ae117f08747f3880a78250d9441a9045b972f57594367945dcdb897b07ab9ce493dbaa0fad1c381ac97ead47cc14d68713422f469abd00201e0590089cc987576ca6b6c4534ef976557bb878ab0c0c7185c85cc98d1551b2f80918fbe3b9ca113363e610cecd359141048a0d643bba566131eeee26a7996d52b6645c0ad291aebab2b92a5ea00402d3ff11c088535356c7d5581aa666d00cdae1b08b73909c5d4d24a5d90fbce748c5eef44675b081bd1cbc454a40e0651749fa9a9621eab6ed5c0e7fb295b4185baeae881450789599b3efd0f2cc154fb385ca5411d806ab255d7b60352a0ba552732aa99102"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-79000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-32125\\n",
+    "hwmon/temp2_offset": "-5625\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "114875\\n",
+    "hwmon/temp3_offset": "127000\\n",
+    "hwmon/update_interval": "16000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c b1",
+    "w 4c 02",
+    "r 4c 9e",
+    "w 4c 01",
+    "r 4c df",
+    "w 4c 10",
+    "r 4c ee",
+    "w 4c 11",
+    "r 4c fa",
+    "w 4c 12",
+    "r 4c 74",
+    "w 4c 17",
+    "r 4c 74",
+    "w 4c 24",
+    "r 4c 72",
+    "w 4c 25",
+    "r 4c f5",
+    "w 4c 15",
+    "r 4c 7f",
+    "w 4c 16",
+    "r 4c 08",
+    "w 4c 04",
+    "r 4c 20"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "5a9b247c02ebc86d1701de6316aeec8da07452905c0cb67bf14a46b78df0dcf3ef4f63c8cdd9037a062ee73e30d76b6f228ccae9e6f00677beeaf193e640d44cdf4caba5d6e0324ccb59f928e53c91c3e5ad0affe98936791b13eda29963891ac87a416c39384b38087942e46a519132feb1c6d361aa3c6248a561ac4c078901a47314e1ad5d6e622e7cb615c397e74582b4394f2d101bb3413fa7acca8e29e1c49ffbb2b8197022a01dae3b3c1056dba429f8e79c4e2c7ef1ae3c02abfb1d998e588a74540810ca1142178f5fd5875b72397cac581a89a1831588b2cc278ef68bf6d4987fc8ce85d035f7958a7008cbf974edcf34c7c0a0781b1d13fd4cfb2e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "90000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-100375\\n",
+    "hwmon/temp2_offset": "116250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-50250\\n",
+    "hwmon/temp3_offset": "12625\\n",
+    "hwmon/update_interval": "4000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 5a",
+    "w 4c 02",
+    "r 4c 24",
+    "w 4c 01",
+    "r 4c 9b",
+    "w 4c 10",
+    "r 4c a0",
+    "w 4c 11",
+    "r 4c 74",
+    "w 4c 12",
+    "r 4c 52",
+    "w 4c 17",
+    "r 4c 7b",
+    "w 4c 24",
+    "r 4c cd",
+    "w 4c 25",
+    "r 4c d9",
+    "w 4c 15",
+    "r 4c 0c",
+    "w 4c 16",
+    "r 4c b6",
+    "w 4c 04",
+    "r 4c 02"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "c4982dfe0af7a8291a0f519c8359af842c1f919dc632198a47c17831a2ed791ab0f1c3247b0faadf432ce22eac8988f82df0226d9d3520f97da6880d3aa6080bf88a167556f7614a0b139004650fcedb79cd2d16aef71cb006bab84c820b4f961de5941982e1cbaa5b537ab75a743dbd4083cd10186a7ccbe28a94dd4bee3253fedbcacc7ae4e2a214f863adaff9e19a17ccc9b82fa7a2ff53756f5e240805e16ce800486ed26a456c425e28864d77ce6c9f152705821ae2063711a4f156f3e26c9f255f88878a9e5597ccce6221cbefca09a631c88af0c29f0654949405bff8a21c16c20d056a11316216686465de1731099705509e57134001b81d08ab8c42"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-60000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-103875\\n",
+    "hwmon/temp2_offset": "31500\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "123000\\n",
+    "hwmon/temp3_offset": "50000\\n",
+    "hwmon/update_interval": "15\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c c4",
+    "w 4c 02",
+    "r 4c 2d",
+    "w 4c 01",
+    "r 4c 98",
+    "w 4c 10",
+    "r 4c 2c",
+    "w 4c 11",
+    "r 4c 1f",
+    "w 4c 12",
+    "r 4c 91",
+    "w 4c 17",
+    "r 4c 8a",
+    "w 4c 24",
+    "r 4c 7b",
+    "w 4c 25",
+    "r 4c 0f",
+    "w 4c 15",
+    "r 4c 32",
+    "w 4c 16",
+    "r 4c 19",
+    "w 4c 04",
+    "r 4c 0a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 87 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "b6aad2e6572902f80fa2e636d42393cc478eb81ce18e4d132c35fe70df85004cdb3baff3084de73574567392ad10b525fb96d1d52ac08d0cfa05723d6fd8f3be9c4b5237f85970f4450c04424a50c41796a1e708d3e33943344ad90a5e6ab8ec8ab771747ac07527879932b8ddcaf9e02d6eb7c6065c14d82cc7a0a4b79d75efe4897ddfcc6eaaca378d30a21b4b7a831ed68e3e9b1f3fd5e1af749feb2ece67b4aebf286eb5e2f09da0f2da8493a066f98216a7be10a572c047466086c246fdfeb2c2758d7000f72ed5e1c6093c3121c66ac3571a6d25452c69ee4d49fb65d97d831805608e336b4550d114935465b3819ac4d4e3ef5ac42e1a85e0db88a5ce"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-74000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-85750\\n",
+    "hwmon/temp2_offset": "-113375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "8250\\n",
+    "hwmon/temp3_offset": "-113750\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c b6",
+    "w 4c 02",
+    "r 4c d2",
+    "w 4c 01",
+    "r 4c aa",
+    "w 4c 10",
+    "r 4c 47",
+    "w 4c 11",
+    "r 4c 8e",
+    "w 4c 12",
+    "r 4c b8",
+    "w 4c 17",
+    "r 4c 13",
+    "w 4c 24",
+    "r 4c 08",
+    "w 4c 25",
+    "r 4c 4d",
+    "w 4c 15",
+    "r 4c 8e",
+    "w 4c 16",
+    "r 4c 4d",
+    "w 4c 04",
+    "r 4c 57"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 255 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "48df8bcefff0d44ddb2a6e69bf1252ea6fa4c789e8f57a99d53f1945e79afdc13916e726fc542f13f7daaf1a9cbcef71c6e0e80a33607df2970b47bf73c9f79233c32c4ecd9006be6c53bcd149dc6207630a0565c4ebd75d8069db7b36edf9ab6eb5b2c3cca42b02db5b242160a3f26e3b51440069a90f6cdaa64e85c3db1a34fdf864ef233f6c35bb452fa713b7fbc6a64ebb166e74f29537d306abe41d6e539c40ee2b6a4e683e2c7ab403b73fcd2ea2805299b18a3f357e04e358b0d4bc5c83973fc7780d767490c5a811ad9715747ce6fe8c946210e996238bb0320203fb7009ed76c244c896042ea6a439360bd8cf75e0904b4671928cd1bb5cbaebe83c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "72000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-32625\\n",
+    "hwmon/temp2_offset": "-91250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-3750\\n",
+    "hwmon/temp3_offset": "-10625\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 48",
+    "w 4c 02",
+    "r 4c 8b",
+    "w 4c 01",
+    "r 4c df",
+    "w 4c 10",
+    "r 4c 6f",
+    "w 4c 11",
+    "r 4c a4",
+    "w 4c 12",
+    "r 4c c7",
+    "w 4c 17",
+    "r 4c 99",
+    "w 4c 24",
+    "r 4c fc",
+    "w 4c 25",
+    "r 4c 54",
+    "w 4c 15",
+    "r 4c f5",
+    "w 4c 16",
+    "r 4c 7a",
+    "w 4c 04",
+    "r 4c ff"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 110 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "9b17998c6e7d91c4e7eb8814064758738a2616e7b5ad16a31413175ef0211ab8b99aacd24d0a0a46ff17ef04363f50878f2277404e53a231788bcfab66298479d2dc10f36baae46c8336f4b615667786683b6403598fd234de1de8392cb5808bc4c871ccb0829bc7b72ed3093c2297b4eebead06ac1f18b19bcf9bc5d66efdb5a403bcb6fe3a5556402a71d2781f5bf6d238d8499cb8d1b0a136cd996cf1941e0c46564f804c18c1494e4c78e17e163ddf6c870baee089124f6222711b1db93463b9ddb8a1da91fbe5af2e598d24e2057b02c531268c60a6013b0778f34e6a89c786f9c6f6f7ce463700ab41824eac229e4a812688148325dbc78a1651b1900a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-101000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "23500\\n",
+    "hwmon/temp2_offset": "38000\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "77000\\n",
+    "hwmon/temp3_offset": "-83000\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 9b",
+    "w 4c 02",
+    "r 4c 99",
+    "w 4c 01",
+    "r 4c 17",
+    "w 4c 10",
+    "r 4c 8a",
+    "w 4c 11",
+    "r 4c 26",
+    "w 4c 12",
+    "r 4c 16",
+    "w 4c 17",
+    "r 4c a3",
+    "w 4c 24",
+    "r 4c 4d",
+    "w 4c 25",
+    "r 4c 0a",
+    "w 4c 15",
+    "r 4c ad",
+    "w 4c 16",
+    "r 4c 16",
+    "w 4c 04",
+    "r 4c 6e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 217 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "80d93630d9820a5f06560c2929fc47caaa8562ed092f417c0f2dac9bfc4943d85b01e61e7a0ab2f8cf774e46f3471d6e1f97e63659745360b19fbc393f2a70e6e037a657d37d576b5b733c8a754cb73d36ce30fafe666788bb0baeebc2e95dfa282df6b2bb4806bbe9e008ef6a9d8849bbe5a5259735e96edc8c0bc27809b2992eb379655abdf9e2622b45671ce9509b75af2b78407b6346aac25722d151bfc3a58b957d4bb6c9b778843827067acbd9a377ab0bc5351dfb5a3ba723d5c602cb3ab65f874114d0611f718ef12fb08eb152758f0553fd3ca68f97a41c8ebe2581e1719b3e753f3b70075b52c14a87b30a1165c0d5caf973b9350c5df2c38fab4b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-128000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-38375\\n",
+    "hwmon/temp2_offset": "-122625\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "122000\\n",
+    "hwmon/temp3_offset": "47250\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 80",
+    "w 4c 02",
+    "r 4c 36",
+    "w 4c 01",
+    "r 4c d9",
+    "w 4c 10",
+    "r 4c aa",
+    "w 4c 11",
+    "r 4c 85",
+    "w 4c 12",
+    "r 4c 62",
+    "w 4c 17",
+    "r 4c 7c",
+    "w 4c 24",
+    "r 4c 7a",
+    "w 4c 25",
+    "r 4c 0a",
+    "w 4c 15",
+    "r 4c 2f",
+    "w 4c 16",
+    "r 4c 41",
+    "w 4c 04",
+    "r 4c d9"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "9a2e669f0917b0bf348f5d9f356f71f66a70cc70c57cdebeda0a1e63670c61f7ee2ff82a0b80df22262ed7a4001d2ede717c19cbf2d7c3cb445503ce4e02a3f6fa261759b9d8e5a0d6836808afce8a527ebf4947b3362c7a7c786c3d804d8a770cd250295c6d1f4b6b67102a5602e1bd9b6063904600d48e1a3796e222e9f670c657dbd7e399c5b71da62c1b945a2e876719c3a5ffcfbfc9246406784bbb622f8f89edb01d1d07c2a0f9bfab81217203d883571a7b6dc69a4c89bc5968142c5c55cc988f203e92942390a5657700391321d597a77b4f730921feacd77ab2c0b3dd1259a4730f2a8564f36df62171c8ba68ca8afab6358463d7217957b1cbf7b4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-102000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "46375\\n",
+    "hwmon/temp2_offset": "112750\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "11500\\n",
+    "hwmon/temp3_offset": "124750\\n",
+    "hwmon/update_interval": "31\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 9a",
+    "w 4c 02",
+    "r 4c 66",
+    "w 4c 01",
+    "r 4c 2e",
+    "w 4c 10",
+    "r 4c 6a",
+    "w 4c 11",
+    "r 4c 70",
+    "w 4c 12",
+    "r 4c cc",
+    "w 4c 17",
+    "r 4c be",
+    "w 4c 24",
+    "r 4c 0b",
+    "w 4c 25",
+    "r 4c 80",
+    "w 4c 15",
+    "r 4c 7c",
+    "w 4c 16",
+    "r 4c de",
+    "w 4c 04",
+    "r 4c 09"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 76 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "ad5f78e04c754c30b9723c00f42606bd72678c6415cf96329121581b3c2ad11b2ad3417b281e812c7763287198bd7629ba051180b37a6da1e2ae7dd6ee995038b52dad788cf220694a94f4a5250e07d89332e5b358e72000c987c32ae08828bb6f3c01e541c03da560c89a2aa7f968bb9454f27522363793e12f190443f7773c35b2e06366383320943ab72b4ea58157351054d7cba29459b578382061b957374bb5c370627d99d63c9f3b7960193467f33087b35120f1c21ba0fb57d759b23fc29faa6dae113cef7096473f6afab737e8d484f919b748676603780a082ba9a8600cb4c01e6d930ed2c7a04c6c33062724387b0f0e77a7e45075ecf6251c2f4e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-83000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "95375\\n",
+    "hwmon/temp2_offset": "103500\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "40000\\n",
+    "hwmon/temp3_offset": "-48500\\n",
+    "hwmon/update_interval": "3\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c ad",
+    "w 4c 02",
+    "r 4c 78",
+    "w 4c 01",
+    "r 4c 5f",
+    "w 4c 10",
+    "r 4c 72",
+    "w 4c 11",
+    "r 4c 67",
+    "w 4c 12",
+    "r 4c 8c",
+    "w 4c 17",
+    "r 4c 32",
+    "w 4c 24",
+    "r 4c 28",
+    "w 4c 25",
+    "r 4c 1e",
+    "w 4c 15",
+    "r 4c cf",
+    "w 4c 16",
+    "r 4c 96",
+    "w 4c 04",
+    "r 4c 4c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 160 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "6894cb51a05076b1a8639a08cb79f20e98ccc8d71eda42690148cf136de98df57fcd7a19dd5724d2b45ff7b75740fb686053da630df57985b8fd45f82630bd3161c267b4dcae14e7d3b782c4602879131a5feb6c5ce5cbfe39c75a8a56f39206bcba5555fcc62b7c3a4382d1cc4b86124aeded1468b698ad0990ca4c551073e87558852ada10ab4be2fe9adb5e8e1d646085c6656ae708d1eeb768b511d97dc573280ca51b8dc9b590eeea3e33429366a526e832a1b77c75cd0ea093688b4f392f0228f5d5e457e2e1308203480c47ed7c478f8f93d8d0d158b7d3c455dec6d37c3678b3fe4fb5d68be67c8f0d76920c5a01a286f43667e3608a35cb96419c23"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "104000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-107500\\n",
+    "hwmon/temp2_offset": "-51250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-34750\\n",
+    "hwmon/temp3_offset": "-37750\\n",
+    "hwmon/update_interval": "16000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 68",
+    "w 4c 02",
+    "r 4c cb",
+    "w 4c 01",
+    "r 4c 94",
+    "w 4c 10",
+    "r 4c 98",
+    "w 4c 11",
+    "r 4c cc",
+    "w 4c 12",
+    "r 4c c8",
+    "w 4c 17",
+    "r 4c 69",
+    "w 4c 24",
+    "r 4c dd",
+    "w 4c 25",
+    "r 4c 57",
+    "w 4c 15",
+    "r 4c da",
+    "w 4c 16",
+    "r 4c 42",
+    "w 4c 04",
+    "r 4c a0"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "5a9cb6f21dbc32fe10d7c0aa78c1bde399bcb652125395836eba31e414f599c4937d0fd81812f7722628cb39c8e404ab369439495e9c0f9f6feab98efb8ed2ed949468cda8bffdc740a886abe2f91113ed02a8a725b196123f023af7bf31a20d3813ce9155c97b2d6e887d9396de857672fc6efc6c959744569236a2275348b241db6af3529f0ae692f2fb6b4c026091c45c7bf3533d5b5ede327c425202b2fe863697040e723842e1cd92b6797533a0d4e8e0ac1a9724394ca5340ff9ab5466ef73a39d7723780742b00e4ec3db14057dcc3f3e863ee8fac0939192d54e941b75e7b1bd431526192d8aa045ab3e9e9a46b5ad72a7cf944ec35d574e72eb8b54"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "90000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-99500\\n",
+    "hwmon/temp2_offset": "-67375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "24000\\n",
+    "hwmon/temp3_offset": "83500\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 5a",
+    "w 4c 02",
+    "r 4c b6",
+    "w 4c 01",
+    "r 4c 9c",
+    "w 4c 10",
+    "r 4c 99",
+    "w 4c 11",
+    "r 4c bc",
+    "w 4c 12",
+    "r 4c b6",
+    "w 4c 17",
+    "r 4c 83",
+    "w 4c 24",
+    "r 4c 18",
+    "w 4c 25",
+    "r 4c 12",
+    "w 4c 15",
+    "r 4c 53",
+    "w 4c 16",
+    "r 4c 95",
+    "w 4c 04",
+    "r 4c 1d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 232 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "a0da70c2e83818872ec79c6742352490cd1c4b456b46da89b3f404567a1535dbec6483e67a421bb8aa951ba63a4738be4abe109d08d2418124db8a949f9eb6210ea1729fc701bb849e2f097d3a72b1aef9c531bca43d4f1eea6eeeb51ef646d3f604550ac74cc09ef0982d86551cabad97f093f4e43309930b0b05bbfb8a2fd19155251c9819c259952f18381059193a64d5f6d43317555162ddccfd5d84798bdca9e1970feb98d78f421166c9ba66666b0ca32086132cf66635d9b57624067db36b33004b5348224462b2fc54ac98f3cc7686568310f1f6c3a95b6cbdbefc8cf8025465a64cac4e295cd0911179001070efe23eff8819ba237e5165605d9edd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-96000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-37250\\n",
+    "hwmon/temp2_offset": "28250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "122250\\n",
+    "hwmon/temp3_offset": "70750\\n",
+    "hwmon/update_interval": "62\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c a0",
+    "w 4c 02",
+    "r 4c 70",
+    "w 4c 01",
+    "r 4c da",
+    "w 4c 10",
+    "r 4c cd",
+    "w 4c 11",
+    "r 4c 1c",
+    "w 4c 12",
+    "r 4c 4b",
+    "w 4c 17",
+    "r 4c 89",
+    "w 4c 24",
+    "r 4c 7a",
+    "w 4c 25",
+    "r 4c 42",
+    "w 4c 15",
+    "r 4c 46",
+    "w 4c 16",
+    "r 4c da",
+    "w 4c 04",
+    "r 4c e8"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 150 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "7787978c962d6f164618cf59271132602200aa713b1a3b35f674550fef6d8c38e57893df436cb3ba97df6c574ad1731a4d19de629df6659e9fb9ac62e8dc01c9b843e0746761534a7eb7c9a8c4db54f5a1b16781cec089466ba6b0758297c19e81008e667f309129049b8e952e623a72b79accfbfbcb8f115635dac4dc38292a4e78461837c10fd039c3df2709b5bd669ad3806dee498b819e55616485b40244a9a2da7514d6c2c67b967874c5f5cf5431f433a2612b0ee199b92915392b516b37a0a35c6aaa1e886927650618caa67d6a0d8f84d868fc1c565bfb480cf8ea627c0908de58836b3203e3f1926269f13bc11b984c77763ca7fa3a13fcd9ad9e71"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "119000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-120875\\n",
+    "hwmon/temp2_offset": "625\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "67375\\n",
+    "hwmon/temp3_offset": "26125\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 77",
+    "w 4c 02",
+    "r 4c 97",
+    "w 4c 01",
+    "r 4c 87",
+    "w 4c 10",
+    "r 4c 22",
+    "w 4c 11",
+    "r 4c 00",
+    "w 4c 12",
+    "r 4c aa",
+    "w 4c 17",
+    "r 4c 35",
+    "w 4c 24",
+    "r 4c 43",
+    "w 4c 25",
+    "r 4c 6c",
+    "w 4c 15",
+    "r 4c 1a",
+    "w 4c 16",
+    "r 4c 3b",
+    "w 4c 04",
+    "r 4c 96"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 210 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "8d1a8489d2e6750ed199bd5ea3ae67a91e688227087e58e9eb0e97f521e28fdb6759e3a1927ad38a1c73795616a0db126bf1cb0f505e003f91cd9cdbef4283394e78d03687e68d5de7b5d432d24a7d2448ba70727c1a46840e52f2d722504529eeb4c06a12d52cba27cf51e186dbc87cc1484193821ed63ed9fb431961f6798c8f48161c2c90847e5b0f2b7467744868c78c2525c60c1f366bf25bb4495f276d4b2e9aba1309155a9e3645d0e5cf39f811906ba941910d870558f4c689540dbd307efae4207d400317fe0d0bd3dfa78cf95ef4f3fee90132cf283bd8897e04f70a1597587973470ed6d806f8ee733d1e88a66b746d336c027a857dafa9d8f132"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-115000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "26000\\n",
+    "hwmon/temp2_offset": "104500\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-109625\\n",
+    "hwmon/temp3_offset": "126250\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 8d",
+    "w 4c 02",
+    "r 4c 84",
+    "w 4c 01",
+    "r 4c 1a",
+    "w 4c 10",
+    "r 4c 1e",
+    "w 4c 11",
+    "r 4c 68",
+    "w 4c 12",
+    "r 4c 82",
+    "w 4c 17",
+    "r 4c e9",
+    "w 4c 24",
+    "r 4c 92",
+    "w 4c 25",
+    "r 4c 7a",
+    "w 4c 15",
+    "r 4c 7e",
+    "w 4c 16",
+    "r 4c 58",
+    "w 4c 04",
+    "r 4c d2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "23c1995214d6bd4f5b52100c08743f99bf918ee95db1741afee58f0bcfd6a20924b6dcb51b30b84192fcc7fdb26ef86b06d58787c4796394e80c56d2bbde5be2991c49e0e5b5ab04110301ea38072d047ae0fbb70923186f92931f33df00ca0fd8fdf8325e13738824d08792682b58290e5a75a632ef1026f8ce3d3d7ed15d3d7776a64c836f23c5e7278b56236d9e728e6bf463112b6af8113b6e57af40b87252da0b8af60d6b4d7a3187c7bc5dc2d65a1c34de81515cf4cdf43109f5662afba3f9d3e74cd0610be7e434e9f6882d2b1a3a0128af150177f0150977a06279886359e18b279d2a335b42543a81fc0dd0c8b7f7a79e68737a11d41adc2ad49cbe"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "35000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "-62375\\n",
+    "hwmon/temp2_offset": "-110500\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "27125\\n",
+    "hwmon/temp3_offset": "-78625\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 23",
+    "w 4c 02",
+    "r 4c 99",
+    "w 4c 01",
+    "r 4c c1",
+    "w 4c 10",
+    "r 4c bf",
+    "w 4c 11",
+    "r 4c 91",
+    "w 4c 12",
+    "r 4c 8e",
+    "w 4c 17",
+    "r 4c 1a",
+    "w 4c 24",
+    "r 4c 1b",
+    "w 4c 25",
+    "r 4c 30",
+    "w 4c 15",
+    "r 4c b1",
+    "w 4c 16",
+    "r 4c 74",
+    "w 4c 04",
+    "r 4c 14"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 161 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "216ae228a1cb5060add6eaee93bd7b00e949131ca42b0aa3909b71825da4a7e3ec9df52e2ecd54057de525277d2db4b9cee964ad964a62bf84c898f8d9080707a0ea01c861abc6b9f69b9c16a3c0db8bc80832cf28813533e0285c7abbbb90a519a5e285ef75e51f5c55957486d3a81bc2b5bb34375068d7115020a6c17c84e9035b0f246940f19a9f3b888c01842e98629ca9c2ce3e5ee90368429590a1d17674326498a22c10af9c5c0a84b27bcacaa89a682fe414fe2a299c8cd7851a274edc8de69bfb66e9120a5c51fd09db4412f5a66f0c6bf6c8e29d4dfbfa7243498f91e70ddd5ee4158214532adaa3a20feeb9ec917c365dfa0eb6255ff871858c7b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "33000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "106875\\n",
+    "hwmon/temp2_offset": "73000\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "46750\\n",
+    "hwmon/temp3_offset": "43000\\n",
+    "hwmon/update_interval": "8000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 21",
+    "w 4c 02",
+    "r 4c e2",
+    "w 4c 01",
+    "r 4c 6a",
+    "w 4c 10",
+    "r 4c e9",
+    "w 4c 11",
+    "r 4c 49",
+    "w 4c 12",
+    "r 4c 13",
+    "w 4c 17",
+    "r 4c a3",
+    "w 4c 24",
+    "r 4c 2e",
+    "w 4c 25",
+    "r 4c cd",
+    "w 4c 15",
+    "r 4c 2b",
+    "w 4c 16",
+    "r 4c 0a",
+    "w 4c 04",
+    "r 4c a1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 210 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "646d9c95d2f832d986164d4400bd984ef93f5dd824ba4b901eeca31daf959f47cfc505a98f1fc9208632b1699a244c921484bf751043ead9a2304b3f870da2d1ffb7c1336f64dce03561a5ad2543a0d021ca61f20cc2ddb09b4fc5dc5eae63b1fb2ddb78856fac84d95e17bc36c3097b5b7895ef05aa6a9693f19cbcb235b4beba947b3b8153c1866abaf5fae6992cb6f5c9481162219767332428c147d045dd0ae1506921307d342a4343190fa8d5ff2ffebeb4d7fa90c0b8176339c5dd6a47395e15d91afce13d3ef6a2a9042d0362faa6a82a9cf7fc38f08a4ce3ce1af80dc19a816da71dc661ec40fa4273452e9773ff67587bce1d729ffbcded41e1f264"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "100000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "109875\\n",
+    "hwmon/temp2_offset": "63250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-113000\\n",
+    "hwmon/temp3_offset": "-69750\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 64",
+    "w 4c 02",
+    "r 4c 9c",
+    "w 4c 01",
+    "r 4c 6d",
+    "w 4c 10",
+    "r 4c f9",
+    "w 4c 11",
+    "r 4c 3f",
+    "w 4c 12",
+    "r 4c 5d",
+    "w 4c 17",
+    "r 4c 90",
+    "w 4c 24",
+    "r 4c 8f",
+    "w 4c 25",
+    "r 4c 1f",
+    "w 4c 15",
+    "r 4c ba",
+    "w 4c 16",
+    "r 4c 4b",
+    "w 4c 04",
+    "r 4c d2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 203 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "bb0b9cb8cb76bb5f5947e31329174b667d3070a093c2f8599411fb69b4fe3f9d4b8f084f3b29868218cf1c1997835b1de10b565678da5fb8a1be39e6d930a2367e85bfca10607a0af06c9e243b2b335b39886e53fcf9dd3734a2f06b480af0fefb27c078da6e1e7117f3b76d589eb3b5eb1fd81afff34b21eac681ed59e5ef68a36b49b9615a969ebdeadabdf15f918bbfa3187dcb1d109611880fa2600774a33a71ae5eb42c2872ede19425218fce80a94dabd63542add8a8f3a7066539fd591a84bf7dbff3bd1f1dc0535e88692e5075dda3a17297d059c7f988e21bfe0888121eaae65cf197889bd3f9a98a24427dee9f71f71435aa6250bc9a4ea3593e67"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-69000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "11375\\n",
+    "hwmon/temp2_offset": "48375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "59125\\n",
+    "hwmon/temp3_offset": "-61125\\n",
+    "hwmon/update_interval": "7\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c bb",
+    "w 4c 02",
+    "r 4c 9c",
+    "w 4c 01",
+    "r 4c 0b",
+    "w 4c 10",
+    "r 4c 7d",
+    "w 4c 11",
+    "r 4c 30",
+    "w 4c 12",
+    "r 4c 70",
+    "w 4c 17",
+    "r 4c 59",
+    "w 4c 24",
+    "r 4c 3b",
+    "w 4c 25",
+    "r 4c 29",
+    "w 4c 15",
+    "r 4c c2",
+    "w 4c 16",
+    "r 4c f8",
+    "w 4c 04",
+    "r 4c cb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "4c": "b71de51e14ff39e6c2d4470e2d1f86783743cdc4acf5eddf09c1a65dce6ec69939f48b1fbe2e26b91fe9711b9b3197eb1a886fcf02730df8f9e01dee4724c7a7172873db2c41887196d9cbf0f85063ddc8669ef5e4d97c06acf37034fbd4b38970d7c8d179526d7cc4382e38466fbc4cbcef863d2c5b8ba0089cdf72ad8150ce946547f8d7bb20c0be5e57974cb56cff5b3e3de071542d45bfaa14c9649eb73d0add7de79ca1aaa938691664cc2f0bead3566f4adf86583c4ed3f88df62c5f2feb6bab296c3f2e264c6a83987a6f4387316e0c3dfb8e7cde4261f5e0426c0d58e641c27916155846eeb3f5115055b9e3e37c33e27f6088fc52bee8715c2dfb81"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-73000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "29125\\n",
+    "hwmon/temp2_offset": "67750\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-65875\\n",
+    "hwmon/temp3_offset": "-10125\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c b7",
+    "w 4c 02",
+    "r 4c e5",
+    "w 4c 01",
+    "r 4c 1d",
+    "w 4c 10",
+    "r 4c 37",
+    "w 4c 11",
+    "r 4c 43",
+    "w 4c 12",
+    "r 4c cd",
+    "w 4c 17",
+    "r 4c df",
+    "w 4c 24",
+    "r 4c be",
+    "w 4c 25",
+    "r 4c 2e",
+    "w 4c 15",
+    "r 4c f5",
+    "w 4c 16",
+    "r 4c ed",
+    "w 4c 04",
+    "r 4c 14"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 78 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "87720b064ee7896a6773ddfb9e1c6508852d2731288070363120d80b945e123486d1758b6d9137f0adf4cb50c3f057c794a83c4bf26a215234905f359c3d909b47d4eee7054127033dfd678a54ac9d8e2b73eb71ff82fd32a23a770dcbb34569b172454f6547c229095ec644e8192ef78404ef267e792e984d42ea2a35bedc0dad9f726f28137b14b86e8291cb4fe530bf47c44eb7947439f36b3ff7e69c515a3249bfa9528235c877418869b0271018f7539256a4f3621cd399ec1efffc537d972bd938b10b3be8cda26968ab2b2f17a39a761ce95b165d61aaa81130c6b88d1e01d8eb70be34038403d087183306a863100743ff0d34417a29f3cfc90c27cb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-121000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "114500\\n",
+    "hwmon/temp2_offset": "45125\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "109500\\n",
+    "hwmon/temp3_offset": "-127625\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 87",
+    "w 4c 02",
+    "r 4c 0b",
+    "w 4c 01",
+    "r 4c 72",
+    "w 4c 10",
+    "r 4c 85",
+    "w 4c 11",
+    "r 4c 2d",
+    "w 4c 12",
+    "r 4c 27",
+    "w 4c 17",
+    "r 4c 36",
+    "w 4c 24",
+    "r 4c 6d",
+    "w 4c 25",
+    "r 4c 91",
+    "w 4c 15",
+    "r 4c 80",
+    "w 4c 16",
+    "r 4c 70",
+    "w 4c 04",
+    "r 4c 4e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 189 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "6fedbed9bd585351b25710880813c2f7274b66b106d5b2c95036ab540124968f564f856ca26b088ea72215f2e17251aea7c1a511b8b3b967997f98b1d8de2c9f2de9c8d6e6c837167cdf4c43cd62a9fb6fe7f992943c63d48cf29368896709bd5e4a698f187d76edffe24c26d2435fae7da1c79ccf70091cef7fcd186e36170976719729f2d66284713de6ede80a5fb1897a9a459a7c64abc9475167fa49969b2e7350bf8e1564fa096e867e69c5e37e769ccc38244189f068d161acace0514f7e00299607d3a35311cf832af5337f293c6d6fafb69206f90278c43d27ae3da3b4985e6ed949b5b92d228989c9b0716965d1b642ebe03f2a346128c9c089f23f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "111000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "-18875\\n",
+    "hwmon/temp2_offset": "75375\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-93625\\n",
+    "hwmon/temp3_offset": "-42375\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 6f",
+    "w 4c 02",
+    "r 4c be",
+    "w 4c 01",
+    "r 4c ed",
+    "w 4c 10",
+    "r 4c 27",
+    "w 4c 11",
+    "r 4c 4b",
+    "w 4c 12",
+    "r 4c 66",
+    "w 4c 17",
+    "r 4c c9",
+    "w 4c 24",
+    "r 4c a2",
+    "w 4c 25",
+    "r 4c 6b",
+    "w 4c 15",
+    "r 4c d5",
+    "w 4c 16",
+    "r 4c b2",
+    "w 4c 04",
+    "r 4c bd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 196 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "15344fd6c410ec9e90611e84bbf8c919df3e825af396d37035a0e0a32c797b2bf54da09fcfc31dd813e3b239e9e55f031a14b679eed031c2503096c495aae1d03bdc18318f6baeea1be5502eb07e95d425fb6bad6a9d20c572d97a489aa3abe099d1442ebdf0ea758f87a58ad19d0e0e42ba57769c4be34149245f948a2a711c62e75220ad625fa9ac08deeec6e39068cce0878a89c270bbaef40f347186f58b1f23f0c93516d70ce951858003dc41eea4c4bf338d4c61ae1cec1fff2faddf24de186a9d6901f6e2a6a24ff20038c4e495efcbf85def067c80ba1fe8c2fd7cd2a09abb8d2cf6472a52ef6e594460a826afb25b3564d37775ac1f5bd612767d38"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "21000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "52750\\n",
+    "hwmon/temp2_offset": "62500\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-48250\\n",
+    "hwmon/temp3_offset": "-105250\\n",
+    "hwmon/update_interval": "1000\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 15",
+    "w 4c 02",
+    "r 4c 4f",
+    "w 4c 01",
+    "r 4c 34",
+    "w 4c 10",
+    "r 4c df",
+    "w 4c 11",
+    "r 4c 3e",
+    "w 4c 12",
+    "r 4c 82",
+    "w 4c 17",
+    "r 4c 70",
+    "w 4c 24",
+    "r 4c cf",
+    "w 4c 25",
+    "r 4c c3",
+    "w 4c 15",
+    "r 4c 96",
+    "w 4c 16",
+    "r 4c d3",
+    "w 4c 04",
+    "r 4c c4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 109 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "c42db0d46d12921081d6fb88fe92263cb4fdc18fc07d9e222bdd80d1aa4d78e88c59fb6aa0b37849678f4b8b915dddb6d0653e326b612a566ab55226f37c764120dd07ccef6f86ab0d07fa7f909991fbe2a722497020d486ff0e304fba5a98c894e3435053c9ae3593e9a3d5eb2aab34c9293f9d5d4d9fff48af2235208724c0cb59dd34104b729c1cde83c04439db005be306244a133c586c85053fb37ac4e2a91b86cbe1d1b1400108baf515be20b44adbac412d410ef7c5e653a0d49c542a5114d1588b9febe0256bde8dede63a7f5f4b89d55376689629f7ac003184846e24e4b7f178c7f386d22f9e7216f355d432f8d4d8a6950faa774e7764597ea9a3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-60000\\n",
+    "hwmon/temp2_fault": "0\\n",
+    "hwmon/temp2_input": "45625\\n",
+    "hwmon/temp2_offset": "-2250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-95375\\n",
+    "hwmon/temp3_offset": "125500\\n",
+    "hwmon/update_interval": "1\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c c4",
+    "w 4c 02",
+    "r 4c b0",
+    "w 4c 01",
+    "r 4c 2d",
+    "w 4c 10",
+    "r 4c b4",
+    "w 4c 11",
+    "r 4c fd",
+    "w 4c 12",
+    "r 4c c1",
+    "w 4c 17",
+    "r 4c 22",
+    "w 4c 24",
+    "r 4c a0",
+    "w 4c 25",
+    "r 4c b3",
+    "w 4c 15",
+    "r 4c 7d",
+    "w 4c 16",
+    "r 4c 9e",
+    "w 4c 04",
+    "r 4c 6d"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 185 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "60486643b98bff11aa9c5d95c10e5bc08d8ad06bb6a3681b9110f386dfbe9cc6b1e33da1d33d5be6f57336b5b107cda783209cc8bb4632358ceb7980b4b66327bdfea913508c8da3e0bc69dbf2592ce0ccfdc3933c37377be3538e1420afad3c9afa298da3c3733308212321648d67ffa032ada78848499401fbbd918e1276da93d129831a01efc2135082db72854a33c68583751991deef5315da3b2ad4476749505173b2aa2f5aa943ec5c58507b3874686cf043fe733624fbcfbcf9945b5f8598703791ec4732b32276bbe0cf631c70366bf508b175bc4b29ba436af3a3173841554e0e8ae1ee4d03709fc75873c63f9b06a3324419cdd4ac10621dea195b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "96000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "72500\\n",
+    "hwmon/temp2_offset": "-117250\\n",
+    "hwmon/temp3_fault": "0\\n",
+    "hwmon/temp3_input": "-44875\\n",
+    "hwmon/temp3_offset": "-92625\\n",
+    "hwmon/update_interval": "0\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c 60",
+    "w 4c 02",
+    "r 4c 66",
+    "w 4c 01",
+    "r 4c 48",
+    "w 4c 10",
+    "r 4c 8d",
+    "w 4c 11",
+    "r 4c 8a",
+    "w 4c 12",
+    "r 4c d0",
+    "w 4c 17",
+    "r 4c 1b",
+    "w 4c 24",
+    "r 4c d3",
+    "w 4c 25",
+    "r 4c 3d",
+    "w 4c 15",
+    "r 4c a3",
+    "w 4c 16",
+    "r 4c 68",
+    "w 4c 04",
+    "r 4c b9"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [
+    "shift out of bounds at w83773g.c:151"
+   ],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 11,
+   "bus": 25,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": [
+     "../third_party/linux/drivers/hwmon/w83773g.c:151:15: runtime error: shift exponent 75 is too large for 32-bit type 'int'"
+    ]
+   },
+   "images": {
+    "4c": "ab7b35044b59a744f7aa01f27c0c8b63c3d5e5b698c97405eeda69bc3d8267d8ef98b691efa32f171d688b8009414287c68c5b4d37a6b5b5dabce203ead99608fe78039631aa5e01d8cc0997aeb9f97d2336533f89e1ee48f52abcd6f99bf4032293bdab49e45d8e165403e70937c8578a1994456492f8e078ae4bd0060db5f56148a118975f733e1a3c06a758b6f5f67694d89174e71da925f7d2b0126e84447dd6d26f5353165de21c3841c07e80516a11dd737cfc09e6c5d229c61f1739c1470d30850c77da6a61d116474164dd48e2d467fc3df52ccc567940e551695de4a1432b023698e7a902066de3354f894baefb6541ce2751b88044f9b880c19023"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:w83773g\\n",
+    "client/name": "w83773g\\n",
+    "hwmon/name": "w83773g\\n",
+    "hwmon/temp1_input": "-85000\\n",
+    "hwmon/temp2_fault": "1\\n",
+    "hwmon/temp2_input": "123750\\n",
+    "hwmon/temp2_offset": "-42125\\n",
+    "hwmon/temp3_fault": "1\\n",
+    "hwmon/temp3_input": "-16375\\n",
+    "hwmon/temp3_offset": "-54625\\n",
+    "hwmon/update_interval": "7\\n"
+   },
+   "linux_bus": [
+    "w 4c 0a 05",
+    "w 4c 00",
+    "r 4c ab",
+    "w 4c 02",
+    "r 4c 35",
+    "w 4c 01",
+    "r 4c 7b",
+    "w 4c 10",
+    "r 4c c3",
+    "w 4c 11",
+    "r 4c d5",
+    "w 4c 12",
+    "r 4c e5",
+    "w 4c 17",
+    "r 4c 05",
+    "w 4c 24",
+    "r 4c ef",
+    "w 4c 25",
+    "r 4c a3",
+    "w 4c 15",
+    "r 4c c9",
+    "w 4c 16",
+    "r 4c 74",
+    "w 4c 04",
+    "r 4c 4b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

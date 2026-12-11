@@ -642,6 +642,23 @@ const struct i2c_device_id *i2c_match_id(const struct i2c_device_id *id, const s
     return NULL;
 }
 
+/* i2c_of_match_device(): a client made with new_device has no firmware node, so v6.8 falls back to
+ * i2c_of_match_device_sysfs(): the client's name against each compatible, whole or after the
+ * vendor's comma. Drivers with no id table (vcnl3020) bind this way. */
+const struct of_device_id *i2c_of_match_device(const struct of_device_id *matches, struct i2c_client *client)
+{
+    if (!(matches && client))
+        return NULL;
+    for (; matches->compatible[0]; matches++) {
+        const char *compatible = strchr(matches->compatible, ',');
+
+        if (sysfs_streq(client->name, matches->compatible) ||
+            sysfs_streq(client->name, compatible ? compatible + 1 : matches->compatible))
+            return matches;
+    }
+    return NULL;
+}
+
 const struct i2c_device_id *i2c_client_get_device_id(const struct i2c_client *client)
 {
     const struct i2c_driver *driver = to_i2c_driver(client->dev.driver);

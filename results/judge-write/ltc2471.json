@@ -1,0 +1,441 @@
+{
+ "driver": "ltc2471",
+ "seed": "1",
+ "states": 10,
+ "same": 10,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "e9a95bda365dbcf1c119d87cc5e5bfe25ed0a9b8842ab7bec95e4f9f5fe41b83f04fd6d711c19a8a3a5a76a5c11a17a77a7abf5395f009602dc593afbda7fef8ecad048480d7f7b088ad48f4f913b2106242fbd3ce2e7779ca8d7a3303bf40863017d8b53e4ef85237ebd00cf1633fdfeea7fc4598bd8bb8cda8aac5e25843302af3d2faa6d2ba421b58ebf9f11293d658c4baf56c8b6a63c0d8b959553c23e089ba028dbddd6c1c7a989ce1cb281dd11865c47359d0345fda3d6510ba5133067df2a728c8de1b9c6fd18b46142a21558d22e60a4bc518c1662ece77e147dc1d7896583fa620c3910b4aee22130f8f0a2e1adebbe07dba347f3e400511cf30d3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "23514\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "48369\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 e9 a9",
+    "r 14 5b da",
+    "r 14 36 5d",
+    "r 14 bc f1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "02ae44684ce2da220afefbbd274311f5934d5a71a18ff2ef7a391995c81bb3e284eb997a579106a23f6dfadcbd4faf3385602db03e0f7a2a457fd781fd2d62d22dd2ec73d6ae946139129fffc6064db69fb41aa2081554a90d7025bbef9cb409feb8cfa581158810bd7e17c757eeafec537024ea6510572e1b03448aa283d245377b90599b9e620e6e052f0b92a58ff8161db7f1d37fe0bf9e11f67f65d3929f88b5bc1e07faa2a04d5e428c1cb68ce05970d42c4e2723904a9a55621c91e9e34db2e1065adb848573ddfb70929c619e209d472931ac5a8124d38cb356cb31c4810de549e00085b6367c7f1b6ef406aa97f6e47507b55f5f73d4a099512956fd"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "17512\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "55842\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 02 ae",
+    "r 14 44 68",
+    "r 14 4c e2",
+    "r 14 da 22"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "eb90d128343a3eeb2303a093cd2eaa755c45fed84a2d8b4cd8e813e5f0739468930f73afa2e02b8f485d9207ade36b985b874399770259cbc2bf267c6ab8df4fdcec85e6fee3a44fcb875aa402c1d515fa28850828427aa6615ba2f3c2bdb4e3d03bc300d52e1a4a777fbe4582d91478c5d7ffea78a63313b90cf1fc7f2d398f29447025d2973d264b8ce44b132421cca7aab8e5c88a7aee0e2315b649cf47d61785166b37676e8ff58d515b6a52c0cd74fc09622bed8a59582016bd35742218dd935dba91c29ca2f0afbf6f3034c87af1f47fc518780b9412a812721e62dcfc8e308a76ce497d0281cca915647493aa60c29e69751e59a1603c03fc898a9312"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "53544\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "16107\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 eb 90",
+    "r 14 d1 28",
+    "r 14 34 3a",
+    "r 14 3e eb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "4a07efad2549d4343d79532be808ed8ac2bc190ca0dc0f34259a7262e2818fc026b1994e2a9f0a133b4174e16232155f9f39acdef7330c86fd3225b332da3347801b6ada41ea0ba4d51828c4dc3b9cd5f9de62eed3ec5efe8b8bd8d13d5cd4c4da07decec8eb7d4f543bf92a2381e8c0dad28f495d2913fbf3720dd4eca625d4c6652e8a0a8e36fa9018f03bc4fbd8e3ec1378f340aca98983473a887c36a215f494c80608a8e85a544603030bcaa2570287ca947e616b3aaaa01beeddfc311edb91f4ae1e12a4860f05f1f76a2c5079ed6d3366262d1da88014a2a4b8d87ccf4b48cb7582e67b33860b4f6eed84533e2a2d774c0fc8eb40985a4cf9597d8102"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "61357\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "54324\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 4a 07",
+    "r 14 ef ad",
+    "r 14 25 49",
+    "r 14 d4 34"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "d07483452751a132dc554e177075eb615a0ca38fd9743b62b04640f25b641f23e4227cb8962e4059f509562b14e90da8f43b0e6f2b9f614e9c7981752beb569eb2b86252959e7e086ec062d3394f385f0fb4ad1d1ca3493be0ef2e9f1e0da8f9937d440a81c46f919aca30ef3ef9ec9242f4edcfa760d5402d3cfd8034477d43043b82c302e09cdd425d704d5ecd6806369f91cf09d203c031dbca3edc9454062bdd8cf7525a922482bc0dffa7c5af651c63f0c5ccbe56f33a2c878688c5302178146e4fd42dabaa2583324c6abd860d7c9e4a35fb2cf8af1feccb830503d5a25e3f9f728d3aeda2b98a3ec4e7005c519bf1aa830a4b62cdcdb1ddfe1bfac95a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "33605\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "41266\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 d0 74",
+    "r 14 83 45",
+    "r 14 27 51",
+    "r 14 a1 32"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "6fc0d9af37cddff25129ea5eff5c7c77ec4aa17d3cafb07709afd8c4f2abe105f9c1736ac09841b6a3a57795b6fd634401741a0699508c7c33cfbf9ae9ff098ae9c9676d12fa691cb1f7ca99e258e167f9636ab053697651123e00ae596a04e3ce3646cba3515ee8fa5dc134a43741cab484c194b9a9c5634b6bb502ff8a297b5ef99f86d541a51c9eff3827878978947622553fa36c234f81b47d3b0c450f44cde20097eb9a3cef659b6a6859c737a7b80650e57d129e4fd8ea5c49d9916b172c74eb0981672b2d640b084cd0c4fa2b4a9e52a346a7e52d95d0cf1dfc591d4ffb5636b1c8b2255615ef32d54249e3c682cb4091b633133e5e715efb67de7a88"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "55727\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "57330\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 6f c0",
+    "r 14 d9 af",
+    "r 14 37 cd",
+    "r 14 df f2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "c2c1375a1cae1017979de61c6ed9864524038a3adcb72ab53094eed8431f4863a848581857a532190343e7c00520a9349c85413c22b13a4963467e5b87c4ecd4ba78beb06acce0a790f101fb4cd4f4e263a12a9d69ecb852a121965e36e60b11cf4cdfa3ef03d4a18ff93d16a6433ed2aba23135953ddfc48c482ce3057d8cf04f2b8d87b307744c317b1485f0873387a674fe0e41e8f8650f5a366cdd0a19edfb7118fcebc4dd23ad32f1b574ae7678d6592866abff52d7d8e5e8b0b6f5e15d8664ea1a3945fb873090175737568eb182dd10707ef80c9a0eebb6f3644e129befcfd4ad4b51195215f64576ce7b85dc816c639df4fd3d25232f02cb5a4aaeea"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "14170\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "4119\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 c2 c1",
+    "r 14 37 5a",
+    "r 14 1c ae",
+    "r 14 10 17"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "e2773fe86e330a16b96df286c88052281a9c410527a40a07639bdabd656195344fe5c66eee1486feaf70bdccac44fc313f217c8de745d57bf5f768c24a2541715a4c805dd1121424a2b4ae398b6f2902ed210c5c027cc6e4be242317874835c96fa40d23163ecf242bf32b98ca05cf9d450967ae85384669e8a3889c1455cef1b3a5988a00cb151ec9dda6fefa68db0f40f8f33cfb4ae3cc567806496ab493395d860ad54336b003ee3c1d48cccaee40d349c0b31f132abb9ab761989328c494c3b02438581108b5abb1d252b0e7ab81e90245c542bd466a83153368cda47c49b10690ec9072d167b0696a5b718b188bc20885d3d34d2b3e1926513b636060d1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "16360\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "2582\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 e2 77",
+    "r 14 3f e8",
+    "r 14 6e 33",
+    "r 14 0a 16"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "a6fe40dbb3b1c49c03af912f2bad708f27636572afbd18a6460c248e9e2b1355d40ca7c6c2b06164ba15baaa4b3ebb9ffa41fda40f94dd83f756bb15b9015169b38e677db795e31de9a4f6cfaae7fbb675ec086d8afb584f0d279580447d39b314223dbb60da75d88235e6be937734d94c6cec21a18bdda1eef29a54b97b4f5f64d41e8c931cb2b2aa3c8e8f4a0e8496286990566e50e9ee3fdb427de311118f51265e13516743c9b6e59dbc09e322e4ad0b033df3e27596ed6d6de0c20cc5793a3d0ba8337e8769556297bb2fa13a1da4119649619e7ea2181fb16d19ab17cfb01741cf10e91042d421275e9ec8a88cae539527c2fe893b05725c8e6c0331d1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "16603\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "50332\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 a6 fe",
+    "r 14 40 db",
+    "r 14 b3 b1",
+    "r 14 c4 9c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 12,
+   "bus": 4,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "14": "7570eef7c7ebc9fe7ff5cd26a39822f8ac839f35b115f433037860497fafdceab9ffdd69eaadfa1ae1456654aa3053065f6b0e0663d3f9da6db07fb86ab3e0cb42db1e7c32afdbb8d65ee33014e4279fb905dbe8e3bf2928fa61b72c6608d1ec6565c95239b5a63275c3d04257c390789f80b3dc7f9d180002a3f05ee4f3e7c561342ea962e4b77585fff7b1ebcc2b3b2fea5d5906f866597d7d646b39a1bdd85b1cb6e76d9e4f22b825331f01d206520c4d535bf1d8d95e338ef0f88d0ce1208c8ff78433b8852578f765b22bd9fd2c07b1871ded406517fbe0ef28681cd6436266aa73ae6f57c77cc6a1355af328947540a0e0e7c82a398e644c1af2368a38"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:ltc2471\\n",
+    "client/name": "ltc2471\\n",
+    "iio/in_voltage_raw": "61175\\n",
+    "iio/in_voltage_scale": "0.019073486\\n",
+    "iio/name": "ltc2471\\n",
+    "write/iio/in_voltage_raw": "!EINVAL",
+    "write/iio/in_voltage_scale": "!EINVAL",
+    "after/client/modalias": "i2c:ltc2471\\n",
+    "after/client/name": "ltc2471\\n",
+    "after/iio/in_voltage_raw": "51710\\n",
+    "after/iio/in_voltage_scale": "0.019073486\\n",
+    "after/iio/name": "ltc2471\\n"
+   },
+   "linux_bus": [
+    "r 14 75 70",
+    "r 14 ee f7",
+    "r 14 c7 eb",
+    "r 14 c9 fe"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "driver": "max6642",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max6642\\n",
+  "client/name": "max6642\\n",
+  "hwmon/name": "max6642\\n",
+  "hwmon/temp1_input": "16378750\\n",
+  "hwmon/temp1_max": "65530000\\n",
+  "hwmon/temp1_max_alarm": "1\\n",
+  "hwmon/temp2_fault": "0\\n",
+  "hwmon/temp2_input": "16378750\\n",
+  "hwmon/temp2_max": "65530000\\n",
+  "hwmon/temp2_max_alarm": "1\\n"
+ },
+ "linux_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:max6642\\n",
+  "client/name": "max6642\\n",
+  "hwmon/name": "max6642\\n",
+  "hwmon/temp1_input": "16378750\\n",
+  "hwmon/temp1_max": "65530000\\n",
+  "hwmon/temp1_max_alarm": "1\\n",
+  "hwmon/temp2_fault": "0\\n",
+  "hwmon/temp2_input": "16378750\\n",
+  "hwmon/temp2_max": "65530000\\n",
+  "hwmon/temp2_max_alarm": "1\\n"
+ },
+ "qnx_bus": [
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48",
+  "n 48"
+ ]
+}

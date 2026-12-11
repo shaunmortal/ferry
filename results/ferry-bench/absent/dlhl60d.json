@@ -1,0 +1,38 @@
+{
+ "driver": "dlhl60d",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:dlhl60d\\n",
+  "client/name": "dlhl60d\\n",
+  "iio/in_pressure0_raw": "!ENXIO",
+  "iio/in_pressure_offset": "-18.681750000\\n",
+  "iio/in_pressure_scale": "0.000002227\\n",
+  "iio/in_temp0_raw": "!ENXIO",
+  "iio/in_temp_offset": "-40000\\n",
+  "iio/in_temp_scale": "0.007450580\\n",
+  "iio/name": "dlhl60d\\n"
+ },
+ "linux_bus": [
+  "n 29",
+  "n 29"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:dlhl60d\\n",
+  "client/name": "dlhl60d\\n",
+  "iio/in_pressure0_raw": "!ENXIO",
+  "iio/in_pressure_offset": "-18.681750000\\n",
+  "iio/in_pressure_scale": "0.000002227\\n",
+  "iio/in_temp0_raw": "!ENXIO",
+  "iio/in_temp_offset": "-40000\\n",
+  "iio/in_temp_scale": "0.007450580\\n",
+  "iio/name": "dlhl60d\\n"
+ },
+ "qnx_bus": [
+  "n 29",
+  "n 29"
+ ]
+}
