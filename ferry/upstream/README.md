@@ -1,4 +1,9 @@
-# Fixes for Linux, not yet sent
+# Fixes for Linux, sent 11 Dec 2026
+
+Sent by Ayush Kumar with `git am --signoff` and `git send-email`, as described below. The threads:
+[tmp006 and tmp007](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/), [ads1100](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/), [tsl2583](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/),
+[hmc5843](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/), [adxl313](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/), [adm1029](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/),
+[lm93](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/).
 
 One series and six single patches:
 

@@ -31,20 +31,20 @@ SHOWN = 12                      # states embedded per driver: every one that is 
 FINDINGS = [
     dict(kind="bug", title="tmp006, tmp007: out-of-bounds read into sysfs",
          text="sampling_frequency indexes a 5-row table with a 3-bit chip field. Linux UBSAN and QNX UBSAN "
-              "report it at the same line. Still in torvalds/master.", driver="tmp006", cls="undefined"),
+              "report it at the same line. Still in torvalds/master.", driver="tmp006", sent="https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="bug", title="tsl2583: device registered before its defaults",
          text="Registering the IIO device resumes the chip through the driver core before probe loads its "
               "defaults: the first power-on writes ATIME 0xff. Both sides show it on the bus.",
-         driver="tsl2580", cls="same"),
+         driver="tsl2580", sent="https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/", cls="same"),
     dict(kind="bug", title="adm1029: fan1_min reads past the end of its data",
          text="fan1_min and fan2_min share fan1_input's show() with index 2 and 3, which also index "
               "fan_div[2], a 2-entry array and the struct's last member: every read on any chip reads past "
               "the struct. Linux UBSAN and QNX UBSAN report it at the same line. Still in torvalds/master.",
-         driver="adm1029", cls="same"),
+         driver="adm1029", sent="https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/", cls="same"),
     dict(kind="bug", title="ads1100: unbalanced regulator disable at unbind",
          text="Runtime suspend disables vdd, and the devm action disables it again when the device is "
               "unbound after 2 s idle: Linux warns \"unbalanced disables\". Seen on Linux only: the "
-              "shim's regulators keep no count. Still in torvalds/master.", driver="ads1100", cls="same"),
+              "shim's regulators keep no count. Still in torvalds/master.", driver="ads1100", sent="https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/", cls="same"),
     dict(kind="bug", title="isl29501, w83773g, lm25066: shifts by a chip value",
          text="isl29501 shifts by REG_PHASE_EXP, w83773g shifts 16000 by its conversion-rate register and lm25066 1 by SAMPLES_FOR_AVG, "
               "unchecked: a value of 32 or more (161, 189 in random states) is undefined. Only a chip "
@@ -53,16 +53,16 @@ FINDINGS = [
     dict(kind="bug", title="lm93: prochot_interval reads past its table",
          text="A 4-bit register field indexes a 10-entry table: chip values 10 to 15 read kernel memory into "
               "sysfs (Linux printed 1685091679). temp3_auto_pwm_min also reads row 2 of a 2-row array. Both "
-              "UBSANs report both. Still in torvalds/master; the interval fix is drafted and checked on Linux.", driver="lm93", cls="undefined"),
+              "UBSANs report both. Still in torvalds/master; the interval fix is sent.", driver="lm93", sent="https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="bug", title="hmc5843: sampling_frequency reads past its table",
          text="read_raw() shifts all of CONFIG_REG_A right by 2, the rate bits unmasked: with any of bits 7 to 5 set, "
               "the index passes the 7-row table, through a pointer UBSAN cannot bound, and Linux and QNX print different "
               "memory. All 41 differing states have such a value, and none of the 9 identical ones. Since 2014. Still in torvalds/master.",
-         driver="hmc5843", cls="undefined"),
+         driver="hmc5843", sent="https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="bug", title="adxl313: sampling_frequency reads before its table",
          text="The 4-bit rate field of BW_RATE, minus 6, indexes a 10-row table: a rate code of 0 to 5 reads before it. "
               "Only a chip that returns such a code triggers it. Both UBSANs report it at the same line. Still in torvalds/master.",
-         driver="adxl313", cls="undefined"),
+         driver="adxl313", sent="https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="fixed", title="lm87: vrm reads the I2C client as driver data",
          text="vrm_show() takes the hwmon device's drvdata, the I2C client, as struct lm87_data and prints a "
               "byte of it: 255 on Linux, 0 under Ferry. Fixed upstream after v6.8 (5b51ff0887b9).",
@@ -432,7 +432,7 @@ function drawDetail() {
     <div class="small">${d.shown.length < d.states ? `Shown: every state that is not identical, then the first identical ones (${d.shown.length} of ${d.states}).` : ""}</div>${body}`;
 }
 $("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug, found and fixed" }[f.kind]}</span>
-  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
+  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">fix sent to the maintainers, 11 Dec 2026</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
 
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
