@@ -1,7 +1,5 @@
 # Ferry
 
-[![ci](https://github.com/shaunmortal/ferry/actions/workflows/ci.yml/badge.svg)](https://github.com/shaunmortal/ferry/actions/workflows/ci.yml)
-
 **Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
 byte for byte.**
 
