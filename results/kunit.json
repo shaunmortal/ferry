@@ -1,0 +1,89 @@
+{
+ "suite": "iio-format",
+ "source": "Linux v6.8 drivers/iio/test/iio-test-format.c (KUnit, Lars-Peter Clausen), unmodified",
+ "cases": {
+  "iio_test_iio_format_value_integer": true,
+  "iio_test_iio_format_value_fixedpoint": true,
+  "iio_test_iio_format_value_fractional": true,
+  "iio_test_iio_format_value_fractional_log2": true,
+  "iio_test_iio_format_value_multiple": true,
+  "iio_test_iio_format_value_integer_64": true
+ },
+ "failures": [],
+ "mutants": {
+  "regmap-endian": {
+   "what": "regmap reads 16-bit values in the wrong byte order",
+   "caught": false,
+   "failed": []
+  },
+  "regmap-update-always-writes": {
+   "what": "regmap_update_bits writes even when the value does not change",
+   "caught": false,
+   "failed": []
+  },
+  "regmap-volatile-cached": {
+   "what": "regmap serves volatile registers from its cache",
+   "caught": false,
+   "failed": []
+  },
+  "smbus-word-byte-order": {
+   "what": "SMBus read word returns its bytes swapped",
+   "caught": false,
+   "failed": []
+  },
+  "smbus-block-short": {
+   "what": "SMBus I2C block read copies one byte too few",
+   "caught": false,
+   "failed": []
+  },
+  "iio-negative-micro": {
+   "what": "IIO prints negative INT_PLUS_MICRO values without their sign handling",
+   "caught": true,
+   "failed": [
+    "iio_test_iio_format_value_fixedpoint"
+   ]
+  },
+  "iio-fraction-negative-zero": {
+   "what": "IIO prints a FRACTIONAL value between -1 and 0 without its minus sign",
+   "caught": true,
+   "failed": [
+    "iio_test_iio_format_value_fractional"
+   ]
+  },
+  "sign-extend-off-by-one": {
+   "what": "sign_extend32 takes the sign from the wrong bit",
+   "caught": false,
+   "failed": []
+  },
+  "div-round-closest-truncates": {
+   "what": "DIV_ROUND_CLOSEST truncates instead of rounding",
+   "caught": false,
+   "failed": []
+  },
+  "hwmon-ignores-is-visible": {
+   "what": "hwmon shows attributes the driver's is_visible hides",
+   "caught": false,
+   "failed": []
+  },
+  "pm-no-parent-resume": {
+   "what": "registering an IIO device does not resume its parent (a bug Ferry had)",
+   "caught": false,
+   "failed": []
+  },
+  "pm-autosuspend-at-once": {
+   "what": "runtime PM suspends at once, ignoring the autosuspend delay",
+   "caught": false,
+   "failed": []
+  },
+  "msleep-returns-at-once": {
+   "what": "msleep does not sleep",
+   "caught": false,
+   "failed": []
+  },
+  "kstrto-rejects-newline": {
+   "what": "kstrto* refuses the newline echo leaves on a value",
+   "caught": false,
+   "failed": []
+  }
+ }
+}

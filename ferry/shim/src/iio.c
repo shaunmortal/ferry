@@ -9,7 +9,13 @@
 #include <ferry/iio.h>
 
 #define FERRY_IIO_ATTRS_MAX 256
-#define shift_right(x, s) ((x) >> (s))
+/* include/linux/timex.h of Linux v6.8: a negative value is shifted towards zero, not with >>
+ * towards minus infinity (Ferry had >>, which the IIO core's own KUnit test caught) */
+#define shift_right(x, s) ({	\
+	__typeof__(x) __x = (x);	\
+	__typeof__(s) __s = (s);	\
+	__x < 0 ? -(-__x >> __s) : __x >> __s;	\
+})
 
 /* ---- Linux v6.8 drivers/iio/industrialio-core.c ------------------------------------------ */
 static const char * const iio_direction[] = {

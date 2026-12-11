@@ -192,7 +192,9 @@ def targets(m, most=PER_MUTANT):
     return names[::step][:most]
 
 
-def build(m, names):
+def build(m, names, extra=()):
+    """the shim with m planted, the drivers of names built against it (and the programs in extra,
+    such as tools/kunit.py's), copied to MUTANT_DIR on QNX"""
     dst = FERRY / "shim-mutant"
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(FERRY / "shim", dst, ignore=shutil.ignore_patterns("build"))
@@ -202,7 +204,7 @@ def build(m, names):
         if text.count(m["old"]) != 1:
             raise RunError(f"{m['id']}: the text to change is not in {m['file']} exactly once")
         f.write_text(text.replace(m["old"], m["new"]))
-    exes = sorted({f"ferry-{DRIVERS[n]['file']}" for n in names})
+    exes = sorted({f"ferry-{DRIVERS[n]['file']}" for n in names} | set(extra))
     subprocess.run([str(REPO / "env/run.sh"), "ferry/tools/mutant-build.sh", *exes], check=True)
     run(QNX, f"rm -rf {MUTANT_DIR}; sync; mkdir -p {MUTANT_DIR}\n")      # QNX frees deleted blocks at sync
     to_qnx([dst / "target" / e for e in exes], MUTANT_DIR)

@@ -33,7 +33,7 @@ against the same drivers on Linux.
 1. Pick any driver on the left: every random chip state, every file and every I2C transaction,
    Linux and QNX side by side.
 2. **Findings**: Linux v6.8 bugs in eleven drivers and the IIO core (nine of the drivers still
-   in torvalds/master), one QNX behaviour, and the bugs the judge found in Ferry itself.
+   in torvalds/master), one QNX behaviour, and the bugs found in Ferry itself.
 3. **Can the judge be trusted?** (`ferry-report.html#bench`): Linux against Linux, no chip,
    write-back, planted bugs, soak, and one application printing the same readings on both systems.
 4. **Fault isolation: replay** (`ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
@@ -55,6 +55,7 @@ against the same drivers on Linux.
 | Reach | 256 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 232 of them are judged, and so is bmp280, which has three files |
 | Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
 | Maintainer's tests | the Linux hwmon maintainer's own driver tests, read as data: 93 chips from 49 scripts. QNX serves the files Linux serves in all 93; of the scripts' 2,691 checks, Linux v6.8 passes 2,529 and QNX the same 2,529, and each check that fails, fails on both ([The maintainer's tests](#the-hwmon-maintainers-tests)) |
+| Linux's unit test | the IIO core's own KUnit test (`iio-test-format.c`), unmodified, on QNX: 6 of 6 cases pass. It found a rounding bug in Ferry that no judged state reached, now fixed, and catches the planted bug the judge cannot |
 | Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
 | Soak | 12,400 reads a side with 4 readers at once and 10 restarts a driver: no process died, no sanitizer report |
 
@@ -119,6 +120,7 @@ type; procmgr abilities are dropped once probe is done. Details in
 | The IIO core calls a missing `read_event_config` callback through a NULL pointer (tsl2561 without an IRQ). On Linux this is a kernel oops. Under Ferry it kills one process, which QNX's SLM restarts. | `drivers/iio/industrialio-event.c` | fixed upstream in c4ec8dedca96, after v6.8 |
 | Ferry's own `clamp()` took `min(max(v, lo), hi)`. With `lo > hi` (stts751 clamps a new minimum to its cached maximum) the kernel's `__clamp()` gives `lo` and Ferry gave `hi`, so a different byte went to the chip. Found by the write-back judge. | `ferry/shim/include/ferry/kernel.h` | Ferry bug, fixed: the shim now has the kernel's macro |
 | Ferry's IIO core did not resume the parent device when it registered an IIO device, as Linux's driver core does: tsl2580's first bus transactions differed. Found by the judge. | `ferry/shim/src/iio.c` | Ferry bug, fixed; the planted-bug benchmark puts it back, and the judge catches it |
+| Ferry's IIO core shifted a negative `IIO_VAL_FRACTIONAL_LOG2` value with `>>`, towards minus infinity; Linux's `shift_right()` (`timex.h`) shifts its magnitude, towards zero: -123/2^10 printed `-0.120117188`, Linux `-0.120117187`. No judged state reached it; Linux's own unit test for the IIO core did ([Can the judge be trusted?](#can-the-judge-be-trusted)). | `ferry/shim/src/iio.c` | Ferry bug, fixed |
 | Ferry's driver process wrote its probe status file in place, and `ferry-cat`, which waits for that file, could read it before it was whole: once in 950 write-back states (tmp108) the judge saw an empty probe result on QNX. | `ferry/shim/src/main.c` | Ferry bug, fixed: the file is written under another name, then renamed |
 | Ferry's regmap had no `regcache_hw_init()` and an empty `regcache_sync()`: isl29018, isl29028 and isl76682 read their registers back at init on Linux and not on QNX, and max6621's probe-time sync wrote three registers on Linux only. Found by the judge. | `ferry/shim/src/regmap.c` | Ferry bug, fixed: both now follow v6.8's `regcache.c` |
 | Ferry matched a client by the driver's id table only. Linux also matches a `new_device` client by its OF `compatible`, after the vendor's comma, so vcnl3020, which has no id table, bound on Linux and not on QNX. | `ferry/shim/src/main.c`, `i2c.c` | Ferry bug, fixed: `i2c_of_match_device()` as in v6.8 |
@@ -204,6 +206,15 @@ Planted bugs, each run on QNX with the write-back pass against every judged driv
 | `kstrto-rejects-newline` | kstrto* refuses the newline echo leaves on a value | caught by 55 of 61 | adc128d818: `write/hwmon/in0_max: linux 'ok' qnx '!EINVAL'` |
 
 Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 233 drivers in any of their 11,650 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
+
+**Linux's own unit test.** `drivers/iio/test/iio-test-format.c`, the KUnit test with which Linux checks
+the IIO core's value formatting, builds unmodified against the shim (`ferry/shim/include/kunit/test.h`
+gives it a `main()` that prints KTAP) and runs on QNX: 6 of 6 cases pass (`results/kunit.json`). Its
+first run failed one case: Ferry shifted negative `IIO_VAL_FRACTIONAL_LOG2` values towards minus
+infinity, which the judge had never seen (now fixed; the 14 judged drivers that print such values
+give the same results as before). Run against each planted bug, it catches the two in the IIO
+core's formatting, `iio-negative-micro` and `iio-fraction-negative-zero`, the one no judged state
+reaches. The other twelve are in code it does not call.
 
 ## The hwmon maintainer's tests
 
@@ -488,6 +499,7 @@ python3 ferry/tools/summary.py                      # the table above
 python3 ferry/tools/bench.py self                   # Linux against Linux; also: absent, pace, soak,
 python3 ferry/tools/bench.py mutants --every --write  # and planted bugs (see "Can the judge be trusted?")
 python3 ferry/tools/test_judge.py                   # checks for the judge's own logic
+python3 ferry/tools/kunit.py --mutants              # Linux's IIO unit test on QNX, and against each planted bug
 python3 ferry/tools/report.py                       # results/ferry-report.html: every state, Linux and QNX side by side
 python3 ferry/tools/crash_demo.py                   # fault isolation under SLM
 python3 ferry/tools/sensors_demo.py                 # one application, the same printout on both systems

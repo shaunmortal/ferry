@@ -12,7 +12,8 @@ ferry_i2c-objs := ferry_i2c_main.o fchip.o
 else
 KDIR ?= /lib/modules/$(shell uname -r)/build
 BUILD ?= $(CURDIR)/build
-DRIVERS := $(wildcard ../third_party/linux/drivers/*/*.c ../third_party/linux/drivers/*/*/*.c)
+# drivers/iio/test: Linux's KUnit tests for the IIO core, which tools/kunit.py runs on QNX only
+DRIVERS := $(filter-out ../third_party/linux/drivers/iio/test/%,$(wildcard ../third_party/linux/drivers/*/*.c ../third_party/linux/drivers/*/*/*.c))
 # a driver built from several files becomes one module named for it, as on QNX (Kbuild itself
 # makes bmp280 two: bmp280.ko, core and regmap, and bmp280-i2c.ko)
 BMP280_OBJS := bmp280-core.o bmp280-regmap.o bmp280-i2c.o

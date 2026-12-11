@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench import verdict  # noqa: E402
+from kunit import ktap  # noqa: E402
 from judge import DRIVERS, collapse, compare, linux_bug, san_sites, ub_both  # noqa: E402
 from report import qnx_side  # noqa: E402
 
@@ -75,6 +76,12 @@ def test_ub_both_counts_a_split_drivers_core_as_its_own_code():
     qnx = ["../x/adxl313_core.c:291:27: runtime error: index -3 out of bounds for type 'int [10][2]'"]
     assert ub_both(DRIVERS["adxl313"], lsan, qnx)
     assert not ub_both(DRIVERS["tmp102"], lsan, qnx)
+
+
+def test_ktap_reads_each_case_and_its_failure_lines():
+    out = ("    # Subtest: iio-format\n    1..2\n    ok 1 a_case\n"
+           "    # x.c:171: Expected (buf) == (\"1\"), but \"2\" != \"1\"\n    not ok 2 b_case\n")
+    assert ktap(out) == ({"a_case": True, "b_case": False}, ['x.c:171: Expected (buf) == ("1"), but "2" != "1"'])
 
 
 if __name__ == "__main__":

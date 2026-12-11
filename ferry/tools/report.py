@@ -24,6 +24,7 @@ DDK = RESULTS.parent / "ddk-demo.json"          # tools/ddk_demo.py's: bmp280 on
 SECPOL = RESULTS.parent / "secpol-demo.json"    # tools/secpol_demo.py's: restricted driver types, enforced
 PRIO = RESULTS.parent / "prio-demo.json"        # tools/prio_demo.py's: priority inheritance through a driver
 SENSORS = RESULTS.parent / "sensors-demo.json"  # tools/sensors_demo.py's: one application on both systems
+KUNIT = RESULTS.parent / "kunit.json"  # tools/kunit.py's: Linux's IIO unit test on QNX
 MODTESTS = RESULTS.parent / "module-tests.json"  # tools/modtests.py's: the hwmon maintainer's tests
 SHOWN = 12                      # states embedded per driver: every one that is not identical first
 
@@ -80,6 +81,11 @@ FINDINGS = [
          text="Found by the judge on tsl2580's bus log: Linux's driver core resumes the parent device when the IIO "
               "device is added. The shim now does too; the planted-bug benchmark puts the old code back and "
               "the judge catches it.", driver="tsl2580", cls="same"),
+    dict(kind="ferry", title="Ferry's IIO core: negative LOG2 values rounded down",
+         text="Found by Linux's own KUnit test for the IIO core, run on QNX (tools/kunit.py), not by the judge: "
+              "the shim shifted a negative IIO_VAL_FRACTIONAL_LOG2 value with >>, towards minus infinity, where "
+              "Linux's shift_right() goes towards zero (-0.120117188 for -0.120117187). The shim now has Linux's macro.",
+         driver=None, cls=None),
     dict(kind="ferry", title="Ferry's probe status file: read half-written",
          text="Found by the write-back judge: once in 950 states, QNX's probe result for tmp108 was empty. The "
               "driver process wrote its status file in place while ferry-cat was waiting to read it. It is now "
@@ -189,6 +195,7 @@ def bench_view():
                       if PRIO.exists() else None),
                 secpol=json.loads(SECPOL.read_text()) if SECPOL.exists() else None,
                 modtests=modtests(),
+                kunit=json.loads(KUNIT.read_text()) if KUNIT.exists() else None,
                 own_type=own_type(load("secpol")))
 
 
@@ -424,7 +431,7 @@ function drawDetail() {
     <div style="margin-top:10px">${badges}</div><div class="states">${chips}</div>
     <div class="small">${d.shown.length < d.states ? `Shown: every state that is not identical, then the first identical ones (${d.shown.length} of ${d.states}).` : ""}</div>${body}`;
 }
-$("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug the judge found, fixed" }[f.kind]}</span>
+$("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug, found and fixed" }[f.kind]}</span>
   <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
 
 document.addEventListener("click", (e) => {
@@ -482,6 +489,8 @@ function drawBench() {
   const sp = B.secpol;
   const secpol = sp ? `<div class="section">secpol, enforced</div><p class="explain" style="padding:0 0 12px;border:0">Each driver's secpol type may attach only its own sysfs paths. With the types restricted, QNX refuses a driver started in another driver's type; as root, unrestricted, the same program binds. <b>${sp.ok ? "Every case as the policy says." : "Not as the policy says."}</b>${B.own_type ? ` Every judged driver has its own type, restricted: ${B.own_type.drivers} drivers, each started in its own type and judged again against Linux (${Object.values(B.own_type.counts).reduce((a, b) => a + b, 0)} states with the write-back pass), ${B.own_type.differ.length ? "<b>differ: " + esc(B.own_type.differ.join(", ")) + "</b>" : "the same or explained as in the judge's run"}.` : ""}</p>
     ${pre(sp.cases.map((c) => `${c.case.padEnd(32)} probe ${(c.probe || "?").padEnd(6)}  ${c.probe === "bound" ? "read " + (c.read || "") : (c.err || "")}`).join("\\n"))}` : "";
+  const ku = B.kunit ? `<div class="section">Linux's own unit test for the IIO core</div><p class="explain" style="padding:0 0 12px;border:0">${esc(B.kunit.source)}, built against the shim and run on QNX. <b>${Object.values(B.kunit.cases).filter(Boolean).length} of ${Object.keys(B.kunit.cases).length} cases pass.</b> Its first run caught a Ferry bug the judge had not (Findings). Against the planted bugs it catches ${esc(Object.entries(B.kunit.mutants).filter(([, m]) => m.caught).map(([id]) => id).join(", "))}.</p>
+    ${pre(Object.entries(B.kunit.cases).map(([c, ok], i) => `${ok ? "ok" : "not ok"} ${i + 1} ${c}`).join("\\n"))}` : "";
   const mt = B.modtests, sum = (k) => mt.cases.reduce((x, c) => x + c[k], 0);
   const maint = mt ? `<div class="section">The hwmon maintainer's tests</div><p class="explain" style="padding:0 0 12px;border:0">Guenter Roeck's module-tests (github.com/groeck/module-tests), read as data by tools/modtests.py: each script's registers in Ferry's i2c-stub-like chip, its driver bound on Linux and on QNX, its checks applied to both. <b>${mt.cases.filter((c) => c.cls === "same" || c.explained).length} of ${mt.cases.length} chips: QNX serves Linux's files; of ${sum("checked")} checks, Linux v6.8 passes ${sum("linux")} and QNX ${sum("qnx")}.</b> Why the others fail, on both sides: ${mt.reasons.map(([r, n]) => `${n} ${esc(r)}`).join("; ")}.</p>
     ${pre(mt.cases.map((c) => `${(c.script + " " + c.chip).padEnd(26)} ${(c.cls === "same" ? "same files" : c.explained ? "same but a known Linux bug" : c.cls).padEnd(28)} checks: linux ${String(c.linux).padStart(3)}/${c.checked}  qnx ${String(c.qnx).padStart(3)}/${c.checked}`).join("\\n"))}` : "";
@@ -496,6 +505,7 @@ function drawBench() {
     ${prio}
     ${secpol}
     ${maint}
+    ${ku}
     ${rows ? `<div class="section">Planted bugs, one at a time</div><table><colgroup><col style="width:24%"><col style="width:36%"><col></colgroup><tr><th>bug</th><th>what it breaks</th><th>verdict</th></tr>${rows}</table>` : ""}`;
 }
 function drawDemo() {
