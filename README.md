@@ -26,6 +26,8 @@ without changing a line:
 one restartable process each, and checks every file they serve and every byte they put on the bus
 against the same drivers on Linux.
 
+![How Ferry works: the same Linux v6.8 driver source runs as a kernel module on Linux and as its own resource-manager process on QNX 8.0; both buses share one chip model, and a judge compares every sysfs file, every I2C byte and every UBSAN report.](ferry/docs/how-it-works.svg)
+
 **See it without QNX (one file, works offline):** open `results/ferry-report.html` in a browser.
 
 ![Ferry's report: tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0.](ferry/docs/report.png)
