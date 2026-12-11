@@ -10,7 +10,13 @@
  *               move the pointer on (most sensors; also command chips, where the command is
  *               the pointer and the result sits in the registers after it)
  *   FCHIP_WORD  16-bit registers sent MSB first; the pointer stays put (TI-style: LM75, TMP102)
- * A state image is the whole register file: 256 bytes (BYTE) or 512 bytes, big-endian (WORD).
+ *   FCHIP_STUB  Linux's i2c-stub, as the SMBus calls it serves reach the bus: a 16-bit word per
+ *               register; a byte read or write uses its low byte and moves the pointer on, a
+ *               two-byte read or write is the word (low byte first), a longer one the low bytes of
+ *               the registers from the pointer on. For the hwmon maintainer's module tests
+ *               (tools/modtests.py), whose register images are i2c-stub's.
+ * A state image is the whole register file: 256 bytes (BYTE) or 512 bytes, big-endian (WORD) or
+ * little-endian (STUB).
  */
 #ifndef FCHIP_H
 #define FCHIP_H
@@ -23,6 +29,7 @@
 
 #define FCHIP_BYTE 0
 #define FCHIP_WORD 1
+#define FCHIP_STUB 2
 #define FCHIP_STATE_MAX 512
 
 struct fchip {

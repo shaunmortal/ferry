@@ -54,6 +54,7 @@ against the same drivers on Linux.
 | Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim, run the same way on all 232 drivers whose judge run is clean: the same or explained in every state |
 | Reach | 256 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 232 of them are judged, and so is bmp280, which has three files |
 | Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
+| Maintainer's tests | the Linux hwmon maintainer's own driver tests, read as data: 93 chips from 49 scripts. QNX serves the files Linux serves in all 93; of the scripts' 2,691 checks, Linux v6.8 passes 2,529 and QNX the same 2,529, and each check that fails, fails on both ([The maintainer's tests](#the-hwmon-maintainers-tests)) |
 | Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
 | Soak | 12,400 reads a side with 4 readers at once and 10 restarts a driver: no process died, no sanitizer report |
 
@@ -203,6 +204,40 @@ Planted bugs, each run on QNX with the write-back pass against every judged driv
 | `kstrto-rejects-newline` | kstrto* refuses the newline echo leaves on a value | caught by 55 of 61 | adc128d818: `write/hwmon/in0_max: linux 'ok' qnx '!EINVAL'` |
 
 Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 233 drivers in any of their 11,650 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
+
+## The hwmon maintainer's tests
+
+The judge compares QNX with Linux. Guenter Roeck, maintainer of Linux's hwmon subsystem, keeps
+his own tests for these drivers: [module-tests](https://github.com/groeck/module-tests) (GPL-2.0;
+the scripts are in `ferry/third_party/module-tests`). Each script loads registers into Linux's
+`i2c-stub`, binds a driver and checks every sysfs file against the value the script expects.
+`python3 ferry/tools/modtests.py` reads the scripts as data and does not run them. It puts the
+same registers in Ferry's chip on both sides, binds the driver on Linux and on QNX, and applies
+each script's checks to both. For this, Ferry's chip model has a third layout, `stub`, which
+answers as `i2c-stub` does: one 16-bit word per register, of which a byte access uses the low
+byte.
+
+| | |
+|---|---|
+| Cases | 93 chips from 49 scripts (49 drivers): every case whose chip a judged driver supports. 26 more are skipped: 22 name a chip that no judged driver's id table has (a driver Ferry does not judge, or a chip added after v6.8), 2 need `i2c-stub`'s register banks, 2 could not be read as data |
+| QNX against Linux | the same files in all 93. In lm87's three, `vrm` differs, from the Linux bug the judge already explains (fixed by 5b51ff0887b9) |
+| The scripts' checks | 2,691: Linux v6.8 passes 2,529 and QNX the same 2,529. The files a script does not expect are the same 23 on both sides |
+
+The 162 checks that fail, fail on Linux too. The tests follow mainline, not v6.8, and were run on
+x86:
+
+- 61 attributes were added to the drivers after v6.8.
+- 18 are the same number printed another way (v6.8's emc1403 prints `%d000`).
+- 15 depend on the test's `i2c-stub` mapping writes onto other registers, which mainline
+  `i2c-stub` does not do (lm90).
+- 12 depend on registers the test writes after the driver has bound; Ferry loads them before
+  (ltc4261, max31790).
+- 11 are `vrm` and `cpu0_vid`, which come from the CPU.
+- 7 are attributes the driver hides in this state.
+- 4 are off by one in ina238: v6.8 truncates where mainline rounds (`DIV_S64_ROUND_CLOSEST`, 0d9f596).
+- 34 are other values (max16065 30, lm93 3, max31790 1), not traced here.
+
+Results in `results/module-tests.json`, check by check, with each failure's reason.
 
 ## How far it reaches
 
@@ -456,6 +491,7 @@ python3 ferry/tools/test_judge.py                   # checks for the judge's own
 python3 ferry/tools/report.py                       # results/ferry-report.html: every state, Linux and QNX side by side
 python3 ferry/tools/crash_demo.py                   # fault isolation under SLM
 python3 ferry/tools/sensors_demo.py                 # one application, the same printout on both systems
+python3 ferry/tools/modtests.py                     # the hwmon maintainer's tests, on Linux and on QNX
 python3 ferry/tools/ddk_demo.py                     # bmp280 on a second DDK bus, against its physical truth
 python3 ferry/tools/prio_demo.py                    # the driver runs at its reader's priority (QNX only)
 ferry/secpol/enforce.sh && python3 ferry/tools/secpol_demo.py   # secpol enforced: each driver only its own paths

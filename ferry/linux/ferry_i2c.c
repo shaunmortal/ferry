@@ -30,7 +30,7 @@
 
 static char *chips = "";
 module_param(chips, charp, 0444);
-MODULE_PARM_DESC(chips, "chips on the bus, e.g. 0x40:byte,0x48:word (up to 8)");
+MODULE_PARM_DESC(chips, "chips on the bus, e.g. 0x40:byte,0x48:word,0x4c:stub (up to 8)");
 
 static DEFINE_MUTEX(ferry_lock);	/* guards fchips[], scratch, the log */
 static struct fchip fchips[MAX_CHIPS];
@@ -202,6 +202,8 @@ static int add_chip(char *item)
 		m = FCHIP_BYTE;
 	else if (!strcmp(mode, "word"))
 		m = FCHIP_WORD;
+	else if (!strcmp(mode, "stub"))
+		m = FCHIP_STUB;
 	else
 		goto bad;
 	if (nfchips == MAX_CHIPS) {
@@ -215,7 +217,7 @@ static int add_chip(char *item)
 	fchip_init(&fchips[nfchips++], addr, m);
 	return 0;
 bad:
-	pr_err("bad chip '%s:%s', want 0xNN:byte or 0xNN:word\n", item, mode ? mode : "");
+	pr_err("bad chip '%s:%s', want 0xNN:byte, 0xNN:word or 0xNN:stub\n", item, mode ? mode : "");
 	return -EINVAL;
 }
 

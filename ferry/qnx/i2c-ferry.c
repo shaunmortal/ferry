@@ -335,6 +335,8 @@ static int add_chip(char *item)
         m = FCHIP_BYTE;
     } else if (strcmp(mode, "word") == 0) {
         m = FCHIP_WORD;
+    } else if (strcmp(mode, "stub") == 0) {
+        m = FCHIP_STUB;
     } else {
         goto bad;
     }
@@ -349,7 +351,7 @@ static int add_chip(char *item)
     fchip_init(&fchips[nfchips++], (uint8_t)addr, m);
     return 0;
 bad:
-    fprintf(stderr, "i2c-ferry: bad chip '%s:%s', want 0xNN:byte or 0xNN:word\n",
+    fprintf(stderr, "i2c-ferry: bad chip '%s:%s', want 0xNN:byte, 0xNN:word or 0xNN:stub\n",
             item, mode != NULL ? mode : "");
     return -1;
 }
@@ -376,7 +378,7 @@ static void *ferry_init(int argc, char *argv[])
 
     while ((opt = getopt(argc, argv, "c:")) != -1) {
         if (opt != 'c' || parse_chips(optarg) != 0) {
-            fprintf(stderr, "usage: i2c-ferry [-c 0xNN:byte|word,...] [--u unit]\n");
+            fprintf(stderr, "usage: i2c-ferry [-c 0xNN:byte|word|stub,...] [--u unit]\n");
             return NULL;
         }
     }

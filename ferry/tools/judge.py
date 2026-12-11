@@ -356,7 +356,7 @@ DRIVERS = {
     "xdpe152c4": pmbus("xdpe152c4", "linear"),
 }
 
-STATE_SIZE = {"byte": 256, "word": 512}
+STATE_SIZE = {"byte": 256, "word": 512, "stub": 512}
 
 
 def chips(drv):

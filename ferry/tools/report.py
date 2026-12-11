@@ -24,6 +24,7 @@ DDK = RESULTS.parent / "ddk-demo.json"          # tools/ddk_demo.py's: bmp280 on
 SECPOL = RESULTS.parent / "secpol-demo.json"    # tools/secpol_demo.py's: restricted driver types, enforced
 PRIO = RESULTS.parent / "prio-demo.json"        # tools/prio_demo.py's: priority inheritance through a driver
 SENSORS = RESULTS.parent / "sensors-demo.json"  # tools/sensors_demo.py's: one application on both systems
+MODTESTS = RESULTS.parent / "module-tests.json"  # tools/modtests.py's: the hwmon maintainer's tests
 SHOWN = 12                      # states embedded per driver: every one that is not identical first
 
 FINDINGS = [
@@ -187,7 +188,24 @@ def bench_view():
                 prio=({k: v for k, v in json.loads(PRIO.read_text()).items() if k != "phases"}
                       if PRIO.exists() else None),
                 secpol=json.loads(SECPOL.read_text()) if SECPOL.exists() else None,
+                modtests=modtests(),
                 own_type=own_type(load("secpol")))
+
+
+def modtests():
+    """tools/modtests.py: per case, whether QNX served Linux's files and how many of the script's
+    checks each side passes; and the reasons the failing ones fail"""
+    if not MODTESTS.exists():
+        return None
+    ran = [c for c in json.loads(MODTESTS.read_text())["cases"] if c.get("ran")]
+    reasons = {}
+    for c in ran:
+        for r in c["reasons"].values():
+            reasons[r] = reasons.get(r, 0) + 1
+    return dict(cases=[dict(script=c["script"], chip=c["chip"], cls=c["cls"], explained=bool(c["explained"]),
+                            checked=c["checked"], linux=c["checked"] - len(c["linux_fails"]),
+                            qnx=c["checked"] - len(c["qnx_fails"])) for c in ran],
+                reasons=sorted(reasons.items(), key=lambda x: -x[1]))
 
 
 def own_type(runs):
@@ -464,6 +482,9 @@ function drawBench() {
   const sp = B.secpol;
   const secpol = sp ? `<div class="section">secpol, enforced</div><p class="explain" style="padding:0 0 12px;border:0">Each driver's secpol type may attach only its own sysfs paths. With the types restricted, QNX refuses a driver started in another driver's type; as root, unrestricted, the same program binds. <b>${sp.ok ? "Every case as the policy says." : "Not as the policy says."}</b>${B.own_type ? ` Every judged driver has its own type, restricted: ${B.own_type.drivers} drivers, each started in its own type and judged again against Linux (${Object.values(B.own_type.counts).reduce((a, b) => a + b, 0)} states with the write-back pass), ${B.own_type.differ.length ? "<b>differ: " + esc(B.own_type.differ.join(", ")) + "</b>" : "the same or explained as in the judge's run"}.` : ""}</p>
     ${pre(sp.cases.map((c) => `${c.case.padEnd(32)} probe ${(c.probe || "?").padEnd(6)}  ${c.probe === "bound" ? "read " + (c.read || "") : (c.err || "")}`).join("\\n"))}` : "";
+  const mt = B.modtests, sum = (k) => mt.cases.reduce((x, c) => x + c[k], 0);
+  const maint = mt ? `<div class="section">The hwmon maintainer's tests</div><p class="explain" style="padding:0 0 12px;border:0">Guenter Roeck's module-tests (github.com/groeck/module-tests), read as data by tools/modtests.py: each script's registers in Ferry's i2c-stub-like chip, its driver bound on Linux and on QNX, its checks applied to both. <b>${mt.cases.filter((c) => c.cls === "same" || c.explained).length} of ${mt.cases.length} chips: QNX serves Linux's files; of ${sum("checked")} checks, Linux v6.8 passes ${sum("linux")} and QNX ${sum("qnx")}.</b> Why the others fail, on both sides: ${mt.reasons.map(([r, n]) => `${n} ${esc(r)}`).join("; ")}.</p>
+    ${pre(mt.cases.map((c) => `${(c.script + " " + c.chip).padEnd(26)} ${(c.cls === "same" ? "same files" : c.explained ? "same but a known Linux bug" : c.cls).padEnd(28)} checks: linux ${String(c.linux).padStart(3)}/${c.checked}  qnx ${String(c.qnx).padStart(3)}/${c.checked}`).join("\\n"))}` : "";
   const rows = real.map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(m.what)}</td>${m.caught_by.length
     ? `<td class="ok">caught by ${esc(m.caught_by.join(", "))}<br><span class="small">${esc(m.first[0] + ": " + m.first[1].diffs[0].slice(0, 140))}</span></td>`
     : `<td class="miss">not caught by ${esc(m.drivers.join(", "))}</td>`}</tr>`).join("");
@@ -474,6 +495,7 @@ function drawBench() {
     ${bus}
     ${prio}
     ${secpol}
+    ${maint}
     ${rows ? `<div class="section">Planted bugs, one at a time</div><table><colgroup><col style="width:24%"><col style="width:36%"><col></colgroup><tr><th>bug</th><th>what it breaks</th><th>verdict</th></tr>${rows}</table>` : ""}`;
 }
 function drawDemo() {
