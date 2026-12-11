@@ -24,6 +24,8 @@ Ferry compiles each Linux driver against a small shim into its own QNX program. 
 example `/sys/bus/iio/devices/iio:device0/in_temp_raw`. Apps read them exactly as they would on
 Linux. A driver that crashes takes down its own process and nothing else.
 
+![The same Linux driver source runs as a kernel module on Linux and as its own resource manager on QNX 8.0; both buses talk to one simulated chip, and a judge compares what the two serve.](how-it-works.png)
+
 ### What you'll build
 
 - A simulated I2C bus, written with the QNX I2C DDK, with one simulated chip on it.
@@ -174,7 +176,7 @@ w 40 e3
 r 40 67 8c
 ```
 
-Negative
+Positive
 : Change the chip while the driver runs (the `dd` step with other bytes) and read `in_temp_raw`
 again: the driver asks the chip each time, so you see the new value.
 
