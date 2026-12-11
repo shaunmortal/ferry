@@ -880,6 +880,8 @@ struct device_attribute {
 };
 #define S_IRUGO 0444
 #define S_IWUGO 0222
+#define S_IRWXUGO (S_IRWXU | S_IRWXG | S_IRWXO)
+#define S_IALLUGO (S_ISUID | S_ISGID | S_ISVTX | S_IRWXUGO)
 #define __ATTR(_name, _mode, _show, _store) { .attr = { .name = #_name, .mode = (_mode) }, .show = _show, .store = _store }
 #define __ATTR_RO(_name) { .attr = { .name = #_name, .mode = 0444 }, .show = _name##_show }
 #define __ATTR_RO_MODE(_name, _mode) { .attr = { .name = #_name, .mode = (_mode) }, .show = _name##_show }
@@ -908,6 +910,19 @@ static inline void device_remove_file(struct device *dev, const struct device_at
 int ferry_publish(struct device *dev, const char *dir, const char *name, struct device_attribute *attr, umode_t mode);
 /* Publish every visible attribute of a group list (the sysfs_create_groups() rules). */
 int ferry_publish_groups(struct device *dev, const char *dir, const struct attribute_group **groups);
+/* sysfs_create_group(): one group, by the same rules; -EINVAL before the device has a directory,
+ * as Linux returns for a kobject with no sysfs node. Removal is a no-op, like device_remove_file(). */
+static inline int sysfs_create_group(struct kobject *kobj, const struct attribute_group *grp)
+{
+    const struct attribute_group *groups[] = { grp, NULL };
+    struct device *dev = kobj_to_dev(kobj);
+
+    if (!dev->ferry_dir)
+        return -EINVAL;
+    return ferry_publish_groups(dev, dev->ferry_dir, groups);
+}
+static inline void sysfs_remove_group(struct kobject *kobj, const struct attribute_group *grp) { (void)kobj; (void)grp; }
+int sysfs_chmod_file(struct kobject *kobj, const struct attribute *attr, umode_t mode);
 struct i2c_client;
 void ferry_unpublish_except(struct device *keep);
 int ferry_i2c_publish_client(struct i2c_client *client, const char *dir);
@@ -1010,7 +1025,8 @@ extern struct i2c_driver *ferry_i2c_driver;
 #define module_i2c_driver(drv) struct i2c_driver *ferry_i2c_driver = &(drv)
 #define module_driver(drv, reg, unreg, ...) struct i2c_driver *ferry_i2c_driver = &(drv)
 #define builtin_i2c_driver(drv) module_i2c_driver(drv)
-#define i2c_add_driver(drv) 0
+/* A driver with its own module_init() registers here; main.c holds a weak definition for it. */
+#define i2c_add_driver(drv) (ferry_i2c_driver = (drv), 0)
 #define i2c_del_driver(drv) do { } while (0)
 /* a library's init (the PMBus core's) runs when the program starts, as a module's runs at load,
  * before any probe */

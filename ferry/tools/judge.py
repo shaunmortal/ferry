@@ -249,6 +249,16 @@ DRIVERS = {
     "max6620": dict(file="max6620", addr=0x0a, mode="byte", pins={}, settle_ms=0),
     "max6621": dict(file="max6621", addr=0x30, mode="byte", pins={}, settle_ms=0),
     "max31760": dict(file="max31760", addr=0x50, mode="byte", pins={}, settle_ms=0),
+    # sysfs_create_group() and their own module_init(): opened 11 Dec. The Winbond-style chips
+    # make two dummy clients at addresses from a register; equal ones fail probe on both sides.
+    "asb100": dict(file="asb100", addr=0x2d, mode="byte", pins={}, settle_ms=0),
+    "pcf8591": dict(file="pcf8591", addr=0x48, mode="byte", pins={}, settle_ms=0),
+    "w83781d": dict(file="w83781d", addr=0x2d, mode="byte", pins={}, settle_ms=0),
+    "w83791d": dict(file="w83791d", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "w83792d": dict(file="w83792d", addr=0x2f, mode="byte", pins={}, settle_ms=0),
+    "asc7621": dict(file="asc7621", addr=0x2c, mode="byte", pins={}, settle_ms=0),
+    "lm78": dict(file="lm78", addr=0x2d, mode="byte", pins={}, settle_ms=0),
+    "w83795g": dict(file="w83795", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
     "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 

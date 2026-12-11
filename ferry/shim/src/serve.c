@@ -181,6 +181,22 @@ int device_create_file(struct device *dev, const struct device_attribute *attr)
     return ferry_publish(dev, dev->ferry_dir, NULL, (struct device_attribute *)attr, attr->attr.mode);
 }
 
+/* sysfs_chmod_file(): the device's file of that name takes the new permission bits, or -ENOENT.
+ * ponytail: matched by device and name, not by directory; a named group's file of the same name
+ * would match too, which no driver here does. */
+int sysfs_chmod_file(struct kobject *kobj, const struct attribute *attr, umode_t mode)
+{
+    struct device *dev = kobj_to_dev(kobj);
+
+    for (struct ferry_file *f = files; f; f = f->next) {
+        if (f->dev == dev && strcmp(f->da->attr.name, attr->name) == 0) {
+            f->attr.mode = (f->attr.mode & ~S_IALLUGO) | (mode & S_IALLUGO);
+            return 0;
+        }
+    }
+    return -ENOENT;
+}
+
 /*
  * After a failed probe Linux removes what the driver made (its devm-registered IIO and hwmon
  * devices go with devres_release_all()) and keeps the client: withdraw every file but its own.

@@ -403,20 +403,14 @@
   {
    "driver": "asb100",
    "source": "drivers/hwmon/asb100.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_create_group"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "asc7621",
    "source": "drivers/hwmon/asc7621.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "ferry_i2c_driver"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "atlas-ezo-sensor",
@@ -1135,11 +1129,8 @@
   {
    "driver": "lm78",
    "source": "drivers/hwmon/lm78.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "ferry_i2c_driver"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "lm80",
@@ -1921,11 +1912,8 @@
   {
    "driver": "pcf8591",
    "source": "drivers/hwmon/pcf8591.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_create_group"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "pim4328",
@@ -2625,29 +2613,20 @@
   {
    "driver": "w83781d",
    "source": "drivers/hwmon/w83781d.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_create_group"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "w83791d",
    "source": "drivers/hwmon/w83791d.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_create_group"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "w83792d",
    "source": "drivers/hwmon/w83792d.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_create_group"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "w83793",
@@ -2661,11 +2640,8 @@
   {
    "driver": "w83795",
    "source": "drivers/hwmon/w83795.c",
-   "judged": false,
-   "result": "compile fails",
-   "missing": [
-    "function sysfs_chmod_file"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "w83l785ts",
@@ -2731,18 +2707,14 @@
   }
  ],
  "counts": {
-  "compile fails": 107,
-  "links": 230,
-  "link fails": 34
+  "compile fails": 101,
+  "links": 238,
+  "link fails": 32
  },
  "blockers": [
   [
    "field '\u2026' has incomplete type",
    8
-  ],
-  [
-   "function sysfs_create_group",
-   5
   ],
   [
    "header linux/fs.h",
@@ -2802,10 +2774,6 @@
   ],
   [
    "'\u2026' has no member named '\u2026'",
-   2
-  ],
-  [
-   "ferry_i2c_driver",
    2
   ],
   [
@@ -3366,10 +3334,6 @@
   ],
   [
    "function ktime_set",
-   1
-  ],
-  [
-   "function sysfs_chmod_file",
    1
   ],
   [

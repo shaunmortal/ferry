@@ -64,16 +64,25 @@ static unsigned long parse_number(const char *s, const char *prog)
     return v;
 }
 
+/* Set by module_i2c_driver() (a strong definition) or by i2c_add_driver() from a module_init(). */
+struct i2c_driver *ferry_i2c_driver __attribute__((weak));
+
 int main(int argc, char **argv)
 {
     static struct i2c_adapter adap;
     static struct i2c_client client;
     struct i2c_driver *drv = ferry_i2c_driver;
     const char *bus = NULL, *status_file = NULL;
-    const char *name = drv->id_table ? drv->id_table[0].name : drv->driver.name;
+    const char *name;
     unsigned long addr = 0, linux_bus = 1;
     char dir[64];
     int opt, ret;
+
+    if (!drv) {
+        fprintf(stderr, "ferry: the driver registered no i2c driver\n");
+        return 1;
+    }
+    name = drv->id_table ? drv->id_table[0].name : drv->driver.name;
 
     while ((opt = getopt(argc, argv, "b:a:n:B:o:")) != -1) {
         switch (opt) {

@@ -642,6 +642,112 @@
      "write/hwmon/pwm1: linux 'ok' qnx '!EINVAL'"
     ]
    }
+  },
+  "asb100": {
+   "counts": {
+    "differ": 8,
+    "same": 2
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/client/fan1_div: linux 'ok' qnx '!EINVAL'",
+     "write/client/fan1_min: linux 'ok' qnx '!EINVAL'",
+     "write/client/fan2_div: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "pcf8591": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/client/in2_input: linux '0\\\\n' qnx '10\\\\n'",
+     "write/client/out0_enable: linux 'ok' qnx '!EINVAL'",
+     "write/client/out0_output: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "w83781d": {
+   "counts": {
+    "differ": 9,
+    "same": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/client/beep_enable: linux 'ok' qnx '!EINVAL'",
+     "write/client/beep_mask: linux 'ok' qnx '!EINVAL'",
+     "write/client/fan1_beep: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "w83791d": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/client/beep_enable: linux 'ok' qnx '!EINVAL'",
+     "write/client/beep_mask: linux 'ok' qnx '!EINVAL'",
+     "write/client/fan1_beep: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "w83792d": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/client/fan2_min: linux '341\\\\n' qnx '342\\\\n'",
+     "after/client/sf2_level1_fan2: linux '86\\\\n' qnx '93\\\\n'",
+     "after/client/sf2_level2_fan2: linux '80\\\\n' qnx '86\\\\n'"
+    ]
+   }
+  },
+  "asc7621": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/client/in0_max: linux '2187\\\\n' qnx '2200\\\\n'",
+     "after/client/in0_min: linux '3177\\\\n' qnx '3190\\\\n'",
+     "after/client/in1_max: linux '2062\\\\n' qnx '2074\\\\n'"
+    ]
+   }
+  },
+  "lm78": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "write/hwmon/fan1_div: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/fan1_min: linux 'ok' qnx '!EINVAL'",
+     "write/hwmon/fan2_div: linux 'ok' qnx '!EINVAL'"
+    ]
+   }
+  },
+  "w83795g": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/client/fan3_min: linux '1314\\\\n' qnx '1315\\\\n'",
+     "after/client/fan7_min: linux '986\\\\n' qnx '987\\\\n'",
+     "after/client/in8_min: linux '624\\\\n' qnx '628\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
@@ -658,6 +764,8 @@
   "adt7462",
   "adt7475",
   "amc6821",
+  "asb100",
+  "asc7621",
   "dac5571",
   "ds1621",
   "ds620",
@@ -672,6 +780,7 @@
   "isl29501",
   "lm73",
   "lm77",
+  "lm78",
   "lm80",
   "lm85",
   "lm87",
@@ -685,12 +794,17 @@
   "max31760",
   "max6639",
   "max6642",
+  "pcf8591",
   "sht3x",
   "smsc47m192",
   "srf08",
   "stts751",
   "tc654",
   "tsl2580",
+  "w83781d",
+  "w83791d",
+  "w83792d",
+  "w83795g",
   "w83l786ng"
  ]
 }
