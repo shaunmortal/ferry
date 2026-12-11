@@ -7,7 +7,6 @@
  */
 #include <ferry/kernel.h>
 #include <ferry/iio.h>
-#include <sys/stat.h>
 
 #define FERRY_IIO_ATTRS_MAX 256
 #define shift_right(x, s) ((x) >> (s))
@@ -888,20 +887,6 @@ static int iio_register_events(struct iio_dev *indio_dev, const char *dir)
     return ret;
 }
 
-/* the first N not taken by another driver process; ida_alloc() on Linux */
-static int iio_free_id(void)
-{
-    char path[64];
-    struct stat st;
-    int id = 0;
-
-    for (;; id++) {
-        snprintf(path, sizeof(path), "/sys/bus/iio/devices/iio:device%d/name", id);
-        if (stat(path, &st) != 0)
-            return id;
-    }
-}
-
 struct iio_dev *iio_device_alloc(struct device *parent, int sizeof_priv)
 {
     size_t head = ALIGN(sizeof(struct iio_dev), (size_t)IIO_DMA_MINALIGN);
@@ -912,7 +897,11 @@ struct iio_dev *iio_device_alloc(struct device *parent, int sizeof_priv)
     memset(indio_dev, 0, head + (size_t)sizeof_priv);
     indio_dev->priv = (char *)indio_dev + head;
     indio_dev->dev.parent = parent;
-    indio_dev->id = iio_free_id();
+    indio_dev->id = ferry_free_id("/sys/bus/iio/devices", "iio:device");
+    if (indio_dev->id < 0) {
+        free(indio_dev);
+        return NULL;
+    }
     snprintf(indio_dev->dev.name, sizeof(indio_dev->dev.name), "iio:device%d", indio_dev->id);
     return indio_dev;
 }

@@ -88,8 +88,10 @@ type; procmgr abilities are dropped once probe is done. Details in
 - Two planted bugs escape the judge, for reasons given under the planted-bug table. 24 drivers that
   build are not judged (see [Notes](#notes)).
 - secpol: the rules of the crash demo's three drivers were learned by `secpolgenerate`; those of
-  the other 230 are generated from the paths the judge saw each driver serve, alone on the bus
-  (`iio:device0`, `hwmon0`). A generated type does not yet allow a second instance's paths.
+  the other 230 are generated from the file names the judge saw each driver serve. A type may
+  attach those names in any IIO or hwmon device directory (secpol's `*`), so it could shadow the
+  same-named file of another driver. Two drivers that probe at the same instant can take the same
+  device number; SLM starts them one after another (`<SLM:depend>`).
 - Fixes for eight of the Linux bugs (tmp006, tmp007, adm1029, ads1100, tsl2583, lm93, hmc5843,
   adxl313) are drafted in
   `ferry/upstream/` and checked on Linux against a simulated chip, not on hardware; not yet sent
@@ -261,8 +263,8 @@ four drivers.
 Applications come over too. `ferry/tools/ferry-sensors.c` prints every hwmon and IIO reading in SI
 units, the way lm-sensors' `sensors` does, using only the Linux sysfs ABI. Built once for Linux and
 once for QNX, it gives the same printout on both, character for character
-(`python3 ferry/tools/sensors_demo.py`: three drivers on one bus, the same chip state on both
-sides, its registers set to room conditions):
+(`python3 ferry/tools/sensors_demo.py`: three drivers on one bus, on QNX each in its own
+restricted secpol type, the same chip state on both sides, its registers set to room conditions):
 
 ```
 $ ferry-sensors        # on QNX 8.0; Linux prints the same
@@ -329,8 +331,8 @@ they agree. Everything is in `results/prio-demo.json`.
 ## secpol, enforced
 
 Each driver process has its own secpol type, and the policy `secpolgenerate` learned for it lets
-it attach its own sysfs paths and nothing else. `ferry/secpol/enforce.sh` makes the types of the
-types of every judged driver restricted on the target. `python3 ferry/tools/secpol_demo.py` then
+it attach its own sysfs paths and nothing else. `ferry/secpol/enforce.sh` makes the type of
+every judged driver restricted on the target. `python3 ferry/tools/secpol_demo.py` then
 starts tmp102's driver in its own type, in si7020's, and as root:
 
 ```
@@ -366,6 +368,18 @@ both were the same in 10 of 10 states, and Linux's own, read with a pause before
 run found a fault in the generator, not in a driver: stts751 at 0x48 was refused its
 `1-0048/name` (`Permission denied`), because the generator had treated a path in tmp102's learned
 rule as allowed for every type.
+
+Running several drivers on one bus, each in its own type, found a fault in Ferry's shim. A driver
+takes the first free device number (`iio:deviceN`, `hwmonN`), as Linux's `ida_alloc()` gives it,
+and the shim found that number by opening each `name` file in turn. In its own type a driver may
+not connect to another driver's process, so the open failed with `EPERM`, the shim took the number
+as free, and a second driver served its files on top of the first one's: bh1780 over bh1750 at
+`iio:device0`, lm80 over adm1021 at `hwmon0`. The shim now reads the directory listing, which
+QNX's process manager answers, so no driver has to reach another: the connection to si7020's
+process that learning had given tsl2561 is gone from the policy. Since the number depends on the
+order drivers start in, the generated types allow their file names in any device directory.
+`python3 ferry/tools/sensors_demo.py` starts its three drivers each in its own restricted type:
+bh1750 becomes `iio:device1`, the printout is the same as Linux's, and the policy refuses nothing.
 
 ## How it works
 
@@ -405,7 +419,7 @@ rule as allowed for every type.
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path | `ferry/shim/src/serve.c`: `dispatch_create()`, `iofunc_func_init()`, `resmgr_attach()` per file |
 | **I2C DDK** | the bus is a standard QNX I2C master driver, so drivers use the standard `DCMD_I2C_*` devctls; on a board only the bus process would change | `ferry/qnx/i2c-ferry.c` and `target/i2c-sim.c`: `i2c_master_getfuncs()` for `libi2c-master`; the client side in `ferry/shim/src/i2c.c` (`DCMD_I2C_SEND`, `DCMD_I2C_RECV`) |
 | **SLM** (System Launch and Monitor) | runs drivers as components with `<SLM:repair>restart</SLM:repair>`; when the v6.8 IIO bug kills tsl2561, SLM logs the signal and restarts it while the other drivers keep serving | `ferry/tools/crash_demo.py`: `slm_component()` writes the configuration |
-| **secpol** | each driver runs in its own type (`<SLM:type>ferry_<driver>_t</SLM:type>`); `secpolgenerate` learned what each one needs: attach its own sysfs paths and connect to the bus process (a second IIO driver also connects to the process that serves `iio:device0`, to find a free device number). `ferry/tools/secpol_gen.py` gives every other judged driver a type from the paths the judge saw it serve. `ferry/secpol/enforce.sh` makes all 233 restricted; then a driver started in another driver's type is refused its paths (`Permission denied`), the crash demo runs as before, and every driver judged again in its own restricted type is the same as before | `ferry/secpol/ferry-drivers.secpol`, `ferry/secpol/ferry-judge.secpol`, `results/secpol-demo.json`, `results/ferry-bench/secpol/` |
+| **secpol** | each driver runs in its own type (`<SLM:type>ferry_<driver>_t</SLM:type>`); `secpolgenerate` learned what each one needs: attach its own sysfs paths and connect to the bus process. `ferry/tools/secpol_gen.py` gives every other judged driver a type from the file names the judge saw it serve, in any IIO or hwmon device directory, so several drivers run side by side, each in its own type. `ferry/secpol/enforce.sh` makes all 233 restricted; then a driver started in another driver's type is refused its paths (`Permission denied`), the crash demo runs as before, and every driver judged again in its own restricted type is the same as before | `ferry/secpol/ferry-drivers.secpol`, `ferry/secpol/ferry-judge.secpol`, `results/secpol-demo.json`, `results/ferry-bench/secpol/` |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to that of a higher-priority reader waiting; the bus driver behind it too | `ferry/shim/src/serve.c` (one `dispatch_block()` thread, no fixed-priority channel); `ferry/tools/prio_demo.py` |
 | **procmgr abilities** | once probe is done, a driver process drops every ability it holds | `ferry/shim/src/main.c`: `drop_abilities()` calls `procmgr_ability()` |
 

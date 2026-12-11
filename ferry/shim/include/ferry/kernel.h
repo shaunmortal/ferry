@@ -944,6 +944,10 @@ static inline void device_remove_file(struct device *dev, const struct device_at
 /* Publish one attribute of dev as <dir>/<name>: read() calls show, write() calls store.
  * The name is the attribute's own unless name is given. */
 int ferry_publish(struct device *dev, const char *dir, const char *name, struct device_attribute *attr, umode_t mode);
+/* The smallest N with no <dir>/<prefix>N served yet (iio:deviceN, hwmonN), or -errno.
+ * ponytail: two drivers probing at the same instant can pick the same N; SLM starts them in turn. */
+#define FERRY_MAX_ID 256
+int ferry_free_id(const char *dir, const char *prefix);
 /* Publish every visible attribute of a group list (the sysfs_create_groups() rules). */
 int ferry_publish_groups(struct device *dev, const char *dir, const struct attribute_group **groups);
 /* sysfs_create_group(): one group, by the same rules; -EINVAL before the device has a directory,

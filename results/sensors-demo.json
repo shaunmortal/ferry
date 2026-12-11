@@ -5,7 +5,13 @@
   "tmp102",
   "bh1750"
  ],
+ "types": {
+  "si7020": "ferry_si7020_t",
+  "tmp102": "ferry_tmp102_t",
+  "bh1750": "ferry_bh1750_t"
+ },
  "linux": "tmp102-hwmon0\n  temp1                             +23.500 C\n\n1-0040-iio:device0\n  in_humidityrelative               +44.998 %RH\n  in_temp                           +24.228 C\n\nbh1750-iio:device1\n  in_illuminance                   +300.000 lux\n\n",
  "qnx": "tmp102-hwmon0\n  temp1                             +23.500 C\n\n1-0040-iio:device0\n  in_humidityrelative               +44.998 %RH\n  in_temp                           +24.228 C\n\nbh1750-iio:device1\n  in_illuminance                   +300.000 lux\n\n",
- "same": true
+ "same": true,
+ "refused": []
 }

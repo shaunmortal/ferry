@@ -7,6 +7,7 @@
  * bytes written, NUL-terminated. Errors come back as the errno the driver returned.
  */
 #include <ferry/kernel.h>
+#include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 
@@ -171,6 +172,38 @@ int ferry_publish(struct device *dev, const char *dir, const char *name, struct 
     f->next = files;
     files = f;
     return 0;
+}
+
+/* The smallest N with no <dir>/<prefix>N yet, as ida_alloc() gives on Linux. Read from the
+ * directory's listing, which procnto answers, not by opening each name: a driver in its own secpol
+ * type may not connect to another driver's process, so a stat() there fails with EPERM, and
+ * reading that as "free" put a second driver on top of the first one's files. */
+int ferry_free_id(const char *dir, const char *prefix)
+{
+    bool taken[FERRY_MAX_ID] = { 0 };
+    size_t n = strlen(prefix);
+    struct dirent *e;
+    DIR *d = opendir(dir);
+    int id;
+
+    if (!d)
+        return errno == ENOENT ? 0 : -errno;
+    while ((e = readdir(d))) {
+        const char *name = e->d_name;  /* QNX declares d_name[1]: index the name, not the array */
+        char *end;
+        long v;
+
+        if (strncmp(name, prefix, n) || !isdigit((unsigned char)name[n]))
+            continue;
+        v = strtol(name + n, &end, 10);
+        if (!*end && v < FERRY_MAX_ID)
+            taken[v] = true;
+    }
+    closedir(d);
+    for (id = 0; id < FERRY_MAX_ID; id++)
+        if (!taken[id])
+            return id;
+    return -ENOSPC;
 }
 
 /* device_create_file() */

@@ -3,7 +3,9 @@
 temperature sensor and an IIO light sensor), every chip gets the same state on Linux and on QNX
 (random, with the registers the drivers read set to room conditions),
 and tools/ferry-sensors.c, built for each, prints every reading in SI units. The two printouts
-are compared line for line and saved to results/sensors-demo.json.
+are compared line for line and saved to results/sensors-demo.json. On QNX each driver runs in its
+own restricted secpol type (ferry/secpol/enforce.sh first), and the policy's refusals during the run
+are saved with it.
 
     python3 ferry/tools/sensors_demo.py [seed]
 """
@@ -13,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from judge import DRIVERS, LINUX_BUILD, QNX_DIR, RESULTS, make_states, run, to_qnx, unload_others, write_states  # noqa: E402
+from secpol_gen import secpol_type  # noqa: E402
 
 NAMES = ["si7020", "tmp102", "bh1750"]           # bound in this order: iio:device0, hwmon0, iio:device1
 # on top of the random state, the registers each driver reads set to room conditions, so the
@@ -27,6 +30,8 @@ ROOM = {
 LINUX = ["colima", "ssh", "--", "sudo", "sh"]
 QNX = [str(RESULTS.parent.parent / "env/qnx-ssh.sh"), "sh"]
 OUT = RESULTS.parent / "sensors-demo.json"
+REFUSALS = "/dev/secpolgenerate/errors"
+MARK = "--- refused"
 
 
 def states(seed):
@@ -75,7 +80,7 @@ true"""
 
 
 def qnx_script():
-    start = "\n".join(f"""{QNX_DIR}/ferry-{DRIVERS[n]['file']} -b /dev/i2c9 -a 0x{DRIVERS[n]['addr']:02x} -n {n} -o {QNX_DIR}/probe-{n} 2>/dev/null &
+    start = "\n".join(f"""on -T {secpol_type(n)} {QNX_DIR}/ferry-{DRIVERS[n]['file']} -b /dev/i2c9 -a 0x{DRIVERS[n]['addr']:02x} -n {n} -o {QNX_DIR}/probe-{n} 2>/dev/null &
 waitfor {QNX_DIR}/probe-{n} 30 >/dev/null""" for n in NAMES)
     return f"""export LD_LIBRARY_PATH={QNX_DIR}
 slay -f i2c-ferry {' '.join('ferry-' + DRIVERS[n]['file'] for n in NAMES)} >/dev/null 2>&1
@@ -84,10 +89,13 @@ sleep 1
 {QNX_DIR}/i2c-ferry -c {chip_list()} </dev/null >/dev/null 2>&1 &
 waitfor /dev/ferry/log 5 >/dev/null || exit 1
 {load("/dev/ferry", QNX_DIR)}
+N=$(grep -c "type:ferry_" {REFUSALS})
 {start}
 sleep 1
 {QNX_DIR}/ferry-sensors
 slay -f i2c-ferry {' '.join('ferry-' + DRIVERS[n]['file'] for n in NAMES)} >/dev/null 2>&1
+echo "{MARK}"
+grep "type:ferry_" {REFUSALS} | tail -n +$((N + 1))
 true"""
 
 
@@ -97,12 +105,14 @@ def main():
     paths = write_states(states(seed), out_dir)
     to_qnx(paths)
     linux = run(LINUX, linux_script(out_dir))
-    qnx = run(QNX, qnx_script())
+    qnx, refused = run(QNX, qnx_script()).split(MARK + "\n")
     same = linux == qnx
-    OUT.write_text(json.dumps(dict(seed=seed, drivers=NAMES, linux=linux, qnx=qnx, same=same), indent=1))
-    print("--- Linux\n" + linux + "--- QNX\n" + qnx)
+    types = {n: secpol_type(n) for n in NAMES}
+    OUT.write_text(json.dumps(dict(seed=seed, drivers=NAMES, types=types, linux=linux, qnx=qnx, same=same,
+                                   refused=refused.splitlines()), indent=1))
+    print("--- Linux\n" + linux + "--- QNX, each driver in its own type\n" + qnx + MARK + "\n" + (refused or "(none)\n"))
     print("the same on both sides" if same else "DIFFERENT")
-    return 0 if same else 1
+    return 0 if same and not refused else 1
 
 
 if __name__ == "__main__":

@@ -3,8 +3,10 @@
 attach exactly the sysfs files the judge saw that driver serve (in every state of its judge run and
 of its write-back run), connect only to the I2C bus and to the filesystem its libraries come from,
 and use only the abilities a resource manager needs, the ones secpolgenerate learned for the three
-drivers of ferry-drivers.secpol. Those three keep their learned rules; they get the judge's paths
-added, since the judge runs every driver alone (iio:device0, hwmon0).
+drivers of ferry-drivers.secpol. Those three keep their learned rules and get the judge's paths too.
+The judge runs every driver alone, as iio:device0 or hwmon0; a board runs several, each numbered by
+the order they start in, so the instance directory is secpol's "*" (any name): a type may attach
+its own driver's file names in any IIO or hwmon device directory, and nothing else.
 
     python3 ferry/tools/secpol_gen.py        then: ferry/secpol/enforce.sh
 """
@@ -19,8 +21,8 @@ from judge import DRIVERS, RESULTS  # noqa: E402
 SECPOL = Path(__file__).resolve().parent.parent / "secpol"
 LEARNED = SECPOL / "ferry-drivers.secpol"
 OUT = SECPOL / "ferry-judge.secpol"
-ROOTS = {"client": "/sys/bus/i2c/devices/1-{addr:04x}", "iio": "/sys/bus/iio/devices/iio:device0",
-         "hwmon": "/sys/class/hwmon/hwmon0"}
+ROOTS = {"client": "/sys/bus/i2c/devices/1-{addr:04x}", "iio": "/sys/bus/iio/devices/*",
+         "hwmon": "/sys/class/hwmon/*"}
 ABILITIES = "pathspace\n    prot_exec\n    map_fixed\n    public_channel\n    channel_connect:user_root_t,devb_t"
 
 

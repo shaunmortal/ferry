@@ -8,7 +8,6 @@
 #include <ferry/kernel.h>
 #include <linux/hwmon.h>
 #include <linux/hwmon-sysfs.h>
-#include <sys/stat.h>
 
 #define trace_hwmon_attr_show(...) do { } while (0)
 #define trace_hwmon_attr_show_string(...) do { } while (0)
@@ -558,19 +557,6 @@ __hwmon_create_attrs(const void *drvdata, const struct hwmon_chip_info *chip)
 
 /* ---- end of Linux v6.8 ----------------------------------------------------------------- */
 
-static int hwmon_free_id(void)
-{
-    char path[64];
-    struct stat st;
-    int id = 0;
-
-    for (;; id++) {
-        snprintf(path, sizeof(path), "/sys/class/hwmon/hwmon%d/name", id);
-        if (stat(path, &st) != 0)
-            return id;
-    }
-}
-
 /* __hwmon_device_register() */
 static struct device *ferry_hwmon_register(struct device *dev, const char *name, void *drvdata,
                                            const struct hwmon_chip_info *chip,
@@ -579,10 +565,13 @@ static struct device *ferry_hwmon_register(struct device *dev, const char *name,
     struct hwmon_device *hwdev;
     struct device *hdev;
     char dir[64];
-    int err = 0;
+    int err = 0, id;
 
     if (name && (!strlen(name) || strpbrk(name, "-* \t\n")))
         dev_warn(dev, "hwmon: '%s' is not a valid name attribute, please fix\n", name);
+    id = ferry_free_id("/sys/class/hwmon", "hwmon");
+    if (id < 0)
+        return ERR_PTR(id);
     hwdev = kzalloc(sizeof(*hwdev), GFP_KERNEL);
     if (!hwdev)
         return ERR_PTR(-ENOMEM);
@@ -591,7 +580,7 @@ static struct device *ferry_hwmon_register(struct device *dev, const char *name,
     hwdev->chip = chip;
     hdev->parent = dev;
     dev_set_drvdata(hdev, drvdata);
-    snprintf(hdev->name, sizeof(hdev->name), "hwmon%d", hwmon_free_id());
+    snprintf(hdev->name, sizeof(hdev->name), "hwmon%d", id);
     snprintf(dir, sizeof(dir), "/sys/class/hwmon/%s", hdev->name);
     hdev->ferry_dir = strdup(dir);
     if (chip) {

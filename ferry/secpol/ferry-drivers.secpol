@@ -2,10 +2,12 @@
 # ran the crash demo (tools/crash_demo.py), each driver in its own type (<SLM:type>).
 #
 # What it shows: a driver process may attach only its own sysfs files, connect only to the I2C
-# bus (i2c-ferry, here user_root_t), to the filesystem its libraries come from (devb_t, added on
-# 11 Dec when enforcing showed learning had missed it) and, for a second IIO driver, to the
-# process that owns iio:device0 (it looks up the free device numbers), and use no ability beyond
-# what a resource manager needs. Ferry's main.c also drops every ability once probe is done.
+# bus (i2c-ferry, here user_root_t) and to the filesystem its libraries come from (devb_t, added on
+# 11 Dec when enforcing showed learning had missed it), and use no ability beyond what a resource
+# manager needs. Ferry's main.c also drops every ability once probe is done. Learning also gave
+# tsl2561 a connection to si7020's process (ferry_si7020_t): the shim then looked up a free device
+# number by opening iio:device0's files. It now reads the directory, which procnto answers, so that
+# rule was removed on 11 Dec: no driver may connect to another driver.
 # Enforce it: ferry/secpol/enforce.sh; refusals land in /dev/secpolgenerate/errors.
 #
 # Regenerate: run tools/crash_demo.py on a target booted with secpolgenerate, then
@@ -78,5 +80,5 @@ allow ferry_tsl2561_t self:ability {
     prot_exec
     map_fixed
     public_channel
-    channel_connect:user_root_t,ferry_si7020_t,devb_t
+    channel_connect:user_root_t,devb_t
 };
