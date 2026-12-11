@@ -353,6 +353,24 @@ tmp006: 7/10 states identical, 3 more differ only after undefined behaviour both
 That is a real bug in the Linux driver: the sampling-frequency table has 5 rows and the chip's
 field has 3 bits.
 
+Linux's own unit tests run too. The KUnit test with which Linux checks the IIO core's value
+formatting, `drivers/iio/test/iio-test-format.c`, builds unmodified against Ferry's shim into one
+QNX program. On the target:
+
+```bash
+/tmp/ferry/ferry-kunit-iio-test-format
+```
+
+```
+    ok 4 iio_test_iio_format_value_fractional_log2
+    ok 5 iio_test_iio_format_value_multiple
+    ok 6 iio_test_iio_format_value_integer_64
+# iio-format: pass:6 fail:0 skip:0 total:6
+```
+
+Its first run under Ferry failed case 4: the shim rounded negative values towards minus infinity,
+and Linux rounds them towards zero. None of the judge's random states had reached that code.
+
 ## Congratulations
 Duration: 1:00
 
