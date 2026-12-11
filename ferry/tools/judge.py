@@ -259,6 +259,7 @@ DRIVERS = {
     "asc7621": dict(file="asc7621", addr=0x2c, mode="byte", pins={}, settle_ms=0),
     "lm78": dict(file="lm78", addr=0x2d, mode="byte", pins={}, settle_ms=0),
     "w83795g": dict(file="w83795", addr=0x2f, mode="byte", pins={}, settle_ms=0),
+    "mc34vr500": dict(file="mc34vr500", addr=0x08, mode="byte", pins={0x00: (0x00, 0x14)}, settle_ms=0),
     # the IIO mounting matrix (identity without a device-tree property, as on a new_device client)
     "ak8974": dict(file="ak8974", addr=0x0e, mode="byte", pins={0x0f: (0x00, 0x48)}, settle_ms=0),
     "ak8975": dict(file="ak8975", addr=0x0c, mode="byte", pins={0x00: (0x00, 0x48)}, settle_ms=0),
@@ -274,6 +275,11 @@ DRIVERS = {
                     linux_bug={"iio/in_magn_sampling_frequency": "still in torvalds/master (read_raw() indexes the 7-row "
                                "regval_to_samp_freq with all of CONFIG_REG_A >> 2, its rate bits unmasked)"}),
     "ms5611": dict(file="ms5611_i2c", core="ms5611_core", addr=0x77, mode="byte", pins={}, settle_ms=0),
+    "adxl345": dict(file="adxl345_i2c", core="adxl345_core", addr=0x53, mode="byte", pins={0x00: (0x00, 0xe5)}, settle_ms=0),
+    "kxsd9": dict(file="kxsd9-i2c", core="kxsd9", addr=0x18, mode="byte", pins={}, settle_ms=0),
+    "fxas21002c": dict(file="fxas21002c_i2c", core="fxas21002c_core", addr=0x20, mode="byte", pins={0x0c: (0x00, 0xd7)}, settle_ms=0),
+    "uvis25": dict(file="st_uvis25_i2c", core="st_uvis25_core", addr=0x47, mode="byte", pins={0x8f: (0x00, 0xca)}, settle_ms=0),  # WHOAMI 0x0f, read with the auto-increment bit
+    "mpl115": dict(file="mpl115_i2c", core="mpl115", addr=0x60, mode="byte", pins={}, settle_ms=0),
     "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
     "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 

@@ -1,0 +1,52 @@
+{
+ "driver": "kxsd9",
+ "cls": "same",
+ "diffs": [],
+ "probe": "bound\\n",
+ "linux": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:kxsd9\\n",
+  "client/name": "kxsd9\\n",
+  "iio/accel_scale_available": "0.011978 0.023927 0.035934 0.047853\\n",
+  "iio/in_accel_mount_matrix": "1, 0, 0; 0, 1, 0; 0, 0, 1\\n",
+  "iio/in_accel_offset": "-2048\\n",
+  "iio/in_accel_scale": "!ENXIO",
+  "iio/in_accel_x_raw": "!ENXIO",
+  "iio/in_accel_y_raw": "!ENXIO",
+  "iio/in_accel_z_raw": "!ENXIO",
+  "iio/in_voltage0_raw": "!ENXIO",
+  "iio/name": "kxsd9\\n"
+ },
+ "linux_bus": [
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18"
+ ],
+ "qnx": {
+  "probe": "bound\\n",
+  "client/modalias": "i2c:kxsd9\\n",
+  "client/name": "kxsd9\\n",
+  "iio/accel_scale_available": "0.011978 0.023927 0.035934 0.047853\\n",
+  "iio/in_accel_mount_matrix": "1, 0, 0; 0, 1, 0; 0, 0, 1\\n",
+  "iio/in_accel_offset": "-2048\\n",
+  "iio/in_accel_scale": "!ENXIO",
+  "iio/in_accel_x_raw": "!ENXIO",
+  "iio/in_accel_y_raw": "!ENXIO",
+  "iio/in_accel_z_raw": "!ENXIO",
+  "iio/in_voltage0_raw": "!ENXIO",
+  "iio/name": "kxsd9\\n"
+ },
+ "qnx_bus": [
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18",
+  "n 18"
+ ]
+}

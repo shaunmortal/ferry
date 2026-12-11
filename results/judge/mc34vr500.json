@@ -1,0 +1,2411 @@
+{
+ "driver": "mc34vr500",
+ "seed": "1",
+ "states": 50,
+ "same": 50,
+ "timing": 0,
+ "undefined": 0,
+ "zero_length": 0,
+ "results": [
+  {
+   "state": 0,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14725f2512a26fb998f31076f8338cb04f78e9a9aefe3e57afb65efca5472c8cd1e2e17e629d8d744e8a7368b1d93f9de7b056bd529a649f7d63d8f55cf0a666fdab39294020f10695f71190ffd4b7f5cdda8572c51e5af3e11ff051283f3c135bdb8aa910a470c4395251f06708599f86a712b4c59ed7c70b4c1fc59299aba210832eff961df3520f93b3888131e70245360c586b42776a65902bd8a0d94e839450fd90838ddb25a4de24895a195e8956b8210b0ecb8f1edd4de620689fb4ba9f8c5b080186fafb3cc63b054cb6cd0846ae49bcc5bf7a95418b5fffd22a9bac79883fdd085fdfbf9a01f73819c1557f6fc1864ea08fc8bd8e9463789bd4efa1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 25",
+    "w 08 04",
+    "r 08 12",
+    "w 08 07",
+    "r 08 b9",
+    "w 08 07",
+    "r 08 b9",
+    "w 08 07",
+    "r 08 b9",
+    "w 08 07",
+    "r 08 b9"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 1,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "146e9cdbeb0c84b58f91e2d0d2130dbdd47c4bdee0dc7d03216667c1135d9e9bc7c7b95458d25887e0852272d3d3230c438bdba0ff6183fd2976f52c73c695ff40bb7fd23b702152bb068e9725f1419286d79f85aa43d646b979d4979e2b61b162e464107cb6794674b597677823884ef5120ca430613c802b51228a9ff6f1993c7988f1624a720360edd46dda6b8221739b70f907450fd0191e82e8b27337142df3d355fee1df2c90803e549a1d31fac86bec5862294e1f8e117dc5ecbc6fc1dc28f05a2c5bd9153a961c17ad9248e5e983dde1054aba15c79e170be07deb31936c3e4431762161c1de2455044d582b871236281fa32a020dd80a09efdb6a62"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 db",
+    "w 08 04",
+    "r 08 eb",
+    "w 08 07",
+    "r 08 b5",
+    "w 08 07",
+    "r 08 b5",
+    "w 08 07",
+    "r 08 b5",
+    "w 08 07",
+    "r 08 b5"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 2,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "140c8c92ef77ecad1cbe632580c991e47108262385cd4967f69790167fb04044a4d6d119cb3c0323d34006536ab2a056648031cd7d105eb69f3f800af0a178a2e8d49d5ec5c055a50a7656ab612f350051b85592fc84936c6927f174c362a33f8ae9bd0372d60b1c61b37d339bb4157a9ed87db75f19486169c16decce2cd6856e6412edae9d4d6245c137b41af398e5f71122db945d6148c7c62553f56e7d390c67a23f7dbc21270f58e6a9ac37025d8818e19f22c9ee2200a43edc89efe55f49d0375c18d743b12e5d3744875f04afff61468a632f027c0a9d8a8eaf5a9743b4953656b6fb7bcfafa0e1cde415233b597416e5740d689c64a21e7c28b14785"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 92",
+    "w 08 04",
+    "r 08 ef",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 3,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14c6e732f7bd44ba1e71155685b8230c93607da0e89d5a8d550534864936f42d3a906f52ed8fbb311b7549a36c9ae3f254c8291a32f0f0af6f0b241d091ea36e020f9c3ad04409eb9640db1e7f8b0b7f07ccf30dc842dc70088c1877334a6cb4c96c4bb7da6cd05d805a647d558a15c456402da090fa78bad1edf9e3b66671c0df0dce7fa5a7198ab4eace26e18a17eca27d4d70c12f28d0d30dfc2907bfc23b0d101bbb8215ad38acbbdb624ae0a5e266a5532b90a7cefd1499b48360c2dfad8ed28eaa13c3531809ea114420ed41f679efacf2507cacad4592a690003a0adb81c530370244302ec5b5e930624e7dec4793e8fed9c7a1886208cb7a9830b273"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 32",
+    "w 08 04",
+    "r 08 f7",
+    "w 08 07",
+    "r 08 ba",
+    "w 08 07",
+    "r 08 ba",
+    "w 08 07",
+    "r 08 ba",
+    "w 08 07",
+    "r 08 ba"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 4,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14cf5f91fd35c2adb6c7b8b6292bb7b0370b6a924f712147cc1005bdc8dd1f3ceac652438a502e408ae89064a600bc23f6b07793363fa02a4ea19492a9ecbf903e65c96104cbb7bcda8373c7fd073331985cd9b661466ef214ae5051c6d0919f2ff19d02b16e0ea96eb7c82c9d852e7a901c815dd36bf30e5f798a3733c90fa74189809958d0d77df376eb93d5b27637d244e3859643574865f481b5305623c2d9050a633d5dc40911f4ce337ee8d0662b412ec0534c84950706593fb47fcbb4ca392767032706cb89690c9b8c393880d893a4f927bcd0146b0718b8835cc8396f675beba3706b68adc6b591824ca6f06be96b48e44b6686029fae15f296ea70"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 91",
+    "w 08 04",
+    "r 08 fd",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad",
+    "w 08 07",
+    "r 08 ad"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 5,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14840d367d0f2bdfc6ea418b8d12a86761af2bdf938cd916031102a49156bd377e9cdd45d37caa536e964eef8cc35d632e90d84e74dd2499ce14bfda72febd60a12a0f83156ee662a94e573dd85083cb6c5e56000e6be9ae504c119b2c44d14cc617ad4259b7c9cc12fe520b8ff98c60b94cab73339ac0694463b5332bc84ca18f273152f7c82ad4504624613199892d6bf65721353ae8c3304a0834e4647c9ffafe316527462a593d08b7f0b7989ed7191537b70ffbadd30d8ad8bb2c4aefb1817f633ef6cd32175013ac4a3e3afbf86d07bef27449d46244e7a88fe7d9075c67841a7cd838f415d0bbd4973261410a30cd8ff4ef7bd325abccc0bf264226d4"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 36",
+    "w 08 04",
+    "r 08 7d",
+    "w 08 07",
+    "r 08 df",
+    "w 08 07",
+    "r 08 df",
+    "w 08 07",
+    "r 08 df",
+    "w 08 07",
+    "r 08 df"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 6,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "142fc5322200d9f1e1ead9bd04e7e26aa9a0287ba2986aa0fc1b1ec28b33e46ef3c314f660f5c71d709a089ed3006472056f678a0febbfb0bb676faa3a2a7abb285a33ec644fdcc4838f349980adef5d20336a79c663593bc9a85e51039816fd1f4fdc265adc44b72033af77d759ef4596088c29ffb427ac597f247e88ce550c3f79388a189ae94ae0536fb0ec9d39f1f8045b964f166c75ce02fc491583030012c2a5e70d3f5e6bddc76bcfb4b3202d366aa8938fca3e99a5d97bcb2b18517e643a5c7a019f302b80c784423a2632624b9a9f5fe9a758e778f2a76864e28b2ffbf55cd6b6023ebcb2c3f8e7632f7cd71318737d83c87573d308db0b924bbca8"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 32",
+    "w 08 04",
+    "r 08 22",
+    "w 08 07",
+    "r 08 f1",
+    "w 08 07",
+    "r 08 f1",
+    "w 08 07",
+    "r 08 f1",
+    "w 08 07",
+    "r 08 f1"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 7,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "140f3f35e7b80db3d58cd033bf4f0be0a7e1d89744d817595db81242722f09121d9d0264adadd8aacaa30a5709d1bd6533b54fd1de6f84b14dcb64255ad95c8ab7457848d604997fa69d2a2bafd349d739fc4a967ffb98767f6fb6d47eca7c51e2d25c69f94a63e7c5328f81bc030eae127d63660963e886b753dba674e866f86d204392b3a140e0ae3f1144daa3c2273aaf291f1fa01193d35d430bedc60d7899954db5f301a2a2d45eff8524a90e011b3fdf57ece5a9090f494b20a7eadfaac63e6ff0b45750d7455c6dc8f2c0496a7ae5dc32b8461f7dc4ecbbff11bf665eddc7be5de8df4c41c6dc370171a1c18f7815db075d1f598b497c24949647948a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 35",
+    "w 08 04",
+    "r 08 e7",
+    "w 08 07",
+    "r 08 b3",
+    "w 08 07",
+    "r 08 b3",
+    "w 08 07",
+    "r 08 b3",
+    "w 08 07",
+    "r 08 b3"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 8,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1466160df393ce464a15378039b82ec02028ff3160acca2f10fc5ca0a39d3a8a774357325179bf75026af2a0be5abdce8ec684fafe99f181f4fa5145c88f784bb28f0c624e5d55d2a967793bf9641c9954c4b059e249d98399201fbeb00e39ca59cd5eea30c07268b5507e45a039bc5b9ac542b645fb9ef0a5bc053df8a66834023bf686eb489d0148d054e337ccd9339672cbdf7150d8dfe7fab69581f70df2fafa5ee94cf7b260ced86eeda248be15589a6b579d82b622129621bb79eb32b356eeda72284dc42eaf7e644233956021a12322a80dd6ca6cf0f38c2deacf4ff936814e3a851e9731c636c139fac9ee8fe617d7c876f5859ddf1c73c8a1680acc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 0d",
+    "w 08 04",
+    "r 08 f3",
+    "w 08 07",
+    "r 08 46",
+    "w 08 07",
+    "r 08 46",
+    "w 08 07",
+    "r 08 46",
+    "w 08 07",
+    "r 08 46"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 9,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1407899e442f90c3ab5e024403287681dc2dc77886de068a1735d67cf0306a11adf28c9eccc4bfcf50bee2f2c7f656962db41062ec801258a964dd04434bc052ababb52f1083f155188eb679202d2add2b6fe2f6b1f9e5fc8dec722e79431e148a4a1df0a69474d2f974d908beb48e60e064eb6379a35bdf51319e3a8f7c1bce19aa6e46d25f6b9c1f9a547156e4edbb4cef0802df154520684816fb24c16b9b67d4bac9414a9a7ddb01fc21877a88000227cdcb7fc40a52e551a5e5a79837569c4803a7e876659f01b5f95cc0b9a005dbe21757b6c005f5c240f570f5c6d7f9caf56118410f2e9058604738901e69928b587329fd6cdbc4de25219f34f3bacc"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 9e",
+    "w 08 04",
+    "r 08 44",
+    "w 08 07",
+    "r 08 c3",
+    "w 08 07",
+    "r 08 c3",
+    "w 08 07",
+    "r 08 c3",
+    "w 08 07",
+    "r 08 c3"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 10,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14324a583bf1dd5abcaedd50e61cb12064b8547a4771cf8835f7f7950106604b3b37b8018948baa4b7d997219db3836e7eb61c025adc76afdc6d2b78d4817c024e2a7e51a772ab73398dc71153535a2862afe8bb3fdd73637a72e0f7ed526e0d50ab51d63d1cc453159350f40c44faa6e4cc2758becb51c76ab76b9c40aa5eb1c2a5461c780c2d1d4cbe86bda5626c3e5eb4828a2f95234ba13a45991887323fd083ea9a0226f3c2a490e74ff240c0ed5279151c2d4950c90a360eea516c49af30446ce770366ba695d19affda05f0c63e9bf3f9d9914d2f2920cc0c8427e95895ee067f01dd750c37e1dda187da7dd055061649467ae1fed4e462982b8dce4a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 58",
+    "w 08 04",
+    "r 08 3b",
+    "w 08 07",
+    "r 08 5a",
+    "w 08 07",
+    "r 08 5a",
+    "w 08 07",
+    "r 08 5a",
+    "w 08 07",
+    "r 08 5a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 11,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14455a25a42f3b8645317fdf078693c040a39e586e94e30d82d8ff94cf73aac1d4b441019af1aaa9680b76246059802215372facdaf02396f34e28ba19ada91f7cdb4550840cc944942f033357c1a259b1e8dee3b8d8ecd641fcf56b962e0e51515bf5bebc704e3fbdc0d629f5d4de40149c16b06f461fef2ff7c3408e906f240dc80b188c4832fd8377b6521f82a5f1efc84b09ae346d805e7357cb38865d24e22c876e94aae2cec260e2f6817ed899651b594278f7a0b4f2fad0f294671008951dc1e94e7aac142134c128ea35a3fd112a1ca5a33f099f464677f8d09dc8d101e921140e4fc90ff8ca5acdbdbf4e90add8748f922d7bff40e3cc8f9003bac6"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 25",
+    "w 08 04",
+    "r 08 a4",
+    "w 08 07",
+    "r 08 86",
+    "w 08 07",
+    "r 08 86",
+    "w 08 07",
+    "r 08 86",
+    "w 08 07",
+    "r 08 86"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 12,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14f4a7c2cad2f12438434fd118ebadd485540652decaa14c23c96ca28338c1285878baa9e2289e34c86641f6673c57d5582214f12846c81021724de3ffbdb1680cf09ae6c074f6c048ee67fd5aed9ffbb92dc4238cc5ac360de7667ee6a4a030f3d48d270849a53ca094f4ce0eecabfca9c4b18db235c3881d23492dd26c1c4d736036df189e8b85bf875f204e8b2ab11bafd5fa38f28dbf6c822ca983be75e0bb589a29ea1b8131c1fb600b2fc0dc6486887afba1904c14a1be6f380040a1f7693279f7062734c8775e2b8b4e13ff91d02cd76dfea71b8c3f1de86910a91dea04c18f496afb41be01c59e30fc365bb70b6db9999e31df90b7da4a9590ff3127"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 c2",
+    "w 08 04",
+    "r 08 ca",
+    "w 08 07",
+    "r 08 24",
+    "w 08 07",
+    "r 08 24",
+    "w 08 07",
+    "r 08 24",
+    "w 08 07",
+    "r 08 24"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 13,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14236ce6365ba75bbb361f15483f75fabdd9066713a083bf3f748d4eac97f7ea12a74ba85396d8084d43d96d5ae99864d348c6a30c21a1b6c097f95426a36ad1bc0166a76833de6bc396b8a733c64e83f84b2e7a754e5cb26d10315499e61898f2c3d859542c3da2a54739ae87277c8b99ea7d334c1098874844d6a0d12d6264e14eb288408d5a6e721526ce4cb30b727ade5e95ebcf9eac0e25962f546f916659519767f6aa64d40c3df7fcc88319bdc436ce578e36afadc3001b8a8fc2875db26afff5ab87f7ac729656fe8ae6ab134e045772e7124838a4dd4dace44c5b862185c64f90d2df2c5329c0c3448a25f7a3b8c7536fbfa8ae72d9ebe1d9d863b2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 e6",
+    "w 08 04",
+    "r 08 36",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 14,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "147e21eff2e9915efc37dae71eb54447d8c0c2ca58a61bdb9534bd2df971cb511de70e88cbcb36f8a22f5cd518d58df39f12da0ec6964cf9d3c6ca8778578c42b97df0accb4575e99bbaf86755174235a2a14b40d46683bc5a4a7db5821dc542d2b5aea6404b619e4657fd6421955fca3b80427d121582f19f34a7e88027a6bce2e62e623c75ac3b6262d43c867620bec782a1ea348d4535836431ae7b065c85ef9d4e473d0423de6b22b3d758daed118cfaf447a1c8df302cf26ae020cb23e3270972ec11131b0734ec64a8f906095bfec08674a09ef3a7ae20e4b8828b3642f210b302d0eaf555d8a33652c4d24edf0d89da9b0466680537c004b0f0e011db"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 ef",
+    "w 08 04",
+    "r 08 f2",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 15,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14b314e782b99ec46ac13009e4a6aee095cba4307407de09be3e47acf740a9403ffe55d07c319b35453194e6f4c75f4183140a4eed1d826f47e11b664f766cdeccde62aef624c91c588b65affa25d66cc101a296b3a5dacd913827f05bbe7ad9b4707e8dc4131fdc5cb920613b38139eaadbb1a2b601fd85c39d9180aa9f3bb240f718c2c06293cf72658d44e0b653ae7aeb5087a99b5edbb06ecb54381aea06ac1e22202c28f49b2a4b43afecfdd5ffa412ccc26151cbf64039f9f4404504d600ef285cef25fd20762725805ffab9889b677867347259fb1ea343bd07d29c8c344bdf63f5ee36f568224132f0c41f10d687e64862221ea48c1eb9053d526c56"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 e7",
+    "w 08 04",
+    "r 08 82",
+    "w 08 07",
+    "r 08 c4",
+    "w 08 07",
+    "r 08 c4",
+    "w 08 07",
+    "r 08 c4",
+    "w 08 07",
+    "r 08 c4"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 16,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14624c8a1fa0be10548913afd07fd67e4a29691568f3ac1eb9c258278a2158df0f82f90deb3f3a8d8d3cb5f4ffffb0e679fc086fd03839fabdff58eb255a152eb26d2e2acdb0c3c3efa92f139d7a6c6f4f42f02ddd90581b0885699af8deb9bd34e17abd46ef62eef1966e2211004e64fd5cbc0dca642767366cbc889b187fcd567cc7a010ba7bcb3c577cb1f5aa6d461974b6aeb5a9464bff17670ab3cf95001b2d0e66cbb2996be7d7e0c1019e2083c1df662754478f742ba1b744225224a84ea1bd0ebee95b711c778e17cc0625a2bdfd93f308fb69c9c2a8564a453dd9a5a3e58ecd9d222392db8bda9a7266cb12b17783d2d120bbcf7749b8d205f8e5d1"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 8a",
+    "w 08 04",
+    "r 08 1f",
+    "w 08 07",
+    "r 08 10",
+    "w 08 07",
+    "r 08 10",
+    "w 08 07",
+    "r 08 10",
+    "w 08 07",
+    "r 08 10"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 17,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "145410eb26813e74187add9156ef79634d21ee987262f5ca0352d2d9452d781b65da78474b3f06a9acbfa3841f364f9e3b83b7e63c1d632f4041d9704808ca9ba2bb5b160ee39be8a1fcac1a828ea1ce3d3cae42e0c4055561b81bcf3224bbd433801076fbe731ba56e59e52071d353e22c24495bec8be9e39dc800e86beb502da1cd0d1c2025729fe133846bbd7093d5fd9b382a43b5be730809663762012958476adf25204215a674100d68c24ee72700c3aaa686f11797084d3a63a6f8121c9a2bc1c19af5e05e0f10e636b4e65d47420a8d4169c40d1adfe73782ec998cb5758ccc9daead8e6493eb7418e074c0f840cef74aed673798d0783ddd1f3c7e5"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 eb",
+    "w 08 04",
+    "r 08 26",
+    "w 08 07",
+    "r 08 74",
+    "w 08 07",
+    "r 08 74",
+    "w 08 07",
+    "r 08 74",
+    "w 08 07",
+    "r 08 74"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 18,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14c671b500ce6fae7c9c3c1d997484e4103660a1dbf47b8ab1b1b03c7a09c9f20c72bf89e03947c71931e6ddc261fd7940cf453e8d42b8ce21235a361f5ea05b776c946bb1eb6408aaee9699fcf80711f5dde49b9430f276951fe1a5c85d92903893d8fccf271c946647cb41c91f5b49baabead3dd614938a767186ba819d7348d8cdb23fd35ac4114e92c495f2f4e2606c29e8aab659b481a7a7fdbb3a07b4273c56fd621bb072a06e4ab4084125a27bcb2d96daf1ff9d2db6151355da36c82a187c34e37ae594237ebfe3af99f4b5a033b368a32138f580e7a4e23c005bb81d84d575912399473257ec59eaad21f79eee738a81f808c5f3c9f8adc7fcf111c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 b5",
+    "w 08 04",
+    "r 08 00",
+    "w 08 07",
+    "r 08 ae",
+    "w 08 07",
+    "r 08 ae",
+    "w 08 07",
+    "r 08 ae",
+    "w 08 07",
+    "r 08 ae"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 19,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14d8144e90e1298af7b72ea43e83283b382d163b8b6d4c529c5fe674c3090ddd12c63fae44595d846f4a81d5f57110e6faaa4adfc825d572654089e49ba2a8ad85e54778065e73dbf71a83a5f6570edcdbc15eb225d8b30c19656fcf5cf26729a8b40775363641ad90fd23be761891331918b11c7fdda6b3ace0c0cd1bf3fa22d095be291e8a30896af9a7479e9303cad9996fa23f6460a9fd6abb0c76bfeb30d14ccd14255a7cb8fa8405ae1725cecfec7e4477f1675af3bff89b897c09aa9a0ea4fa45624efa2fc80d9790c9c6ce035c9b98c2bf1012d7ff39e3d52f40ecc2431cc20edd92d8f4ee67d7a4cba6d842d3cae5b68efa5de74228ee9cb398511f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 4e",
+    "w 08 04",
+    "r 08 90",
+    "w 08 07",
+    "r 08 8a",
+    "w 08 07",
+    "r 08 8a",
+    "w 08 07",
+    "r 08 8a",
+    "w 08 07",
+    "r 08 8a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 20,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1435560cb29c65e3e1f39a9e7f6fe54b8357dbb230209c16dc61475dd82fa93d2331a91028eed490121e9e3d4528d6b240d7abc3d4547f618c4112476109b65172a1b73611498097b9695ed3708b79eb63cb1c1e3a8d4910bd2d3a4a11feed25ccac137926cc86bee7d2121f2f538ae11af4dcc51ef704eb8f27224fedd8092c7191afa58dc898bf79a78d79eda93b24a8be080c931755a1eb821e449154ea868b3102f906f4e4a827e5df5c4dd08ae87a3edd2c45ffa5b1d5b8450c79d48e2f2379fadf3a97cbe045d24e986c1813a4e82804abd008fb10a5cba1f9852317b44f4d0dd28a298401fc8470e37cf8982df21a721fa3d618141062655ae60dfff0"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 0c",
+    "w 08 04",
+    "r 08 b2",
+    "w 08 07",
+    "r 08 e3",
+    "w 08 07",
+    "r 08 e3",
+    "w 08 07",
+    "r 08 e3",
+    "w 08 07",
+    "r 08 e3"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 21,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "149728abab390113148ebdfe9a7ae995f01f8ef4f1de82ecf7fbf8a5f12ece51dae0e5fa6a7e0162cf025a06fd46318e0990d4dc07ad6be0afbe3616da3178cd8cc7c2494ab5402758215f172702f0aea81e38b5a4033452ff6b6483502f609868f36e122fe2e8822afa0c86e1f73f732dd402213ebb2732bd2cc3a01f659370b63ef5d8aac886025a49792fc72bb04bc5bb75053a6c3ea1ef0bc05ea3a9bd04123a84afc0544b136235b9fe21dde28e617e513a47fa3bc9bf20835db8df9322e12a356b9a157b3456fd2a1c8295be8515b0973be8eebad815f75853bd8651576d72301105ff15b9dad6a5362b027307abdab0a19df2b75d459803fe0a5f924c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 ab",
+    "w 08 04",
+    "r 08 ab",
+    "w 08 07",
+    "r 08 13",
+    "w 08 07",
+    "r 08 13",
+    "w 08 07",
+    "r 08 13",
+    "w 08 07",
+    "r 08 13"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 22,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1435be2b025208de2076a8c85fbad892a7b41a95ea4aa67fa1d1fec7877d6155a6d3330d20b44d25102e7dd2287c3f76802e36f387739ad4b5a95ac01698eb4db26877416739162e5a22552ab03cbe800eb48130a21bdca76e5ae1fa32cfc3ff7492a6b74efcb7f8fedae87ed13c3a4db82f5f16ddadeacea4f04a4dab14871cf8a0b59d322e5429b9e440157ab7b3866ddc8d8d4d16de55131652097cc993e2a47c146b919aa9a8aa77109b6ed39d0163114fed314edc0a635d8b94007163eefed2e58da3a94e622bb022f7b59e5b4b79b4866e1db92016c6d32937a62289a568625465a8da1b59137d3c09fcfaad5514c5c0c7952638b44df39d5a65228411"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 2b",
+    "w 08 04",
+    "r 08 02",
+    "w 08 07",
+    "r 08 de",
+    "w 08 07",
+    "r 08 de",
+    "w 08 07",
+    "r 08 de",
+    "w 08 07",
+    "r 08 de"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 23,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "146cd9eb2067b54927ad507425c01ff7a94d95d5d891799c6d578ccd2b7425d826d86bb18299c3b57921fdf9ae494859c1e0b6874bb00f65bce1c271e92b2c1b54349a7695f170425538939a71e72e5ab6a7ac3cc05940bac1f013b87c77433428dd4f240bba22be15caa1460d9d2c919f4bf68416e184c4dc09e2b42b1a1b3e559e63f33935de4397e34ea3d2c27ab3fe2983bcf266c232969556d09b41743aeb9b7645bf368974d85cb635896bf564f8d4de8e435b4328de9a462952e432a71e4f0f68b85ca6aa0946b4b93ef6c4b19fdfbfc926d65d51f383b6bc01c7e0606f424d4b46e3f03d7f023851889b313a662a60b75e9de5a318b56fa6d99c7a71"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 eb",
+    "w 08 04",
+    "r 08 20",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 24,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "142839b2016452b6989ae390c8130af66cb178a9fbb7d873dea5c71e04db479f1331f33dfada2027fc33f0575c20dd290d09d01e6a6ba40fd6129bbbcf01acc564a1720ddc2b57aefd98a070cbaac5cee62541a76b08eb57ae3570cf723bacaaf247a7792e12c7ad69082d276a7c146d40935fe577c1e461cd52725b911b91a3ef2219753699966956d52a5e3c9991a7168f0e10e423203c623654bee4510016301c2a11ce8bd2167dcf0d723403e6be834b99fb4a5efd4b77b8db76c867b11c74fd68b80e0b88df736ddac039b57126db37d6a7181c08bf40bc8e0e8a8c486f1f46a5d582a34d493ad7b0157032541de1d1678ace7bcab47f9b67a73b289cc9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 b2",
+    "w 08 04",
+    "r 08 01",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 25,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14b06acdc6ccfb44f737e7e88e41450bd643c7adbd74f897fdb2d2e482754ba4ed6fbcfb7b932019e3bbf3ebaea7289975c6a5592e656dbbd56cd0943d1b66d7874fd77704e34eec87e8b1aca3ce10b035d52150f1f369b12e46b41bc35987cd77b32040301f7a7ea0989e15d4752aeead6ed48396d02c15b10b9ff4f0036e113d1909129f66b60e7207718ed1ed119da842194d831aeffcc1909cbfb99f460ce75837f0622244e65dfdbfe888b1d91819e324b88b4a2290ca38235705c1d3e7e3e4dc1f4dc96b1e1d9e7aa493c772bae6b709487fa023a77b86251f7b9078fced063d29555c6ffd44dee1c988c5497f00326523d87fb00ee428f5f47fe0e632"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 cd",
+    "w 08 04",
+    "r 08 c6",
+    "w 08 07",
+    "r 08 44",
+    "w 08 07",
+    "r 08 44",
+    "w 08 07",
+    "r 08 44",
+    "w 08 07",
+    "r 08 44"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 26,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14445e479fd6712f311e0e401b9cca6a5d72ab335c6dd09754b9a2543523fed4efceafbec1291af619f3b5851b697d80f3a3f21a6a92bd122a87d193078b16286a8248a7db13793e1f71a16dbe109c63c1b0fa92e6ec368910c5cb6601731afa6e6c3a9573faa7b5cc8d8b7a596fbf6461dbca400cb4602560db634919e35a4641cc664aed78ac0545c5c6396d80eca92d684d00cde4eb8cb8d8a95df09536fe70236aa44ffa53cb2bbfc1053219d7c511e7be5ef6dae3e9a7d58d42906887040d91084bb1975fc53fe6141769dafa7c07934daee36de4cb88efae2f4a24bd03a9f6ab5f65c9add1520026f3e9b38d493d64089694b6df953f6a8b497e06f024"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 47",
+    "w 08 04",
+    "r 08 9f",
+    "w 08 07",
+    "r 08 2f",
+    "w 08 07",
+    "r 08 2f",
+    "w 08 07",
+    "r 08 2f",
+    "w 08 07",
+    "r 08 2f"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 27,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "145ac67b23b7b75efefe754a4fa6281e044eeea29243b2c9f5e197b11a9911b36330d45990b864f7d26193b1e4c994f4e8ed5241a1c0cee6d360461d1fdb2bf283b3dc782b3abdcdeef2361aa18c56ffaedb0c2193b4851fa99282da2d58867a7271e8cb70db69a7b143e67ae7c24960eb3e299d23cda2bc1dd2871b2a3ce014cff9a71183f4eb7442a0e5ea4867fd455a299883834d0700c63c305f174a1cfaaed7db27fc05684d85153e0f48d9da98a25efd0bbe7157e2d099a1f70398cccfd343ed772a1c511dac49c1c57eb80b84d829592570455c4041a502fac507481311c54d088c3a224c0742be1fbdd7abb31643ec332257d5931e3b64fa97161652"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 7b",
+    "w 08 04",
+    "r 08 23",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e",
+    "w 08 07",
+    "r 08 5e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 28,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "142c2f3b5230dfcbfa312e4aa429f8ae8eaf732d8a3a5bb73af8b535b0cb20e169a3d56bfa9f8c075a6b2f8d0ca6fce8af2467fde2f364d2629b724e49bb5adbe0cb830cff5883f630a2306474d24ce18fe33e13e45ed6d7c0fd3aa1019ceb021a47580524aebed990d0a58978ecbc8ed1cdfd780b2f63b72fb2f6bba779bb724d6d6f86b22e176f724a7db2086e68b3eefe244f6067013e10ff3535ebbabb420a1206ba0e2c8145df635436c297f0daefc826b89e5371389249fbc061b61e764d59bf48d5787c9ece7e102f0dc755ab129ba320b8da1145e8500f7e970761c7f2cc4d93a0c69e3c9cf3bfc466b4b95a6eebe5d3a9fe7300e27e2e19216b0702"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 3b",
+    "w 08 04",
+    "r 08 52",
+    "w 08 07",
+    "r 08 cb",
+    "w 08 07",
+    "r 08 cb",
+    "w 08 07",
+    "r 08 cb",
+    "w 08 07",
+    "r 08 cb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 29,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1462d94dfdc33b81d5c94e24864ef88ab628ac0917bdbd20cef569d79199b69c4eb363efa1846d4dba9ac7c1db284e33f17acf0ae25fd44415f6eb5c38d7b7f2c5e179730f97052d839627606ff0a3c9a925fe636a1ee419aa9c64971bae81115e5b5d07b2315b78b6c6b973b20701dc14b85b84b25fa0e9e1bdac3d4d691828ca6496f814c461e360ea4158f1de8dba94ba08310d36ac3b8011fd60a3783ef7239a5916f80f6a64375edacb3a36e64b71e93b0bf08684958e917aa6ea43a84bff789fae3f8a7bcbd3f010ed6a5a16562792ef20e1ea01bb94a592841961f9d8140d6e28a1c72ccbf7c4c3497b3fd02d39d557d7307d970176113f53011c9fe3"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 4d",
+    "w 08 04",
+    "r 08 fd",
+    "w 08 07",
+    "r 08 81",
+    "w 08 07",
+    "r 08 81",
+    "w 08 07",
+    "r 08 81",
+    "w 08 07",
+    "r 08 81"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 30,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14481def4e84d4bee9e6822041540fe27ba3db563c1310df753cef4970042a49c8643ee1e5222e758b41842144bb4430bb93540877d56043b41c6a12195a216a139b119505efa096724fc2140b4c9925b594222a619c5807b5b7a5ddee13cb6abefbafed314fc1f75f521fb05f57ebf2b445e700dfdad16076dc647cc303043fc38b4a4b8ff08df829c849baaad0249cbe014b411e636dfc97a10564e19cf790565f784228bea83530714312cc5ff8582d644fe0949bd58806d5a367584d44972c707830bd4e3b91a3ae779292ed0aaa2f33c4632e67fd79c9de7e24af70c2febb1871269e7664e55099a7c6063afcbf7ef2cfd574bd3ff19fb87bff86d1e944"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 ef",
+    "w 08 04",
+    "r 08 4e",
+    "w 08 07",
+    "r 08 be",
+    "w 08 07",
+    "r 08 be",
+    "w 08 07",
+    "r 08 be",
+    "w 08 07",
+    "r 08 be"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 31,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14a1ab778b85f3fd264cf18e26bc71b36ce4939fbecf2f7bd333236daa744bf5b4e3ff8aca91e558342da46e1296de53701de3f779fc137a41a896236078fdf632ee966f607984a3509ec9ba1ce9ba113ad27d1a7965bb7c3e23a56b30f31236b01aacda9f0e7576b06e8862163ff41c759d883a705c288106ff59424042933fb65b9c2add5a6b32f5fb8a803ad78b16944c7be1cea23c1d861239c60c8f90bf7244aaa4fd37e123940911e94be5a42bf6a7fb9768e627e4aa6cfb1d835b3965579c5329d655a01ca810d458f1630a737b341735a7f6f41c1d39d89ee4e89044092c065f3191ce8dcd018db4ddfdd362d1be2cac8548c8392df952ec903b469a"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 77",
+    "w 08 04",
+    "r 08 8b",
+    "w 08 07",
+    "r 08 fd",
+    "w 08 07",
+    "r 08 fd",
+    "w 08 07",
+    "r 08 fd",
+    "w 08 07",
+    "r 08 fd"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 32,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1447e8fe63b1a9ee5a5f1f4656e83f713736b13633d45ec7fe220bdab8d65e833eefa5926386591489e4e00c050976fa8bc4a50392f09dada8028db10c721079096adabfac798a70f9bb7045d58e459d8a3b07d27bce9ad228f43255d796ddae9afd876706227e590f9e21c464850435cada4a4f07f1a47ee4e9e0843f43718c431663be41d84c39045ea2b4ca85e9e729e9dc4f7004ab1c866f97c052760a2c67fbf01fa13acf54d0992ed83682f7eeaa6cfa3ed582fbc6744ce602ea0154770dbba3360264f536e1284aa16ebfbc05a62a7de17d55a2e0e22ff9df11a79e39ed0c30d76fd82f8f26d6105b99c8e16b00582e2bf8c8bbfdd4b9949bf5ab691b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 fe",
+    "w 08 04",
+    "r 08 63",
+    "w 08 07",
+    "r 08 ee",
+    "w 08 07",
+    "r 08 ee",
+    "w 08 07",
+    "r 08 ee",
+    "w 08 07",
+    "r 08 ee"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 33,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14513b28a58748fa393ec900f6a03c02f534e21c1c584ebbc35a13a7dd6cdbc658612a347f25f09af1af991bb82936f79b786d6d43b238abf9450093dc09d4fe8f6e28d1d95cc0842fa83433a203f399961abc2f996ff579bd56c2797a8b569dc71061992764f11a2784185fe0363093eb3532ef4c3affd388d2581a84126b5ddd994f5f8f039dfe28bdb923e18711148325de225a28b96c4d4cd1b4b102dd55c2b0131b153de467930fcf73e7b12bef7ae85a8663e026a6f99ff06d007438b4351f45350764fde0b77394fa2bf069bd53aaba859eb2acd6485d429c6dc3ed528f30527d14b03d04dc2fcb494fa29346789b0808aa285abf23073e677255ca48"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 28",
+    "w 08 04",
+    "r 08 a5",
+    "w 08 07",
+    "r 08 fa",
+    "w 08 07",
+    "r 08 fa",
+    "w 08 07",
+    "r 08 fa",
+    "w 08 07",
+    "r 08 fa"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 34,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14c134dda1f6fd6bb4cc497f653e282ed79b79316a88c5adfa6e85d5ad12fd973a99c0721bfc3965438f5de915f3ef7dfeb8f10df4e8388ff64272d8f300ad97b3262c18c171959dcfcf1a037ccfa6aa0147aee30768135bb0f54f2670a2f9ce83de8e967c9bcbcefbc4831a6784958c22c73aa14f2667e17b1e0234f44a957f636a9e6616061b055c5463f0a0e42fdab98273bf81c7fae590075d0bce8d1a552afc9322645ba4fa47042837958a26aa28f43fc9c0651bacec49a6d35f15a75d497efabceefecb9edb8051d6c50f09a53634eab6b814a74a242a306d679b5e25e3f84e0061378e0d465aeb046f072a3238da59d5f798fda2efc5ae72165105b9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 dd",
+    "w 08 04",
+    "r 08 a1",
+    "w 08 07",
+    "r 08 6b",
+    "w 08 07",
+    "r 08 6b",
+    "w 08 07",
+    "r 08 6b",
+    "w 08 07",
+    "r 08 6b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 35,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "149c183a28f070cfad0fb548b729a441bab77b737ddb226447ce828d92e0363b7adaf840a46244f06da5f2468ed8c8105db871dcd37da4cb3d1063377bdc3e835e765b5b14c6241dd2bdd1970c7a9f897a089e07856685d34173c2208955d34000c321a5a7a38834205f2138c0a41d37ec98053ff75b7079c32dbda3729d7ece28e6683dcb2465e674b04853dbe3b8a45ded425c7b4fd6b16594b03b9455ffafe2c4dbce8e50c11b322dde0b8452ab3a8cadcef44a9d6f2cf3045fe4a2875c77b6bf08606cb3f4d64890a3a6dc17ebbb25d4dcb15326662a7ab30630b1d510c65dcf7074403f2d703f5e3842fd88acbe526e8a328082928dd48dd6f672bedbbb"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 3a",
+    "w 08 04",
+    "r 08 28",
+    "w 08 07",
+    "r 08 cf",
+    "w 08 07",
+    "r 08 cf",
+    "w 08 07",
+    "r 08 cf",
+    "w 08 07",
+    "r 08 cf"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 36,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1492d087a64657a37d4d4d77a545aa873e688d26dfe88e204acdf8f20dc296cb71bc7bd7cb6ce802d9f58d3abbb1885ee550449beadc3cd087677788eb8b1d13f8eb7b23fb34e0ed91ebd3a2bd7ad28b575b232d70a3451b753c126f150242ae989998606356bcb8df300b1ffcb732c7bc126b0a11203a66b7143433b348f419596e732ed28c64284109d99ea3b68e660147c1927a6696bcee4f9205a9621b26f82d9f9380aad85d2c8df0edab49d17a6298d290c17b1cb6dbba2b7988f9145870331107ef8e2237ef1c7b565a701fbaee38684a1f4de65de719d2504f7068baf753bd2de145c521933e1aab75583de40495469f752b1076f47983920b4dcfec"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 87",
+    "w 08 04",
+    "r 08 a6",
+    "w 08 07",
+    "r 08 a3",
+    "w 08 07",
+    "r 08 a3",
+    "w 08 07",
+    "r 08 a3",
+    "w 08 07",
+    "r 08 a3"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 37,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "141c0d5bf852f4b0f2a963e0c59ffd1434f0e210ca3cd8f8b33efe62dfbe1f22be20583357b939bfaf340a48478a7dc21bfd455f0ec22fcb481c5a3540d63ac8d9b2a0af22a033ba0b8aaa1fbd01d35cc9a76942ea258aba30458ff1745c1b0aad47a0395766902ef74c5137cf60f625c33491329a3514d15474ce837c821455190f7c55b4e253cde3e2e5eb9b521eb3d0f870a43f93224f09c36f394266d55647489729554029eb160ef2c72a726c3fa5f1d5a6c8494c0a628c7dfe183900f4f7e4ac1499f291db4a0626986cd71cc66fa21714da90d9db04eed26e9ef58ef4884b6af12aec73733b65940a1c0c97ba2ba1cc94e897938fee0497cdc79a448d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 5b",
+    "w 08 04",
+    "r 08 f8",
+    "w 08 07",
+    "r 08 b0",
+    "w 08 07",
+    "r 08 b0",
+    "w 08 07",
+    "r 08 b0",
+    "w 08 07",
+    "r 08 b0"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 38,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14f6e47bd6c4105bfcd278fa1d80b189c80472c990c2cd631c8af8567dedc1ef43efcb427574f9a7c53bd1cdc22b6b0d8ba1cde733aca1487f295293dd7319297cb78a16342789eaaaf42bc22c615d39b168c2733c168b85b7ae59e075fc83a5574f1d5909067db633bed099f878343b9a139f237d9b5d0395f599d1fe96c19178e3758de94d5332cc0d52c8dbf127e323e9a02ef2c2fa8339299ec69e2badb47ebf3c7d30aaf10afc19f567d6178a8d870649ea4ea1cbb705eab2af31bfaa3c6c22a50d2e9709bdaa5a0ec4741ada9fb4d6b55d2fac9d1c19f05c86f326225d001151d3c0a7bdde59f195001fe3ac2ff18fa30257b931bbbc17e1f11efd6e30"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 7b",
+    "w 08 04",
+    "r 08 d6",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b",
+    "w 08 07",
+    "r 08 5b"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 39,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14111124a50fe03e7c01da426e504d41843589ce36b71f32f3f8f1eef31e26f1d0e5afc81d780f130fb894886c82d49a6ceadc1db678b211dd0d9b2acf2fac644dceeb412f304a613f35eaa5ca4d346473bfab4bc48ded644d5a2c2490f6f23e2c983e609b106f7684d4e066ba5004c19d30738b584351623942bc68b046f71536b718e7b8794267a3c42e0ccfdff79e86691b36da57b6625cfae7117cd99d15cf13a24cae98488282a52cb69842a0f6c2832f37cb740a778409a8769de232c1c55bd3e5d7df67a26595b11c4640c5b732e064520e08f18907fbee9086e5acf0a0de2989e9fc83be47f318b07aa3e880253088110a63f6fe354869236b898559"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 24",
+    "w 08 04",
+    "r 08 a5",
+    "w 08 07",
+    "r 08 3e",
+    "w 08 07",
+    "r 08 3e",
+    "w 08 07",
+    "r 08 3e",
+    "w 08 07",
+    "r 08 3e"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 40,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14932c48e60d2637203f7fec62a1a0043c8b5e314158bfed5e1ff37f5e27dbb8e1d6467e986d570f8fbda72bed7d5f364227114cd96c76b3883caa7c55ee99111eed7c9b4a96f0902639b14fda5d42b318dd378f00c4f3cc6099ac88a96c33d074a257cd8d418d9fc748a1e6d705ed3a7259ba31844fe413d7bea1885d159c3ad07a41c7f0cdf8efa277a16367c3c003de7f701a724cfdf55601d5d84b9e0c20261f480eb2d3f16e21454318875fff5bfc5599673a53e9e1df9f868c85f8e84841695e6ee5a2777f674003a238c724f3c35982de50758d65124f93b29c9c97c938b2cc159a5126356c1efb2a93432d7e3c34216a737c8ef35e76e2669d20840f"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 48",
+    "w 08 04",
+    "r 08 e6",
+    "w 08 07",
+    "r 08 37",
+    "w 08 07",
+    "r 08 37",
+    "w 08 07",
+    "r 08 37",
+    "w 08 07",
+    "r 08 37"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 41,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "142335a707222978f923d116162c5391120d14f436e02a3a6fe7daef2b8c427d73cff8e815463e09214ee8a3695c2c0295167efa42253f07f2e7254a5f010f8f6c15d2631d97bcd64c4a147f5af1cf72da8d4050ed3e6fb6ba62c69ad8c663bdd4a828396d9ce398a01bb4e6a8d08bf41ad92248f642f7a61ed4e0ad31f7de40ba262c31f167d6d2e2b824ca51afb2f373896338523b0aa1698d19cb6149b90396ca08db97202f2e19404a44f4ec86efaa4d3e9c574b956c6f18d32614c58dda9cedc7fef8500abb0a06ed00400ed0d1cbbdb02f9f0a6f24b173f9ad874d92ac87581c8010f4fbd8953cad9e4f57551cbe3dfd67b9cf65d6325b5ae112b5a6af"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 a7",
+    "w 08 04",
+    "r 08 07",
+    "w 08 07",
+    "r 08 78",
+    "w 08 07",
+    "r 08 78",
+    "w 08 07",
+    "r 08 78",
+    "w 08 07",
+    "r 08 78"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 42,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14684f748a197cebace45e55426ce7cdd1660775f52d5537bf8f52f1a5826e62a0d0d8939fce863c74c27828549a023c66caa23f5c7a3ac190d9d8ddeec46a5bdb8aec6bbde54fc2beef080c594014ac1950aa6fdc9119ed9edec4b35f95eeace7e1b2c7c2c03a46517e72b67864a342d4af51577b83321da484e2f59969b70887156e1d4cb74b0300a823bc0782cfa4d1db7848ae8ad2789958ce0de78c1e5fe6d7c1cbf2ad381c1300a6a17574988b1766c905dc4f6b638276a0216518586b1ca408b79abfd4f0ec96fb2702e89faefa6e3ca0953128baf0acf4c45a641aec053bb49d8063b560f884cce2426d14d33ae9aa4e81895391205e33a29a603f9d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 74",
+    "w 08 04",
+    "r 08 8a",
+    "w 08 07",
+    "r 08 eb",
+    "w 08 07",
+    "r 08 eb",
+    "w 08 07",
+    "r 08 eb",
+    "w 08 07",
+    "r 08 eb"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 43,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14c5fbdb8cae4a496813997542c2fd0e77697306d53be617193ac6088b9f5f497169da5e3b47dde03db61520e6e4f13cefd42ec4c4de100dbd738d05701698809717563ae5e7889492cda2ce483bfe70880ad92baf87250764e3565adc72274145ad3a8122cc2559e5e79d43e3e8a02ee5f27bb3efd21f9fb44598e512f4a3a7ba3ff374c6f072b0f9206a8450e1ecb3770cfaa3ec06625d216237e902a17eec916020bc530e8766d1fb81e16abedd92338fc6f7d98a20cf5c46cb89c19983d45f7671472382ad6b44dd48dd6d52e67bd5c7bc6b431c73090f0aadadaffdf2a4fdd690be35df2b2e16dbc7469ba07994af8624edf32e96e703342519661f000c"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 db",
+    "w 08 04",
+    "r 08 8c",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49",
+    "w 08 07",
+    "r 08 49"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 44,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "148909070cb89fea4ae91303c211a5fcefb48bc8259c2f8c841710f1cadfecda79fc6347dd0c4cdd47ab24c17b0c9cbe193ddb645b20d3b536c50f085230a52078bd5958f69ddfd6a960f0812b4d02cc99deb543106bf08d09ffff8ae5de509a9b1a08b1bd8244776c5c09c3cf0c0761fe8474ab9892b198f95024970b396dcde7b6b988cf24689b338475adfa6e2f2b726c4de31720bdc4e4cef4c027e1f9d6cc954155a295625fb7764df965ace0127bb45f38548e034ed364e2f3fc27b54ecc7a309a08d4f345a8b83d2a85234edcca13912238883053b005d50a53b80f755c0626038fe8c2bbfbb2d4abeb60ced036ed01f112e1707bab1f44cbf183946e"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 07",
+    "w 08 04",
+    "r 08 0c",
+    "w 08 07",
+    "r 08 ea",
+    "w 08 07",
+    "r 08 ea",
+    "w 08 07",
+    "r 08 ea",
+    "w 08 07",
+    "r 08 ea"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 45,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "145db5d53f06ad091257da808ce3cac7614bf6f92739dcd01910d9029acf58ba22e44e54513a461656ff4b6d889e4c912fd1bbfaf72f23e42f87a5afd72cd48f2528d1d000d3ac09444f29d65a2665e114ace3c6749e16d6ac06bd384cebb62c413203d926baec1cfd07a6a926b4fbe5c6ab28cdd175a608fac1c81543f9525f4cd9d23e7b9c385bc7f7669948af7915df6666f310320902361e16789b558ccaedd9b60bf484a9629aecc9b1dbebf9fb9ccebff6de393e145ff26cd0fcc85f7f1e319df24d7db4db65d9b4337ba46b1dd20cb751d4294667ceb1f49f12d1c7dacb1dc5a198b6ffcd9243bda913ea68016879718dc2ee8664a2c0ee154b2e670d"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 d5",
+    "w 08 04",
+    "r 08 3f",
+    "w 08 07",
+    "r 08 09",
+    "w 08 07",
+    "r 08 09",
+    "w 08 07",
+    "r 08 09",
+    "w 08 07",
+    "r 08 09"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 46,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "149364b72ea2430c933572b2de8281266c7a0ad1a1a212cfb62eca88c3e4613e7ccaf1be7adb3878f8e0823a8a86a6a560b46c1c17633f94b8e3b1cf5ab395866e2f71741443dda2ff3667b91e2d82b4ee5e360e9b04a8cdda614fde7ee426446219dcb8433555888185ccd28a31f1511dbee45923191d442d5682da9b0cf74d8d24a380af2cdcbfaa7de10b8be3908f72d099b5db8f097f1d09ce0080d90b3cbf08c667fa170c56c9f20f334e1f188ba72071f7f8c3ed8224734f58ef764af1e8105809114634f04acfece5e9e3fb91e74bc96f4097031c379b5dfd8a26bae3dab62eff94d23c71fcc741d8450288c2d8ca136154b9ffce206695c0953b8876"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "0\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 b7",
+    "w 08 04",
+    "r 08 2e",
+    "w 08 07",
+    "r 08 0c",
+    "w 08 07",
+    "r 08 0c",
+    "w 08 07",
+    "r 08 0c",
+    "w 08 07",
+    "r 08 0c"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 47,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "141104db4b359ee215bb00044aee0cedc13a495ecffc09c917be55fe04559c808618585b0d9d65b124b64d34b256bbde7e4f3ab5b78d25de958602c30122f597ac3bc99d941d1e55b6f529bec1f34f8ea776435cf478e4928a29c22ebc47d58abcac433ca6b3ee4efcc3a26c4e71123195b71ea83f95eaa27e8308ef5857321ee3b89ba97437ec5fa7b01b1577670b26db0c69296e05f706797c798eea30f241f172c36a8906fd83b2dcd5c0fccb02ab70069b2898290a3042e9ae6af399be4b02c38ac65bd3ac2529a720e0bd0ce273538c4bc79ff842731b3a9ebbecddf4e0d74c565aeee173b4b47ccf616fe3ac44c4be1c8f888274d2071d763d9fb4f40b"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 db",
+    "w 08 04",
+    "r 08 4b",
+    "w 08 07",
+    "r 08 e2",
+    "w 08 07",
+    "r 08 e2",
+    "w 08 07",
+    "r 08 e2",
+    "w 08 07",
+    "r 08 e2"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 48,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "1480e6044f77129a1ae1ff8d427acabf276f80bdf49e979addb9f7dfe7bef2e170492048a605bb5149696a8cd27bb323f4ad1293bed8a2ecd3a2107774bfa6a630a5b8333d8cfb80fd06dcf9020d379b403bd858f3bb469f2fb43b1e7e5668ad276141df88551429b9f607d7914ddb09671b3bce86b32ca0b04b292e6e4f8570d2a50adcb648ac56e73691a5fd3ee451bf9add1d37533855434a67af7fcf4854e60e4407853ca18e3c3f845ebd0e4a91886c9704813097ea010654ceeda99fb80c1f132f33406ed6cafdb20f875cc2d5fbd458e8e6f7382a3d22c98c3bb7736f1297f8537cf35c290e0de856deb365611a77cb5c3c4b8ffdc5bcbb50ca8b2cc2"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "1\\n",
+    "hwmon/temp1_emergency_alarm": "0\\n",
+    "hwmon/temp1_max_alarm": "0\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 04",
+    "w 08 04",
+    "r 08 4f",
+    "w 08 07",
+    "r 08 9a",
+    "w 08 07",
+    "r 08 9a",
+    "w 08 07",
+    "r 08 9a",
+    "w 08 07",
+    "r 08 9a"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  },
+  {
+   "state": 49,
+   "same": true,
+   "timing": false,
+   "undefined": false,
+   "ub": [],
+   "cls": "same",
+   "diffs": [],
+   "probe": "bound\\n",
+   "files": 7,
+   "bus": 14,
+   "findings": [],
+   "san": {
+    "linux": [],
+    "qnx": []
+   },
+   "images": {
+    "08": "14df8952f29109b60265267cf848666c4272dba018cacb36ba3bc37d275af8ec75aac5ae6531075dfb9c6c05dcf25dd1d816f647fc14ae23e2716e29d4120eb2fd658151ba9febf89b279f192720b124973ce20f54bf7c6cdc28c656a1b21ae900517853e53d7a21b887e3b06ef39bfe4cb057d2fb644349510b96971097a5a099487e3b016c9f7cd6ef368550ef39c6408c069b5682922eeda7f0b2a6ac15a43ba8e5921a6d866b3170675e2092eebe882725c7e0d2a76e0debec7234c319c8e0888ac5db639e4e54ef9f523b2a2fd8bb7786b64e63f69d8307dd2a792f78de19a5e4a85af4d2974d7928060657868584d73eb6ff7ab8ba9710383febad1fb9"
+   },
+   "linux": {
+    "probe": "bound\\n",
+    "client/modalias": "i2c:mc34vr500\\n",
+    "client/name": "mc34vr500\\n",
+    "hwmon/in0_min_alarm": "1\\n",
+    "hwmon/name": "mc34vr500\\n",
+    "hwmon/temp1_crit_alarm": "0\\n",
+    "hwmon/temp1_emergency_alarm": "1\\n",
+    "hwmon/temp1_max_alarm": "1\\n"
+   },
+   "linux_bus": [
+    "w 08 00",
+    "r 08 14",
+    "w 08 03",
+    "r 08 52",
+    "w 08 04",
+    "r 08 f2",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6",
+    "w 08 07",
+    "r 08 b6"
+   ],
+   "qnx": null,
+   "qnx_bus": null
+  }
+ ]
+}

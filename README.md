@@ -48,13 +48,13 @@ against the same drivers on Linux.
 
 | | |
 |---|---|
-| Drivers | 227 unmodified Linux v6.8 drivers (hwmon and IIO), each its own QNX resource manager |
-| Judged states | 11,350 random chip images: 10,991 identical, 359 explained, 0 unexplained |
-| Comparisons | 552,652 sysfs results and 1,851,300 I2C transactions compared, Linux against QNX, one by one (the judge and its write-back pass; `summary.py --checks`) |
+| Drivers | 233 unmodified Linux v6.8 drivers (hwmon and IIO), each its own QNX resource manager |
+| Judged states | 11,650 random chip images: 11,291 identical, 359 explained, 0 unexplained |
+| Comparisons | 556,422 sysfs results and 1,859,585 I2C transactions compared, Linux against QNX, one by one (the judge and its write-back pass; `summary.py --checks`) |
 | Linux bugs | out-of-bounds reads, undefined shifts and an unbalanced regulator disable in eleven drivers still in torvalds/master; fixes for eight drafted, checkpatch-clean, each checked on Linux with and without it ([What the judge found](#what-the-judge-found)) |
-| Write-back | 21,908 writes to sysfs files on both sides: 2260 of 2270 states the same or explained; 10 lm63 states differ, and Linux's lm63 differs from itself the same way |
-| Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim, run the same way on all 226 drivers whose judge run is clean: the same or explained in every state but one, where ak8975's 50 ms runtime-PM autosuspend fired between two reads, as Linux's own does when paused |
-| Reach | 250 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 226 of them are judged, and so is bmp280, which has three files |
+| Write-back | 22,098 writes to sysfs files on both sides: 2320 of 2330 states the same or explained; 10 lm63 states differ, and Linux's lm63 differs from itself the same way |
+| Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim, run the same way on all 232 drivers whose judge run is clean: the same or explained in every state but one, where ak8975's 50 ms runtime-PM autosuspend fired between two reads, as Linux's own does when paused |
+| Reach | 256 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 232 of them are judged, and so is bmp280, which has three files |
 | Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
 | Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
 | Soak | 12,400 reads a side with 4 readers at once and 10 restarts a driver: no process died, no sanitizer report |
@@ -63,7 +63,7 @@ against the same drivers on Linux.
 sensors: temperature, humidity, light, pressure, motion. Each sensor on a QNX product needs a QNX
 driver, so teams port or rewrite drivers that already exist, reviewed, in Linux: v6.8 has 376 I2C
 drivers in IIO and hwmon alone. Ferry runs the Linux driver as it is, and gives evidence, state by
-state, that it does on QNX what it does on Linux. 250 of those drivers already build against
+state, that it does on QNX what it does on Linux. 256 of those drivers already build against
 Ferry's shim without a change ([How far it reaches](#how-far-it-reaches)).
 
 **Why QNX is the right place for them:** on Linux a driver runs inside the kernel, so the v6.8
@@ -166,8 +166,8 @@ Seed 1, 50 states a driver:
 | tsl2591 | 50 | 50 | 20 | 30 | 0 | 0 | 0 |  |
 | vcnl3020 | 50 | 50 | 42 | 8 | 0 | 0 | 0 |  |
 | w83773g | 50 | 50 | 50 | 0 | 0 | 0 | 0 | shift out of bounds at w83773g.c:151 |
-| 209 other drivers | 10450 | | 10450 | 0 | 0 | 0 | 0 | every state identical |
-| **227 drivers** | 11350 | | 10991 | 112 | 147 | 100 | 0 | |
+| 215 other drivers | 10750 | | 10750 | 0 | 0 | 0 | 0 | every state identical |
+| **233 drivers** | 11650 | | 11291 | 112 | 147 | 100 | 0 | |
 
 ## Can the judge be trusted?
 
@@ -176,10 +176,10 @@ report's "Can the judge be trusted?" page). Correctness only: nothing is timed.
 
 | Check | What it does | Result |
 |---|---|---|
-| **Linux against Linux** | every judged state run on Linux a second time | 11,266 of 11,350 states identical; 76 differ in repeats only (dps310 23, sht3x 22, vcnl3020 18, tsl2591 13), and 8 are hmc5843's, whose out-of-bounds read (see above) gets different memory from run to run; none otherwise. Read with a 2 ms pause before each file, Linux differs from its own run in 49 of 50 lm63 states, in repeats only: the class the judge gives lm63 against QNX. |
-| **No chip** | each driver with nothing at its address, on both sides | 227 of 227 drivers the same on both sides (one, lm63, in repeats only). 155 fail probe on both; 72 bind on both and serve errors, errno for errno. |
-| **Write-back** | each writable file written with what it reads, then everything read again | 2270 states, 21,908 writes (18,204 accepted, 3704 refused with an errno; each the same on both sides). 2200 states identical, 60 explained (20 zero-length writes, 12 repeats only, 28 after UB both caught), 10 differ: all lm63's, whose writes depend on when its cache runs out. Linux shows it on its own: with a 2 ms pause before each file, Linux's lm63 differs from its own run in 10 of 10 states. This check found a Ferry bug (`clamp()`, see above), since fixed. |
-| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 226 drivers whose judge run is clean (every one but lm63; 2260 states): the same or explained in every state but one. In that ak8975 state QNX's run let more than the driver's 50 ms autosuspend delay pass between two reads, so runtime PM powered the chip down in between: two more `w 0c 0a 00` (power-down) on the bus. Linux's own ak8975, read with a 60 ms pause before each file, differs from its own run in 6 of 10 states the same way. |
+| **Linux against Linux** | every judged state run on Linux a second time | 11,566 of 11,650 states identical; 76 differ in repeats only (dps310 23, sht3x 22, vcnl3020 18, tsl2591 13), and 8 are hmc5843's, whose out-of-bounds read (see above) gets different memory from run to run; none otherwise. Read with a 2 ms pause before each file, Linux differs from its own run in 49 of 50 lm63 states, in repeats only: the class the judge gives lm63 against QNX. |
+| **No chip** | each driver with nothing at its address, on both sides | 233 of 233 drivers the same on both sides (one, lm63, in repeats only). 160 fail probe on both; 73 bind on both and serve errors, errno for errno. |
+| **Write-back** | each writable file written with what it reads, then everything read again | 2330 states, 22,098 writes (18,254 accepted, 3844 refused with an errno; each the same on both sides). 2260 states identical, 60 explained (20 zero-length writes, 12 repeats only, 28 after UB both caught), 10 differ: all lm63's, whose writes depend on when its cache runs out. Linux shows it on its own: with a 2 ms pause before each file, Linux's lm63 differs from its own run in 10 of 10 states. This check found a Ferry bug (`clamp()`, see above), since fixed. |
+| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 232 drivers whose judge run is clean (every one but lm63; 2320 states): the same or explained in every state but one. In that ak8975 state QNX's run let more than the driver's 50 ms autosuspend delay pass between two reads, so runtime PM powered the chip down in between: two more `w 0c 0a 00` (power-down) on the bus. Linux's own ak8975, read with a 60 ms pause before each file, differs from its own run in 6 of 10 states the same way. |
 | **Soak** | 6 drivers on one bus, 4 readers at once, 25 passes each, then 10 restarts of each driver; on QNX and on Linux | 12,400 reads on each side. The only values that changed: five `in*_alarm` files of adc128d818, on both sides (the driver clears an alarm once it has reported it). Every read after a restart as before it, no process died, no sanitizer report. |
 
 Planted bugs, each run on QNX with the write-back pass against every judged driver whose source uses the code it breaks (10 states a driver), and compared with the judge's Linux results:
@@ -189,19 +189,19 @@ Planted bugs, each run on QNX with the write-back pass against every judged driv
 | `regmap-endian` | regmap reads 16-bit values in the wrong byte order | caught by 11 of 12 | ads7828: `after/hwmon/in0_input: linux '820\\n' qnx '10153\\n'` |
 | `regmap-update-always-writes` | regmap_update_bits writes even when the value does not change | caught by 17 of 27 | STK3310: `bus: linux ['w 48 3e', 'r 48 13', 'w 48 00', 'r 48 ba', 'w 48 00 bb', 'w 48 04', 'r 48 51', 'w 48 08...` |
 | `regmap-volatile-cached` | regmap serves volatile registers from its cache | caught by 2 of 25 | mmc35240: `after/iio/in_magn_x_raw: linux '-13618\\n' qnx '!EIO'` |
-| `smbus-word-byte-order` | SMBus read word returns its bytes swapped | caught by 58 of 67 | ad7291: `after/iio/events/in_temp0_thresh_either_hysteresis: linux '548\\n' qnx '516\\n'` |
+| `smbus-word-byte-order` | SMBus read word returns its bytes swapped | caught by 59 of 68 | ad7291: `after/iio/events/in_temp0_thresh_either_hysteresis: linux '548\\n' qnx '516\\n'` |
 | `smbus-block-short` | SMBus I2C block read copies one byte too few | caught by 11 of 15 | dmard09: `after/iio/in_accel_z_raw: linux '-29\\n' qnx '3\\n'` |
 | `iio-negative-micro` | IIO prints negative INT_PLUS_MICRO values without their sign handling | caught by 1 of 59 | t5403: `after/iio/in_pressure_input: linux '-18.537000\\n' qnx '-18.4294430296\\n'` |
 | `iio-fraction-negative-zero` | IIO prints a FRACTIONAL value between -1 and 0 without its minus sign | **not caught** (20 drivers) |  |
 | `sign-extend-off-by-one` | sign_extend32 takes the sign from the wrong bit | caught by 24 of 27 | ad7291: `after/iio/events/in_temp0_thresh_falling_value: linux '-368\\n' qnx '3728\\n'` |
 | `div-round-closest-truncates` | DIV_ROUND_CLOSEST truncates instead of rounding | caught by 26 of 43 | adc128d818: `after/hwmon/in0_min: linux '2401\\n' qnx '2400\\n'` |
-| `hwmon-ignores-is-visible` | hwmon shows attributes the driver's is_visible hides | caught by 7 of 32 | lm75: `after/hwmon/temp1_alarm: linux '(absent)' qnx '!EINVAL'` |
+| `hwmon-ignores-is-visible` | hwmon shows attributes the driver's is_visible hides | caught by 7 of 33 | lm75: `after/hwmon/temp1_alarm: linux '(absent)' qnx '!EINVAL'` |
 | `pm-no-parent-resume` | registering an IIO device does not resume its parent (a bug Ferry had) | caught by 3 of 14 | tsl2580: `bus: linux ['w 39 92', 'r 39 9a', 'w 39 80 01', 'w 39 82 00', 'w 39 81 ff', 'w 39 87 00', 'w 39 80 0...` |
 | `pm-autosuspend-at-once` | runtime PM suspends at once, ignoring the autosuspend delay | caught by 11 of 14 | bh1780: `bus: linux ['w 29 80 03', 'w 29 8a', 'r 29 f2', 'w 29 80 00', 'w 29 80 03', 'w 29 8c', 'r 29 d2 89',...` |
 | `msleep-returns-at-once` | msleep does not sleep | **not caught** (45 drivers) |  |
 | `kstrto-rejects-newline` | kstrto* refuses the newline echo leaves on a value | caught by 55 of 61 | adc128d818: `write/hwmon/in0_max: linux 'ok' qnx '!EINVAL'` |
 
-Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 227 drivers in any of their 11,350 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
+Not caught: a FRACTIONAL value between -1 and 0 is printed by none of the 233 drivers in any of their 11,650 Linux states, so no state reaches that code; and a `msleep()` that does not sleep changes only how often a driver polls, which the judge counts as timing on purpose (Ferry makes no timing claims).
 
 ## How far it reaches
 
@@ -211,9 +211,9 @@ compiles and links each one against the shim, unmodified. Results in `results/fe
 
 | | drivers |
 |---|---|
-| build and link unchanged | **250**: 226 of them judged, 24 not ([Notes](#notes)) |
-| stop at compile time | 95 |
-| compile, but need a function the shim lacks | 26 |
+| build and link unchanged | **256**: 232 of them judged, 24 not ([Notes](#notes)) |
+| stop at compile time | 91 |
+| compile, but need a function the shim lacks | 24 |
 
 Building is not working: only the judge shows that a driver behaves as on Linux. What it does
 show is how much of the kernel's driver API the shim already covers, and what to add next. The
@@ -233,9 +233,12 @@ PMBus core and hwmon-vid are Linux's own sources, compiled unchanged into the sh
 `i2c_add_driver()` from a driver's own `module_init()` opened eight more (asb100, asc7621, lm78,
 pcf8591, w83781d, w83791d, w83792d, w83795), all judged; Linux's IIO mounting matrix, copied
 verbatim, opened three magnetometers (ak8974 and ak8975 judged, yamaha-yas530 see [Notes](#notes)).
-Nine drivers that Kbuild splits in two modules, a core and its I2C glue, now link too: each core
-(adxl313, bme680, bmg160, bmc150_magn, fxos8700, hmc5843, mma7455, ms5611, sps30) is compiled
-unchanged into `libferry-linux.a`, as the PMBus core is, and each is judged by its I2C module.
+Fourteen drivers that Kbuild splits in two modules, a core and its I2C glue, now link too: each
+core (adxl313, adxl345, bme680, bmg160, bmc150_magn, fxas21002c, fxos8700, hmc5843, kxsd9, mma7455,
+mpl115, ms5611, sps30, st_uvis25) is compiled unchanged into `libferry-linux.a`, as the PMBus core
+is, and each is judged by its I2C module. st_uvis25 also needed regmap's read and write flag masks,
+which the shim had refused until then rather than ignore. Three one-line header stubs
+(`irqreturn.h`, `printk.h`, `dev_printk.h`) opened mc34vr500, also judged.
 What is left is spread thin: no blocker stops more than
 four drivers.
 
@@ -437,7 +440,7 @@ its probe checks).
 
 - The comparison with Linux is about correctness only: the same files, the same bytes. Ferry
   publishes no timing or performance figures.
-- 24 of the 250 drivers that build are not judged. Nine because their probe needs what neither a
+- 24 of the 256 drivers that build are not judged. Nine because their probe needs what neither a
   `new_device` client nor a stored chip image gives: an interrupt (si1133, cm36651), a device-tree
   property (max9611), a regulator with a voltage (max5821, mcp4728), or a chip that answers a
   handshake (stk8312, rfd77402, si1145, nau7802).
@@ -455,6 +458,11 @@ its probe checks).
   `clamp()` asserts at compile time that its low limit is not above its high one, and the
   driver's `clamp_val(..., -BIT(13), BIT(13) - 1)` negates an unsigned `BIT()`. With no Linux
   module to compare against, it is not judged.
+- Three of the split drivers rarely or never bind, on both sides, for reasons in their own code.
+  adxl345's probe takes its chip data from `device_get_match_data()`, which a `new_device` client,
+  having no firmware node, does not have: the data in its I2C id table goes unused (in
+  torvalds/master too). sps30 and ms5611 check a CRC over what they read, which a random chip
+  image passes by chance only (ms5611 in 4 of 50 states, sps30 in none).
 - The PMBus core (`pmbus_core.c`) and hwmon-vid are Linux's own libraries. On QNX they are compiled
   unchanged into `libferry-linux.a`; on Linux they are built as modules from the same sources. The
   reference kernel has `CONFIG_DEBUG_FS`, and the PMBus core's debugfs setup reads the chip, so on

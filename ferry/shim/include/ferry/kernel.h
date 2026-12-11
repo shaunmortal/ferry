@@ -164,6 +164,7 @@ static inline u64 div64_u64(u64 a, u64 b) { return a / b; }
 static inline u64 div64_u64_rem(u64 a, u64 b, u64 *rem) { *rem = a % b; return a / b; }
 static inline s64 div64_s64(s64 a, s64 b) { return a / b; }
 static inline u64 mul_u64_u32_div(u64 a, u32 m, u32 d) { return (u64)(((unsigned __int128)a * m) / d); }
+static inline u64 mul_u64_u32_shr(u64 a, u32 mul, unsigned int shift) { return (u64)(((unsigned __int128)a * mul) >> shift); }
 static inline s32 sign_extend32(u32 value, int index) { u8 shift = 31 - index; return (s32)(value << shift) >> shift; }
 static inline s64 sign_extend64(u64 value, int index) { u8 shift = 63 - index; return (s64)(value << shift) >> shift; }
 static inline unsigned long hweight8(unsigned w) { return (unsigned long)__builtin_popcount(w & 0xff); }
@@ -212,11 +213,13 @@ static inline void assign_bit(long nr, volatile unsigned long *addr, bool v) { i
 #define S64_MAX ((s64)(U64_MAX >> 1))
 #define S64_MIN ((s64)(-S64_MAX - 1))
 #define NANO  1000000000UL
+#define NANOHZ_PER_HZ 1000000000UL
 #define MICRO 1000000UL
 #define MILLI 1000UL
 #define KILO  1000UL
 #define MEGA  1000000UL
 #define GIGA  1000000000UL
+#define TERA  1000000000000ULL
 #define NSEC_PER_SEC  1000000000L
 #define NSEC_PER_MSEC 1000000L
 #define NSEC_PER_USEC 1000L
@@ -388,6 +391,12 @@ int sysfs_emit(char *buf, const char *fmt, ...) __printf(2, 3);
 int sysfs_emit_at(char *buf, int at, const char *fmt, ...) __printf(3, 4);
 int scnprintf(char *buf, size_t size, const char *fmt, ...) __printf(3, 4);
 bool sysfs_streq(const char *s1, const char *s2);
+/* str_has_prefix(): v6.8 include/linux/string.h, the prefix's length if str starts with it, else 0 */
+static inline size_t str_has_prefix(const char *str, const char *prefix)
+{
+    size_t len = strlen(prefix);
+    return strncmp(str, prefix, len) == 0 ? len : 0;
+}
 int match_string(const char * const *array, size_t n, const char *string);
 int __sysfs_match_string(const char * const *array, size_t n, const char *str);
 #define sysfs_match_string(a, s) __sysfs_match_string(a, ARRAY_SIZE(a), s)
@@ -544,6 +553,8 @@ typedef struct { int counter; } atomic_t;
 
 /* ---- the device model ----------------------------------------------------------------- */
 struct fwnode_handle;
+/* dev_fwnode() of a new_device client is NULL: what v6.8's fwnode calls return for one */
+static inline int fwnode_irq_get_byname(const struct fwnode_handle *f, const char *name) { (void)f; (void)name; return -EINVAL; }
 struct device_node { const char *name; const char *full_name; };   /* never one here */
 static inline void of_node_put(const struct device_node *n) { (void)n; }
 struct attribute_group;
@@ -575,6 +586,14 @@ struct device_driver {
     int probe_type;
     const struct attribute_group **dev_groups;
 };
+enum probe_type { PROBE_DEFAULT_STRATEGY, PROBE_PREFER_ASYNCHRONOUS, PROBE_FORCE_SYNCHRONOUS };
+/* set_mask_bits(): v6.8's compare-and-exchange loop */
+#define set_mask_bits(ptr, mask, bits) ({ \
+    const typeof(*(ptr)) __mask = (mask), __bits = (bits); \
+    typeof(*(ptr)) __old = __atomic_load_n(ptr, __ATOMIC_RELAXED), __new; \
+    do { __new = (__old & ~__mask) | __bits; } \
+    while (!__atomic_compare_exchange_n(ptr, &__old, __new, 0, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED)); \
+    __new; })
 /* runtime PM state (struct dev_pm_info): set up on first use, see shim/src/pm.c */
 struct dev_pm_info {
     bool initialized;
@@ -636,6 +655,7 @@ static inline int device_may_wakeup(struct device *d) { (void)d; return 0; }
 #define of_match_ptr(p) (p)
 #define ACPI_PTR(p) (NULL)             /* no ACPI: a new_device client has no ACPI companion */
 #define ACPI_HANDLE(dev) ((void *)NULL)
+static inline bool has_acpi_companion(struct device *dev) { (void)dev; return false; }
 static inline const struct acpi_device_id *acpi_match_device(const struct acpi_device_id *ids, const struct device *d) { (void)ids; (void)d; return NULL; }
 #define pm_ptr(p) (p)
 #define pm_sleep_ptr(p) (p)
@@ -667,6 +687,8 @@ int pm_runtime_force_resume(struct device *dev);
     const struct dev_pm_ops name = { SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume) RUNTIME_PM_OPS(s, r, i) }
 #define EXPORT_GPL_RUNTIME_DEV_PM_OPS(name, s, r, i) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
 #define EXPORT_RUNTIME_DEV_PM_OPS(name, s, r, i) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
+#define EXPORT_NS_RUNTIME_DEV_PM_OPS(name, s, r, i, ns) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
+#define EXPORT_NS_GPL_RUNTIME_DEV_PM_OPS(name, s, r, i, ns) DEFINE_RUNTIME_DEV_PM_OPS(name, s, r, i)
 #define UNIVERSAL_DEV_PM_OPS(name, s, r, i) const struct dev_pm_ops name = { SYSTEM_SLEEP_PM_OPS(s, r) RUNTIME_PM_OPS(s, r, i) }
 
 /* runtime PM: drivers/base/power/runtime.c's rules, in shim/src/pm.c */
@@ -681,6 +703,7 @@ void __pm_runtime_use_autosuspend(struct device *dev, bool use);
 void pm_runtime_get_noresume(struct device *dev);
 void pm_runtime_put_noidle(struct device *dev);
 void pm_runtime_mark_last_busy(struct device *dev);
+u64 pm_runtime_autosuspend_expiration(struct device *dev);
 bool pm_runtime_suspended(struct device *dev);
 bool pm_runtime_active(struct device *dev);
 bool pm_runtime_status_suspended(struct device *dev);

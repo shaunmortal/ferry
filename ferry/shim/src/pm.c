@@ -93,7 +93,7 @@ static void pm_runtime_cancel_pending(struct device *dev)
     dev->power.request = RPM_REQ_NONE;
 }
 
-static u64 pm_runtime_autosuspend_expiration(struct device *dev)
+u64 pm_runtime_autosuspend_expiration(struct device *dev)
 {
     u64 expires;
 

@@ -808,6 +808,19 @@
      "after/iio/in_pressure_scale: linux '0.001000\\\\n' qnx '(absent)'"
     ]
    }
+  },
+  "mpl115": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '414.937500\\\\n' qnx '107.875000\\\\n'",
+     "after/iio/in_temp_raw: linux '431\\\\n' qnx '813\\\\n'",
+     "iio/in_pressure_input: linux '414.937500\\\\n' qnx '107.875000\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
@@ -853,6 +866,7 @@
   "mp2888",
   "mp2975",
   "mp5990",
+  "mpl115",
   "ms5611",
   "opt3001",
   "sht21",

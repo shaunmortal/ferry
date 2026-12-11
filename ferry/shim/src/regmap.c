@@ -125,9 +125,11 @@ static unsigned int parse_val(struct regmap *map, const u8 *buf)
     return map->big_endian ? get_unaligned_be16(buf) : get_unaligned_le16(buf);
 }
 
-/* regmap-i2c.c: regmap_i2c_read() and regmap_i2c_write() */
+/* regmap-i2c.c: regmap_i2c_read() and regmap_i2c_write(). The register byte carries the config's
+ * read or write flag mask, as the core's regmap_set_work_buf_flag_mask() sets it (8-bit registers) */
 static int regmap_i2c_read(struct regmap *map, u8 reg, u8 *val, size_t val_size)
 {
+    reg |= (u8)map->cfg.read_flag_mask;
     struct i2c_msg xfer[2] = {
         { .addr = map->client->addr, .flags = 0, .len = 1, .buf = &reg },
         { .addr = map->client->addr, .flags = I2C_M_RD, .len = (u16)val_size, .buf = val },
@@ -139,9 +141,12 @@ static int regmap_i2c_read(struct regmap *map, u8 reg, u8 *val, size_t val_size)
     return ret < 0 ? ret : -EIO;
 }
 
-static int regmap_i2c_write(struct regmap *map, const u8 *data, size_t count)
+static int regmap_i2c_write(struct regmap *map, u8 *data, size_t count)
 {
-    int ret = i2c_master_send(map->client, (const char *)data, (int)count);
+    int ret;
+
+    data[0] |= (u8)map->cfg.write_flag_mask;
+    ret = i2c_master_send(map->client, (const char *)data, (int)count);
 
     if (ret == (int)count)
         return 0;
@@ -268,8 +273,7 @@ static struct regmap *ferry_regmap_init(struct device *dev, struct i2c_client *i
     enum regmap_endian endian = config->val_format_endian;
 
     if (config->reg_bits != 8 || (config->val_bits != 8 && config->val_bits != 16) ||
-        config->pad_bits || config->reg_shift || config->reg_base || config->read_flag_mask ||
-        config->write_flag_mask || config->reg_defaults_raw ||
+        config->pad_bits || config->reg_shift || config->reg_base || config->reg_defaults_raw ||
         (config->reg_stride && config->reg_stride != 1)) {
         dev_err(dev, "ferry: regmap config not supported yet (reg_bits %d, val_bits %d)\n",
                 config->reg_bits, config->val_bits);
