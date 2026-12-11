@@ -1,0 +1,16 @@
+Found by comparing the driver's bus traffic at probe with the settings
+it reports, in a test harness that runs the driver's own source against
+simulated chips.
+
+Tested on Linux 6.8 with the driver bound to a simulated chip, with and
+without the fix: the first power-on writes ATIME 0xff without it and
+0xdb with it. Not tested on hardware.
+
+The patch, and the harness that found the bug, were written with the
+help of an AI coding assistant (Claude).
+
+Changes in v2:
+- Moved the notes on how the bug was found and tested below the ---
+  line (Andy).
+
+v1: https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/

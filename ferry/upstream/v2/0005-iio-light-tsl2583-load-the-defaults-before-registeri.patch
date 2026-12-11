@@ -1,0 +1,47 @@
+From ede1f39f6a7885af2c1302ca9d7ed1f5fedae448 Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Thu, 10 Dec 2026 23:04:08 +0530
+Subject: [PATCH] iio: light: tsl2583: load the defaults before registering
+
+tsl2583_probe() enables runtime PM and registers the IIO device before
+it loads the default settings. Registering the device resumes its
+parent, the I2C client, so the chip is first powered on with the
+zeroed settings: tsl2583_chip_init_and_power_on() writes an ALS timing
+of 0xff (a 2.7 ms integration) where the default of 100 ms is 0xdb.
+Userspace can also read and write the settings in that window.
+
+Load the defaults before enabling runtime PM and registering the
+device.
+
+Fixes: 371894f5d1a0 ("iio: tsl2583: add runtime power management support")
+---
+ drivers/iio/light/tsl2583.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/light/tsl2583.c b/drivers/iio/light/tsl2583.c
+index 2d041b7..564d75f 100644
+--- a/drivers/iio/light/tsl2583.c
++++ b/drivers/iio/light/tsl2583.c
+@@ -841,6 +841,9 @@ static int tsl2583_probe(struct i2c_client *clientp)
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->name = chip->client->name;
+ 
++	/* Load up the V2 defaults (these are hard coded defaults for now) */
++	tsl2583_defaults(chip);
++
+ 	pm_runtime_enable(&clientp->dev);
+ 	pm_runtime_set_autosuspend_delay(&clientp->dev,
+ 					 TSL2583_POWER_OFF_DELAY_MS);
+@@ -853,9 +856,6 @@ static int tsl2583_probe(struct i2c_client *clientp)
+ 		return ret;
+ 	}
+ 
+-	/* Load up the V2 defaults (these are hard coded defaults for now) */
+-	tsl2583_defaults(chip);
+-
+ 	dev_info(&clientp->dev, "Light sensor found.\n");
+ 
+ 	return 0;
+-- 
+2.55.0
+

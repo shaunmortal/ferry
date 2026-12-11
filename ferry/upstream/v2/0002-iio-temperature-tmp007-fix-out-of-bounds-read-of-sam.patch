@@ -1,0 +1,35 @@
+From d3e8594b15c321cbda57392d50b3b80811eb9ebd Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Thu, 10 Dec 2026 19:08:31 +0530
+Subject: [PATCH] iio: temperature: tmp007: fix out-of-bounds read of
+ sampling_frequency
+
+tmp007_read_raw() takes the conversion-rate field (bits 11:9 of the
+configuration register, which probe reads from the chip) and uses it to
+index tmp007_avgs[], a table of five rows. The field is three bits wide,
+so a chip that holds 5, 6 or 7 there sends a read of sampling_frequency
+past the end of the table, and sysfs reports whatever follows it.
+
+Return -EINVAL for a rate the table does not describe.
+
+Fixes: 948b707df8d2 ("iio:temperature: Add support for TI TMP007 sensor")
+---
+ drivers/iio/temperature/tmp007.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/iio/temperature/tmp007.c b/drivers/iio/temperature/tmp007.c
+index 4e74342..32a3998 100644
+--- a/drivers/iio/temperature/tmp007.c
++++ b/drivers/iio/temperature/tmp007.c
+@@ -133,6 +133,8 @@ static int tmp007_read_raw(struct iio_dev *indio_dev,
+ 	case IIO_CHAN_INFO_SAMP_FREQ:
+ 		conv_rate = (data->config & TMP007_CONFIG_CR_MASK)
+ 				>> TMP007_CONFIG_CR_SHIFT;
++		if (conv_rate >= ARRAY_SIZE(tmp007_avgs))
++			return -EINVAL;
+ 		*val = tmp007_avgs[conv_rate][0];
+ 		*val2 = tmp007_avgs[conv_rate][1];
+ 
+-- 
+2.55.0
+

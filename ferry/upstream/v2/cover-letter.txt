@@ -1,0 +1,36 @@
+iio: fix out-of-bounds reads of sampling_frequency
+
+Four drivers index a sampling frequency table with a rate field read
+from the chip, without checking it against the table. A chip left at
+a rate the table does not describe, for example by firmware before the
+driver probed, makes a read of sampling_frequency return memory past
+the end of the table, or before its start for adxl313. Each patch
+returns -EINVAL for such a rate; hmc5843 also masks the rate field,
+which it did not do.
+
+The bugs were found by a test harness that runs each driver's
+unmodified source against simulated chips with random register
+contents, with UBSAN enabled, and also runs the same source as a
+user-space process on another OS and compares the two. hmc5843's read
+is not visible to UBSAN, since its table is reached through a pointer;
+the comparison found it.
+
+Tested on Linux 6.8 with each driver bound to a simulated chip, with
+and without its fix. Without it, UBSAN reports the index out of range
+(tmp006, tmp007, adxl313), and hmc5843 reads values such as
+-1461469528.020621. With it, the file fails with -EINVAL, or for
+hmc5843 reads the rate set at probe, and UBSAN is quiet. Not tested
+on hardware.
+
+The patches, and the harness that found the bugs, were written with
+the help of an AI coding assistant (Claude).
+
+Changes in v2:
+- Sent as one series (Andy).
+- Moved the notes on how the bugs were found and tested out of the
+  commit messages, into this letter (Andy).
+
+v1:
+tmp006, tmp007: https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/
+hmc5843: https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/
+adxl313: https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/

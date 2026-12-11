@@ -56,3 +56,22 @@ were set, which UBSAN cannot see (the table is reached through a pointer), and w
 the rate probe set; without the adxl313 fix it read 1768697701.796423534 and UBSAN reported index
 out of range, and with it the file fails with -EINVAL for rate codes below 6 and UBSAN is silent.
 None of the eight was tested on hardware.
+
+## v2, drafted 12 Dec 2026, not sent yet
+
+Andy Shevchenko asked for two changes. First, the paragraphs on how each bug was found and
+tested, and the AI note, move out of the commit messages into the comment block. Second, the
+patches that fix the same problem go out as one series. `v2/` holds tmp006, tmp007, hmc5843
+and adxl313 as one series with `cover-letter.txt`, and tsl2583 alone with `tsl2583-notes.txt`.
+The code is the same as v1. ads1100 waits until the review settles how to fix it. Send v2 only
+after Jonathan Cameron has had a few days to comment, as a new thread.
+
+In the kernel clone, after `git am` (which drops anything below `---`):
+
+    git am --signoff ferry/upstream/v2/000[1-4]-*.patch
+    git format-patch -v2 --cover-letter -4 -o out/oob
+    # cover-letter.txt: its first line replaces *** SUBJECT HERE ***, the rest *** BLURB HERE ***
+    git am --signoff ferry/upstream/v2/0005-*.patch
+    git notes add -F ferry/upstream/v2/tsl2583-notes.txt
+    git format-patch -v2 --notes -1 -o out/tsl2583
+    scripts/checkpatch.pl out/*/*.patch && scripts/get_maintainer.pl out/oob/*.patch
