@@ -262,6 +262,18 @@ DRIVERS = {
     # the IIO mounting matrix (identity without a device-tree property, as on a new_device client)
     "ak8974": dict(file="ak8974", addr=0x0e, mode="byte", pins={0x0f: (0x00, 0x48)}, settle_ms=0),
     "ak8975": dict(file="ak8975", addr=0x0c, mode="byte", pins={0x00: (0x00, 0x48)}, settle_ms=0),
+    # drivers Kbuild splits in two modules, the core and its I2C glue (named here by the glue)
+    "adxl313": dict(file="adxl313_i2c", core="adxl313_core", addr=0x53, mode="byte", pins={}, settle_ms=0),
+    "bme680": dict(file="bme680_i2c", core="bme680_core", addr=0x76, mode="byte", pins={0xd0: (0x00, 0x61)}, settle_ms=0),
+    "mma7455": dict(file="mma7455_i2c", core="mma7455_core", addr=0x1d, mode="byte", pins={0x0f: (0x00, 0x55)}, settle_ms=0),
+    "bmg160": dict(file="bmg160_i2c", core="bmg160_core", addr=0x68, mode="byte", pins={0x00: (0x00, 0x0f)}, settle_ms=0),
+    "sps30": dict(file="sps30_i2c", core="sps30", addr=0x69, mode="byte", pins={}, settle_ms=0),
+    "fxos8700": dict(file="fxos8700_i2c", core="fxos8700_core", addr=0x1e, mode="byte", pins={0x0d: (0x00, 0xc7)}, settle_ms=0),
+    "bmc150_magn": dict(file="bmc150_magn_i2c", core="bmc150_magn", addr=0x10, mode="byte", pins={0x40: (0x00, 0x32)}, settle_ms=0),
+    "hmc5843": dict(file="hmc5843_i2c", core="hmc5843_core", addr=0x1e, mode="byte", pins={0x0a: (0x00, 0x48), 0x0b: (0x00, 0x34), 0x0c: (0x00, 0x33)}, settle_ms=0,
+                    linux_bug={"iio/in_magn_sampling_frequency": "still in torvalds/master (read_raw() indexes the 7-row "
+                               "regval_to_samp_freq with all of CONFIG_REG_A >> 2, its rate bits unmasked)"}),
+    "ms5611": dict(file="ms5611_i2c", core="ms5611_core", addr=0x77, mode="byte", pins={}, settle_ms=0),
     "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
     "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 
@@ -303,7 +315,7 @@ DRIVERS = {
     # v6.8's vrm_show() reads the hwmon device's drvdata, the I2C client, as its own data: what
     # it prints is a byte of struct i2c_client, which differs between kernels (fixed upstream)
     "lm87": dict(file="lm87", addr=0x2c, mode="byte", pins={}, settle_ms=0,
-                 fixed_upstream={"hwmon/vrm": "5b51ff0887b9 (vrm_show() reads struct i2c_client as struct lm87_data)"}),
+                 linux_bug={"hwmon/vrm": "fixed by 5b51ff0887b9 (vrm_show() reads struct i2c_client as struct lm87_data)"}),
     "lm93": dict(file="lm93", addr=0x2c, mode="byte", pins={}, settle_ms=0),
     "smsc47m192": dict(file="smsc47m192", addr=0x2c, mode="byte", pins={}, settle_ms=0),
     # PMBus drivers, each linked with Linux's PMBus core (unmodified); mp5023 binds by its OF compatible
@@ -474,7 +486,8 @@ def write_states(states, d):
 def ub_both(drv, lsan, qnx_san):
     """sites in the driver's own code that both sides' UBSAN caught: lsan is Linux's, over all
     states (the kernel reports a site once per module load), qnx_san one state's lines"""
-    return sorted(k for k in san_sites(qnx_san) if k in lsan and f" at {drv['file']}.c:" in k)
+    own = [f" at {src}.c:" for src in (drv["file"], drv.get("core")) if src]   # core: a split driver's
+    return sorted(k for k in san_sites(qnx_san) if k in lsan and any(o in k for o in own))
 
 
 def run(cmd, script):
@@ -616,15 +629,15 @@ def findings(files):
     return out
 
 
-def fixed_upstream(drv, diffs):
-    """the reasons, when every difference is in a file that a Linux bug fixed after v6.8 makes read
-    memory that is not the driver's (drv["fixed_upstream"]: {file: commit and why}); the bus must
-    agree"""
-    known = drv.get("fixed_upstream", {})
+def linux_bug(drv, diffs):
+    """the reasons, when every difference is in a file that a Linux bug makes read memory that is
+    not the driver's, where UBSAN cannot see it (drv["linux_bug"]: {file: fixed by what, or still
+    upstream, and why}); the bus must agree"""
+    known = drv.get("linux_bug", {})
     labels = [d.split(": ", 1)[0].removeprefix("after/") for d in diffs]      # after/: the write-back pass's
     if not labels or not all(lb in known for lb in labels):
         return []
-    return sorted({f"{lb}: Linux bug fixed by {known[lb]}" for lb in labels})
+    return sorted({f"{lb}: Linux bug {known[lb]}" for lb in labels})
 
 
 def judge(name, n, seed, write=False):
@@ -650,7 +663,7 @@ def judge(name, n, seed, write=False):
         timing = cls == "timing"
         # values read after undefined behaviour that both sides' UBSAN caught in the driver's
         # own code (an index past an array reads whatever lies beyond it) need not agree
-        ub = ub_both(drv, lsan, qx_runs[i][2]) or fixed_upstream(drv, d)
+        ub = ub_both(drv, lsan, qx_runs[i][2]) or linux_bug(drv, d)
         undefined = cls == "differ" and bool(ub)
         results.append(dict(state=i, same=not d, timing=timing, undefined=undefined, ub=ub, cls=cls, diffs=d,
                             probe=lx_runs[i][0].get("probe"),

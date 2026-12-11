@@ -52,6 +52,15 @@ FINDINGS = [
          text="A 4-bit register field indexes a 10-entry table: chip values 10 to 15 read kernel memory into "
               "sysfs (Linux printed 1685091679). temp3_auto_pwm_min also reads row 2 of a 2-row array. Both "
               "UBSANs report both. Still in torvalds/master; the interval fix is drafted and checked on Linux.", driver="lm93", cls="undefined"),
+    dict(kind="bug", title="hmc5843: sampling_frequency reads past its table",
+         text="read_raw() shifts all of CONFIG_REG_A right by 2, the rate bits unmasked: with any of bits 7 to 5 set, "
+              "the index passes the 7-row table, through a pointer UBSAN cannot bound, and Linux and QNX print different "
+              "memory. All 41 differing states have such a value, and none of the 9 identical ones. Since 2014. Still in torvalds/master.",
+         driver="hmc5843", cls="undefined"),
+    dict(kind="bug", title="adxl313: sampling_frequency reads before its table",
+         text="The 4-bit rate field of BW_RATE, minus 6, indexes a 10-row table: a rate code of 0 to 5 reads before it. "
+              "Only a chip that returns such a code triggers it. Both UBSANs report it at the same line. Still in torvalds/master.",
+         driver="adxl313", cls="undefined"),
     dict(kind="fixed", title="lm87: vrm reads the I2C client as driver data",
          text="vrm_show() takes the hwmon device's drvdata, the I2C client, as struct lm87_data and prints a "
               "byte of it: 255 on Linux, 0 under Ferry. Fixed upstream after v6.8 (5b51ff0887b9).",
@@ -372,7 +381,7 @@ function drawDetail() {
   const s = shown.get(currentState);
   let body = "";
   if (s) {
-    const extra = [...s.ub.map((u) => `UBSAN, both sides: ${esc(u)}`), ...s.findings.map(esc), s.note && esc(s.note)].filter(Boolean);
+    const extra = [...s.ub.map((u) => u.includes(": Linux bug ") ? `Known Linux bug, out of UBSAN's sight: ${esc(u)}` : `UBSAN, both sides: ${esc(u)}`), ...s.findings.map(esc), s.note && esc(s.note)].filter(Boolean);
     body = `<div class="section">State ${s.state}: ${NAMES[s.cls]}</div>${extra.map((x) => `<div class="small">${x}</div>`).join("")}
       <table><colgroup><col style="width:34%"><col><col></colgroup><tr><th>file</th><th>Linux</th><th>QNX</th></tr>
       ${s.files.map(([l, a, b]) => `<tr class="${a === b ? "" : "diff"}"><td>${esc(l)}</td>${cellOf(a)}${cellOf(b)}</tr>`).join("")}</table>

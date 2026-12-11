@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from judge import (DRIVERS, FERRY, LINUX_BUILD, QNX_DIR, REPO, RESULTS, RunError, compare,  # noqa: E402
-                   fixed_upstream, linux_script, make_states, parse, qnx_script, run, san_sites, to_qnx, ub_both,
+                   linux_bug, linux_script, make_states, parse, qnx_script, run, san_sites, to_qnx, ub_both,
                    unload_others, write_states)
 
 OUT = REPO / "results" / "ferry-bench"
@@ -52,7 +52,7 @@ def verdict(drv, a, b, lsan):
     if b is None:
         return "incomplete", ["run incomplete"]
     diffs, cls = compare(a, b)
-    if cls == "differ" and (ub_both(drv, lsan, b[2]) or fixed_upstream(drv, diffs)):
+    if cls == "differ" and (ub_both(drv, lsan, b[2]) or linux_bug(drv, diffs)):
         cls = "undefined"
     return cls, diffs
 

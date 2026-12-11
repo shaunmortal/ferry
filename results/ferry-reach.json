@@ -254,18 +254,8 @@
   {
    "driver": "adxl313_i2c",
    "source": "drivers/iio/accel/adxl313_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "adxl312_readable_regs_table",
-    "adxl312_writable_regs_table",
-    "adxl313_core_probe",
-    "adxl313_readable_regs_table",
-    "adxl313_writable_regs_table",
-    "adxl314_readable_regs_table",
-    "adxl314_writable_regs_table",
-    "adxl31x_chip_info"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "adxl345_i2c",
@@ -476,35 +466,20 @@
   {
    "driver": "bmc150_magn_i2c",
    "source": "drivers/iio/magnetometer/bmc150_magn_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "bmc150_magn_pm_ops",
-    "bmc150_magn_probe",
-    "bmc150_magn_regmap_config",
-    "bmc150_magn_remove"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "bme680_i2c",
    "source": "drivers/iio/chemical/bme680_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "bme680_core_probe",
-    "bme680_regmap_config"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "bmg160_i2c",
    "source": "drivers/iio/gyro/bmg160_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "bmg160_core_probe",
-    "bmg160_core_remove",
-    "bmg160_pm_ops"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "bmi160_i2c",
@@ -765,12 +740,8 @@
   {
    "driver": "fxos8700_i2c",
    "source": "drivers/iio/imu/fxos8700_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "fxos8700_core_probe",
-    "fxos8700_regmap_config"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "g760a",
@@ -844,13 +815,8 @@
   {
    "driver": "hmc5843_i2c",
    "source": "drivers/iio/magnetometer/hmc5843_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "hmc5843_common_probe",
-    "hmc5843_common_remove",
-    "hmc5843_pm_ops"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "hp03",
@@ -1686,13 +1652,8 @@
   {
    "driver": "mma7455_i2c",
    "source": "drivers/iio/accel/mma7455_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "mma7455_core_probe",
-    "mma7455_core_regmap",
-    "mma7455_core_remove"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "mma7660",
@@ -1807,11 +1768,8 @@
   {
    "driver": "ms5611_i2c",
    "source": "drivers/iio/pressure/ms5611_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "ms5611_probe"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "ms5637",
@@ -2129,11 +2087,8 @@
   {
    "driver": "sps30_i2c",
    "source": "drivers/iio/chemical/sps30_i2c.c",
-   "judged": false,
-   "result": "link fails",
-   "missing": [
-    "sps30_probe"
-   ]
+   "judged": true,
+   "result": "links"
   },
   {
    "driver": "srf08",
@@ -2703,8 +2658,8 @@
  ],
  "counts": {
   "compile fails": 95,
-  "links": 241,
-  "link fails": 35
+  "links": 250,
+  "link fails": 26
  },
  "blockers": [
   [
@@ -2860,38 +2815,6 @@
    1
   ],
   [
-   "adxl312_readable_regs_table",
-   1
-  ],
-  [
-   "adxl312_writable_regs_table",
-   1
-  ],
-  [
-   "adxl313_core_probe",
-   1
-  ],
-  [
-   "adxl313_readable_regs_table",
-   1
-  ],
-  [
-   "adxl313_writable_regs_table",
-   1
-  ],
-  [
-   "adxl314_readable_regs_table",
-   1
-  ],
-  [
-   "adxl314_writable_regs_table",
-   1
-  ],
-  [
-   "adxl31x_chip_info",
-   1
-  ],
-  [
    "adxl345_core_probe",
    1
   ],
@@ -2945,42 +2868,6 @@
   ],
   [
    "function has_acpi_companion",
-   1
-  ],
-  [
-   "bmc150_magn_pm_ops",
-   1
-  ],
-  [
-   "bmc150_magn_probe",
-   1
-  ],
-  [
-   "bmc150_magn_regmap_config",
-   1
-  ],
-  [
-   "bmc150_magn_remove",
-   1
-  ],
-  [
-   "bme680_core_probe",
-   1
-  ],
-  [
-   "bme680_regmap_config",
-   1
-  ],
-  [
-   "bmg160_core_probe",
-   1
-  ],
-  [
-   "bmg160_core_remove",
-   1
-  ],
-  [
-   "bmg160_pm_ops",
    1
   ],
   [
@@ -3060,27 +2947,7 @@
    1
   ],
   [
-   "fxos8700_core_probe",
-   1
-  ],
-  [
-   "fxos8700_regmap_config",
-   1
-  ],
-  [
    "header linux/clk.h",
-   1
-  ],
-  [
-   "hmc5843_common_probe",
-   1
-  ],
-  [
-   "hmc5843_common_remove",
-   1
-  ],
-  [
-   "hmc5843_pm_ops",
    1
   ],
   [
@@ -3168,18 +3035,6 @@
    1
   ],
   [
-   "mma7455_core_probe",
-   1
-  ],
-  [
-   "mma7455_core_regmap",
-   1
-  ],
-  [
-   "mma7455_core_remove",
-   1
-  ],
-  [
    "header linux/of_irq.h",
    1
   ],
@@ -3248,10 +3103,6 @@
    1
   ],
   [
-   "ms5611_probe",
-   1
-  ],
-  [
    "ms_sensors_read_temp_and_pressure",
    1
   ],
@@ -3313,10 +3164,6 @@
   ],
   [
    "function __stringify",
-   1
-  ],
-  [
-   "sps30_probe",
    1
   ],
   [

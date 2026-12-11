@@ -1,6 +1,6 @@
 # Fixes for Linux, not yet sent
 
-One series and four single patches:
+One series and six single patches:
 
 | Series | Patches | To | Cc |
 |---|---|---|---|
@@ -9,6 +9,8 @@ One series and four single patches:
 | tsl2583 | `0004-iio-light-tsl2583-…` | Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
 | hwmon | `0001-hwmon-adm1029-…` | Guenter Roeck <linux@roeck-us.net> | Corentin Labbe <clabbe.montjoie@gmail.com>, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org |
 | lm93 | `0005-hwmon-lm93-…` | Guenter Roeck <linux@roeck-us.net> | linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org |
+| hmc5843 | `0006-iio-magnetometer-hmc5843-…` | Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
+| adxl313 | `0007-iio-accel-adxl313-…` | Lucas Stankus <lucas.p.stankus@gmail.com>, Jonathan Cameron <jic23@kernel.org> | David Lechner <dlechner@baylibre.com>, Nuno Sá <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org |
 
 The lists come from torvalds/master's `MAINTAINERS` (`get_maintainer.pl`, 11 Dec 2026). The patches were written with an AI coding assistant,
 and each says so. The kernel's rules for that (`Documentation/process/coding-assistants.rst`,
@@ -23,7 +25,7 @@ patch and answer review for it. So the patches carry no `Signed-off-by:`. Before
 3. Run `scripts/get_maintainer.pl out/<patch>` in that tree, since the lists above may have changed.
 4. Send with `git send-email --to=… --cc=… out/<patch>`. Send each row as its own mail thread.
 
-All six are regular bugs, not vulnerabilities, under `Documentation/process/threat-model.rst`:
+All eight are regular bugs, not vulnerabilities, under `Documentation/process/threat-model.rst`:
 they need a chip that reports register values the driver's tables do not cover, which the threat
 model counts as a non-conforming device, or (adm1029) leak a few bytes that happen to lie past the
 driver's data, a random information leak.
@@ -42,4 +44,10 @@ the judge first saw the bug (`tools/judge.py`, seed 1): without the fix UBSAN re
 of range in each, and tmp006's `sampling_frequency` reads -1460450344.020621, bytes from past the
 table; with it `sampling_frequency` fails with -EINVAL, adm1029's `fan1_min` and `fan2_min` read
 1002 and 12533, and UBSAN is silent. The adm1029 patch does not apply to v6.8 as it is, so the same
-change was made by hand there. None of the six was tested on hardware.
+change was made by hand there. The hmc5843 and adxl313 fixes were checked the same way, on the judge's first five states
+(the fixed core module swapped in for the judge's, then put back): without the hmc5843
+fix `sampling_frequency` read values such as -1461469528.020621 wherever bits 7:5 of CONFIG_REG_A
+were set, which UBSAN cannot see (the table is reached through a pointer), and with it 10.000000,
+the rate probe set; without the adxl313 fix it read 1768697701.796423534 and UBSAN reported index
+out of range, and with it the file fails with -EINVAL for rate codes below 6 and UBSAN is silent.
+None of the eight was tested on hardware.

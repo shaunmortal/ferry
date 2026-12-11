@@ -17,8 +17,10 @@ SHIM    := $(patsubst src/%.c,$(OUT)/shim/%.o,$(wildcard src/*.c))
 # two modules, the core with its regmap and the I2C glue; one process holds both here)
 bmp280-objs := bmp280-core bmp280-regmap bmp280-i2c
 # Linux's own driver libraries, unmodified, in one archive every driver links: a driver takes only
-# the members it uses (hwmon-vid's VID decoding, the PMBus core)
-LIBS    := hwmon-vid pmbus_core
+# the members it uses (hwmon-vid's VID decoding, the PMBus core, and the core of each driver Kbuild
+# splits in two modules, the core and its I2C glue, as here: ferry-<driver>_i2c links its core)
+SPLIT   := adxl313_core bme680_core mma7455_core bmg160_core sps30 fxos8700_core bmc150_magn hmc5843_core ms5611_core
+LIBS    := hwmon-vid pmbus_core $(SPLIT)
 DRIVERS := $(filter-out $(bmp280-objs) $(LIBS),$(notdir $(basename $(wildcard $(LINUX)/*/*.c $(LINUX)/*/*/*.c)))) bmp280
 vpath %.c $(sort $(dir $(wildcard $(LINUX)/*/*.c $(LINUX)/*/*/*.c)))
 

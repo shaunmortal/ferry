@@ -794,6 +794,20 @@
     "same": 10
    },
    "first": null
+  },
+  "ms5611": {
+   "counts": {
+    "same": 9,
+    "differ": 1
+   },
+   "first": {
+    "state": 5,
+    "diffs": [
+     "after/iio/in_pressure_input: linux '37.888000\\\\n' qnx '(absent)'",
+     "after/iio/in_pressure_oversampling_ratio: linux '4096\\\\n' qnx '(absent)'",
+     "after/iio/in_pressure_scale: linux '0.001000\\\\n' qnx '(absent)'"
+    ]
+   }
   }
  },
  "caught_by": [
@@ -839,6 +853,7 @@
   "mp2888",
   "mp2975",
   "mp5990",
+  "ms5611",
   "opt3001",
   "sht21",
   "si7005",

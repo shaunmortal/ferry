@@ -1,0 +1,51 @@
+From b4f9b64de71551d32b25cabc7a4fe382c4fc0ee5 Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Fri, 11 Dec 2026 17:10:16 +0530
+Subject: [PATCH] iio: accel: adxl313: fix out-of-bounds read of
+ sampling_frequency
+
+adxl313_read_raw() subtracts ADXL313_RATE_BASE (6) from the 4-bit rate
+field of BW_RATE and uses the result to index adxl313_odr_freqs[],
+whose first row is rate code 6. A chip whose rate code is 0 to 5 sends
+a read of sampling_frequency before the start of the table (6.8 line
+numbers):
+
+  UBSAN: array-index-out-of-bounds in drivers/iio/accel/adxl313_core.c:291:27
+  index -3 is out of range for type 'int [10][2]'
+
+and sysfs reports whatever precedes it.
+
+Return -EINVAL for a rate code below the table.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested on Linux 6.8 with a simulated chip, with and without the fix:
+the file now fails with -EINVAL for those rate codes and UBSAN stays
+quiet. Not tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: 636d44633039 ("iio: accel: Add driver support for ADXL313")
+---
+ drivers/iio/accel/adxl313_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
+index 6dc918c..d9483f5 100644
+--- a/drivers/iio/accel/adxl313_core.c
++++ b/drivers/iio/accel/adxl313_core.c
+@@ -648,6 +648,8 @@ static int adxl313_read_raw(struct iio_dev *indio_dev,
+ 			return ret;
+ 
+ 		ret = FIELD_GET(ADXL313_RATE_MSK, regval) - ADXL313_RATE_BASE;
++		if (ret < 0)
++			return -EINVAL;
+ 		*val = adxl313_odr_freqs[ret][0];
+ 		*val2 = adxl313_odr_freqs[ret][1];
+ 		return IIO_VAL_INT_PLUS_MICRO;
+-- 
+2.55.0
+

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bench import verdict  # noqa: E402
-from judge import DRIVERS, collapse, compare, fixed_upstream  # noqa: E402
+from judge import DRIVERS, collapse, compare, linux_bug, san_sites, ub_both  # noqa: E402
 from report import qnx_side  # noqa: E402
 
 DRV = dict(file="tmp006")
@@ -59,15 +59,23 @@ def test_report_rebuilds_qnx_side_from_diff_lines():
 
 
 
-def test_fixed_upstream_explains_only_its_own_files_and_never_the_bus():
+def test_linux_bug_explains_only_its_own_files_and_never_the_bus():
     lm87 = DRIVERS["lm87"]
-    assert fixed_upstream(lm87, ["hwmon/vrm: linux '255' qnx '0'"])
-    assert not fixed_upstream(lm87, ["hwmon/vrm: linux '255' qnx '0'", "bus: linux [] qnx []"])
-    assert not fixed_upstream(lm87, ["hwmon/in0_input: linux '1' qnx '2'"])
-    assert not fixed_upstream(DRIVERS["tmp102"], ["hwmon/vrm: linux '255' qnx '0'"])
+    assert linux_bug(lm87, ["hwmon/vrm: linux '255' qnx '0'"])
+    assert not linux_bug(lm87, ["hwmon/vrm: linux '255' qnx '0'", "bus: linux [] qnx []"])
+    assert not linux_bug(lm87, ["hwmon/in0_input: linux '1' qnx '2'"])
+    assert not linux_bug(DRIVERS["tmp102"], ["hwmon/vrm: linux '255' qnx '0'"])
     # the write-back pass reads each file again after writing it, as after/<file>
-    assert fixed_upstream(lm87, ["after/hwmon/vrm: linux '255' qnx '0'", "hwmon/vrm: linux '255' qnx '0'"])
-    assert not fixed_upstream(lm87, ["after/hwmon/in0_input: linux '1' qnx '2'"])
+    assert linux_bug(lm87, ["after/hwmon/vrm: linux '255' qnx '0'", "hwmon/vrm: linux '255' qnx '0'"])
+    assert not linux_bug(lm87, ["after/hwmon/in0_input: linux '1' qnx '2'"])
+
+
+def test_ub_both_counts_a_split_drivers_core_as_its_own_code():
+    lsan = set(san_sites(["UBSAN: array-index-out-of-bounds in /b/adxl313_core.c:291:27"]))
+    qnx = ["../x/adxl313_core.c:291:27: runtime error: index -3 out of bounds for type 'int [10][2]'"]
+    assert ub_both(DRIVERS["adxl313"], lsan, qnx)
+    assert not ub_both(DRIVERS["tmp102"], lsan, qnx)
+
 
 if __name__ == "__main__":
     tests = [(k, v) for k, v in globals().items() if k.startswith("test_")]
