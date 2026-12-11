@@ -324,7 +324,7 @@ PAGE = """<!DOCTYPE html>
   .log-item.bug { border-color: var(--bad); } .log-item.fixed { border-color: var(--accent); } .log-item.qnx { border-color: var(--warn); } .log-item.ferry { border-color: var(--ink); }
   .log-item b { display: block; font: 500 14px var(--sans); }
   .log-item p { margin: 4px 0; font-size: 14px; color: var(--muted); }
-  .link { border: 0; background: none; padding: 0; color: var(--accent); font: 13px var(--mono); }
+  .link { border: 0; background: none; padding: 0; color: var(--accent); font: 13px var(--mono); text-decoration: none; }
   .link:hover { text-decoration: underline; }
   .kind { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
@@ -432,7 +432,7 @@ function drawDetail() {
     <div class="small">${d.shown.length < d.states ? `Shown: every state that is not identical, then the first identical ones (${d.shown.length} of ${d.states}).` : ""}</div>${body}`;
 }
 $("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug, found and fixed" }[f.kind]}</span>
-  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">fix sent to the maintainers, 11 Dec 2026</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
+  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">fix sent upstream, 11 Dec 2026</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
 
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
@@ -459,7 +459,7 @@ function drawBench() {
   const real = B.mutants.filter((m) => m.id !== "control"), control = B.mutants.find((m) => m.id === "control");
   const caught = real.filter((m) => m.caught_by.length);
   const w = B.write, wtotal = Object.values(w.counts).reduce((x, y) => x + y, 0);
-  // ak8975's one control difference is explained in the README (its 50 ms autosuspend timer); any other is news
+  // ak8975's one control difference is explained in EVIDENCE.md (its 50 ms autosuspend timer); any other is news
   const controlText = (by) => !by.length ? "no difference" : by.join() === "ak8975" ? "different only in one ak8975 state, where its 50 ms runtime-PM autosuspend fired between two reads (paced, Linux differs from itself the same way)" : `differences! ${esc(by.join(", "))}`;
   const explained = (c) => (c.same || 0) + (c.timing || 0) + (c.undefined || 0) + (c["zero-length"] || 0);
   const tile = (label, big, of, text) => `<div class="tile"><p class="label">${label}</p><div class="big">${big}<small> / ${of}</small></div><div class="small">${text}</div></div>`;

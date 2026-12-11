@@ -23,15 +23,21 @@ def row(j):
     return n, bound, counts, notes
 
 
-def checks():
-    """one line: every sysfs result and I2C transaction compared, Linux against QNX, in the judge's
-    results and its write-back pass's"""
+def compared():
+    """(sysfs results, I2C transactions) compared, Linux against QNX, in the judge's results and its
+    write-back pass's"""
     files = bus = 0
     for d in ("judge", "judge-write"):
         for f in (RESULTS.parent / d).glob("*.json"):
             for r in json.loads(f.read_text())["results"]:
                 files += len(r["linux"])
                 bus += len(r.get("linux_bus") or [])
+    return files, bus
+
+
+def checks():
+    """one line: every sysfs result and I2C transaction compared"""
+    files, bus = compared()
     return f"{files:,} sysfs results and {bus:,} I2C transactions compared, Linux against QNX"
 
 

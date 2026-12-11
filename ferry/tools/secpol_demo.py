@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """secpol, enforced: ferry_si7020_t and ferry_tmp102_t are restricted types on the target (see
-README, secpol), and each may attach only its own driver's sysfs paths. This starts ferry-si7020
+EVIDENCE.md, secpol), and each may attach only its own driver's sysfs paths. This starts ferry-si7020
 and ferry-tmp102 each in its own type (both bind and serve), then ferry-tmp102 in si7020's type
 (QNX refuses its paths), then ferry-tmp102 as root, whose type is unrestricted (it binds again:
 what stops it is the policy). Saved to results/secpol-demo.json.

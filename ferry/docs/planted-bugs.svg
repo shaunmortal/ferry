@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="516" viewBox="0 0 1000 516" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Bugs planted in Ferry&#x27;s shim and how many drivers exposed each to the judge</title>
+<rect width="1000" height="516" rx="16" fill="#f0f1fa"/>
+<text x="24" y="36" font-size="18" fill="#14162b" font-weight="600" text-anchor="start">Bugs planted in Ferry&#x27;s shim, one at a time</text>
+<text x="24" y="58" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">Bar: the judged drivers that use the broken code. Filled: those whose results then differed from Linux.</text>
+<text x="24" y="92" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">regmap-endian</text>
+<rect x="300" y="80" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 80H755.3Q758.3 80 758.3 83V91Q758.3 94 755.3 94H300Z" fill="#1a2ffb"/>
+<text x="814" y="92" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 11 of 12</text>
+<text x="24" y="120" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">regmap-update-always-writes</text>
+<rect x="300" y="108" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 108H611.8Q614.8 108 614.8 111V119Q614.8 122 611.8 122H300Z" fill="#1a2ffb"/>
+<text x="814" y="120" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 17 of 27</text>
+<text x="24" y="148" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">regmap-volatile-cached</text>
+<rect x="300" y="136" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 136H337.0Q340.0 136 340.0 139V147Q340.0 150 337.0 150H300Z" fill="#1a2ffb"/>
+<text x="814" y="148" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 2 of 25</text>
+<text x="24" y="176" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">smbus-word-byte-order</text>
+<rect x="300" y="164" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 164H730.8Q733.8 164 733.8 167V175Q733.8 178 730.8 178H300Z" fill="#1a2ffb"/>
+<text x="814" y="176" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 59 of 68</text>
+<text x="24" y="204" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">smbus-block-short</text>
+<rect x="300" y="192" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 192H663.7Q666.7 192 666.7 195V203Q666.7 206 663.7 206H300Z" fill="#1a2ffb"/>
+<text x="814" y="204" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 11 of 15</text>
+<text x="24" y="232" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">iio-negative-micro</text>
+<rect x="300" y="220" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 220H305.5Q308.5 220 308.5 223V231Q308.5 234 305.5 234H300Z" fill="#1a2ffb"/>
+<text x="814" y="232" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 1 of 59</text>
+<text x="24" y="260" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">iio-fraction-negative-zero</text>
+<rect x="300" y="248" width="500" height="14" rx="3" fill="#dde1fd"/>
+<text x="814" y="260" font-size="13" fill="#5b6078" font-weight="600" text-anchor="start">not caught (20 drivers)</text>
+<text x="24" y="288" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">sign-extend-off-by-one</text>
+<rect x="300" y="276" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 276H741.4Q744.4 276 744.4 279V287Q744.4 290 741.4 290H300Z" fill="#1a2ffb"/>
+<text x="814" y="288" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 24 of 27</text>
+<text x="24" y="316" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">div-round-closest-truncates</text>
+<rect x="300" y="304" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 304H599.3Q602.3 304 602.3 307V315Q602.3 318 599.3 318H300Z" fill="#1a2ffb"/>
+<text x="814" y="316" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 26 of 43</text>
+<text x="24" y="344" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">hwmon-ignores-is-visible</text>
+<rect x="300" y="332" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 332H403.1Q406.1 332 406.1 335V343Q406.1 346 403.1 346H300Z" fill="#1a2ffb"/>
+<text x="814" y="344" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 7 of 33</text>
+<text x="24" y="372" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">pm-no-parent-resume</text>
+<rect x="300" y="360" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 360H404.1Q407.1 360 407.1 363V371Q407.1 374 404.1 374H300Z" fill="#1a2ffb"/>
+<text x="814" y="372" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 3 of 14</text>
+<text x="24" y="400" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">pm-autosuspend-at-once</text>
+<rect x="300" y="388" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 388H689.9Q692.9 388 692.9 391V399Q692.9 402 689.9 402H300Z" fill="#1a2ffb"/>
+<text x="814" y="400" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 11 of 14</text>
+<text x="24" y="428" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">msleep-returns-at-once</text>
+<rect x="300" y="416" width="500" height="14" rx="3" fill="#dde1fd"/>
+<text x="814" y="428" font-size="13" fill="#5b6078" font-weight="600" text-anchor="start">not caught (45 drivers)</text>
+<text x="24" y="456" font-size="13" fill="#14162b" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">kstrto-rejects-newline</text>
+<rect x="300" y="444" width="500" height="14" rx="3" fill="#dde1fd"/>
+<path d="M300 444H747.8Q750.8 444 750.8 447V455Q750.8 458 747.8 458H300Z" fill="#1a2ffb"/>
+<text x="814" y="456" font-size="13" fill="#14162b" font-weight="400" text-anchor="start">caught by 55 of 61</text>
+<line x1="24" x2="976" y1="476" y2="476" stroke="#d9dcef"/>
+<text x="24" y="498" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">The unchanged shim, run the same way: 0 of 232 drivers differ from Linux.</text>
+</svg>

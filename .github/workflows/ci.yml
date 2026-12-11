@@ -16,14 +16,18 @@ jobs:
           python3 ferry/tools/report.py
           python3 -c "import re, sys; h = open('results/ferry-report.html').read(); open(sys.argv[1], 'w').write('\n'.join(re.findall(r'<script>(.*?)</script>', h, re.S)))" "$RUNNER_TEMP/report.js"
           node --check "$RUNNER_TEMP/report.js"
-      - name: The README's totals are the stored results' totals
+      - name: The totals in README and EVIDENCE are the stored results' totals
         run: |
           total="$(python3 ferry/tools/summary.py | tail -1)"
           echo "$total"
-          grep -qF "$total" README.md
+          grep -qF "$total" EVIDENCE.md
           checks="$(python3 ferry/tools/summary.py --checks)"
           echo "$checks"
           grep -qF "$checks" README.md
+      - name: The README's charts are drawn from the stored results
+        run: |
+          python3 ferry/tools/figures.py
+          git diff --exit-code -- ferry/docs
       - name: Linux-side tools build without warnings
         run: |
           for t in ferry-cat ferry-sensors; do
