@@ -7,7 +7,7 @@ platforms: QEMU
 published: YYYY-MM-DD
 featured: false
 status: draft
-authors: Ferry authors
+authors: Ayush Kumar
 feedback_link: https://github.com/qnx/codelabs/issues
 
 # Run Unmodified Linux I2C Sensor Drivers on QNX 8.0
