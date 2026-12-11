@@ -29,12 +29,14 @@ Linux. A driver that crashes takes down its own process and nothing else.
 - A simulated I2C bus, written with the QNX I2C DDK, with one simulated chip on it.
 - The Linux v6.8 `si7020` humidity and temperature driver running as a QNX process.
 - The same driver supervised by QNX's System Launch and Monitor (SLM), in its own secpol type.
+- A security policy that lets each driver reach its own sysfs paths and nothing else.
 
 ### What you'll learn
 
 - How a Linux I2C driver is shaped (`probe()`, an id table, sysfs attributes).
 - How a resource manager can stand in for sysfs.
 - How SLM restarts a driver that dies, while the others keep running.
+- How secpol learns what a driver needs, and then enforces it.
 - How to check that a port behaves exactly like the original.
 
 ### What you'll need
@@ -219,6 +221,94 @@ Positive
 calls a missing callback through a NULL pointer when you read a tsl2561 event file. On Linux that
 is a kernel oops. On QNX one process dies, SLM restarts it, and the other two drivers never stop.
 
+## Lock the driver down with secpol
+Duration: 10:00
+
+This step needs a target image made with `mkqnximage --secpol=open`. On such an image
+`secpolgenerate` runs the security policy: every type is unrestricted unless
+`/data/var/secpol/config` says otherwise, and it records what each type does.
+
+While SLM runs si7020 in `ferry_si7020_t`, read a few of its files, then ask what the type used:
+
+```bash
+cat /dev/secpolgenerate/policy
+```
+
+The rules for `ferry_si7020_t` say what a driver process needs, and nothing more: to attach its
+own sysfs paths, to connect to the bus process and to the filesystem it loads its libraries from,
+and a few abilities a resource manager uses.
+
+```
+allow_attach ferry_si7020_t {
+    /sys/bus/i2c/devices/1-0040/name
+    /sys/bus/iio/devices/iio:device0/in_temp_raw
+    ...
+};
+allow ferry_si7020_t self:ability {
+    pathspace
+    channel_connect:user_root_t,devb_t
+    ...
+};
+```
+
+Ferry keeps the learned rules of three drivers in `ferry/secpol/ferry-drivers.secpol`. Compile
+them on the host and install them where `secpolgenerate` loads its policy at boot:
+
+```bash
+secpolcompile -o secpol.bin ferry/secpol/ferry-drivers.secpol
+scp secpol.bin root@<target>:/data/var/secpol/secpol.bin
+```
+
+If your image was built with `--policy`, a policy is already there: compile your policy file and
+Ferry's together, as `ferry/secpol/enforce.sh` does. Then, on the target, make the drivers' types
+restricted, and reboot so that `secpolgenerate` reads its config again:
+
+```bash
+echo "type ferry_si7020_t restricted" >> /data/var/secpol/config
+echo "type ferry_tmp102_t restricted" >> /data/var/secpol/config
+sync
+```
+
+After the reboot, start the bus and load the chip as in "Start the bus and a chip". Then start
+the si7020 driver in its own type, and once more in tmp102's:
+
+```bash
+export LD_LIBRARY_PATH=/tmp/ferry
+on -T ferry_si7020_t /tmp/ferry/ferry-si7020 -b /dev/i2c9 -a 0x40 -n si7020 &
+waitfor /sys/bus/iio/devices/iio:device0/name 20
+cat /sys/bus/iio/devices/iio:device0/in_temp_raw
+slay ferry-si7020
+on -T ferry_tmp102_t /tmp/ferry/ferry-si7020 -b /dev/i2c9 -a 0x40 -n si7020
+```
+
+In its own type the driver binds and answers. In tmp102's type, QNX refuses it the first path it
+asks for:
+
+```
+ferry: cannot serve /sys/bus/i2c/devices/1-0040/name: Permission denied
+```
+
+Started as root, whose type is unrestricted, the same program binds again: what stops it is the
+policy, not the program. QNX also writes down every refusal:
+
+```bash
+cat /dev/secpolgenerate/errors
+```
+
+```
+<date> <time> ferry-si7020 (pid:... type:ferry_tmp102_t) failed to attach to path /sys/bus/i2c/devices/1-0040/name: no rule
+```
+
+Positive
+: `secpolgenerate` learns only what it sees. Under SLM, a driver inherits SLM's open log file, and
+with it a connection to the filesystem, so the learned rules first lacked `channel_connect:devb_t`;
+started from a shell, the restricted driver could not load `libubsan.so.1`. The errors file named
+the missing rule. Learn a policy, then test it the way the program will really be started.
+
+Positive
+: `python3 ferry/tools/secpol_demo.py` runs these cases from the host, and Ferry's crash demo runs
+with every driver in its own restricted type.
+
 ## Check it against Linux
 Duration: 10:00
 
@@ -265,7 +355,7 @@ field has 3 bits.
 Duration: 1:00
 
 You ran an unmodified Linux driver on QNX 8.0 as its own resource manager, supervised it with
-SLM in its own secpol type, and checked it against Linux byte for byte.
+SLM, locked it down with secpol, and checked it against Linux byte for byte.
 
 ### Where to go next
 

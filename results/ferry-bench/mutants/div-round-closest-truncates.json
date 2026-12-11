@@ -1,7 +1,7 @@
 {
  "id": "div-round-closest-truncates",
  "what": "DIV_ROUND_CLOSEST truncates instead of rounding",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -188,16 +188,267 @@
     "same": 10
    },
    "first": null
+  },
+  "adm1026": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/analog_out: linux '1686\\\\n' qnx '1676\\\\n'",
+     "bus: linux ['w 2c 00', 'r 2c 6f', 'w 2c 01', 'r 2c 01', 'w 2c 07', 'r 2c a9', 'w 2c 08', 'r 2c ff', 'w 2c 09', 'r 2c 00', 'w 2c 0a', 'r 2c 8e', 'w 2c 0b', 'r 2c ea', 'w 2c 00', 'r 2c 6f', 'w 2c 00 6b', 'w 2c 02', 'r 2c 02', 'w 2c 03', 'r 2c d5', 'w 2c 30', 'r 2c 9d', 'w 2c 31', 'r 2c b2', 'w 2c 32', 'r 2c e8', 'w 2c 33', 'r 2c 72', 'w 2c 34', 'r 2c 79', 'w 2c 35', 'r 2c 41', 'w 2c 36', 'r 2c af', 'w 2c 37', 'r 2c 08', 'w 2c 27', 'r 2c 03', 'w 2c 29', 'r 2c ac', 'w 2c 26', 'r 2c 05', 'w 2c 2a', 'r 2c e2', 'w 2c 2b', 'r 2c 61', 'w 2c 2c', 'r 2c a9', 'w 2c 2d', 'r 2c e1', 'w 2c 2e', 'r 2c cb', 'w 2c 2f', 'r 2c 75', 'w 2c 38', 'r 2c f9', 'w 2c 39', 'r 2c 60', 'w 2c 3a', 'r 2c af', 'w 2c 3b', 'r 2c 1b', 'w 2c 3c', 'r 2c a2', 'w 2c 3d', 'r 2c 99', 'w 2c 3e', 'r 2c ad', 'w 2c 3f', 'r 2c 3c', 'w 2c 1f', 'r 2c fc', 'w 2c 28', 'r 2c 01', 'w 2c 29', 'r 2c ac', 'w 2c 05', 'r 2c dc', 'w 2c 04', 'r 2c ac', 'w 2c 23', 'r 2c 06', 'w 2c 22', 'r 2c 66', 'w 2c 21', 'r 2c 1d', 'w 2c 20', 'r 2c b6', 'w 2c 25', 'r 2c 21', 'w 2c 24', 'r 2c 2c', 'w 2c 58', 'r 2c 46', 'w 2c 50', 'r 2c fb', 'w 2c 59', 'r 2c dd', 'w 2c 51', 'r 2c 71', 'w 2c 5a', 'r 2c ae', 'w 2c 52', 'r 2c ff', 'w 2c 5b', 'r 2c 6f', 'w 2c 53', 'r 2c 78', 'w 2c 5c', 'r 2c fa', 'w 2c 54', 'r 2c f8', 'w 2c 5d', 'r 2c 71', 'w 2c 55', 'r 2c 3c', 'w 2c 5e', 'r 2c 11', 'w 2c 56', 'r 2c 5b', 'w 2c 5f', 'r 2c e2', 'w 2c 57', 'r 2c c0', 'w 2c 6d', 'r 2c 93', 'w 2c 6c', 'r 2c a8', 'w 2c 49', 'r 2c b4', 'w 2c 41', 'r 2c 86', 'w 2c 6b', 'r 2c bf', 'w 2c 6a', 'r 2c 45', 'w 2c 4a', 'r 2c 03', 'w 2c 42', 'r 2c f5', 'w 2c 4b', 'r 2c 73', 'w 2c 43', 'r 2c e4', 'w 2c 4c', 'r 2c 18', 'w 2c 44', 'r 2c 9d', 'w 2c 4d', 'r 2c f2', 'w 2c 45', 'r 2c 17', 'w 2c 4e', 'r 2c 7a', 'w 2c 46', 'r 2c 54', 'w 2c 4f', 'r 2c 11', 'w 2c 47', 'r 2c 65', 'w 2c 02', 'r 2c 02', 'w 2c 03', 'r 2c d5', 'w 2c 60', 'r 2c 9f', 'w 2c 61', 'r 2c f1', 'w 2c 62', 'r 2c b7', 'w 2c 63', 'r 2c a3', 'w 2c 64', 'r 2c fc', 'w 2c 65', 'r 2c 68', 'w 2c 66', 'r 2c da', 'w 2c 67', 'r 2c 12', 'w 2c 69', 'r 2c 40', 'w 2c 68', 'r 2c ab', 'w 2c 10', 'r 2c 67', 'w 2c 0d', 'r 2c 3b', 'w 2c 1e', 'r 2c 23', 'w 2c 48', 'r 2c 20', 'w 2c 40', 'r 2c 94', 'w 2c 11', 'r 2c 98', 'w 2c 0e', 'r 2c 41', 'w 2c 6e', 'r 2c 2e', 'w 2c 49', 'r 2c b4', 'w 2c 41', 'r 2c 86', 'w 2c 12', 'r 2c 5f', 'w 2c 0f', 'r 2c 7d', 'w 2c 6f', 'r 2c 6f', 'w 2c 1b', 'r 2c e0', 'w 2c 1a', 'r 2c 75', 'w 2c 19', 'r 2c ad', 'w 2c 18', 'r 2c fa', 'w 2c 1d', 'r 2c a9', 'w 2c 1c', 'r 2c 9e', 'w 2c 00', 'r 2c 6b', 'w 2c 01', 'r 2c 01', 'w 2c 07', 'r 2c a9', 'w 2c 08', 'r 2c ff', 'w 2c 09', 'r 2c 00', 'w 2c 0a', 'r 2c 8e', 'w 2c 0b', 'r 2c ea', 'w 2c 18 fa', 'w 2c 19 ad', 'w 2c 1a 75', 'w 2c 1b e0', 'w 2c 04 ac', 'w 2c 02 02', 'w 2c 60 9f', 'w 2c 02 02', 'w 2c 61 f1', 'w 2c 02 02', 'w 2c 62 b7', 'w 2c 02 02', 'w 2c 63 a3', 'w 2c 03 d5', 'w 2c 64 fc', 'w 2c 03 d5', 'w 2c 65 68', 'w 2c 03 d5', 'w 2c 66 da', 'w 2c 03 d5', 'w 2c 67 12', 'w 2c 24 2c', 'w 2c 25 21', 'w 2c 23 06', 'w 2c 1c 9e', 'w 2c 1d a9', 'w 2c 18 e0', 'w 2c 50 fb', 'w 2c 58 46', 'w 2c 6a 45', 'w 2c 6b bf', 'w 2c 42 f5', 'w 2c 4a 03', 'w 2c 43 e4', 'w 2c 4b 73', 'w 2c 44 9d', 'w 2c 4c 18', 'w 2c 45 17', 'w 2c 4d f2', 'w 2c 46 54', 'w 2c 4e 7a', 'w 2c 47 65', 'w 2c 4f 11', 'w 2c 51 71', 'w 2c 59 dd', 'w 2c 52 ff', 'w 2c 5a ae', 'w 2c 53 78', 'w 2c 5b 6f', 'w 2c 54 f8', 'w 2c 5c fa', 'w 2c 55 3c', 'w 2c 5d 71', 'w 2c 56 5b', 'w 2c 5e 11', 'w 2c 57 c0', 'w 2c 5f e2', 'w 2c 6c a8', 'w 2c 6d 93', 'w 2c 41 86', 'w 2c 49 b4', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 05 dc', 'w 2c 10 67', 'w 2c 0d 3b', 'w 2c 00 6b', 'w 2c 68 ab', 'w 2c 69 40', 'w 2c 1e 23', 'w 2c 05 dc', 'w 2c 11 98', 'w 2c 0e 41', 'w 2c 00 6b', 'w 2c 40 94', 'w 2c 48 20', 'w 2c 6e 2e'] qnx ['w 2c 00', 'r 2c 6f', 'w 2c 01', 'r 2c 01', 'w 2c 07', 'r 2c a9', 'w 2c 08', 'r 2c ff', 'w 2c 09', 'r 2c 00', 'w 2c 0a', 'r 2c 8e', 'w 2c 0b', 'r 2c ea', 'w 2c 00', 'r 2c 6f', 'w 2c 00 6b', 'w 2c 02', 'r 2c 02', 'w 2c 03', 'r 2c d5', 'w 2c 30', 'r 2c 9d', 'w 2c 31', 'r 2c b2', 'w 2c 32', 'r 2c e8', 'w 2c 33', 'r 2c 72', 'w 2c 34', 'r 2c 79', 'w 2c 35', 'r 2c 41', 'w 2c 36', 'r 2c af', 'w 2c 37', 'r 2c 08', 'w 2c 27', 'r 2c 03', 'w 2c 29', 'r 2c ac', 'w 2c 26', 'r 2c 05', 'w 2c 2a', 'r 2c e2', 'w 2c 2b', 'r 2c 61', 'w 2c 2c', 'r 2c a9', 'w 2c 2d', 'r 2c e1', 'w 2c 2e', 'r 2c cb', 'w 2c 2f', 'r 2c 75', 'w 2c 38', 'r 2c f9', 'w 2c 39', 'r 2c 60', 'w 2c 3a', 'r 2c af', 'w 2c 3b', 'r 2c 1b', 'w 2c 3c', 'r 2c a2', 'w 2c 3d', 'r 2c 99', 'w 2c 3e', 'r 2c ad', 'w 2c 3f', 'r 2c 3c', 'w 2c 1f', 'r 2c fc', 'w 2c 28', 'r 2c 01', 'w 2c 29', 'r 2c ac', 'w 2c 05', 'r 2c dc', 'w 2c 04', 'r 2c ac', 'w 2c 23', 'r 2c 06', 'w 2c 22', 'r 2c 66', 'w 2c 21', 'r 2c 1d', 'w 2c 20', 'r 2c b6', 'w 2c 25', 'r 2c 21', 'w 2c 24', 'r 2c 2c', 'w 2c 58', 'r 2c 46', 'w 2c 50', 'r 2c fb', 'w 2c 59', 'r 2c dd', 'w 2c 51', 'r 2c 71', 'w 2c 5a', 'r 2c ae', 'w 2c 52', 'r 2c ff', 'w 2c 5b', 'r 2c 6f', 'w 2c 53', 'r 2c 78', 'w 2c 5c', 'r 2c fa', 'w 2c 54', 'r 2c f8', 'w 2c 5d', 'r 2c 71', 'w 2c 55', 'r 2c 3c', 'w 2c 5e', 'r 2c 11', 'w 2c 56', 'r 2c 5b', 'w 2c 5f', 'r 2c e2', 'w 2c 57', 'r 2c c0', 'w 2c 6d', 'r 2c 93', 'w 2c 6c', 'r 2c a8', 'w 2c 49', 'r 2c b4', 'w 2c 41', 'r 2c 86', 'w 2c 6b', 'r 2c bf', 'w 2c 6a', 'r 2c 45', 'w 2c 4a', 'r 2c 03', 'w 2c 42', 'r 2c f5', 'w 2c 4b', 'r 2c 73', 'w 2c 43', 'r 2c e4', 'w 2c 4c', 'r 2c 18', 'w 2c 44', 'r 2c 9d', 'w 2c 4d', 'r 2c f2', 'w 2c 45', 'r 2c 17', 'w 2c 4e', 'r 2c 7a', 'w 2c 46', 'r 2c 54', 'w 2c 4f', 'r 2c 11', 'w 2c 47', 'r 2c 65', 'w 2c 02', 'r 2c 02', 'w 2c 03', 'r 2c d5', 'w 2c 60', 'r 2c 9f', 'w 2c 61', 'r 2c f1', 'w 2c 62', 'r 2c b7', 'w 2c 63', 'r 2c a3', 'w 2c 64', 'r 2c fc', 'w 2c 65', 'r 2c 68', 'w 2c 66', 'r 2c da', 'w 2c 67', 'r 2c 12', 'w 2c 69', 'r 2c 40', 'w 2c 68', 'r 2c ab', 'w 2c 10', 'r 2c 67', 'w 2c 0d', 'r 2c 3b', 'w 2c 1e', 'r 2c 23', 'w 2c 48', 'r 2c 20', 'w 2c 40', 'r 2c 94', 'w 2c 11', 'r 2c 98', 'w 2c 0e', 'r 2c 41', 'w 2c 6e', 'r 2c 2e', 'w 2c 49', 'r 2c b4', 'w 2c 41', 'r 2c 86', 'w 2c 12', 'r 2c 5f', 'w 2c 0f', 'r 2c 7d', 'w 2c 6f', 'r 2c 6f', 'w 2c 1b', 'r 2c e0', 'w 2c 1a', 'r 2c 75', 'w 2c 19', 'r 2c ad', 'w 2c 18', 'r 2c fa', 'w 2c 1d', 'r 2c a9', 'w 2c 1c', 'r 2c 9e', 'w 2c 00', 'r 2c 6b', 'w 2c 01', 'r 2c 01', 'w 2c 07', 'r 2c a9', 'w 2c 08', 'r 2c ff', 'w 2c 09', 'r 2c 00', 'w 2c 0a', 'r 2c 8e', 'w 2c 0b', 'r 2c ea', 'w 2c 18 fa', 'w 2c 19 ad', 'w 2c 1a 75', 'w 2c 1b e0', 'w 2c 04 ab', 'w 2c 02 02', 'w 2c 60 9f', 'w 2c 02 02', 'w 2c 61 f1', 'w 2c 02 02', 'w 2c 62 b7', 'w 2c 02 02', 'w 2c 63 a3', 'w 2c 03 d5', 'w 2c 64 fc', 'w 2c 03 d5', 'w 2c 65 68', 'w 2c 03 d5', 'w 2c 66 da', 'w 2c 03 d5', 'w 2c 67 12', 'w 2c 24 2c', 'w 2c 25 21', 'w 2c 23 06', 'w 2c 1c 9e', 'w 2c 1d a9', 'w 2c 18 e0', 'w 2c 50 fb', 'w 2c 58 46', 'w 2c 6a 45', 'w 2c 6b bf', 'w 2c 42 f5', 'w 2c 4a 03', 'w 2c 43 e4', 'w 2c 4b 73', 'w 2c 44 9d', 'w 2c 4c 18', 'w 2c 45 17', 'w 2c 4d f2', 'w 2c 46 54', 'w 2c 4e 7a', 'w 2c 47 65', 'w 2c 4f 11', 'w 2c 51 71', 'w 2c 59 dd', 'w 2c 52 ff', 'w 2c 5a ae', 'w 2c 53 78', 'w 2c 5b 6f', 'w 2c 54 f8', 'w 2c 5c fa', 'w 2c 55 3c', 'w 2c 5d 71', 'w 2c 56 5b', 'w 2c 5e 11', 'w 2c 57 c0', 'w 2c 5f e2', 'w 2c 6c a8', 'w 2c 6d 93', 'w 2c 41 86', 'w 2c 49 b4', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 00 6b', 'w 2c 05 dc', 'w 2c 05 dc', 'w 2c 10 67', 'w 2c 0d 3b', 'w 2c 00 6b', 'w 2c 68 ab', 'w 2c 69 40', 'w 2c 1e 23', 'w 2c 05 dc', 'w 2c 11 98', 'w 2c 0e 41', 'w 2c 00 6b', 'w 2c 40 94', 'w 2c 48 20', 'w 2c 6e 2e']"
+    ]
+   }
+  },
+  "adm1177": {
+   "counts": {
+    "same": 5,
+    "differ": 5
+   },
+   "first": {
+    "state": 3,
+    "diffs": [
+     "after/hwmon/in0_input: linux '4306\\\\n' qnx '4305\\\\n'"
+    ]
+   }
+  },
+  "ads1100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "adt7411": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in0_max: linux '3718\\\\n' qnx '3691\\\\n'",
+     "after/hwmon/in0_min: linux '1121\\\\n' qnx '1093\\\\n'",
+     "after/hwmon/in1_max: linux '1573\\\\n' qnx '1564\\\\n'"
+    ]
+   }
+  },
+  "adt7462": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in10_max: linux '3749\\\\n' qnx '3732\\\\n'",
+     "after/hwmon/in10_min: linux '980\\\\n' qnx '963\\\\n'",
+     "after/hwmon/in11_max: linux '1801\\\\n' qnx '1794\\\\n'"
+    ]
+   }
+  },
+  "adt7475": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in1_max: linux '1749\\\\n' qnx '1740\\\\n'",
+     "after/hwmon/in1_min: linux '861\\\\n' qnx '852\\\\n'",
+     "after/hwmon/in2_input: linux '65\\\\n' qnx '64\\\\n'"
+    ]
+   }
+  },
+  "emc2103": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "emc6w201": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_min: linux '587\\\\n' qnx '588\\\\n'",
+     "after/hwmon/fan3_min: linux '87\\\\n' qnx '88\\\\n'",
+     "after/hwmon/fan4_min: linux '630\\\\n' qnx '631\\\\n'"
+    ]
+   }
+  },
+  "gl518sm": {
+   "counts": {
+    "differ": 9,
+    "same": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in0_max: linux '5296\\\\n' qnx '5272\\\\n'",
+     "after/hwmon/in0_min: linux '333\\\\n' qnx '308\\\\n'",
+     "hwmon/in0_min: linux '333\\\\n' qnx '332\\\\n'"
+    ]
+   }
+  },
+  "gl520sm": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in0_input: linux '1259\\\\n' qnx '1258\\\\n'",
+     "after/hwmon/in0_max: linux '6033\\\\n' qnx '6008\\\\n'",
+     "hwmon/in0_input: linux '1259\\\\n' qnx '1258\\\\n'"
+    ]
+   }
+  },
+  "lm25066": {
+   "counts": {
+    "same": 7,
+    "undefined": 3
+   },
+   "first": null
+  },
+  "lm85": {
+   "counts": {
+    "same": 7,
+    "differ": 3
+   },
+   "first": {
+    "state": 3,
+    "diffs": [
+     "after/hwmon/temp3_auto_temp_max: linux '64300\\\\n' qnx '63000\\\\n'",
+     "bus: linux ['w 2c 40', 'r 2c 11', 'w 2c 43', 'r 2c 6e', 'w 2c 20', 'r 2c 8a', 'w 2c 28', 'r 2c 14', 'w 2c 29', 'r 2c a9', 'w 2c 21', 'r 2c 70', 'w 2c 2a', 'r 2c a6', 'w 2c 2b', 'r 2c 82', 'w 2c 22', 'r 2c 5f', 'w 2c 2c', 'r 2c 4b', 'w 2c 2d', 'r 2c eb', 'w 2c 23', 'r 2c d5', 'w 2c 2e', 'r 2c e9', 'w 2c 2f', 'r 2c 6b', 'w 2c 24', 'r 2c dd', 'w 2c 25', 'r 2c d4', 'w 2c 30', 'r 2c 57', 'w 2c 26', 'r 2c cc', 'w 2c 31', 'r 2c 17', 'w 2c 27', 'r 2c d5', 'w 2c 32', 'r 2c 68', 'w 2c 41', 'r 2c 32', 'w 2c 42', 'r 2c 25', 'w 2c 44', 'r 2c 0c', 'w 2c 45', 'r 2c 53', 'w 2c 54', 'r 2c 4f', 'w 2c 55', 'r 2c 5b', 'w 2c 46', 'r 2c 39', 'w 2c 47', 'r 2c 2e', 'w 2c 56', 'r 2c 28', 'w 2c 57', 'r 2c 81', 'w 2c 48', 'r 2c 58', 'w 2c 49', 'r 2c ec', 'w 2c 58', 'r 2c 48', 'w 2c 59', 'r 2c e4', 'w 2c 4a', 'r 2c b5', 'w 2c 4b', 'r 2c 66', 'w 2c 5a', 'r 2c 41', 'w 2c 5b', 'r 2c 74', 'w 2c 4c', 'r 2c 36', 'w 2c 4d', 'r 2c cd', 'w 2c 4e', 'r 2c ca', 'w 2c 4f', 'r 2c 5d', 'w 2c 5c', 'r 2c 39', 'w 2c 5f', 'r 2c 28', 'w 2c 64', 'r 2c 4a', 'w 2c 67', 'r 2c d3', 'w 2c 6a', 'r 2c f5', 'w 2c 50', 'r 2c 51', 'w 2c 51', 'r 2c 6f', 'w 2c 5d', 'r 2c c7', 'w 2c 60', 'r 2c 53', 'w 2c 65', 'r 2c ad', 'w 2c 68', 'r 2c 32', 'w 2c 6b', 'r 2c e7', 'w 2c 52', 'r 2c d7', 'w 2c 53', 'r 2c c3', 'w 2c 5e', 'r 2c 7d', 'w 2c 61', 'r 2c 1d', 'w 2c 66', 'r 2c 0f', 'w 2c 69', 'r 2c 3d', 'w 2c 6c', 'r 2c 11', 'w 2c 62', 'r 2c 4a', 'w 2c 6d', 'r 2c 98', 'w 2c 6e', 'r 2c 7e', 'w 2c 54 50', 'w 2c 55 5b', 'w 2c 56 68', 'w 2c 57 81', 'w 2c 58 47', 'w 2c 59 e5', 'w 2c 5a 8a', 'w 2c 5b 74', 'w 2c 45 53', 'w 2c 44 0c', 'w 2c 47 2e', 'w 2c 46 39', 'w 2c 49 ec', 'w 2c 48 58', 'w 2c 4b 66', 'w 2c 4a b5', 'w 2c 4d cd', 'w 2c 4c 36', 'w 2c 30 57', 'w 2c 5c 39', 'w 2c 64 4a', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5c', 'r 2c 39', 'w 2c 5c d9', 'w 2c 5f 20', 'w 2c 31 17', 'w 2c 5d c7', 'w 2c 65 ad', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5d', 'r 2c c7', 'w 2c 5d c7', 'w 2c 60 53', 'w 2c 32 68', 'w 2c 5e 7d', 'w 2c 66 0f', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5e', 'r 2c 7d', 'w 2c 5e 7d', 'w 2c 61 15', 'w 2c 6a f5', 'w 2c 5f 20', 'w 2c 67 d3', 'w 2c 5f f0', 'w 2c 6d 98', 'w 2c 4f 5d', 'w 2c 4e ca', 'w 2c 6b e7', 'w 2c 60 53', 'w 2c 68 32', 'w 2c 60 53', 'w 2c 6d 98', 'w 2c 51 6f', 'w 2c 50 51', 'w 2c 6c 11', 'w 2c 61 15', 'w 2c 69 3d', 'w 2c 61 25', 'w 2c 6e 70', 'w 2c 53 c3', 'w 2c 52 d7'] qnx ['w 2c 40', 'r 2c 11', 'w 2c 43', 'r 2c 6e', 'w 2c 20', 'r 2c 8a', 'w 2c 28', 'r 2c 14', 'w 2c 29', 'r 2c a9', 'w 2c 21', 'r 2c 70', 'w 2c 2a', 'r 2c a6', 'w 2c 2b', 'r 2c 82', 'w 2c 22', 'r 2c 5f', 'w 2c 2c', 'r 2c 4b', 'w 2c 2d', 'r 2c eb', 'w 2c 23', 'r 2c d5', 'w 2c 2e', 'r 2c e9', 'w 2c 2f', 'r 2c 6b', 'w 2c 24', 'r 2c dd', 'w 2c 25', 'r 2c d4', 'w 2c 30', 'r 2c 57', 'w 2c 26', 'r 2c cc', 'w 2c 31', 'r 2c 17', 'w 2c 27', 'r 2c d5', 'w 2c 32', 'r 2c 68', 'w 2c 41', 'r 2c 32', 'w 2c 42', 'r 2c 25', 'w 2c 44', 'r 2c 0c', 'w 2c 45', 'r 2c 53', 'w 2c 54', 'r 2c 4f', 'w 2c 55', 'r 2c 5b', 'w 2c 46', 'r 2c 39', 'w 2c 47', 'r 2c 2e', 'w 2c 56', 'r 2c 28', 'w 2c 57', 'r 2c 81', 'w 2c 48', 'r 2c 58', 'w 2c 49', 'r 2c ec', 'w 2c 58', 'r 2c 48', 'w 2c 59', 'r 2c e4', 'w 2c 4a', 'r 2c b5', 'w 2c 4b', 'r 2c 66', 'w 2c 5a', 'r 2c 41', 'w 2c 5b', 'r 2c 74', 'w 2c 4c', 'r 2c 36', 'w 2c 4d', 'r 2c cd', 'w 2c 4e', 'r 2c ca', 'w 2c 4f', 'r 2c 5d', 'w 2c 5c', 'r 2c 39', 'w 2c 5f', 'r 2c 28', 'w 2c 64', 'r 2c 4a', 'w 2c 67', 'r 2c d3', 'w 2c 6a', 'r 2c f5', 'w 2c 50', 'r 2c 51', 'w 2c 51', 'r 2c 6f', 'w 2c 5d', 'r 2c c7', 'w 2c 60', 'r 2c 53', 'w 2c 65', 'r 2c ad', 'w 2c 68', 'r 2c 32', 'w 2c 6b', 'r 2c e7', 'w 2c 52', 'r 2c d7', 'w 2c 53', 'r 2c c3', 'w 2c 5e', 'r 2c 7d', 'w 2c 61', 'r 2c 1d', 'w 2c 66', 'r 2c 0f', 'w 2c 69', 'r 2c 3d', 'w 2c 6c', 'r 2c 11', 'w 2c 62', 'r 2c 4a', 'w 2c 6d', 'r 2c 98', 'w 2c 6e', 'r 2c 7e', 'w 2c 54 50', 'w 2c 55 5b', 'w 2c 56 68', 'w 2c 57 81', 'w 2c 58 47', 'w 2c 59 e5', 'w 2c 5a 8a', 'w 2c 5b 74', 'w 2c 45 53', 'w 2c 44 0c', 'w 2c 47 2e', 'w 2c 46 39', 'w 2c 49 ec', 'w 2c 48 58', 'w 2c 4b 66', 'w 2c 4a b5', 'w 2c 4d cd', 'w 2c 4c 36', 'w 2c 30 57', 'w 2c 5c 39', 'w 2c 64 4a', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5c', 'r 2c 39', 'w 2c 5c d9', 'w 2c 5f 20', 'w 2c 31 17', 'w 2c 5d c7', 'w 2c 65 ad', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5d', 'r 2c c7', 'w 2c 5d c7', 'w 2c 60 53', 'w 2c 32 68', 'w 2c 5e 7d', 'w 2c 66 0f', 'w 2c 62', 'r 2c 4a', 'w 2c 62 4a', 'w 2c 5e', 'r 2c 7d', 'w 2c 5e 7d', 'w 2c 61 15', 'w 2c 6a f5', 'w 2c 5f 20', 'w 2c 67 d3', 'w 2c 5f f0', 'w 2c 6d 98', 'w 2c 4f 5d', 'w 2c 4e ca', 'w 2c 6b e7', 'w 2c 60 53', 'w 2c 68 32', 'w 2c 60 53', 'w 2c 6d 98', 'w 2c 51 6f', 'w 2c 50 51', 'w 2c 6c 11', 'w 2c 61 15', 'w 2c 69 3d', 'w 2c 61 05', 'w 2c 6e 70', 'w 2c 53 c3', 'w 2c 52 d7']"
+    ]
+   }
+  },
+  "lm90": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm95234": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_input: linux '73461\\\\n' qnx '73460\\\\n'",
+     "after/hwmon/temp2_input: linux '59641\\\\n' qnx '59640\\\\n'",
+     "after/hwmon/temp3_input: linux '49852\\\\n' qnx '49851\\\\n'"
+    ]
+   }
+  },
+  "ltc4222": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_input: linux '48438\\\\n' qnx '48437\\\\n'",
+     "after/hwmon/in1_input: linux '21188\\\\n' qnx '21187\\\\n'",
+     "after/hwmon/in2_input: linux '668\\\\n' qnx '667\\\\n'"
+    ]
+   }
+  },
+  "max16065": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in0_crit: linux '825\\\\n' qnx '814\\\\n'",
+     "after/hwmon/in0_lcrit: linux '325\\\\n' qnx '314\\\\n'",
+     "after/hwmon/in0_min: linux '1346\\\\n' qnx '1335\\\\n'"
+    ]
+   }
+  },
+  "max31730": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '-49188\\\\n' qnx '-49125\\\\n'",
+     "after/hwmon/temp2_input: linux '122313\\\\n' qnx '122312\\\\n'",
+     "after/hwmon/temp4_max: linux '-9188\\\\n' qnx '-9125\\\\n'"
+    ]
+   }
+  },
+  "mp2888": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mp2975": {
+   "counts": {
+    "same": 7,
+    "differ": 3
+   },
+   "first": {
+    "state": 2,
+    "diffs": [
+     "after/hwmon/curr2_highest: linux '921000\\\\n' qnx '920000\\\\n'",
+     "after/hwmon/curr3_input: linux '12061000\\\\n' qnx '12060000\\\\n'",
+     "after/hwmon/curr4_input: linux '12061000\\\\n' qnx '12060000\\\\n'"
+    ]
+   }
+  },
+  "vl6180": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "w83l786ng": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "xdpe12284": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max31760": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
   }
  },
  "caught_by": [
   "adc128d818",
+  "adm1026",
+  "adm1177",
   "ads7828",
+  "adt7411",
+  "adt7462",
+  "adt7475",
   "ds1621",
+  "emc6w201",
+  "gl518sm",
+  "gl520sm",
   "hih6130",
   "ina219",
+  "lm85",
+  "lm95234",
+  "ltc4222",
+  "max16065",
+  "max31730",
   "max6650",
   "mcp3021",
+  "mp2975",
   "stts751",
   "tmp401",
   "tmp421",

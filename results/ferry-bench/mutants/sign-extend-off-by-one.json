@@ -1,7 +1,7 @@
 {
  "id": "sign-extend-off-by-one",
  "what": "sign_extend32 takes the sign from the wrong bit",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -252,26 +252,123 @@
      "write/iio/events/in_temp_ambient_thresh_rising_value: linux 'ok' qnx '!EINVAL'"
     ]
    }
+  },
+  "adm9240": {
+   "counts": {
+    "same": 2,
+    "differ": 8
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/hwmon/temp1_input: linux '-32000\\\\n' qnx '224000\\\\n'",
+     "hwmon/temp1_input: linux '-32000\\\\n' qnx '224000\\\\n'"
+    ]
+   }
+  },
+  "ads1100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "bmp280": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "kmx611021": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_x_raw: linux '-1654\\\\n' qnx '2442\\\\n'",
+     "after/iio/in_accel_y_raw: linux '-854\\\\n' qnx '3242\\\\n'",
+     "after/iio/in_magn_x_raw: linux '-3055\\\\n' qnx '13329\\\\n'"
+    ]
+   }
+  },
+  "ltc2990": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr2_input: linux '299242\\\\n' qnx '-337111\\\\n'",
+     "after/hwmon/temp2_input: linux '-238062\\\\n' qnx '273937\\\\n'",
+     "hwmon/curr2_input: linux '299242\\\\n' qnx '-337111\\\\n'"
+    ]
+   }
+  },
+  "mxc6255": {
+   "counts": {
+    "differ": 9,
+    "same": 1
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_y_raw: linux '-42\\\\n' qnx '214\\\\n'",
+     "iio/in_accel_y_raw: linux '-42\\\\n' qnx '214\\\\n'"
+    ]
+   }
+  },
+  "pli1209bc": {
+   "counts": {
+    "differ": 7,
+    "same": 3
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/power2_input: linux '-3276800000\\\\n' qnx '3276700000\\\\n'",
+     "hwmon/power2_input: linux '-3276800000\\\\n' qnx '3276700000\\\\n'"
+    ]
+   }
+  },
+  "tmp117": {
+   "counts": {
+    "same": 2,
+    "differ": 8
+   },
+   "first": {
+    "state": 1,
+    "diffs": [
+     "after/iio/in_temp_calibbias: linux '-12898\\\\n' qnx '32767\\\\n'",
+     "after/iio/in_temp_raw: linux '-26592\\\\n' qnx '38944\\\\n'",
+     "iio/in_temp_calibbias: linux '-12898\\\\n' qnx '52638\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
   "ad7291",
   "adc128d818",
+  "adm9240",
   "dmard05",
   "dmard10",
   "dps310",
   "hp206c",
   "jc42",
+  "kmx611021",
   "ltc2485",
+  "ltc2990",
   "mag3110",
   "max30208",
   "mc3230",
   "mcp3421",
   "mma7660",
   "mxc4005",
+  "mxc6255",
+  "pli1209bc",
   "stk8ba50",
   "t5403",
   "tmp006",
-  "tmp007"
+  "tmp007",
+  "tmp117"
  ]
 }

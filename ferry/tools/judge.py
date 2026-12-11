@@ -248,6 +248,7 @@ DRIVERS = {
     "max31790": dict(file="max31790", addr=0x20, mode="byte", pins={}, settle_ms=0),
     "max6620": dict(file="max6620", addr=0x0a, mode="byte", pins={}, settle_ms=0),
     "max6621": dict(file="max6621", addr=0x30, mode="byte", pins={}, settle_ms=0),
+    "max31760": dict(file="max31760", addr=0x50, mode="byte", pins={}, settle_ms=0),
     "max6642": dict(file="max6642", addr=0x48, mode="byte", pins={}, settle_ms=0),
     "mcp4017-502": dict(file="mcp4018", addr=0x2f, mode="byte", pins={}, settle_ms=0),
     # Without fwnode probe uses default pmin/pmax/function and a dummy vdd regulator; no bus access at probe. Pins are for sysfs reads: after the 0xAA 00 00 command write the pointer is 

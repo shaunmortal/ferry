@@ -1,7 +1,7 @@
 {
  "id": "hwmon-ignores-is-visible",
  "what": "hwmon shows attributes the driver's is_visible hides",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -128,11 +128,133 @@
      "after/hwmon/name: linux 'tmp464\\\\n' qnx '(absent)'"
     ]
    }
+  },
+  "adm1177": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_input: linux '(absent)' qnx '0\\\\n'",
+     "after/hwmon/curr1_max_alarm: linux '(absent)' qnx '0\\\\n'",
+     "after/hwmon/in0_input: linux '4062\\\\n' qnx '776\\\\n'"
+    ]
+   }
+  },
+  "adm9240": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "adt7411": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp2_fault: linux '(absent)' qnx '1\\\\n'",
+     "after/hwmon/temp2_input: linux '(absent)' qnx '-87000\\\\n'",
+     "after/hwmon/temp2_max: linux '(absent)' qnx '-77000\\\\n'"
+    ]
+   }
+  },
+  "hs3001": {
+   "counts": {
+    "zero-length": 10
+   },
+   "first": null
+  },
+  "lm90": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max127": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max31730": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max31790": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan10_fault: linux '(absent)' qnx '0\\\\n'",
+     "after/hwmon/fan10_input: linux '(absent)' qnx '7864320\\\\n'",
+     "after/hwmon/fan11_fault: linux '(absent)' qnx '0\\\\n'"
+    ]
+   }
+  },
+  "max6620": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max6621": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "powr1220": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in12_highest: linux '(absent)' qnx '7940\\\\n'",
+     "after/hwmon/in12_input: linux '(absent)' qnx '7940\\\\n'",
+     "after/hwmon/in12_label: linux '(absent)' qnx 'vcca\\\\n'"
+    ]
+   }
+  },
+  "sbrmi": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "sbtsi": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "w83773g": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max31760": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
   }
  },
  "caught_by": [
+  "adm1177",
+  "adt7411",
   "lm75",
+  "max31790",
   "max6650",
+  "powr1220",
   "tmp464"
  ]
 }

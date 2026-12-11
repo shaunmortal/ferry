@@ -1,7 +1,7 @@
 {
  "id": "smbus-block-short",
  "what": "SMBus I2C block read copies one byte too few",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -104,15 +104,63 @@
      "after/iio/in_uvindex_input: linux '218811312\\\\n' qnx '183216\\\\n'"
     ]
    }
+  },
+  "ad7746": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_capacitance0-capacitance2_raw: linux '-4922600\\\\n' qnx '-4922624\\\\n'",
+     "after/iio/in_capacitance0_raw: linux '-4922600\\\\n' qnx '-4922624\\\\n'",
+     "after/iio/in_capacitance1-capacitance3_raw: linux '-4922600\\\\n' qnx '-4922624\\\\n'"
+    ]
+   }
+  },
+  "ccs811": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tsl2591": {
+   "counts": {
+    "differ": 5,
+    "timing": 5
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_illuminance_input: linux '1643.418000\\\\n' qnx '1862.087000\\\\n'",
+     "after/iio/in_intensity_ir_raw: linux '2219\\\\n' qnx '171\\\\n'",
+     "iio/in_illuminance_input: linux '1643.418000\\\\n' qnx '1862.087000\\\\n'"
+    ]
+   }
+  },
+  "vl53l0x": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_distance_raw: linux '29045\\\\n' qnx '28928\\\\n'",
+     "iio/in_distance_raw: linux '29045\\\\n' qnx '28928\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
+  "ad7746",
   "dmard09",
   "dmard10",
   "hp206c",
   "ina238",
   "mag3110",
   "t5403",
+  "tsl2591",
+  "vl53l0x",
   "zopt2201"
  ]
 }

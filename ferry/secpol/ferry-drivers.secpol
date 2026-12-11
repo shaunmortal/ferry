@@ -2,15 +2,20 @@
 # ran the crash demo (tools/crash_demo.py), each driver in its own type (<SLM:type>).
 #
 # What it shows: a driver process may attach only its own sysfs files, connect only to the I2C
-# bus (i2c-ferry, here user_root_t) and, for a second IIO driver, to the process that owns
-# iio:device0 (it looks up the free device numbers), and use no ability beyond what a
-# resource manager needs. Ferry's main.c also drops every ability once probe is done.
+# bus (i2c-ferry, here user_root_t), to the filesystem its libraries come from (devb_t, added on
+# 11 Dec when enforcing showed learning had missed it) and, for a second IIO driver, to the
+# process that owns iio:device0 (it looks up the free device numbers), and use no ability beyond
+# what a resource manager needs. Ferry's main.c also drops every ability once probe is done.
+# Enforce it: ferry/secpol/enforce.sh; refusals land in /dev/secpolgenerate/errors.
 #
 # Regenerate: run tools/crash_demo.py on a target booted with secpolgenerate, then
 #   cat /dev/secpolgenerate/policy   (and keep the ferry_* types)
 
 # root's type in an image that runs secpolgenerate in open mode; the I2C bus driver runs as root
 type user_root_t;
+# the disk's filesystem: each driver loads its shared libraries (libubsan) from /tmp/ferry, on /data.
+# Learning missed it: started by SLM, a driver inherits a connection to it with its log file.
+type devb_t;
 
 type ferry_si7020_t;
 type ferry_tmp102_t;
@@ -33,7 +38,7 @@ allow ferry_si7020_t self:ability {
     prot_exec
     map_fixed
     public_channel
-    channel_connect:user_root_t
+    channel_connect:user_root_t,devb_t
 };
 
 # === Rules for type ferry_tmp102_t ============
@@ -50,7 +55,7 @@ allow ferry_tmp102_t self:ability {
     prot_exec
     map_fixed
     public_channel
-    channel_connect:user_root_t
+    channel_connect:user_root_t,devb_t
 };
 
 # === Rules for type ferry_tsl2561_t ============
@@ -73,5 +78,5 @@ allow ferry_tsl2561_t self:ability {
     prot_exec
     map_fixed
     public_channel
-    channel_connect:user_root_t,ferry_si7020_t
+    channel_connect:user_root_t,ferry_si7020_t,devb_t
 };

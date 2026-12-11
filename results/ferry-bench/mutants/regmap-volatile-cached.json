@@ -1,7 +1,7 @@
 {
  "id": "regmap-volatile-cached",
  "what": "regmap serves volatile registers from its cache",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -102,9 +102,71 @@
     "same": 10
    },
    "first": null
+  },
+  "adm9240": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "bmp280": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl29018": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl29028": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl76682": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "ltr501": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max6621": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_input: linux '98000\\\\n' qnx '0\\\\n'",
+     "after/hwmon/temp2_crit: linux '128000\\\\n' qnx '0\\\\n'",
+     "after/hwmon/temp2_input: linux '-49000\\\\n' qnx '0\\\\n'"
+    ]
+   }
+  },
+  "txcpa122": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "max31760": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
   }
  },
  "caught_by": [
+  "max6621",
   "mmc35240"
  ]
 }

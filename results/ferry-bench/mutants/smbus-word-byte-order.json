@@ -1,7 +1,7 @@
 {
  "id": "smbus-word-byte-order",
  "what": "SMBus read word returns its bytes swapped",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -454,38 +454,390 @@
      "iio/in_illuminance_raw: linux '26223\\\\n' qnx '28518\\\\n'"
     ]
    }
+  },
+  "ad7414": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_input: linux '127250\\\\n' qnx '86250\\\\n'",
+     "after/hwmon/temp1_min_alarm: linux '0\\\\n' qnx '1\\\\n'",
+     "hwmon/temp1_input: linux '127250\\\\n' qnx '86250\\\\n'"
+    ]
+   }
+  },
+  "ad7416": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_input: linux '13000\\\\n' qnx '22000\\\\n'",
+     "after/hwmon/temp1_max: linux '-29500\\\\n' qnx '58500\\\\n'",
+     "after/hwmon/temp1_max_hyst: linux '-3000\\\\n' qnx '-29000\\\\n'"
+    ]
+   }
+  },
+  "ad7746": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_capacitance-capacitance_calibbias: linux '63842\\\\n' qnx '25337\\\\n'",
+     "after/iio/in_capacitance0-capacitance2_calibscale: linux '1.744613\\\\n' qnx '1.631774\\\\n'",
+     "after/iio/in_capacitance0_calibscale: linux '1.744613\\\\n' qnx '1.631774\\\\n'"
+    ]
+   }
+  },
+  "adc081c": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_voltage_raw: linux '72\\\\n' qnx '179\\\\n'",
+     "iio/in_voltage_raw: linux '72\\\\n' qnx '179\\\\n'"
+    ]
+   }
+  },
+  "adjd_s311": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_intensity_blue_integration_time: linux '0.003504\\\\n' qnx '0.003328\\\\n'",
+     "after/iio/in_intensity_clear_integration_time: linux '0.000202\\\\n' qnx '0.000010\\\\n'",
+     "after/iio/in_intensity_red_integration_time: linux '0.003636\\\\n' qnx '0.003588\\\\n'"
+    ]
+   }
+  },
+  "ahe50dc_fan": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_input: linux '28227\\\\n' qnx '17262\\\\n'",
+     "after/hwmon/fan2_input: linux '-12946\\\\n' qnx '28365\\\\n'",
+     "after/hwmon/fan3_input: linux '9677\\\\n' qnx '-13019\\\\n'"
+    ]
+   }
+  },
+  "cm3323": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_intensity_blue_raw: linux '53067\\\\n' qnx '19407\\\\n'",
+     "after/iio/in_intensity_clear_raw: linux '21967\\\\n' qnx '53077\\\\n'",
+     "after/iio/in_intensity_green_raw: linux '19276\\\\n' qnx '19531\\\\n'"
+    ]
+   }
+  },
+  "gl518sm": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_input: linux '53333\\\\n' qnx '13333\\\\n'",
+     "after/hwmon/fan1_min: linux '13333\\\\n' qnx '20000\\\\n'",
+     "after/hwmon/fan2_input: linux '3333\\\\n' qnx '13333\\\\n'"
+    ]
+   }
+  },
+  "gl520sm": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_input: linux '710\\\\n' qnx '937\\\\n'",
+     "after/hwmon/fan1_min: linux '937\\\\n' qnx '515\\\\n'",
+     "after/hwmon/fan2_input: linux '468\\\\n' qnx '355\\\\n'"
+    ]
+   }
+  },
+  "kmx611021": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_accel_x_raw: linux '-1654\\\\n' qnx '-1367\\\\n'",
+     "after/iio/in_accel_y_raw: linux '-854\\\\n' qnx '-1284\\\\n'",
+     "after/iio/in_accel_z_raw: linux '138\\\\n' qnx '-1440\\\\n'"
+    ]
+   }
+  },
+  "lm90": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "lm93": {
+   "counts": {
+    "undefined": 10
+   },
+   "first": null
+  },
+  "ltc2978": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in1_crit: linux '7667712000\\\\n' qnx '(absent)'",
+     "after/hwmon/in1_crit_alarm: linux '0\\\\n' qnx '(absent)'",
+     "after/hwmon/in1_highest: linux '-17\\\\n' qnx '(absent)'"
+    ]
+   }
+  },
+  "ltc2990": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr2_input: linux '299242\\\\n' qnx '247255\\\\n'",
+     "after/hwmon/in0_input: linux '-125\\\\n' qnx '381\\\\n'",
+     "after/hwmon/temp1_input: linux '205937\\\\n' qnx '-3250\\\\n'"
+    ]
+   }
+  },
+  "ltc3815": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_alarm: linux '1\\\\n' qnx '(absent)'",
+     "after/hwmon/curr1_crit: linux '11210\\\\n' qnx '(absent)'",
+     "after/hwmon/curr1_highest: linux '-197250\\\\n' qnx '(absent)'"
+    ]
+   }
+  },
+  "max16065": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/in0_input: linux '952\\\\n' qnx '2587\\\\n'",
+     "after/hwmon/in10_input: linux '247\\\\n' qnx '722\\\\n'",
+     "after/hwmon/in12_input: linux '5208\\\\n' qnx '4662\\\\n'"
+    ]
+   }
+  },
+  "max31730": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/temp1_max: linux '-49188\\\\n' qnx '-63188\\\\n'",
+     "after/hwmon/temp1_min: linux '-9625\\\\n' qnx '-15625\\\\n'",
+     "after/hwmon/temp2_input: linux '122313\\\\n' qnx '87438\\\\n'"
+    ]
+   }
+  },
+  "max31785": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_alarm: linux '0\\\\n' qnx '(absent)'",
+     "after/hwmon/fan1_fault: linux '0\\\\n' qnx '(absent)'",
+     "after/hwmon/fan1_input: linux '27395\\\\n' qnx '(absent)'"
+    ]
+   }
+  },
+  "max31790": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/fan1_input: linux '443\\\\n' qnx '453\\\\n'",
+     "after/hwmon/fan2_input: linux '3146\\\\n' qnx '9351\\\\n'",
+     "after/hwmon/fan3_input: linux '2866\\\\n' qnx '524\\\\n'"
+    ]
+   }
+  },
+  "max34440": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_crit: linux '12999\\\\n' qnx '-14542\\\\n'",
+     "after/hwmon/curr1_crit_alarm: linux '0\\\\n' qnx '1\\\\n'",
+     "after/hwmon/curr1_highest: linux '-344\\\\n' qnx '-22274\\\\n'"
+    ]
+   }
+  },
+  "max6621": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "mp2856": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_crit: linux '1020000\\\\n' qnx '-510500\\\\n'",
+     "after/hwmon/curr1_input: linux '-192500\\\\n' qnx '-65536000\\\\n'",
+     "after/hwmon/curr1_max: linux '179000\\\\n' qnx '-1077248000\\\\n'"
+    ]
+   }
+  },
+  "mp2888": {
+   "counts": {
+    "differ": 6,
+    "same": 4
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_input: linux '(absent)' qnx '385500\\\\n'",
+     "after/hwmon/curr1_label: linux '(absent)' qnx 'iout1\\\\n'",
+     "after/hwmon/curr1_max: linux '(absent)' qnx '29000\\\\n'"
+    ]
+   }
+  },
+  "mp2975": {
+   "counts": {
+    "differ": 7,
+    "same": 3
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "bus: linux ['w 40 00 02', 'w 40 1d', 'r 40 e6 6b', 'w 40 00 02', 'w 40 0d', 'r 40 ac b0'] qnx ['w 40 00 02', 'w 40 1d', 'r 40 e6 6b', 'w 40 00 02', 'w 40 0d', 'r 40 ac b0', 'w 40 00 02', 'w 40 0d', 'r 40 ac b0', 'w 40 1d', 'r 40 e6 6b', 'w 40 00 00', 'w 40 68', 'r 40 87 ed', 'w 40 00 01', 'w 40 68', 'r 40 87 ed', 'w 40 00 03', 'w 40 a1', 'r 40 4c d4', 'w 40 a3', 'r 40 1e 20', 'w 40 00 00', 'w 40 56', 'r 40 d9 8f', 'w 40 29', 'r 40 6f 2a', 'w 40 00 00', 'w 40 59', 'r 40 75 43', 'w 40 24', 'r 40 05 20', 'w 40 e5', 'r 40 7d 00']"
+    ]
+   }
+  },
+  "mp5990": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/hwmon/curr1_alarm: linux '1\\\\n' qnx '0\\\\n'",
+     "after/hwmon/curr1_crit: linux '-2633\\\\n' qnx '-25\\\\n'",
+     "after/hwmon/curr1_input: linux '-17250\\\\n' qnx '-4472832000\\\\n'"
+    ]
+   }
+  },
+  "srf08": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_distance_raw: linux '35810\\\\n' qnx '57995\\\\n'",
+     "iio/in_distance_raw: linux '35810\\\\n' qnx '57995\\\\n'"
+    ]
+   }
+  },
+  "tmp117": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "after/iio/in_temp_raw: linux '20050\\\\n' qnx '21070\\\\n'",
+     "iio/in_temp_calibbias: linux '17360\\\\n' qnx '-12221\\\\n'",
+     "iio/in_temp_raw: linux '20050\\\\n' qnx '21070\\\\n'"
+    ]
+   }
   }
  },
  "caught_by": [
   "ad7291",
+  "ad7414",
+  "ad7416",
+  "ad7746",
+  "adc081c",
   "adc128d818",
+  "adjd_s311",
+  "ahe50dc_fan",
   "al3010",
   "al3320a",
   "apds9300",
   "bh1780",
   "cm3232",
+  "cm3323",
   "da217",
   "da311",
   "ds1621",
   "ds620",
+  "gl518sm",
+  "gl520sm",
   "hdc2010",
+  "kmx611021",
   "lm73",
   "lm77",
   "lm92",
+  "ltc2978",
+  "ltc2990",
+  "ltc3815",
   "mag3110",
+  "max16065",
   "max30208",
+  "max31730",
+  "max31785",
+  "max31790",
+  "max34440",
   "mcp4531-502",
   "mcp9600",
   "mlx90614",
+  "mp2856",
+  "mp2888",
+  "mp2975",
+  "mp5990",
   "opt3001",
   "sht21",
   "si7005",
   "si7020",
+  "srf08",
   "stk8ba50",
   "t5403",
   "tcs3472",
   "tmp006",
   "tmp007",
+  "tmp117",
   "tmp401",
   "tsl2561",
   "tsl4531",

@@ -1,7 +1,7 @@
 {
  "id": "pm-no-parent-resume",
  "what": "registering an IIO device does not resume its parent (a bug Ferry had)",
- "states": 10,
+ "states": 50,
  "every": true,
  "write": true,
  "drivers": {
@@ -39,9 +39,64 @@
     "same": 10
    },
    "first": null
+  },
+  "ads1100": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "bmp280": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "isl29028": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "kmx611021": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "bus: linux ['w 0e 00', 'r 0e 12', 'w 0e 2a', 'r 0e eb', 'w 0e 2a e9', 'w 0e 2c', 'r 0e e4', 'w 0e 2b 06', 'w 0e 29', 'r 0e bd', 'w 0e 29 bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bf', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 0a', 'r 0e aa 98', 'w 0e 0c', 'r 0e af ca', 'w 0e 0e', 'r 0e a6 08', 'w 0e 12', 'r 0e 45 d0', 'w 0e 14', 'r 0e 41 01', 'w 0e 16', 'r 0e b6 c8', 'w 0e 29', 'r 0e bf', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 2c 04', 'w 0e 2b 06', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 29', 'r 0e bf', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 2a', 'r 0e e9', 'w 0e 2a e9', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 0a', 'r 0e aa 98', 'w 0e 0c', 'r 0e af ca', 'w 0e 0e', 'r 0e a6 08', 'w 0e 29', 'r 0e bf', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 2c 00', 'w 0e 29', 'r 0e bf', 'w 0e 29 bf', 'w 0e 12', 'r 0e 45 d0', 'w 0e 14', 'r 0e 41 01', 'w 0e 16', 'r 0e b6 c8', 'w 0e 0a', 'r 0e aa 98', 'w 0e 0c', 'r 0e af ca', 'w 0e 0e', 'r 0e a6 08', 'w 0e 12', 'r 0e 45 d0', 'w 0e 14', 'r 0e 41 01', 'w 0e 16', 'r 0e b6 c8'] qnx ['w 0e 00', 'r 0e 12', 'w 0e 2a', 'r 0e eb', 'w 0e 2a e9', 'w 0e 2c', 'r 0e e4', 'w 0e 2b 06', 'w 0e 29', 'r 0e bd', 'w 0e 29 bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bf', 'w 0e 29', 'r 0e bf', 'w 0e 29 be', 'w 0e 0a', 'r 0e aa 98', 'w 0e 0c', 'r 0e af ca', 'w 0e 0e', 'r 0e a6 08', 'w 0e 29', 'r 0e be', 'w 0e 29 bc', 'w 0e 12', 'r 0e 45 d0', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 14', 'r 0e 41 01', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 16', 'r 0e b6 c8', 'w 0e 29', 'r 0e bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bf', 'w 0e 2c 04', 'w 0e 2b 06', 'w 0e 29', 'r 0e bf', 'w 0e 29 bc', 'w 0e 29', 'r 0e bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bf', 'w 0e 2a', 'r 0e e9', 'w 0e 2a e9', 'w 0e 29', 'r 0e bf', 'w 0e 29 bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0a', 'r 0e aa 98', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0c', 'r 0e af ca', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0e', 'r 0e a6 08', 'w 0e 29', 'r 0e bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bf', 'w 0e 2c 00', 'w 0e 29', 'r 0e bf', 'w 0e 29 bc', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 12', 'r 0e 45 d0', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 14', 'r 0e 41 01', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 16', 'r 0e b6 c8', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0a', 'r 0e aa 98', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0c', 'r 0e af ca', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 0e', 'r 0e a6 08', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 12', 'r 0e 45 d0', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 14', 'r 0e 41 01', 'w 0e 29', 'r 0e bc', 'w 0e 29 bc', 'w 0e 16', 'r 0e b6 c8']"
+    ]
+   }
+  },
+  "lidar-lite-v2": {
+   "counts": {
+    "same": 10
+   },
+   "first": null
+  },
+  "tsl2591": {
+   "counts": {
+    "same": 5,
+    "timing": 5
+   },
+   "first": null
+  },
+  "txcpa122": {
+   "counts": {
+    "differ": 10
+   },
+   "first": {
+    "state": 0,
+    "diffs": [
+     "bus: linux ['w 1e 00 30', 'w 1e 01 20', 'w 1e 02 cc', 'w 1e 03 00', 'w 1e 11 03', 'w 1e 00 31', 'w 1e 00 33', 'w 1e 00 32', 'w 1e 00 30', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 0e', 'r 1e 28', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 0e', 'r 1e 28', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 0e', 'r 1e 28'] qnx ['w 1e 00 30', 'w 1e 01 20', 'w 1e 02 cc', 'w 1e 03 00', 'w 1e 11 03', 'w 1e 00 31', 'w 1e 00 33', 'w 1e 00 32', 'w 1e 00 30', 'w 1e 00 31', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 00 33', 'w 1e 0e', 'r 1e 28', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 0e', 'r 1e 28', 'w 1e 0b', 'r 1e 0d 76', 'w 1e 0e', 'r 1e 28']"
+    ]
+   }
   }
  },
  "caught_by": [
-  "tsl2580"
+  "kmx611021",
+  "tsl2580",
+  "txcpa122"
  ]
 }
