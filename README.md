@@ -1,24 +1,26 @@
 # Ferry
 
 **Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
-byte for byte.**
+byte for byte on simulated I2C chips.**
 
-![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers, each its own QNX 8.0 process; 11,650 random chip states judged, Linux against QNX; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared one by one; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
+![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
 
-Ferry takes I2C sensor drivers from Linux v6.8 (hwmon and IIO: temperature, humidity, light,
-pressure, magnetometers, accelerometers, ADCs, DACs, potentiometers) and runs them on QNX 8.0
-without changing a line:
+Every sensor on a QNX product needs a QNX driver, and Linux v6.8 already has 376 reviewed I2C
+drivers in IIO and hwmon. Ferry takes those drivers (temperature, humidity, light, pressure,
+magnetometers, accelerometers, ADCs, DACs, potentiometers) and runs them on QNX 8.0 without
+changing a line:
 
 - **One driver, one process.** Each driver is compiled against Ferry's shim into its own QNX
   program, `ferry-<driver>`. That program is a resource manager that serves the driver's sysfs
   files at the paths they have on Linux: `/sys/bus/iio/devices/iio:device0/in_temp_raw`,
   `/sys/class/hwmon/hwmon0/temp1_input`. A crash takes down one driver, not the system.
-- **Same files, same bytes.** A judge loads the same random chip state into Linux and into
-  QNX, then compares every file the driver serves and every byte the driver puts on the I2C
-  bus. On Linux it runs the same driver source, built as a module.
+- **Same files, same bytes.** A judge loads the same random register contents into a simulated
+  chip on Linux (a VM) and on QNX (QEMU), then compares every file the driver serves and every
+  byte the driver puts on the I2C bus. On Linux it runs the same driver source, built as a
+  module. No real hardware is involved yet ([Limits](#limits-plainly)).
 - **Bugs fall out.** Random register contents drive the drivers down paths that real chips
-  rarely take. Both sides run the reference kernel's UBSAN, so out-of-bounds reads are caught
-  at the same source line on Linux and on QNX.
+  rarely take. Both sides run the same UBSAN checks (bounds, shift, bool, enum: the kernel's on
+  Linux, gcc's on QNX), so out-of-bounds reads are caught at the same source line on both.
 
 ![How Ferry works: the same Linux v6.8 driver source runs as a kernel module on Linux and as its own resource-manager process on QNX 8.0; both buses share one chip model, and a judge compares every sysfs file, every I2C byte and every UBSAN report.](ferry/docs/how-it-works.svg)
 
@@ -26,9 +28,10 @@ without changing a line:
 
 **In one sentence:** Ferry runs Linux v6.8 I2C sensor drivers on QNX 8.0 without changing a line,
 one restartable process each, and checks every file they serve and every byte they put on the bus
-against the same drivers on Linux. In all, 556,422 sysfs results and 1,859,585 I2C transactions compared, Linux against QNX, one by one.
+against the same drivers on Linux. Across the judge and its write-back pass, 556,422 sysfs results and 1,859,585 I2C transactions compared, Linux against QNX, one by one.
 
-**See it without QNX (one file, works offline):** open `results/ferry-report.html` in a browser.
+**See it without QNX (one file, works offline):** download `results/ferry-report.html` (on GitHub,
+"Download raw file") and open it in a browser.
 
 ![Ferry's report: tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0. The findings column links each fix sent upstream.](ferry/docs/report.png)
 
@@ -40,6 +43,8 @@ against the same drivers on Linux. In all, 556,422 sysfs results and 1,859,585 I
    write-back, planted bugs, soak, and one application printing the same readings on both systems.
 4. **Fault isolation: replay** (`ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
    QNX's SLM restarts it while the other two keep serving. Recorded on QNX.
+5. **Bring your own driver:** a step-by-step [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md)
+   takes one driver from Linux to QNX and judges it.
 
 This page is the short version. Every table, number and caveat behind it is in
 [EVIDENCE.md](EVIDENCE.md).
@@ -73,8 +78,10 @@ and evidence for each: [EVIDENCE.md](EVIDENCE.md#what-the-judge-found).
 
 ![Recorded on QNX 8.0 by crash_demo.py: si7020, tmp102 and tsl2561 run under SLM, each in its own process and secpol type. One read that reaches the v6.8 IIO core's NULL callback kills tsl2561; SLM logs signal 11 and restarts it, and the other two keep serving.](ferry/docs/fault-isolation.png)
 
-On Linux the IIO core bug above is a kernel oops. Under Ferry it ends one process: SLM logs the
-signal and restarts the driver, and the other two keep serving. `python3 ferry/tools/crash_demo.py`
+The demo's tsl2561 process (`ferry-tsl2563-v6.8`) is built with the IIO core as v6.8 shipped it;
+the shim otherwise carries the later fix, c4ec8dedca96. In a v6.8 kernel that call through NULL
+would be a kernel oops (reasoned from the fix, not run here). Under Ferry it ends one process: SLM
+logs the signal and restarts the driver, and the other two keep serving. `python3 ferry/tools/crash_demo.py`
 records it on QNX; the report replays the recording.
 
 ## Can the judge be trusted?
@@ -110,9 +117,9 @@ Tables, first differences and the reason for every failing check:
 | QNX technology | What Ferry does with it |
 |---|---|
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
-| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process changes. A second DDK bus driver, written for another project, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)) |
-| **SLM** | runs each driver as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`) |
-| **secpol** | each driver runs in its own type, which may attach only its own sysfs paths. All 233 types enforced; 232 drivers judged again, each in its own restricted type: the same as Linux or explained, as before ([details](EVIDENCE.md#secpol-enforced)) |
+| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process changes. A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)) |
+| **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
+| **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
 | **procmgr abilities** | once probe is done, a driver process drops every ability it holds (`drop_abilities()` in `ferry/shim/src/main.c`) |
 
@@ -153,7 +160,7 @@ rest is spread thin: no missing piece stops more than four drivers
 2. **Add it.** Copy its source, unchanged, under `ferry/third_party/linux/drivers/<subsystem>/` and
    add one line to `DRIVERS` in `ferry/tools/judge.py`: its I2C id, its address, its register
    layout, and any chip-ID bits its probe checks.
-3. **Prove it.** `python3 ferry/tools/judge.py <driver> -n 50` runs it on Linux and on QNX against the
+3. **Check it.** `python3 ferry/tools/judge.py <driver> -n 50` runs it on Linux and on QNX against the
    same random chip states; `python3 ferry/tools/report.py` shows every difference, file by file
    and byte by byte.
 4. **Run it.** On the target it is one program, `ferry-<driver> -b /dev/i2cN -a <address>`, which
@@ -169,8 +176,14 @@ rest is spread thin: no missing piece stops more than four drivers
   should change. A second, separately written DDK bus driver carries bmp280 unchanged, but no
   board has been tried.
 - Correctness only. Ferry publishes no timing or performance figures.
-- "Explained" covers four classes, defined in [EVIDENCE.md](EVIDENCE.md#results). The widest,
-  "repeats only", allows a different number of polls; Linux differs from itself in the same way.
+- "Explained" covers four classes, defined in [EVIDENCE.md](EVIDENCE.md#results): 112 states
+  "repeats only" (a different number of polls, as Linux shows against itself in 76 states), 147
+  "after UB both caught" (61 of them hmc5843's and lm87's, two named Linux bugs UBSAN cannot see),
+  and 100 zero-length writes (the QNX behaviour above).
+- Three judged drivers never bind, on either side: adxl345 (no firmware match data for a
+  `new_device` client), sps30 (its CRC fails on random contents) and lineage_pem (needs SMBus
+  block reads, like the PMBus drivers not judged). Their 150 states compare probe's failure only;
+  11,280 of the 11,650 states bound.
 - Two planted bugs escape the judge (see above). 24 drivers that build are not judged
   ([Notes](EVIDENCE.md#notes)).
 - secpol: the rules of the crash demo's three drivers were learned by `secpolgenerate`; those of
@@ -186,12 +199,15 @@ rest is spread thin: no missing piece stops more than four drivers
 
 - **QNX**: QNX 8.0 (QNX Software Development Platform 8.0, the free non-commercial licence).
 - **Target**: QEMU, `aarch64le`: the `virt-7.2` machine with a Cortex-A57, booting an image made by
-  `mkqnximage --type=qemu --arch=aarch64le` (`env/build-image.sh`, `env/boot-qemu.sh`).
+  `mkqnximage --type=qemu --arch=aarch64le --secpol=open` (`env/build-image.sh`, `env/boot-qemu.sh`).
+  `env/` is shared with Parole, our earlier prototype in the same folder, hence its hostname and
+  paths.
 - **Toolchain**: `qcc -Vgcc_ntoaarch64le` (gcc 12.2.0) from SDP 8.0, run in a `linux/amd64` Docker
   container (`env/Dockerfile`), so it works on an Apple Silicon Mac too. The bus driver links
   `libi2c-master` from the I2C DDK (package `com.qnx.qnx800.target.bsp.i2c`).
-- **Linux side** (the judge's reference): a Linux VM with headers for its kernel (Colima, Ubuntu,
-  kernel 6.8 here).
+- **Linux side** (the judge's reference): a Linux VM with headers for its kernel. Here: Colima,
+  Ubuntu 24.04, kernel `6.8.0-117-generic`, which carries Ubuntu's backports; the drivers
+  themselves are built from the v6.8 sources in `ferry/third_party/linux`.
 
 ```sh
 env/create-container.sh                             # the qnx-build container (Docker, linux/amd64)
@@ -206,7 +222,7 @@ Then, from the repository root:
 ./ferry/deploy.sh                                   # build the QNX side, copy it to /tmp/ferry
 colima ssh -- make -C "$PWD/ferry/linux"            # build ferry_i2c.ko and the reference modules
 python3 ferry/tools/judge.py tmp006 -n 50           # judge one driver on 50 random states
-python3 ferry/tools/judge.py -n 10                  # judge every driver
+python3 ferry/tools/judge.py -n 50                  # judge every driver (the stored results: seed 1, 50 states)
 python3 ferry/tools/judge.py --write -n 10          # also write each writable file back (results/judge-write)
 python3 ferry/tools/summary.py                      # the results table in EVIDENCE.md
 python3 ferry/tools/bench.py self                   # Linux against Linux; also: absent, pace, soak,

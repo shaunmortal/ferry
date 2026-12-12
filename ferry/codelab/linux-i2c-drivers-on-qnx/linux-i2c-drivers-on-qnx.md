@@ -51,7 +51,7 @@ Linux. A driver that crashes takes down its own process and nothing else.
 ## How a Linux I2C driver is shaped
 Duration: 5:00
 
-Open `third_party/linux/drivers/iio/humidity/si7020.c`. Every I2C sensor driver has the same three
+Open `ferry/third_party/linux/drivers/iio/humidity/si7020.c`. Every I2C sensor driver has the same three
 parts:
 
 ```c
@@ -338,8 +338,8 @@ si7020: 50/50 states identical
 ```
 
 Random register contents also push drivers down paths real chips rarely take. Both sides run the
-kernel's UBSAN checks, so an out-of-bounds index is reported at the same source line on Linux
-and on QNX:
+same UBSAN checks (the kernel's on Linux, gcc's on QNX), so an out-of-bounds index is reported at
+the same source line on Linux and on QNX:
 
 ```bash
 python3 ferry/tools/judge.py tmp006 -n 10
@@ -379,7 +379,7 @@ SLM, locked it down with secpol, and checked it against Linux byte for byte.
 
 ### Where to go next
 
-- Add a driver: put its Linux source under `third_party/linux/drivers/` and one line in
+- Add a driver: put its Linux source under `ferry/third_party/linux/drivers/` and one line in
   `DRIVERS` in `ferry/tools/judge.py` (its id, address and register layout).
 - On a board, replace `i2c-ferry` with the board's I2C driver; the drivers do not change.
 - `python3 ferry/tools/report.py` turns the judge's results into one web page with every state,

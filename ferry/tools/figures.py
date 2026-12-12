@@ -43,6 +43,8 @@ def judged():
     """the judge's totals over every driver, as summary.py's last row counts them"""
     rows = [summary.row(json.loads(f.read_text())) for f in sorted(summary.RESULTS.glob("*.json"))]
     total = {k: sum(c[k] for _, _, c, _ in rows) for k in summary.CLASSES + ("differ",)}
+    total["bound states"] = sum(b for _, b, _, _ in rows)
+    total["bound drivers"] = sum(b > 0 for _, b, _, _ in rows)
     return len(rows), sum(n for n, _, _, _ in rows), total
 
 
@@ -63,10 +65,10 @@ def at_a_glance(mutants):
     control = next(m for m in mutants if m["id"] == "control")
     patches = len(list((ROOT / "ferry" / "upstream").glob("*.patch")))
     tiles = [
-        (f"{drivers}", "Linux v6.8 I2C drivers, unmodified", "each its own QNX 8.0 process"),
-        (f"{states:,}", "random chip states, Linux vs QNX", "every file, every byte on the bus"),
+        (f"{drivers}", "Linux v6.8 I2C drivers, unmodified", f"{t['bound drivers']} bind; {drivers - t['bound drivers']} fail probe on both sides"),
+        (f"{states:,}", "random states of simulated chips", f"{t['bound states']:,} bound; Linux vs QNX in QEMU"),
         (f"{t['differ']}", "unexplained differences", f"{t['same']:,} identical, {explained} explained"),
-        (f"{files + bus:,}", "results compared one by one", f"{files:,} sysfs, {bus:,} I2C"),
+        (f"{files + bus:,}", "results compared, judge + write-back", f"{files:,} sysfs, {bus:,} I2C"),
         (f"{len(linux_bug_drivers())}", "drivers with bugs still in Linux", f"{patches} fixes sent upstream, 11 Dec 2026"),
         (f"{sum(caught(m) > 0 for m in planted)} of {len(planted)}", "bugs planted in the shim, caught",
          f"unchanged shim: {caught(control)} of {len(control['drivers'])} drivers differ"),
@@ -80,8 +82,8 @@ def at_a_glance(mutants):
         body += text(f"{x + 18:.1f}", y + 50, value, 36, INK, 600)
         body += text(f"{x + 18:.1f}", y + 78, label, 14, INK, 500)
         body += text(f"{x + 18:.1f}", y + 98, sub, 13, INK2)
-    title = (f"Ferry at a glance: {drivers} unmodified Linux v6.8 drivers on QNX 8.0, {states:,} random chip states "
-             f"judged against Linux, {t['differ']} unexplained differences")
+    title = (f"Ferry at a glance: {drivers} unmodified Linux v6.8 drivers on QNX 8.0 ({t['bound drivers']} bind), "
+             f"{states:,} random states of simulated chips judged against Linux, {t['differ']} unexplained differences")
     return svg(2 * pad + 2 * th + gap, title, body)
 
 

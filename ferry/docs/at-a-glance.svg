@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="Geist, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
-<title>Ferry at a glance: 233 unmodified Linux v6.8 drivers on QNX 8.0, 11,650 random chip states judged against Linux, 0 unexplained differences</title>
+<title>Ferry at a glance: 233 unmodified Linux v6.8 drivers on QNX 8.0 (230 bind), 11,650 random states of simulated chips judged against Linux, 0 unexplained differences</title>
 <rect width="1000" height="300" rx="16" fill="#f0f1fa"/>
 <rect x="24.0" y="24" width="306.7" height="118" rx="10" fill="#fff" stroke="#d9dcef"/>
 <text x="42.0" y="74" font-size="36" fill="#14162b" font-weight="600" text-anchor="start">233</text>
 <text x="42.0" y="102" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">Linux v6.8 I2C drivers, unmodified</text>
-<text x="42.0" y="122" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">each its own QNX 8.0 process</text>
+<text x="42.0" y="122" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">230 bind; 3 fail probe on both sides</text>
 <rect x="346.7" y="24" width="306.7" height="118" rx="10" fill="#fff" stroke="#d9dcef"/>
 <text x="364.7" y="74" font-size="36" fill="#14162b" font-weight="600" text-anchor="start">11,650</text>
-<text x="364.7" y="102" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">random chip states, Linux vs QNX</text>
-<text x="364.7" y="122" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">every file, every byte on the bus</text>
+<text x="364.7" y="102" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">random states of simulated chips</text>
+<text x="364.7" y="122" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">11,280 bound; Linux vs QNX in QEMU</text>
 <rect x="669.3" y="24" width="306.7" height="118" rx="10" fill="#fff" stroke="#d9dcef"/>
 <text x="687.3" y="74" font-size="36" fill="#14162b" font-weight="600" text-anchor="start">0</text>
 <text x="687.3" y="102" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">unexplained differences</text>
 <text x="687.3" y="122" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">11,291 identical, 359 explained</text>
 <rect x="24.0" y="158" width="306.7" height="118" rx="10" fill="#fff" stroke="#d9dcef"/>
 <text x="42.0" y="208" font-size="36" fill="#14162b" font-weight="600" text-anchor="start">2,416,007</text>
-<text x="42.0" y="236" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">results compared one by one</text>
+<text x="42.0" y="236" font-size="14" fill="#14162b" font-weight="500" text-anchor="start">results compared, judge + write-back</text>
 <text x="42.0" y="256" font-size="13" fill="#5b6078" font-weight="400" text-anchor="start">556,422 sysfs, 1,859,585 I2C</text>
 <rect x="346.7" y="158" width="306.7" height="118" rx="10" fill="#fff" stroke="#d9dcef"/>
 <text x="364.7" y="208" font-size="36" fill="#14162b" font-weight="600" text-anchor="start">11</text>
