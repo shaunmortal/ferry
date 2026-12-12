@@ -20,7 +20,7 @@ changing a line:
   module. No real hardware is involved yet ([Limits](#limits-plainly)).
 - **Bugs fall out.** Random register contents drive the drivers down paths that real chips
   rarely take. Both sides run the same UBSAN checks (bounds, shift, bool, enum: the kernel's on
-  Linux, gcc's on QNX), so out-of-bounds reads are caught at the same source line on both.
+  Linux, gcc's on QNX), so an out-of-bounds read that UBSAN can see is reported at the same source line on both.
 
 ![How Ferry works: the same Linux v6.8 driver source runs as a kernel module on Linux and as its own resource-manager process on QNX 8.0; both buses share one chip model, and a judge compares every sysfs file, every I2C byte and every UBSAN report.](ferry/docs/how-it-works.svg)
 
@@ -60,7 +60,7 @@ each fix was checked on Linux against a simulated chip, not on hardware.
 | `sampling_frequency` reads past a 5-row table into sysfs | tmp006, tmp007 | fixes sent ([thread](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/)) |
 | the chip is powered with zeroed settings before probe loads its defaults | tsl2583 | fix sent ([thread](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/)) |
 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | adm1029 | fix sent ([thread](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/)) |
-| unbalanced regulator disable at unbind | ads1100 | fix sent ([thread](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/)) |
+| unbalanced regulator disable at unbind | ads1100 | fix sent, reworked as the maintainer asked; v2 ready ([thread](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/)) |
 | `prochot_interval` reads past its table into sysfs | lm93 | fix sent ([thread](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/)) |
 | `sampling_frequency` reads past its table, where UBSAN cannot see (since 2014) | hmc5843 | fix sent, a duplicate: another fix was posted the same week ([thread](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/)) |
 | `sampling_frequency` reads before its table | adxl313 | fix sent, a duplicate: Lee Jones's fix is already in the IIO tree ([thread](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/)) |
@@ -68,10 +68,10 @@ each fix was checked on Linux against a simulated chip, not on hardware.
 | a shift by a chip value, undefined at 32 or more | isl29501, w83773g, lm25066 | still in torvalds/master |
 | a negative temperature comes back as a read error | dps310 | fixed after v6.8 (9dd6b32e76ff) |
 | `vrm` reads the I2C client as the driver's data | lm87 | fixed after v6.8 (5b51ff0887b9) |
-| a NULL callback: a kernel oops on Linux, one restarted process on QNX | IIO core (tsl2561) | fixed after v6.8 (c4ec8dedca96) |
+| a NULL callback: would oops a v6.8 kernel (reasoned, not run); one restarted process on QNX | IIO core (tsl2561) | fixed after v6.8 (c4ec8dedca96) |
 
-The judge also found six bugs in Ferry itself and one in the judge, all fixed, and one QNX 8.0
-behaviour: a zero-length I2C write is answered `EOK` but never reaches the bus driver. File, line
+The judge also found six bugs in Ferry itself (counting regmap's two cache gaps) and one in the
+judge, Linux's own unit tests one more in Ferry, all fixed, and one QNX 8.0 behaviour: a zero-length I2C write is answered `EOK` but never reaches the bus driver. File, line
 and evidence for each: [EVIDENCE.md](EVIDENCE.md#what-the-judge-found).
 
 ## Fault isolation
@@ -93,7 +93,8 @@ A judge that finds no difference proves nothing until it is shown to find one.
 
 - **Planted bugs:** 12 of 14 caught. No judged state prints a FRACTIONAL value between -1 and 0,
   and a `msleep()` that does not sleep changes only how often a driver polls, which the judge
-  counts as timing on purpose.
+  counts as timing on purpose. An earlier run of the unchanged shim had one ak8975 state differ,
+  in timing only (its autosuspend fired between two reads).
 - **Linux against Linux:** 11,566 of 11,650 states identical when Linux runs them a second time;
   the other 84 differ only in polling, or in hmc5843's out-of-bounds read.
 - **No chip:** with nothing at its address, all 233 drivers the same on both sides (lm63 in
@@ -117,9 +118,9 @@ Tables, first differences and the reason for every failing check:
 | QNX technology | What Ferry does with it |
 |---|---|
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
-| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process changes. A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)) |
+| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process should change (not tried yet). A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)) |
 | **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
-| **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before ([details](EVIDENCE.md#secpol-enforced)) |
+| **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running two drivers whose first run differed in timing only, adm1026 and lidar-lite-v2 ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
 | **procmgr abilities** | once probe is done, a driver process drops every ability it holds (`drop_abilities()` in `ferry/shim/src/main.c`) |
 
@@ -140,7 +141,7 @@ Linux driver as it is, and gives evidence, state by state, that it does on QNX w
 Linux.
 
 **Why QNX is the right place for them:** on Linux a driver runs inside the kernel, so the v6.8
-IIO bug above is a kernel oops. On QNX the same code is one user process among many: it can crash
+IIO bug above would be a kernel oops. On QNX the same code is one user process among many: it can crash
 without touching the rest of the system, SLM restarts it, its secpol type limits what it may
 reach, and it gives up its abilities after probe. A real-time control loop on the same system does
 not share an address space with any sensor driver.
@@ -174,7 +175,9 @@ rest is spread thin: no missing piece stops more than four drivers
 - No real hardware. The chips are simulated (one chip model, the same code on both sides) and the
   target is QEMU. Drivers use the standard QNX I2C devctls, so on a board only the bus process
   should change. A second, separately written DDK bus driver carries bmp280 unchanged, but no
-  board has been tried.
+  board has been tried. On a board, hih6130 and hs3001 would not work as they are: their
+  measurement request is a zero-length write, which QNX 8.0's I2C framework never passes to the
+  bus driver.
 - Correctness only. Ferry publishes no timing or performance figures.
 - "Explained" covers four classes, defined in [EVIDENCE.md](EVIDENCE.md#results): 112 states
   "repeats only" (a different number of polls, as Linux shows against itself in 76 states), 147
@@ -200,8 +203,8 @@ rest is spread thin: no missing piece stops more than four drivers
 - **QNX**: QNX 8.0 (QNX Software Development Platform 8.0, the free non-commercial licence).
 - **Target**: QEMU, `aarch64le`: the `virt-7.2` machine with a Cortex-A57, booting an image made by
   `mkqnximage --type=qemu --arch=aarch64le --secpol=open` (`env/build-image.sh`, `env/boot-qemu.sh`).
-  `env/` is shared with Parole, our earlier prototype in the same folder, hence its hostname and
-  paths.
+  `env/` comes from Parole, our earlier prototype in this hackathon (not in this repository), hence
+  its hostname and paths.
 - **Toolchain**: `qcc -Vgcc_ntoaarch64le` (gcc 12.2.0) from SDP 8.0, run in a `linux/amd64` Docker
   container (`env/Dockerfile`), so it works on an Apple Silicon Mac too. The bus driver links
   `libi2c-master` from the I2C DDK (package `com.qnx.qnx800.target.bsp.i2c`).

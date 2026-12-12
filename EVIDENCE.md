@@ -42,11 +42,11 @@ results state by state, Linux and QNX side by side.
 | Ferry's own `clamp()` took `min(max(v, lo), hi)`. With `lo > hi` (stts751 clamps a new minimum to its cached maximum) the kernel's `__clamp()` gives `lo` and Ferry gave `hi`, so a different byte went to the chip. Found by the write-back judge. | `ferry/shim/include/ferry/kernel.h` | Ferry bug, fixed: the shim now has the kernel's macro |
 | Ferry's IIO core did not resume the parent device when it registered an IIO device, as Linux's driver core does: tsl2580's first bus transactions differed. Found by the judge. | `ferry/shim/src/iio.c` | Ferry bug, fixed; the planted-bug benchmark puts it back, and the judge catches it |
 | Ferry's IIO core shifted a negative `IIO_VAL_FRACTIONAL_LOG2` value with `>>`, towards minus infinity; Linux's `shift_right()` (`timex.h`) shifts its magnitude, towards zero: -123/2^10 printed `-0.120117188`, Linux `-0.120117187`. No judged state reached it; Linux's own unit test for the IIO core did ([Can the judge be trusted?](#can-the-judge-be-trusted)). | `ferry/shim/src/iio.c` | Ferry bug, fixed |
-| Ferry's driver process wrote its probe status file in place, and `ferry-cat`, which waits for that file, could read it before it was whole: once in 950 write-back states (tmp108) the judge saw an empty probe result on QNX. | `ferry/shim/src/main.c` | Ferry bug, fixed: the file is written under another name, then renamed |
+| Ferry's driver process wrote its probe status file in place, and `ferry-cat`, which waits for that file, could read it before it was whole: once, in an earlier write-back run (tmp108), the judge saw an empty probe result on QNX. | `ferry/shim/src/main.c` | Ferry bug, fixed: the file is written under another name, then renamed |
 | Ferry's regmap had no `regcache_hw_init()` and an empty `regcache_sync()`: isl29018, isl29028 and isl76682 read their registers back at init on Linux and not on QNX, and max6621's probe-time sync wrote three registers on Linux only. Found by the judge. | `ferry/shim/src/regmap.c` | Ferry bug, fixed: both now follow v6.8's `regcache.c` |
 | Ferry matched a client by the driver's id table only. Linux also matches a `new_device` client by its OF `compatible`, after the vendor's comma, so vcnl3020, which has no id table, bound on Linux and not on QNX. | `ferry/shim/src/main.c`, `i2c.c` | Ferry bug, fixed: `i2c_of_match_device()` as in v6.8 |
 | The judge unloaded the driver under test whenever its file name had a `-`: `modprobe -R` names the module `ti_adc081c`, the judge compared `ti-adc081c`. Seven drivers looked as if they failed probe on Linux. | `ferry/tools/judge.py` | Judge bug, fixed (`unload_others()`) |
-| QNX 8.0's I2C master framework answers a zero-length `DCMD_I2C_SEND` with `EOK` but never passes it to the bus driver. On hardware, hih6130's measurement request (a zero-length write) would be lost. | QNX I2C framework (`ferry-i2ctest` shows it) | QNX behaviour, documented here |
+| QNX 8.0's I2C master framework answers a zero-length `DCMD_I2C_SEND` with `EOK` but never passes it to the bus driver. On hardware, the measurement request of hih6130 and hs3001 (a zero-length write) would be lost, so those two would not work on a board as they are. | QNX I2C framework (`ferry-i2ctest` shows it) | QNX behaviour, documented here |
 
 ## Results
 
@@ -68,6 +68,11 @@ state is one random chip image, the same on both sides.
   `sampling_frequency` indexes its table through a pointer (still upstream, see above). That file
   alone may differ, and the bus must agree.
 - **zero-length writes**: everything else the same; see the QNX finding above.
+
+In `results/judge/*.json` a state's `cls` is the raw comparison (`same`, `timing`, `zero-length`,
+`differ`); a `differ` state with `"undefined": true` is one of the 147 "after UB both caught". In
+the judge's run each of them differs only in the file the bug reads; in the write-back run, 6 lm93
+states also differ on the bus, where the value read past the table is written back.
 
 Seed 1, 50 states a driver:
 
@@ -104,7 +109,7 @@ report's "Can the judge be trusted?" page). Correctness only: nothing is timed.
 | **Linux against Linux** | every judged state run on Linux a second time | 11,566 of 11,650 states identical; 76 differ in repeats only (dps310 23, sht3x 22, vcnl3020 18, tsl2591 13), and 8 are hmc5843's, whose out-of-bounds read (see above) gets different memory from run to run; none otherwise. Read with a 2 ms pause before each file, Linux differs from its own run in 49 of 50 lm63 states, in repeats only: the class the judge gives lm63 against QNX. |
 | **No chip** | each driver with nothing at its address, on both sides | 233 of 233 drivers the same on both sides (one, lm63, in repeats only). 160 fail probe on both; 73 bind on both and serve errors, errno for errno. |
 | **Write-back** | each writable file written with what it reads, then everything read again | 2330 states, 22,098 writes (18,254 accepted, 3844 refused with an errno; each the same on both sides). 2260 states identical, 60 explained (20 zero-length writes, 12 repeats only, 28 after UB both caught), 10 differ: all lm63's, whose writes depend on when its cache runs out. Linux shows it on its own: with a 2 ms pause before each file, Linux's lm63 differs from its own run in 10 of 10 states. This check found a Ferry bug (`clamp()`, see above), since fixed. |
-| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 232 drivers whose write-back run is clean (all but lm63) (every one but lm63; 2320 states): the same or explained in every state. An earlier run of this check had one ak8975 state differ: QNX's run let more than the driver's 50 ms autosuspend delay pass between two reads, so runtime PM powered the chip down in between (two more `w 0c 0a 00` on the bus). Linux's own ak8975, read with a 60 ms pause before each file, differs from its own run in 6 of 10 states the same way. |
+| **Planted bugs** | one bug at a time planted in the shim, run on QNX against the judge's Linux results | 12 of 14 caught (table below). The unchanged shim, run the same way on all 232 drivers whose write-back run is clean (all but lm63; 2,320 states): the same or explained in every state. An earlier run of this check had one ak8975 state differ: QNX's run let the driver's autosuspend delay expire between two reads, so runtime PM powered the chip down in between (two more `w 0c 0a 00` on the bus). Linux's own ak8975, read with a 60 ms pause before each file, differs from its own run in 6 of 10 states the same way. |
 | **Soak** | 6 drivers on one bus, 4 readers at once, 25 passes each, then 10 restarts of each driver; on QNX and on Linux | 12,400 reads on each side. The only values that changed: five `in*_alarm` files of adc128d818, on both sides (the driver clears an alarm once it has reported it). Every read after a restart as before it, no process died, no sanitizer report. |
 
 Planted bugs, each run on QNX with the write-back pass against every judged driver whose source uses the code it breaks (10 states a driver), and compared with the judge's Linux results:
@@ -244,7 +249,7 @@ bh1750-iio:device1
 
 ## Another bus, the same driver
 
-On a board only the bus changes. Ferry's drivers speak the I2C DDK's standard `DCMD_I2C_SEND` and
+On a board only the bus should change (no board has been tried). Ferry's drivers speak the I2C DDK's standard `DCMD_I2C_SEND` and
 `DCMD_I2C_RECV`, so any QNX I2C master driver can carry them. To check this, Linux v6.8's bmp280
 driver, three files and unchanged, runs on a second bus driver: `target/i2c-sim.c`, which we wrote
 on 9 Dec 2026 for Parole, our earlier prototype in this hackathon, also on the I2C DDK. Its one chip is BMP280-compatible and computes its
@@ -293,8 +298,8 @@ they agree. Everything is in `results/prio-demo.json`.
 
 ## secpol, enforced
 
-Each driver process has its own secpol type, and the policy `secpolgenerate` learned for it lets
-it attach its own sysfs file names and nothing else (in any IIO or hwmon device directory, as below). `ferry/secpol/enforce.sh` makes the type of
+Each driver process has its own secpol type, and its policy (learned by `secpolgenerate` for the crash demo's three
+drivers, generated from the judge's results for the other 230) lets it attach its own sysfs file names and nothing else (in any IIO or hwmon device directory, as below). `ferry/secpol/enforce.sh` makes the type of
 every judged driver restricted on the target. `python3 ferry/tools/secpol_demo.py` then
 starts tmp102's driver in its own type, in si7020's, and as root:
 
@@ -323,8 +328,8 @@ hold the abilities the learned types hold. With all 233 restricted,
 `python3 ferry/tools/bench.py secpol --every --write` runs the bench's control again with each
 driver started in its own type (`on -T ferry_<driver>_t`): 232 drivers, 2,320 states with
 the write-back pass, each the same as Linux or explained as in the judge's run. The first full
-run had two drivers differ on the bus, both in timing: adm1026 (3 states), whose 1 s data cache
-ran out during the pass and was read again, and lidar-lite-v2 (1 state), whose 1 s runtime-PM
+run had two drivers differ on the bus, both in timing: adm1026 (3 states), whose data cache
+expired during the pass and was read again, and lidar-lite-v2 (1 state), whose runtime-PM
 autosuspend fired between two reads (`w 62 65 0f`, `w 62 65 00`). Run again in their own types,
 both were the same in 10 of 10 states, and Linux's own, read with a pause before each file (40 ms,
 1100 ms), puts the same transactions on the bus with the same files. Before that, a first small

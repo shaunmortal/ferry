@@ -20,7 +20,8 @@ One series and six single patches:
 The lists come from torvalds/master's `MAINTAINERS` (`get_maintainer.pl`, 11 Dec 2026). The patches were written with an AI coding assistant,
 and each says so. The kernel's rules for that (`Documentation/process/coding-assistants.rst`,
 `generated-content.rst`): only a person signs off, and the person who does must understand the
-patch and answer review for it. So the patches carry no `Signed-off-by:`. Before sending:
+patch and answer review for it. So the files here carry no `Signed-off-by:`; it is added by `git am --signoff`. How they were
+sent:
 
 1. Read each patch until you can explain the bug and the fix in your own words.
 2. In a clone of torvalds/master (or the subsystem's tree: iio.git `togreg`, hwmon-staging
