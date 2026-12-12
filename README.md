@@ -249,4 +249,6 @@ python3 ferry/tools/bench.py secpol --every --write             # every driver j
 ```
 
 `ferry/third_party/linux` and `ferry/shim/` contain Linux kernel code and are GPL-2.0, as is the
-rest of `ferry/`. See `ferry/third_party/linux/COPYING`.
+rest of `ferry/`. See `ferry/third_party/linux/COPYING`. The exception is
+`ferry/rpi4/i2c-bcm2711-qemu.patch`, a change to the I2C driver in QNX's Raspberry Pi 4 BSP: like
+that source, it is Apache-2.0.
