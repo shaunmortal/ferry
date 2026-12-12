@@ -3,7 +3,7 @@
 **Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
 byte for byte on simulated I2C chips.**
 
-![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
+![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026, 2 of them applied by the Linux hwmon maintainer on 12 Dec; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
 
 Every sensor on a QNX product needs a QNX driver, and Linux v6.8 already has 376 reviewed I2C
 drivers in IIO and hwmon. Ferry takes those drivers (temperature, humidity, light, pressure,
@@ -21,6 +21,8 @@ changing a line:
 - **Bugs fall out.** Random register contents drive the drivers down paths that real chips
   rarely take. Both sides run the same UBSAN checks (bounds, shift, bool, enum: the kernel's on
   Linux, gcc's on QNX), so an out-of-bounds read that UBSAN can see is reported at the same source line on both.
+  Fixes for eight of these bugs went to Linux; the hwmon maintainer applied two of them
+  ([What the judge found](#what-the-judge-found)).
 
 ![How Ferry works: the same Linux v6.8 driver source runs as a kernel module on Linux and as its own resource-manager process on QNX 8.0; both buses share one chip model, and a judge compares every sysfs file, every I2C byte and every UBSAN report.](ferry/docs/how-it-works.svg)
 

@@ -64,12 +64,13 @@ def at_a_glance(mutants):
     planted = [m for m in mutants if m["id"] != "control"]
     control = next(m for m in mutants if m["id"] == "control")
     patches = len(list((ROOT / "ferry" / "upstream").glob("*.patch")))
+    applied = sum("applied" in f.get("status", "") for f in report.FINDINGS)
     tiles = [
         (f"{drivers}", "Linux v6.8 I2C drivers, unmodified", f"{t['bound drivers']} bind; {drivers - t['bound drivers']} fail probe on both sides"),
         (f"{states:,}", "random states of simulated chips", f"{t['bound states']:,} bound; Linux vs QNX in QEMU"),
         (f"{t['differ']}", "unexplained differences", f"{t['same']:,} identical, {explained} explained"),
         (f"{files + bus:,}", "results compared, judge + write-back", f"{files:,} sysfs, {bus:,} I2C"),
-        (f"{len(linux_bug_drivers())}", "drivers with bugs still in Linux", f"{patches} fixes sent upstream, 11 Dec 2026"),
+        (f"{len(linux_bug_drivers())}", "drivers with bugs still in Linux", f"{patches} fixes sent upstream, {applied} applied"),
         (f"{sum(caught(m) > 0 for m in planted)} of {len(planted)}", "bugs planted in the shim, caught",
          f"unchanged shim: {caught(control)} of {len(control['drivers'])} drivers differ"),
     ]
