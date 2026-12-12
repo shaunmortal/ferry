@@ -58,7 +58,12 @@ the rate probe set; without the adxl313 fix it read 1768697701.796423534 and UBS
 out of range, and with it the file fails with -EINVAL for rate codes below 6 and UBSAN is silent.
 None of the eight was tested on hardware.
 
-## v2, drafted 12 Dec 2026, not sent yet
+## v2
+
+Sent on 12 Dec 2026, 22:01 IST: tmp006 and tmp007
+([cover letter](https://lore.kernel.org/all/20261212163050.98529-1-ayushkumar2.0ds@gmail.com/)) and
+[tsl2583](https://lore.kernel.org/all/20261212163144.98636-1-ayushkumar2.0ds@gmail.com/).
+ads1100's v2 waits a day, so that Andy can answer the reply of 12 Dec first.
 
 The review on 12 Dec:
 
