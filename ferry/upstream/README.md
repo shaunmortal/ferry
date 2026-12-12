@@ -63,7 +63,7 @@ Andy Shevchenko asked for two changes. First, the paragraphs on how each bug was
 tested, and the AI note, move out of the commit messages into the comment block. Second, the
 patches that fix the same problem go out as one series. `v2/` holds tmp006, tmp007, hmc5843
 and adxl313 as one series with `cover-letter.txt`, and tsl2583 alone with `tsl2583-notes.txt`.
-The code is the same as v1. ads1100 waits until the review settles how to fix it. Send v2 only
+The code is the same as v1. `0006` is ads1100 with a corrected commit message and the same code; it waits until the review settles how to fix it (tests below). Send v2 only
 after Jonathan Cameron has had a few days to comment, as a new thread.
 
 In the kernel clone, after `git am` (which drops anything below `---`):
@@ -75,3 +75,23 @@ In the kernel clone, after `git am` (which drops anything below `---`):
     git notes add -F ferry/upstream/v2/tsl2583-notes.txt
     git format-patch -v2 --notes -1 -o out/tsl2583
     scripts/checkpatch.pl out/*/*.patch && scripts/get_maintainer.pl out/oob/*.patch
+
+### ads1100: the reviewer's alternatives, tested (12 Dec 2026)
+
+Each variant was built from v6.8's `ti-ads1100.c` and bound to Ferry's simulated bus on Linux 6.8
+(Colima VM): unbound after autosuspend, unbound right after a read (device active), and bound where
+no chip answers (probe fails in `ads1100_setup()`).
+
+| Variant | Unbind after autosuspend | Unbind while active | Probe fails |
+|---|---|---|---|
+| v6.8 as is | unbalanced disables | unbalanced disables | clean |
+| this fix | clean | clean | clean |
+| `reg_disable` skips if `pm_runtime_status_suspended()` | clean | clean | vdd left enabled (user count +1, a WARNING) |
+| `reg_disable` skips if `pm_runtime_suspended()` | unbalanced disables | unbalanced disables | clean |
+| runtime PM before setup, get/put around it | unbalanced disables | unbalanced disables | unbalanced disables |
+
+A `dump_stack()` in `ads1100_runtime_suspend()` shows why the active case fails too:
+`pm_runtime_disable_action()` → `update_autosuspend()` → `rpm_idle()` → `rpm_suspend()`. Turning
+autosuspend off suspends the device before runtime PM is disabled, on every unbind. v1's commit message
+says "after it has autosuspended"; `v2/0006-…` says every unbind, with the same code.
+`v2/ads1100-followup.txt` is a reply with these results, for when the review asks.

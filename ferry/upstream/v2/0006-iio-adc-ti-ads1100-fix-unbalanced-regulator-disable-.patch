@@ -1,0 +1,63 @@
+From e25274e3bfaca068376acd9c2199d1b3c3612e04 Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Thu, 10 Dec 2026 23:04:08 +0530
+Subject: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable at
+ unbind
+
+At unbind, the action of devm_pm_runtime_enable() calls
+pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
+it is still active, and then disables runtime PM. Runtime suspend
+disables vdd, so the actions registered before it run with the chip
+powered down: ads1100_disable_continuous() writes its configuration
+register, and ads1100_reg_disable() disables vdd a second time:
+
+  unbalanced disables for regulator-dummy
+  WARNING: CPU: 0 PID: 254544 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
+
+This happens on every unbind, whether or not the device had
+autosuspended.
+
+Resume the device before disabling runtime PM at unbind, so that the
+chip is powered for the actions that follow and vdd is disabled once.
+
+Fixes: 541880542f2b ("iio: adc: Add TI ADS1100 and ADS1000")
+---
+ drivers/iio/adc/ti-ads1100.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/adc/ti-ads1100.c b/drivers/iio/adc/ti-ads1100.c
+index 9957c4d..535b3dc 100644
+--- a/drivers/iio/adc/ti-ads1100.c
++++ b/drivers/iio/adc/ti-ads1100.c
+@@ -435,6 +435,18 @@ static void ads1100_disable_continuous(void *data)
+ 	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+ }
+ 
++static void ads1100_pm_disable(void *dev)
++{
++	/*
++	 * Resume the device first: the actions that run after this one write
++	 * to it and disable vdd, which runtime suspend may have done already.
++	 */
++	pm_runtime_get_sync(dev);
++	pm_runtime_disable(dev);
++	pm_runtime_dont_use_autosuspend(dev);
++	pm_runtime_put_noidle(dev);
++}
++
+ static int ads1100_probe(struct i2c_client *client)
+ {
+ 	struct iio_dev *indio_dev;
+@@ -490,7 +502,8 @@ static int ads1100_probe(struct i2c_client *client)
+ 	pm_runtime_set_autosuspend_delay(dev, ADS1100_SLEEP_DELAY_MS);
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_set_active(dev);
+-	ret = devm_pm_runtime_enable(dev);
++	pm_runtime_enable(dev);
++	ret = devm_add_action_or_reset(dev, ads1100_pm_disable, dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable pm_runtime\n");
+ 
+-- 
+2.55.0
+

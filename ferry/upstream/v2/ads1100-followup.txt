@@ -1,0 +1,21 @@
+Andy, I tested the alternatives on v6.8 with the driver bound to a
+simulated chip, unbinding it after autosuspend, unbinding it right after
+a read (device active), and binding it where no chip answers (probe
+fails in ads1100_setup()):
+
+- v6.8 as is: "unbalanced disables" on both unbinds, including the one
+  while the device is active. The trace shows why:
+  pm_runtime_disable_action() -> update_autosuspend() -> rpm_idle() ->
+  rpm_suspend() -> ads1100_runtime_suspend(), i.e. turning autosuspend
+  off suspends the device before runtime PM is disabled. So it is every
+  unbind, not only after autosuspend as my commit message says; v2 will
+  say so.
+- this patch: no warning in any of the three cases.
+- ads1100_reg_disable() skipping when pm_runtime_status_suspended():
+  unbinds are quiet, but a failed probe leaves vdd enabled (the
+  regulator's user count goes up by one and stays there).
+- skipping when pm_runtime_suspended(): still "unbalanced disables" on
+  both unbinds.
+- runtime PM set up before ads1100_setup(), with get_sync and
+  put_autosuspend around it: "unbalanced disables" on both unbinds and
+  on the failed probe.
