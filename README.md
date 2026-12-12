@@ -45,11 +45,51 @@ against the same drivers on Linux. Across the judge and its write-back pass, 556
    write-back, planted bugs, soak, and one application printing the same readings on both systems.
 4. **Fault isolation: replay** (`ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
    QNX's SLM restarts it while the other two keep serving. Recorded on QNX.
-5. **Bring your own driver:** a step-by-step [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md)
+5. **Bring your own driver:** [four steps](#use-it-your-linux-driver-on-qnx), or a step-by-step [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md)
    takes one driver from Linux to QNX and judges it.
 
 This page is the short version. Every table, number and caveat behind it is in
 [EVIDENCE.md](EVIDENCE.md).
+
+## Use it: your Linux driver on QNX
+
+What a QNX developer does with Ferry, from a Linux driver to readings on QNX:
+
+1. **Check that it builds.** `python3 ferry/tools/reach.py` lists every I2C driver in v6.8's IIO and
+   hwmon and says whether it builds against the shim, or what it needs first.
+2. **Add it.** Copy its source, unchanged, under `ferry/third_party/linux/drivers/<subsystem>/` and
+   add one line to `DRIVERS` in `ferry/tools/judge.py`: its I2C id, its address, its register
+   layout, and any chip-ID bits its probe checks.
+3. **Check it.** `python3 ferry/tools/judge.py <driver> -n 50` runs it on Linux and on QNX against the
+   same random chip states; `python3 ferry/tools/report.py` shows every difference, file by file
+   and byte by byte.
+4. **Run it.** On the target it is one program, `ferry-<driver> -b /dev/i2cN -a <address>`, which
+   serves the driver's files at their Linux paths. Put it under SLM with its own secpol type (the
+   [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) walks through it),
+   and read it with anything that reads Linux sysfs: `ferry/tools/ferry-sensors.c`, built once for
+   each system, prints the same readings on both ([details](EVIDENCE.md#one-application-both-systems)).
+
+On the target, a driver is one command, and the readings come out as they do on Linux:
+
+```sh
+ferry-si7020 -b /dev/i2c9 -a 0x40 -n si7020 &   # the Linux driver, as its own QNX process
+ferry-sensors                                  # any program that reads Linux sysfs
+```
+
+With si7020, tmp102 and bh1750 running, `ferry-sensors` prints this on QNX 8.0, and the same
+bytes on Linux ([results/sensors-demo.json](results/sensors-demo.json)):
+
+```
+tmp102-hwmon0
+  temp1                             +23.500 C
+
+1-0040-iio:device0
+  in_humidityrelative               +44.998 %RH
+  in_temp                           +24.228 C
+
+bh1750-iio:device1
+  in_illuminance                   +300.000 lux
+```
 
 ## What the judge found
 
@@ -156,21 +196,7 @@ Building is not working: only the judge shows that a driver behaves as on Linux.
 rest is spread thin: no missing piece stops more than four drivers
 ([details](EVIDENCE.md#how-far-it-reaches)).
 
-**Bring a driver over:**
-
-1. **Check that it builds.** `python3 ferry/tools/reach.py` lists every I2C driver in v6.8's IIO and
-   hwmon and says whether it builds against the shim, or what it needs first.
-2. **Add it.** Copy its source, unchanged, under `ferry/third_party/linux/drivers/<subsystem>/` and
-   add one line to `DRIVERS` in `ferry/tools/judge.py`: its I2C id, its address, its register
-   layout, and any chip-ID bits its probe checks.
-3. **Check it.** `python3 ferry/tools/judge.py <driver> -n 50` runs it on Linux and on QNX against the
-   same random chip states; `python3 ferry/tools/report.py` shows every difference, file by file
-   and byte by byte.
-4. **Run it.** On the target it is one program, `ferry-<driver> -b /dev/i2cN -a <address>`, which
-   serves the driver's files at their Linux paths. Put it under SLM with its own secpol type (the
-   [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) walks through it),
-   and read it with anything that reads Linux sysfs: `ferry/tools/ferry-sensors.c`, built once for
-   each system, prints the same readings on both ([details](EVIDENCE.md#one-application-both-systems)).
+How to bring one over is under [Use it](#use-it-your-linux-driver-on-qnx).
 
 ## Limits, plainly
 
