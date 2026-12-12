@@ -59,9 +59,9 @@ each fix was checked on Linux against a simulated chip, not on hardware.
 |---|---|---|
 | `sampling_frequency` reads past a 5-row table into sysfs | tmp006, tmp007 | fixes sent ([thread](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/)) |
 | the chip is powered with zeroed settings before probe loads its defaults | tsl2583 | fix sent ([thread](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/)) |
-| every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | adm1029 | fix applied by the hwmon maintainer, 12 Dec 2026 ([thread](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/)) |
+| every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | adm1029 | fix applied by the hwmon maintainer, 12 Dec 2026 ([patch](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/), ["Applied."](https://lore.kernel.org/all/a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net/)) |
 | unbalanced regulator disable at unbind | ads1100 | fix sent, reworked as the maintainer asked; v2 ready ([thread](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/)) |
-| `prochot_interval` reads past its table into sysfs | lm93 | fix applied by the hwmon maintainer, 12 Dec 2026 ([thread](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/)) |
+| `prochot_interval` reads past its table into sysfs | lm93 | fix applied by the hwmon maintainer, 12 Dec 2026 ([patch](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/), ["Applied."](https://lore.kernel.org/all/f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net/)) |
 | `sampling_frequency` reads past its table, where UBSAN cannot see (since 2014) | hmc5843 | fix sent, a duplicate: another fix was posted the same week ([thread](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/)) |
 | `sampling_frequency` reads before its table | adxl313 | fix sent, a duplicate: Lee Jones's fix is already in the IIO tree ([thread](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/)) |
 | `temp3_auto_pwm_min` reads past a 2-row array | lm93 | still in torvalds/master |
