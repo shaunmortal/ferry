@@ -17,7 +17,10 @@ changing a line:
 - **Same files, same bytes.** A judge loads the same random register contents into a simulated
   chip on Linux (a VM) and on QNX (QEMU), then compares every file the driver serves and every
   byte the driver puts on the I2C bus. On Linux it runs the same driver source, built as a
-  module. No real hardware is involved yet ([Limits](#limits-plainly)).
+  module. No real hardware is involved yet. The nearest: on QEMU's simulated Raspberry Pi 4,
+  QNX's own Pi 4 I2C driver (with a small patch for QEMU's model of the controller) takes the
+  place of Ferry's bus, and six of the same driver programs, unchanged, read chip models written
+  by QEMU's developers ([ferry/rpi4](ferry/rpi4/README.md), [Limits](#limits-plainly)).
 - **Bugs fall out.** Random register contents drive the drivers down paths that real chips
   rarely take. Both sides run the same UBSAN checks (bounds, shift, bool, enum: the kernel's on
   Linux, gcc's on QNX), so an out-of-bounds read that UBSAN can see is reported at the same source line on both.
