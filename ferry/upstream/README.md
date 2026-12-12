@@ -77,6 +77,11 @@ The review on 12 Dec:
 `v2/` holds tmp006 and tmp007 as one series with `cover-letter.txt`, tsl2583 with
 `tsl2583-notes.txt`, and ads1100 with `ads1100-notes.txt`. Send each as a new thread.
 
+`v2/prepare-v2.sh` does the steps below on a new branch, `ferry-v2`, from `origin/master`, and prints
+the `git send-email` commands; it sends nothing. Run it in the kernel clone: its `git am --signoff`
+adds the sender's own `Signed-off-by:`. Tested in a throwaway clone on 12 Dec 2026: the four patches
+apply to torvalds/master and checkpatch reports only the sign-off it was not given.
+
 In the kernel clone, after `git am` (which drops anything below `---`):
 
     git am --signoff ferry/upstream/v2/000[12]-*.patch
