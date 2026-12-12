@@ -40,7 +40,7 @@ FINDINGS = [
          text="fan1_min and fan2_min share fan1_input's show() with index 2 and 3, which also index "
               "fan_div[2], a 2-entry array and the struct's last member: every read on any chip reads past "
               "the struct. Linux UBSAN and QNX UBSAN report it at the same line. Still in torvalds/master.",
-         driver="adm1029", sent="https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/", cls="same"),
+         driver="adm1029", sent="https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/", status="fix applied by the hwmon maintainer, 12 Dec 2026", cls="same"),
     dict(kind="bug", title="ads1100: unbalanced regulator disable at unbind",
          text="At unbind, turning autosuspend off suspends the device, which disables vdd, and the devm "
               "action then disables it again, on every unbind: Linux warns \"unbalanced disables\". Seen on Linux only: the "
@@ -53,7 +53,7 @@ FINDINGS = [
     dict(kind="bug", title="lm93: prochot_interval reads past its table",
          text="A 4-bit register field indexes a 10-entry table: chip values 10 to 15 read kernel memory into "
               "sysfs (Linux printed 1685091679). temp3_auto_pwm_min also reads row 2 of a 2-row array. Both "
-              "UBSANs report both. Still in torvalds/master; the interval fix is sent.", driver="lm93", sent="https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
+              "UBSANs report both. Still in torvalds/master; the hwmon maintainer applied the interval fix on 12 Dec 2026.", driver="lm93", sent="https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/", status="fix applied by the hwmon maintainer, 12 Dec 2026", cls="undefined"),
     dict(kind="bug", title="hmc5843: sampling_frequency reads past its table",
          text="read_raw() shifts all of CONFIG_REG_A right by 2, the rate bits unmasked: with any of bits 7 to 5 set, "
               "the index passes the 7-row table, through a pointer UBSAN cannot bound, and Linux and QNX print different "
@@ -434,7 +434,7 @@ function drawDetail() {
     <div class="small">${d.shown.length < d.states ? `Shown: every state that is not identical, then the first identical ones (${d.shown.length} of ${d.states}).` : ""}</div>${body}`;
 }
 $("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug, found and fixed" }[f.kind]}</span>
-  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">fix sent upstream, 11 Dec 2026</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
+  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">${esc(f.status || "fix sent upstream, 11 Dec 2026")}</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
 
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;

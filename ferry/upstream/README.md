@@ -4,6 +4,7 @@ Sent by Ayush Kumar with `git am --signoff` and `git send-email`, as described b
 [tmp006 and tmp007](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/), [ads1100](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/), [tsl2583](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/),
 [hmc5843](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/), [adxl313](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/), [adm1029](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/),
 [lm93](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/).
+On 12 Dec 2026 Guenter Roeck, the hwmon maintainer, applied the adm1029 and lm93 fixes.
 
 One series and six single patches:
 
