@@ -62,8 +62,8 @@ each fix was checked on Linux against a simulated chip, not on hardware.
 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | adm1029 | fix sent ([thread](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/)) |
 | unbalanced regulator disable at unbind | ads1100 | fix sent ([thread](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/)) |
 | `prochot_interval` reads past its table into sysfs | lm93 | fix sent ([thread](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/)) |
-| `sampling_frequency` reads past its table, where UBSAN cannot see (since 2014) | hmc5843 | fix sent ([thread](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/)) |
-| `sampling_frequency` reads before its table | adxl313 | fix sent ([thread](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/)) |
+| `sampling_frequency` reads past its table, where UBSAN cannot see (since 2014) | hmc5843 | fix sent, a duplicate: another fix was posted the same week ([thread](https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/)) |
+| `sampling_frequency` reads before its table | adxl313 | fix sent, a duplicate: Lee Jones's fix is already in the IIO tree ([thread](https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/)) |
 | `temp3_auto_pwm_min` reads past a 2-row array | lm93 | still in torvalds/master |
 | a shift by a chip value, undefined at 32 or more | isl29501, w83773g, lm25066 | still in torvalds/master |
 | a negative temperature comes back as a read error | dps310 | fixed after v6.8 (9dd6b32e76ff) |

@@ -59,39 +59,59 @@ None of the eight was tested on hardware.
 
 ## v2, drafted 12 Dec 2026, not sent yet
 
-Andy Shevchenko asked for two changes. First, the paragraphs on how each bug was found and
-tested, and the AI note, move out of the commit messages into the comment block. Second, the
-patches that fix the same problem go out as one series. `v2/` holds tmp006, tmp007, hmc5843
-and adxl313 as one series with `cover-letter.txt`, and tsl2583 alone with `tsl2583-notes.txt`.
-The code is the same as v1. `0006` is ads1100 with a corrected commit message and the same code; it waits until the review settles how to fix it (tests below). Send v2 only
-after Jonathan Cameron has had a few days to comment, as a new thread.
+The review on 12 Dec:
+
+- Andy Shevchenko and Jonathan Cameron: the notes on how each bug was found and tested, and the
+  AI note, go below the `---` line, out of the commit messages.
+- tmp006, tmp007, tsl2583: Jonathan found them correct, apart from the commit messages.
+- adxl313: a duplicate. Jonathan has already applied a fix by Lee Jones; he asks for a lore
+  search before posting. Dropped from v2.
+- hmc5843: a duplicate. Another fix for the same bug was posted that week and Jonathan reviewed
+  it. Dropped from v2.
+- ads1100: Jonathan asked to keep track of vdd in the runtime PM callbacks and skip the disable
+  at unbind when it is already off. Andy asked whether `pm_runtime_disable()` calls the
+  callbacks. `v2/0006` follows Jonathan, tested below, and `v2/ads1100-reply.txt` answers Andy.
+- `v2/replies-12dec.txt`: short replies for the adxl313 and hmc5843 threads.
+
+`v2/` holds tmp006 and tmp007 as one series with `cover-letter.txt`, tsl2583 with
+`tsl2583-notes.txt`, and ads1100 with `ads1100-notes.txt`. Send each as a new thread.
 
 In the kernel clone, after `git am` (which drops anything below `---`):
 
-    git am --signoff ferry/upstream/v2/000[1-4]-*.patch
-    git format-patch -v2 --cover-letter -4 -o out/oob
+    git am --signoff ferry/upstream/v2/000[12]-*.patch
+    git format-patch -v2 --cover-letter -2 -o out/tmp
     # cover-letter.txt: its first line replaces *** SUBJECT HERE ***, the rest *** BLURB HERE ***
     git am --signoff ferry/upstream/v2/0005-*.patch
     git notes add -F ferry/upstream/v2/tsl2583-notes.txt
     git format-patch -v2 --notes -1 -o out/tsl2583
-    scripts/checkpatch.pl out/*/*.patch && scripts/get_maintainer.pl out/oob/*.patch
+    git am --signoff ferry/upstream/v2/0006-*.patch
+    git notes add -F ferry/upstream/v2/ads1100-notes.txt
+    git format-patch -v2 --notes -1 -o out/ads1100
+    scripts/checkpatch.pl out/*/*.patch && scripts/get_maintainer.pl out/*/*.patch
 
-### ads1100: the reviewer's alternatives, tested (12 Dec 2026)
+### ads1100: the reviewers' alternatives, tested (12 Dec 2026)
 
 Each variant was built from v6.8's `ti-ads1100.c` and bound to Ferry's simulated bus on Linux 6.8
-(Colima VM): unbound after autosuspend, unbound right after a read (device active), and bound where
-no chip answers (probe fails in `ads1100_setup()`).
+(Colima VM): unbound after autosuspend, unbound right after a read (`runtime_status` active), and
+bound where no chip answers (probe fails in `ads1100_setup()`). The script is
+`ferry/linux/build/ads1100-var/run.sh` (not in git; the variants are listed below).
 
 | Variant | Unbind after autosuspend | Unbind while active | Probe fails |
 |---|---|---|---|
 | v6.8 as is | unbalanced disables | unbalanced disables | clean |
-| this fix | clean | clean | clean |
+| v1: resume the device before runtime PM is disabled | clean | clean | clean |
 | `reg_disable` skips if `pm_runtime_status_suspended()` | clean | clean | vdd left enabled (user count +1, a WARNING) |
 | `reg_disable` skips if `pm_runtime_suspended()` | unbalanced disables | unbalanced disables | clean |
 | runtime PM before setup, get/put around it | unbalanced disables | unbalanced disables | unbalanced disables |
+| that, plus the `pm_runtime_status_suspended()` check (Andy) | clean | clean | clean |
+| v2: a flag kept by the runtime PM callbacks (Jonathan) | clean | clean | clean |
 
-A `dump_stack()` in `ads1100_runtime_suspend()` shows why the active case fails too:
-`pm_runtime_disable_action()` → `update_autosuspend()` → `rpm_idle()` → `rpm_suspend()`. Turning
-autosuspend off suspends the device before runtime PM is disabled, on every unbind. v1's commit message
-says "after it has autosuspended"; `v2/0006-…` says every unbind, with the same code.
-`v2/ads1100-followup.txt` is a reply with these results, for when the review asks.
+The "while active" column was first run 0.3 s after binding, with no read; the device had already
+suspended by then, so that run did not test the active case. It was run again on 12 Dec evening
+with a read just before the unbind (`runtime_status` read back as active), with the results above.
+
+A `dump_stack()` in `ads1100_runtime_suspend()`, unbinding right after a read, shows why the active
+case fails too: `pm_runtime_disable_action()` → `update_autosuspend()` → `rpm_idle()` →
+`rpm_suspend()`. Turning autosuspend off suspends the device before runtime PM is disabled, so vdd is
+off before `ads1100_reg_disable()` runs on every unbind. `v2/0006-…` applies the last variant to
+torvalds/master's `ti-ads1100.c` (blob 9957c4d), the same lines as the tested change.

@@ -1,63 +1,94 @@
-From e25274e3bfaca068376acd9c2199d1b3c3612e04 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Date: Thu, 10 Dec 2026 23:04:08 +0530
+Date: Sat, 12 Dec 2026 20:55:39 +0530
 Subject: [PATCH] iio: adc: ti-ads1100: fix unbalanced regulator disable at
  unbind
 
 At unbind, the action of devm_pm_runtime_enable() calls
 pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
-it is still active, and then disables runtime PM. Runtime suspend
-disables vdd, so the actions registered before it run with the chip
-powered down: ads1100_disable_continuous() writes its configuration
-register, and ads1100_reg_disable() disables vdd a second time:
+it is still active, and then disables runtime PM. Either way vdd is off
+by the time the actions registered before it run, so
+ads1100_disable_continuous() writes to a powered-down chip and
+ads1100_reg_disable() disables vdd a second time:
 
   unbalanced disables for regulator-dummy
-  WARNING: CPU: 0 PID: 254544 at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
+  WARNING: ... at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
 
-This happens on every unbind, whether or not the device had
-autosuspended.
-
-Resume the device before disabling runtime PM at unbind, so that the
-chip is powered for the actions that follow and vdd is disabled once.
+Keep track of vdd in the runtime PM callbacks, and skip both actions
+when runtime suspend has already done their work.
 
 Fixes: 541880542f2b ("iio: adc: Add TI ADS1100 and ADS1000")
+Suggested-by: Jonathan Cameron <jic23@kernel.org>
 ---
- drivers/iio/adc/ti-ads1100.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/iio/adc/ti-ads1100.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/iio/adc/ti-ads1100.c b/drivers/iio/adc/ti-ads1100.c
-index 9957c4d..535b3dc 100644
+index 9957c4d..1cddfbd 100644
 --- a/drivers/iio/adc/ti-ads1100.c
 +++ b/drivers/iio/adc/ti-ads1100.c
-@@ -435,6 +435,18 @@ static void ads1100_disable_continuous(void *data)
- 	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+@@ -79,6 +79,7 @@ struct ads1100_data {
+ 	const struct ads1100_config *chip_info;
+ 	u8 config;
+ 	bool supports_data_rate;
++	bool vdd_enabled;
+ };
+ 
+ static const struct iio_chan_spec ads1100_channel = {
+@@ -425,14 +426,22 @@ static int ads1100_setup(struct ads1100_data *data)
+ 	return 0;
  }
  
-+static void ads1100_pm_disable(void *dev)
-+{
-+	/*
-+	 * Resume the device first: the actions that run after this one write
-+	 * to it and disable vdd, which runtime suspend may have done already.
-+	 */
-+	pm_runtime_get_sync(dev);
-+	pm_runtime_disable(dev);
-+	pm_runtime_dont_use_autosuspend(dev);
-+	pm_runtime_put_noidle(dev);
-+}
-+
- static int ads1100_probe(struct i2c_client *client)
+-static void ads1100_reg_disable(void *reg)
++static void ads1100_reg_disable(void *arg)
  {
- 	struct iio_dev *indio_dev;
-@@ -490,7 +502,8 @@ static int ads1100_probe(struct i2c_client *client)
- 	pm_runtime_set_autosuspend_delay(dev, ADS1100_SLEEP_DELAY_MS);
- 	pm_runtime_use_autosuspend(dev);
- 	pm_runtime_set_active(dev);
--	ret = devm_pm_runtime_enable(dev);
-+	pm_runtime_enable(dev);
-+	ret = devm_add_action_or_reset(dev, ads1100_pm_disable, dev);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to enable pm_runtime\n");
+-	regulator_disable(reg);
++	struct ads1100_data *data = arg;
++
++	/* Runtime suspend may have disabled vdd already */
++	if (data->vdd_enabled)
++		regulator_disable(data->reg_vdd);
+ }
  
+-static void ads1100_disable_continuous(void *data)
++static void ads1100_disable_continuous(void *arg)
+ {
+-	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
++	struct ads1100_data *data = arg;
++
++	/* Runtime suspend has already selected single-shot mode */
++	if (data->vdd_enabled)
++		ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+ }
+ 
+ static int ads1100_probe(struct i2c_client *client)
+@@ -471,8 +480,9 @@ static int ads1100_probe(struct i2c_client *client)
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,
+ 				     "Failed to enable vdd regulator\n");
++	data->vdd_enabled = true;
+ 
+-	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data->reg_vdd);
++	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -508,6 +518,7 @@ static int ads1100_runtime_suspend(struct device *dev)
+ 
+ 	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+ 	regulator_disable(data->reg_vdd);
++	data->vdd_enabled = false;
+ 
+ 	return 0;
+ }
+@@ -522,6 +533,7 @@ static int ads1100_runtime_resume(struct device *dev)
+ 		dev_err(&data->client->dev, "Failed to enable Vdd\n");
+ 		return ret;
+ 	}
++	data->vdd_enabled = true;
+ 
+ 	/*
+ 	 * We'll always change the mode bit in the config register, so there is
 -- 
 2.55.0
 

@@ -1,0 +1,31 @@
+On Sat, Dec 12, 2026 at 04:21 PM, Andy Shevchenko wrote:
+> I didn't get this. Are you telling that pm_runtime_disable() calls
+> _suspend/_resume hooks?
+
+Not pm_runtime_disable() itself. The action that devm_pm_runtime_enable()
+adds, pm_runtime_disable_action(), first calls
+pm_runtime_dont_use_autosuspend(). With autosuspend turned off,
+update_autosuspend() calls rpm_idle(), which suspends the device at once
+if it is active. A dump_stack() in ads1100_runtime_suspend(), unbinding
+right after a read, shows (abridged):
+
+  ads1100_runtime_suspend
+  rpm_suspend
+  rpm_idle
+  update_autosuspend
+  pm_runtime_disable_action
+  ...
+  device_release_driver
+
+So vdd is already off when ads1100_reg_disable() runs, whether or not
+the device had autosuspended.
+
+> You may avoid that as I said by moving setup to be after PM, in that case PM is
+> still enabled and only what you need to check if the device is suspended
+> already or not.
+
+That works too: with setup after runtime PM and a
+pm_runtime_status_suspended() check in ads1100_reg_disable(), neither
+unbind nor a failed setup warns. For v2 I will follow Jonathan's
+suggestion, a flag kept by the runtime PM callbacks, which leaves probe
+as it is.

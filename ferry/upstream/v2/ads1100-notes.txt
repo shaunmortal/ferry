@@ -1,0 +1,19 @@
+Changes in v2:
+- Keep track of vdd in the runtime PM callbacks and skip what runtime
+  suspend has already done, instead of resuming the device before
+  runtime PM is disabled at unbind (Jonathan).
+- Moved the notes on how the bug was found and tested below the ---
+  line (Andy, Jonathan).
+
+Tested on Linux 6.8 with the same change to the driver's v6.8 source,
+bound to a simulated chip: unbound after autosuspend, unbound right
+after a read (device active), and bound where no chip answers (probe
+fails in ads1100_setup()). None of them warns "unbalanced disables",
+and the regulator's user count comes back to where it was; without the
+change both unbinds warn. Not tested on hardware.
+
+Found by a test harness that runs the driver's own source against
+simulated chips. The patch, and the harness, were written with the
+help of an AI coding assistant (Claude).
+
+v1: https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/

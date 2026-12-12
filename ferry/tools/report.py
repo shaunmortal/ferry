@@ -57,11 +57,13 @@ FINDINGS = [
     dict(kind="bug", title="hmc5843: sampling_frequency reads past its table",
          text="read_raw() shifts all of CONFIG_REG_A right by 2, the rate bits unmasked: with any of bits 7 to 5 set, "
               "the index passes the 7-row table, through a pointer UBSAN cannot bound, and Linux and QNX print different "
-              "memory. All 41 differing states have such a value, and none of the 9 identical ones. Since 2014. Still in torvalds/master.",
+              "memory. All 41 differing states have such a value, and none of the 9 identical ones. Since 2014. Still in torvalds/master; "
+              "our fix duplicated another one posted the same week.",
          driver="hmc5843", sent="https://lore.kernel.org/all/20261211202737.72111-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="bug", title="adxl313: sampling_frequency reads before its table",
          text="The 4-bit rate field of BW_RATE, minus 6, indexes a 10-row table: a rate code of 0 to 5 reads before it. "
-              "Only a chip that returns such a code triggers it. Both UBSANs report it at the same line. Still in torvalds/master.",
+              "Only a chip that returns such a code triggers it. Both UBSANs report it at the same line. Still in torvalds/master; "
+              "our fix duplicated one by Lee Jones already in the IIO tree.",
          driver="adxl313", sent="https://lore.kernel.org/all/20261211202743.72134-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="fixed", title="lm87: vrm reads the I2C client as driver data",
          text="vrm_show() takes the hwmon device's drvdata, the I2C client, as struct lm87_data and prints a "
