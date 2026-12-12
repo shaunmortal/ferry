@@ -1,0 +1,23 @@
+QEMU  tmp105 temperature = 31250
+QEMU  tmp421 temperature0 = 45125
+QEMU  tmp421 temperature1 = 60500
+QEMU  isl69260 vin[0] = 1200
+QEMU  isl69260 vout[0] = 900
+QEMU  isl69260 temp1[0] = 45
+QEMU  max34451 vout[0] = 3300
+QEMU  max34451 temperature[0] = 4500
+probe tmp105 0x48 bound
+probe tmp421 0x4c bound
+probe dps310 0x77 bound
+probe isl69260 0x60 bound
+probe max34451 0x4e bound
+probe max31785 0x52 bound
+ok  tmp105    temp1_input  read 31250, expected 31250 (31.25 C)
+ok  tmp421    temp1_input  read 45063, expected 45063 (QEMU holds 45.125 C as 11551/256 C; the driver drops 4 status bits)
+ok  tmp421    temp2_input  read 60438, expected 60438 (QEMU holds 60.5 C as 15487/256 C; the driver drops 4 status bits)
+ok  isl69260  in1_input    read 12000, expected 12000 (PMBus direct, R=2: 1200 x 10 mV)
+ok  isl69260  in3_input    read 900, expected 900 (PMBus direct, R=3: 900 x 1 mV)
+ok  isl69260  temp1_input  read 45000, expected 45000 (PMBus direct, R=0: 45 C)
+ok  max34451  in1_input    read 3300, expected 3300 (PMBus direct, R=3: 3300 x 1 mV)
+ok  max34451  temp1_input  read 45000, expected 45000 (PMBus direct, R=2: 4500 x 0.01 C)
+6 of 6 drivers bound; 8 of 8 values as expected; 688 files read (all in env/out/rpi4/files.txt)

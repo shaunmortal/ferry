@@ -1,0 +1,70 @@
+# QNX image for QEMU's simulated Raspberry Pi 4 (-M raspi4b), made from QNX's own RPi4 BSP:
+# its startup, its mini-UART console driver and its I2C driver (i2c-bcm2711 on BSC1, /dev/i2c1),
+# rebuilt from the BSP's source with i2c-bcm2711-qemu.patch.
+# Ferry's drivers are the same binaries the judge runs. Built by ferry/rpi4/build.sh.
+# Differences from the BSP's images/rpi4.build: no -W (QEMU resets the machine as soon as the
+# watchdog is armed), and no PCI, USB, SD, SPI or network, which this test does not use.
+[-optional]
+[image=0x80000]
+[virtual=aarch64le,raw -compress] boot = {
+    startup-bcm2711-rpi4 -v -D miniuart -u reg -r 0,4096,1
+    [module=gicv2] PATH=/proc/boot:/bin LD_LIBRARY_PATH=/proc/boot procnto-smp-instr -v
+}
+[+script] startup-script = {
+    procmgr_symlink ../../proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
+    display_msg "Ferry: QNX RPi4 BSP on QEMU raspi4b"
+    slogger2
+    pipe
+    devc-serminiuart -b115200 -c500000000 -e -F -u1 0xfe215000,125
+    waitfor /dev/ser1
+    reopen /dev/ser1
+    i2c-bcm2711 -p0xfe804000 --b100000 --u1
+    waitfor /dev/i2c1
+    devf-ram -i 9,0 -s0,4m
+    waitfor /dev/fs9p0
+    flashctl -p /dev/fs9p0 -e -f -n /run -m
+    ksh /proc/boot/ferry-rpi4.sh
+    [+session] ksh &
+}
+[uid=0 gid=0]
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /tmp=/dev/shmem
+[type=link] /dev/console=/dev/ser1
+
+ldqnx-64.so.2
+libc.so.6
+libgcc_s.so.1
+libm.so.3
+libfsnotify.so.1
+libz.so.2
+libsecpol.so.1
+libslog2.so.1
+libslog2parse.so.1
+libslog2shim.so.1
+libstdc++.so.6=${FERRY}/libstdc++.so.6
+libubsan.so.1=${FERRY}/libubsan.so.1
+
+devc-serminiuart
+i2c-bcm2711=${I2C_BIN}
+devf-ram
+flashctl
+slogger2
+slog2info
+pipe
+ksh
+pidin
+slay
+waitfor
+toybox
+[type=link] /bin/cat=/proc/boot/toybox
+[type=link] /bin/ls=/proc/boot/toybox
+[type=link] /bin/uname=/proc/boot/toybox
+[type=link] /bin/tail=/proc/boot/toybox
+
+ferry-lm75=${FERRY}/ferry-lm75
+ferry-tmp421=${FERRY}/ferry-tmp421
+ferry-dps310=${FERRY}/ferry-dps310
+ferry-isl68137=${FERRY}/ferry-isl68137
+ferry-max34440=${FERRY}/ferry-max34440
+ferry-max31785=${FERRY}/ferry-max31785
+ferry-rpi4.sh=${HERE}/ferry-rpi4.sh

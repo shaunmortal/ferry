@@ -118,7 +118,7 @@ Tables, first differences and the reason for every failing check:
 | QNX technology | What Ferry does with it |
 |---|---|
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
-| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process should change (not tried yet). A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)) |
+| **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process should change (not tried yet). A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)). On QEMU's simulated Raspberry Pi 4, QNX's own RPi4 BSP I2C driver carries six of the judged drivers to chip models written by QEMU's developers, all reading the values set there ([details](ferry/rpi4/README.md)) |
 | **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
 | **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running two drivers whose first run differed in timing only, adm1026 and lidar-lite-v2 ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
@@ -174,8 +174,11 @@ rest is spread thin: no missing piece stops more than four drivers
 
 - No real hardware. The chips are simulated (one chip model, the same code on both sides) and the
   target is QEMU. Drivers use the standard QNX I2C devctls, so on a board only the bus process
-  should change. A second, separately written DDK bus driver carries bmp280 unchanged, but no
-  board has been tried. On a board, hih6130 and hs3001 would not work as they are: their
+  should change. A second, separately written DDK bus driver carries bmp280 unchanged. The
+  nearest to a board: QEMU's simulated Raspberry Pi 4 with QNX's RPi4 BSP, where six drivers
+  bind to chip models written by QEMU's developers, through QNX's I2C driver with a small patch
+  for QEMU's model of the controller ([ferry/rpi4](ferry/rpi4/README.md)). No board has been
+  tried. On a board, hih6130 and hs3001 would not work as they are: their
   measurement request is a zero-length write, which QNX 8.0's I2C framework never passes to the
   bus driver.
 - Correctness only. Ferry publishes no timing or performance figures.

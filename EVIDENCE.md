@@ -17,6 +17,7 @@ results state by state, Linux and QNX side by side.
 | Planted bugs | 12 of 14 bugs planted in the shim caught; the unchanged shim, run the same way on all 232 drivers whose write-back run is clean (all but lm63): the same or explained in every state |
 | Reach | 256 of the 371 single-file I2C drivers in Linux v6.8's IIO and hwmon build and link against the shim unchanged; 232 of them are judged, and so is bmp280, which has three files |
 | Second bus | Linux's bmp280 on another I2C DDK bus driver, written for a different project, reads its simulated chip's physical truth to within 0.2 Pa ([Another bus](#another-bus-the-same-driver)) |
+| QNX's Raspberry Pi 4 BSP | on QEMU's simulated Raspberry Pi 4, QNX's own BSP I2C driver (with a small patch for QEMU's model of the controller) carries six of the judged driver programs, unchanged, to chip models written by QEMU's developers: all six bind, and 8 of 8 values set in QEMU read back as each driver's scaling says ([A simulated Raspberry Pi 4](#a-simulated-raspberry-pi-4)) |
 | Maintainer's tests | the Linux hwmon maintainer's own driver tests, read as data: 93 chips from 49 scripts. QNX serves the files Linux serves in all 93; of the scripts' 2,691 checks, Linux v6.8 passes 2,529 and QNX the same 2,529, and each check that fails, fails on both ([The maintainer's tests](#the-hwmon-maintainers-tests)) |
 | Linux's unit tests | three of Linux v6.8's own tests for code the shim carries, unmodified, on QNX: IIO value formatting (KUnit, 6 of 6 cases), GENMASK (KUnit, 3 of 3) and kstrto* (477 strings, no warning). They found a rounding bug in Ferry that no judged state reached, now fixed, and catch 3 of the 14 planted bugs, among them one the judge cannot |
 | Applications | `ferry-sensors`, one C source built for each system, prints the same readings on Linux and on QNX |
@@ -268,6 +269,33 @@ probe bound; through i2c-sim: 42 reads, 44 writes
 
 Each reading is within 0.2 Pa (at most 0.14) and 0.001 C of the truth read just before or just after it. On
 Ferry's own bus the same driver is judged against Linux: 50 of 50 states identical.
+
+## A simulated Raspberry Pi 4
+
+One step nearer a board: QEMU's `raspi4b` machine, booted with an image made from QNX's
+Raspberry Pi 4 BSP (its startup, console driver and `i2c-bcm2711`). Six chip models written by
+QEMU's developers sit on BSC1, and six `ferry-<driver>` programs, the same ones the judge runs,
+talk to them through `/dev/i2c1` (`ferry/rpi4/run.py`). QEMU's models clear their values at
+reset, so `run.py` sets them over QMP before the guest runs:
+
+```
+ok  tmp105    temp1_input  read 31250, expected 31250 (31.25 C)
+ok  tmp421    temp1_input  read 45063, expected 45063 (QEMU holds 45.125 C as 11551/256 C; the driver drops 4 status bits)
+ok  tmp421    temp2_input  read 60438, expected 60438 (QEMU holds 60.5 C as 15487/256 C; the driver drops 4 status bits)
+ok  isl69260  in1_input    read 12000, expected 12000 (PMBus direct, R=2: 1200 x 10 mV)
+ok  isl69260  in3_input    read 900, expected 900 (PMBus direct, R=3: 900 x 1 mV)
+ok  isl69260  temp1_input  read 45000, expected 45000 (PMBus direct, R=0: 45 C)
+ok  max34451  in1_input    read 3300, expected 3300 (PMBus direct, R=3: 3300 x 1 mV)
+ok  max34451  temp1_input  read 45000, expected 45000 (PMBus direct, R=2: 4500 x 0.01 C)
+6 of 6 drivers bound; 8 of 8 values as expected; 688 files read (all in env/out/rpi4/files.txt)
+```
+
+dps310 and max31785 bind too; their QEMU models have no value to set. QNX's I2C driver is rebuilt
+from the BSP's source with a patch for three ways QEMU's model of the controller differs from the
+chip, and the BSP's watchdog option is left out because QEMU resets as soon as it is armed
+([ferry/rpi4/README.md](ferry/rpi4/README.md)). Everything here is still a model; no board has
+been tried. Output: [`results/rpi4/run.txt`](results/rpi4/run.txt) and
+[`results/rpi4/files.txt`](results/rpi4/files.txt).
 
 ## Priorities, kept through the driver
 

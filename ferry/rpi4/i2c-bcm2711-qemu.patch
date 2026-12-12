@@ -1,0 +1,67 @@
+--- a/init.c
++++ b/init.c
+@@ -72,12 +72,12 @@
+ {
+     disable_interrupt(dev);
+ 
+-    out32(dev->regbase + BCM2711_I2C_CTRREG_OFF, CTRREG_I2CEN | CTRREG_CLEAR);
++    out32(dev->regbase + BCM2711_I2C_CTRREG_OFF, CTRREG_CLEAR);
+     out32(dev->regbase + BCM2711_I2C_STATREG_OFF, STATREG_ERR | STATREG_CLKT | STATREG_DONE);
+ }
+ 
+ void disable_interrupt(bcm2711_dev_t *dev)
+ {
+     out32(dev->regbase + BCM2711_I2C_CTRREG_OFF,
+-        in32(dev->regbase + BCM2711_I2C_CTRREG_OFF) & ~(CTRREG_INTR | CTRREG_INTT | CTRREG_INTD));
++        in32(dev->regbase + BCM2711_I2C_CTRREG_OFF) & ~(CTRREG_I2CEN | CTRREG_INTR | CTRREG_INTT | CTRREG_INTD));
+ }
+--- a/send.c
++++ b/send.c
+@@ -46,15 +46,9 @@
+ 
+     out32(dev->regbase + BCM2711_I2C_SLAVEADDRREG_OFF, dev->slave_addr);
+     out32(dev->regbase + BCM2711_I2C_DLENREG_OFF, dev->tot_len);
+-    /* Push data to TX FIFO*/
+-    push_data(dev);
+-
+-    /* Start write*/
+-    out32(dev->regbase + BCM2711_I2C_CTRREG_OFF, CTRREG_I2CEN | CTRREG_START);
+-
+-    /* Enable interrupt*/
++    /* Start write with its interrupts on: the TXW interrupt fills the FIFO */
+     out32(dev->regbase + BCM2711_I2C_CTRREG_OFF,
+-            in32(dev->regbase + BCM2711_I2C_CTRREG_OFF) | CTRREG_INTD | CTRREG_INTT);
++            CTRREG_I2CEN | CTRREG_START | CTRREG_INTD | CTRREG_INTT);
+ 
+     return bcm2711_wait_complete(dev, len);
+ }
+--- a/recv.c
++++ b/recv.c
+@@ -53,11 +53,7 @@
+ 
+     /* Start read */
+     out32(dev->regbase + BCM2711_I2C_CTRREG_OFF,
+-            CTRREG_I2CEN | CTRREG_START | CTRREG_READ | CTRREG_CLEAR);
+-
+-    /* Enable interrupt*/
+-    out32(dev->regbase + BCM2711_I2C_CTRREG_OFF,
+-            in32(dev->regbase + BCM2711_I2C_CTRREG_OFF) | CTRREG_INTD | CTRREG_INTR);
++            CTRREG_I2CEN | CTRREG_START | CTRREG_READ | CTRREG_CLEAR | CTRREG_INTD | CTRREG_INTR);
+ 
+     return bcm2711_wait_complete(dev, len);
+ }
+--- a/wait.c
++++ b/wait.c
+@@ -60,7 +60,11 @@
+ 
+     pthread_mutex_lock_or_abort(dev);
+ 
+-    err = pthread_cond_timedwait(&dev->condvar, &dev->mutex, &abstime);
++    /* The interrupt thread may finish the transfer before this wait begins */
++    err = EOK;
++    while ((dev->txrx != BCM2711_I2C_IDLE) && (err == EOK)) {
++        err = pthread_cond_timedwait(&dev->condvar, &dev->mutex, &abstime);
++    }
+     if (err == EOK) {
+         ret = dev->txrx_status;
+     }
