@@ -17,7 +17,7 @@ Duration: 2:00
 
 Every I2C sensor on a QNX board is reached through an **I2C master driver**: a process that owns the bus controller and serves `/dev/i2cN`. In this codelab you write one with the QNX I2C Driver Development Kit (DDK), run it on QNX 8.0 in QEMU, and read a temperature sensor through it. You need no I2C hardware. Your first driver's "controller" is a few lines of C that answer like a TMP102 temperature sensor at address `0x48`. Your second drives a real controller design, the Raspberry Pi 4's, through its registers and its interrupt, on QEMU's model of the board.
 
-Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. This codelab takes you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, and then compares it with the one QNX ships in its Raspberry Pi 4 BSP.
+Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. The codelab has two parts. Part 1, about 85 minutes, runs on an x86_64 QNX target in QEMU and needs only the SDP and the DDK. Part 2, about 35 minutes and optional, runs on QEMU's Raspberry Pi 4 and needs three more things, which its first step lists. Together they take you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, and then compares it with the one QNX ships in its Raspberry Pi 4 BSP.
 
 ```text
  tempread (your application)
@@ -69,7 +69,7 @@ You need:
     * `com.qnx.qnx800.host.mkqnximage`: QNX's tool that builds an image for QEMU
     * `com.qnx.qnx800.target.qemuvirt`, `com.qnx.qnx800.target.driver.virtio` and `com.qnx.qnx800.target.net.devsvirtio`: drivers the QEMU image uses
 3. **QEMU and an SSH client**: on Ubuntu, `sudo apt install qemu-system-x86 openssh-client`.
-4. **For the Raspberry Pi 4 steps near the end**, also the Pi 4 BSP package, `unzip`, `dtc` and QEMU 9.0 or later; "A real controller" lists them. Everything before those steps works without them.
+4. **Only for Part 2, the optional Raspberry Pi 4 steps:** the Pi 4 BSP package, `unzip`, `dtc` and QEMU 9.0 or later; "A real controller" lists them. Part 1 works without them.
 
 Check that the DDK is where the build expects it:
 
@@ -803,6 +803,8 @@ Put the line back if you like: `sed -i 's/info->caps = I2C_CAPS_FORCE_STOP;/info
 
 ## A real controller: the Raspberry Pi 4's, in QEMU
 Duration: 6:00
+
+This step starts Part 2, which is optional: about 35 minutes, with the three things listed below. If you stop after Part 1, go on to "Common mistakes".
 
 So far the controller was a few lines of C. QEMU also models the Raspberry Pi 4 (the `raspi4b` machine), down to the registers of its I2C controllers and the interrupts they raise, and it can put chip models written by QEMU's developers on their buses. One of them is the TMP105, a sibling of the TMP102 with its registers at the same four addresses. In the next steps you write `i2c-bsc`, a driver for the Pi 4's I2C controller, boot QNX with it on QEMU's Pi 4, and read the TMP105 with the same `tempread`, unchanged.
 
