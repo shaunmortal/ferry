@@ -64,7 +64,7 @@ def at_a_glance(mutants):
     planted = [m for m in mutants if m["id"] != "control"]
     control = next(m for m in mutants if m["id"] == "control")
     patches = len(list((ROOT / "ferry" / "upstream").glob("*.patch")))
-    applied = sum("applied" in f.get("status", "") for f in report.FINDINGS)
+    applied = sum(len(f["title"].split(":")[0].split(", ")) for f in report.FINDINGS if "applied" in f.get("status", ""))
     tiles = [
         (f"{drivers}", "Linux v6.8 I2C drivers, unmodified", f"{t['bound drivers']} bind; {drivers - t['bound drivers']} fail probe on both sides"),
         (f"{states:,}", "random states of simulated chips", f"{t['bound states']:,} bound; Linux vs QNX in QEMU"),

@@ -3,7 +3,7 @@
 **Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
 byte for byte on simulated I2C chips.**
 
-![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026, 2 of them applied by the Linux hwmon maintainer on 12 Dec; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
+![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026, 5 of them applied by the Linux hwmon and IIO maintainers on 12 and 13 Dec; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
 
 Every sensor on a QNX product needs a QNX driver, and Linux v6.8 already has 376 reviewed I2C
 drivers in IIO and hwmon. Ferry takes those drivers (temperature, humidity, light, pressure,
@@ -24,8 +24,8 @@ changing a line:
 - **Bugs fall out.** Random register contents drive the drivers down paths that real chips
   rarely take. Both sides run the same UBSAN checks (bounds, shift, bool, enum: the kernel's on
   Linux, gcc's on QNX), so an out-of-bounds read that UBSAN can see is reported at the same source line on both.
-  Fixes for eight of these bugs went to Linux; the hwmon maintainer applied two of them
-  ([What the judge found](#what-the-judge-found)).
+  Fixes for eight of these bugs went to Linux; the hwmon and IIO maintainers have applied five
+  of them ([What the judge found](#what-the-judge-found)).
 
 ![How Ferry works: the same Linux v6.8 driver source runs as a kernel module on Linux and as its own resource-manager process on QNX 8.0; both buses share one chip model, and a judge compares every sysfs file, every I2C byte and every UBSAN report.](ferry/docs/how-it-works.svg)
 
@@ -102,8 +102,8 @@ each fix was checked on Linux against a simulated chip, not on hardware.
 
 | Bug | Driver | Upstream |
 |---|---|---|
-| `sampling_frequency` reads past a 5-row table into sysfs | tmp006, tmp007 | fixes sent ([thread](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/)) |
-| the chip is powered with zeroed settings before probe loads its defaults | tsl2583 | fix sent ([thread](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/)) |
+| `sampling_frequency` reads past a 5-row table into sysfs | tmp006, tmp007 | fixes applied by the IIO maintainer to iio.git's fixes branch, 13 Dec 2026, marked for stable ([v1](https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/), [v2](https://lore.kernel.org/all/20261212163050.98529-1-ayushkumar2.0ds@gmail.com/)) |
+| the chip is powered with zeroed settings before probe loads its defaults | tsl2583 | fix applied by the IIO maintainer to iio.git's fixes branch, 13 Dec 2026 ([v1](https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/), [v2](https://lore.kernel.org/all/20261212163144.98636-1-ayushkumar2.0ds@gmail.com/)) |
 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | adm1029 | fix applied by the hwmon maintainer, 12 Dec 2026 ([patch](https://lore.kernel.org/all/20261211202751.72157-1-ayushkumar2.0ds@gmail.com/), ["Applied."](https://lore.kernel.org/all/a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net/)) |
 | unbalanced regulator disable at unbind | ads1100 | fix sent, reworked as the maintainer asked; v2 ready ([thread](https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/)) |
 | `prochot_interval` reads past its table into sysfs | lm93 | fix applied by the hwmon maintainer, 12 Dec 2026 ([patch](https://lore.kernel.org/all/20261211202757.72180-1-ayushkumar2.0ds@gmail.com/), ["Applied."](https://lore.kernel.org/all/f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net/)) |

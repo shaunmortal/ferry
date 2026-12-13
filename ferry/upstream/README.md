@@ -67,6 +67,9 @@ Sent on 12 Dec 2026, 22:01 IST: tmp006 and tmp007
 [tsl2583](https://lore.kernel.org/all/20261212163144.98636-1-ayushkumar2.0ds@gmail.com/).
 ads1100's v2 waits a day, so that Andy can answer the reply of 12 Dec first.
 
+On 13 Dec 2026 Jonathan Cameron, the IIO maintainer, applied v2 of tmp006, tmp007 and tsl2583 to
+the fixes-togreg branch of iio.git, the tmp006 and tmp007 fixes marked for stable.
+
 The review on 12 Dec:
 
 - Andy Shevchenko and Jonathan Cameron: the notes on how each bug was found and tested, and the

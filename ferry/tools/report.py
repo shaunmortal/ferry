@@ -31,11 +31,11 @@ SHOWN = 12                      # states embedded per driver: every one that is 
 FINDINGS = [
     dict(kind="bug", title="tmp006, tmp007: out-of-bounds read into sysfs",
          text="sampling_frequency indexes a 5-row table with a 3-bit chip field. Linux UBSAN and QNX UBSAN "
-              "report it at the same line. Still in torvalds/master.", driver="tmp006", sent="https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
+              "report it at the same line. Still in torvalds/master; the IIO maintainer applied both fixes on 13 Dec 2026.", driver="tmp006", status="fixes applied by the IIO maintainer, 13 Dec 2026", sent="https://lore.kernel.org/all/20261211202328.70660-1-ayushkumar2.0ds@gmail.com/", cls="undefined"),
     dict(kind="bug", title="tsl2583: device registered before its defaults",
          text="Registering the IIO device resumes the chip through the driver core before probe loads its "
               "defaults: the first power-on writes ATIME 0xff. Both sides show it on the bus.",
-         driver="tsl2580", sent="https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/", cls="same"),
+         driver="tsl2580", status="fix applied by the IIO maintainer, 13 Dec 2026", sent="https://lore.kernel.org/all/20261211202731.72090-1-ayushkumar2.0ds@gmail.com/", cls="same"),
     dict(kind="bug", title="adm1029: fan1_min reads past the end of its data",
          text="fan1_min and fan2_min share fan1_input's show() with index 2 and 3, which also index "
               "fan_div[2], a 2-entry array and the struct's last member: every read on any chip reads past "
