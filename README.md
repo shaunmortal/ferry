@@ -38,15 +38,17 @@ against the same drivers on Linux. Across the judge and its write-back pass, 556
 **See it without QNX (one file, works offline):** download `results/ferry-report.html` (on GitHub,
 "Download raw file") and open it in a browser.
 
-![Ferry's report: tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0. The findings column links each fix sent upstream.](ferry/docs/report.png)
+![Ferry's report: on the left, the drivers that are not identical in every state, each with its 50 states as a strip; in the middle, tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0. The findings column links each fix sent upstream and marks those the maintainers applied.](ferry/docs/report.png)
 
-1. Pick any driver on the left: every random chip state, every file and every I2C transaction,
-   Linux and QNX side by side.
+1. **Drivers:** each row's strip is the driver's 50 random chip states (light grey: the same on
+   both sides; dark grey: differ only in repeated readings; amber: undefined behaviour, caught by
+   both UBSANs, or QNX's zero-length writes; red: differ). Pick one for every file and every I2C
+   transaction, Linux and QNX side by side.
 2. **Findings**: Linux v6.8 bugs in thirteen drivers and the IIO core (eleven of the drivers still
    in torvalds/master), one QNX behaviour, and the bugs found in Ferry itself.
-3. **Can the judge be trusted?** (`ferry-report.html#bench`): Linux against Linux, no chip,
+3. **Can the judge be trusted?** (a tab at the top, or `ferry-report.html#bench`): Linux against Linux, no chip,
    write-back, planted bugs, soak, and one application printing the same readings on both systems.
-4. **Fault isolation: replay** (`ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
+4. **Fault isolation** (the next tab, or `ferry-report.html#demo`): a v6.8 kernel bug kills one driver;
    QNX's SLM restarts it while the other two keep serving. Recorded on QNX.
 5. **Bring your own driver:** [four steps](#use-it-your-linux-driver-on-qnx), or a step-by-step [codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md)
    takes one driver from Linux to QNX and judges it.

@@ -253,7 +253,7 @@ PAGE = """<!DOCTYPE html>
   /* Sherlog's console tokens (same author): one cool off-white, black type, one electric blue */
   :root {
     --bg: #f0f1fa; --sunk: #e4e6ef; --card: #ffffff; --line: #d9dbe7; --text: #000000; --muted: #5c5f6e;
-    --ink: #1d1f28; --on-ink: #f0f1fa; --accent: #1a2ffb; --on-accent: #ffffff;
+    --ink: #1d1f28; --on-ink: #f0f1fa; --accent: #1a2ffb; --on-accent: #ffffff; --line-strong: #b3b6c6;
     --bad: #c8231a; --bad-soft: #ffe2df; --warn: #a86400; --warn-soft: #fff0d4; --ok: #0d7d48; --ok-soft: #dcf3e6;
     --signal: #ff4c41; --signal-wash: rgba(255, 76, 65, .1);
     --shadow: 0 6px 10px rgba(0, 0, 0, .04), 0 2px 4px rgba(0, 0, 0, .04);
@@ -264,7 +264,7 @@ PAGE = """<!DOCTYPE html>
   }
   :root[data-theme="dark"] {
     --bg: #07080b; --sunk: #12141b; --card: #101219; --line: #22252f; --text: #f0f1fa; --muted: #9599a8;
-    --ink: #f0f1fa; --on-ink: #07080b; --accent: #4b5dff;
+    --ink: #f0f1fa; --on-ink: #07080b; --accent: #4b5dff; --line-strong: #3a3e4c;
     --bad: #ff5a4f; --bad-soft: #3a1513; --warn: #f2b14a; --warn-soft: #33260c; --ok: #b6f23a; --ok-soft: #1b2a0c;
     --signal: #ff5a4f; --signal-wash: rgba(255, 90, 79, .14); --shadow: none;
     color-scheme: dark;
@@ -278,9 +278,14 @@ PAGE = """<!DOCTYPE html>
   .brand i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
   .meta { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding: 8px 22px; font: 13px/17px var(--mono); }
   .meta span { color: var(--muted); margin-right: 6px; }
+  .views { display: flex; }
+  .views button { position: relative; border: 0; border-left: 1px solid var(--line); background: none; padding: 0 20px; font: 500 12px var(--mono);
+                  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .25s var(--ease-quad); }
+  .views button:hover, .views button[aria-selected="true"] { color: var(--text); }
+  .views button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--text); }
   .theme { width: 56px; border: 0; border-left: 1px solid var(--line); background: none; font-size: 15px; }
   .theme:hover { background: var(--sunk); }
-  .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr) 360px; min-height: calc(100vh - 57px); }
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr) 340px; min-height: calc(100vh - 57px); }
   .col { min-width: 0; } .col + .col { border-left: 1px solid var(--line); }
   nav.col, aside.col { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
   .pad { padding: 20px 22px; }
@@ -288,13 +293,16 @@ PAGE = """<!DOCTYPE html>
   .filters { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .chip { border: 0; border-radius: var(--pill); padding: 4px 12px; background: var(--card); box-shadow: var(--shadow); font: 12px var(--mono); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
-  .list { display: grid; gap: 6px; max-height: calc(100vh - 190px); overflow-y: auto; padding: 2px; }
-  .cell { border: 0; border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); text-align: left; padding: 8px 12px;
-          display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 14px var(--mono); transition: background-color .1s var(--ease-quad); }
-  .cell:hover:not([aria-pressed="true"]) { background: var(--sunk); }
-  .cell[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
-  .cell small { font: 12px var(--mono); color: var(--muted); } .cell[aria-pressed="true"] small { color: inherit; opacity: .75; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .list { max-height: calc(100vh - 150px); overflow-y: auto; margin: 0 -22px; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 38px; align-items: center; gap: 8px; width: 100%; border: 0; border-bottom: 1px solid var(--line);
+         background: none; padding: 6px 22px; text-align: left; font: 13px var(--mono); transition: background-color .1s var(--ease-quad); }
+  .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row:hover:not([aria-pressed="true"]) { background: var(--sunk); }
+  .row[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  .row small { text-align: right; font: 12px var(--mono); color: var(--muted); } .row[aria-pressed="true"] small { color: inherit; opacity: .75; }
+  .strip { display: flex; height: 10px; border-radius: 2px; overflow: hidden; }
+  .strip i { width: 3px; }
+  .s-same { background: var(--line-strong); } .s-timing { background: var(--muted); } .s-undefined, .s-zero-length { background: var(--warn); } .s-differ { background: var(--bad); }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
   .stat { padding: 18px 22px; min-width: 0; } .stat + .stat { border-left: 1px solid var(--line); }
   .stat .label { margin: 0; }
@@ -305,13 +313,14 @@ PAGE = """<!DOCTYPE html>
   .explain b { color: var(--text); font-weight: 500; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   .head h2 { margin: 0; font: 500 24px var(--mono); letter-spacing: -.02em; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; margin: 0 4px 4px 0; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: var(--pill); }
+  .badge { display: inline-flex; align-items: center; gap: 7px; margin: 0 18px 4px 0; font: 13px var(--mono); color: var(--muted); }
+  .badge i { width: 9px; height: 9px; border-radius: 2px; } .badge b { color: var(--text); font-weight: 500; }
   .c-same { background: var(--ok-soft); color: var(--ok); } .c-timing { background: var(--sunk); color: var(--muted); }
   .c-undefined, .c-zero-length { background: var(--warn-soft); color: var(--warn); }
   .c-differ { background: var(--bad-soft); color: var(--bad); }
-  .d-same { background: var(--ok); } .d-timing { background: var(--muted); } .d-undefined { background: var(--warn); } .d-differ { background: var(--bad); }
   .states { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 6px; }
-  .st { width: 28px; height: 26px; border: 0; border-radius: 7px; font: 11px var(--mono); padding: 0; }
+  .st { width: 28px; height: 26px; border: 0; border-radius: 5px; font: 11px var(--mono); padding: 0; }
+  .st.c-same { background: var(--card); color: var(--muted); }
   .st[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
   .st[disabled] { opacity: .35; cursor: default; }
   table { width: 100%; border-collapse: collapse; font: 13px var(--mono); margin-top: 8px; table-layout: fixed; }
@@ -321,24 +330,26 @@ PAGE = """<!DOCTYPE html>
   td.none { color: var(--muted); }
   .section { margin: 22px 0 6px; font: 500 12px var(--sans); letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
   .bus { max-height: 420px; overflow-y: auto; }
-  .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .log-item { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; animation: rise .35s var(--ease-expo); }
-  .log-item.bug { border-color: var(--bad); } .log-item.fixed { border-color: var(--accent); } .log-item.qnx { border-color: var(--warn); } .log-item.ferry { border-color: var(--ink); }
+  ul.log { list-style: none; margin: 0 -22px; padding: 0; border-top: 1px solid var(--line); }
+  .log-item { padding: 14px 22px; border-bottom: 1px solid var(--line); animation: rise .35s var(--ease-expo); }
+  .log-item .kind::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 2px; background: var(--k); vertical-align: 1px; }
+  .log-item.bug { --k: var(--bad); } .log-item.fixed { --k: var(--accent); } .log-item.qnx { --k: var(--warn); } .log-item.ferry { --k: var(--ink); }
+  .up { display: inline-block; margin: 2px 0 4px; }
+  .up.applied { color: var(--ok); } .up.applied::before { content: "\\2713\\00a0"; }
   .log-item b { display: block; font: 500 14px var(--sans); }
-  .log-item p { margin: 4px 0; font-size: 14px; color: var(--muted); }
+  .log-item p { margin: 4px 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
   .link { border: 0; background: none; padding: 0; color: var(--accent); font: 13px var(--mono); text-decoration: none; }
   .link:hover { text-decoration: underline; }
   .kind { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-  .demo-pick { width: 100%; margin-bottom: 8px; } #demo-pick { margin-bottom: 14px; }
   .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile .big small { font-size: 15px; color: var(--muted); }
   td.ok { color: var(--accent); } td.miss { color: var(--warn); }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
-  .tile { border-radius: var(--radius-sm); background: var(--card); box-shadow: var(--shadow); padding: 14px 16px; min-width: 0; transition: background-color .25s var(--ease-quad); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 16px 0; background: var(--line); border: 1px solid var(--line); }
+  .tile { background: var(--bg); padding: 14px 16px; min-width: 0; transition: background-color .25s var(--ease-quad); }
   .tile .label { margin: 0; }
   .tile .big { font-size: 34px; margin: 6px 0 2px; }
-  .tile.gone { background: var(--signal-wash); box-shadow: inset 0 0 0 1px var(--signal); }
+  .tile.gone { background: linear-gradient(var(--signal-wash), var(--signal-wash)), var(--bg); box-shadow: inset 0 0 0 1px var(--signal); }
   .tile.gone .big { color: var(--signal); }
   .act { position: relative; isolation: isolate; overflow: hidden; height: 44px; padding: 0 24px; border: 0; border-radius: var(--pill);
          background: var(--accent); color: var(--on-accent); font: 500 14px var(--sans); letter-spacing: .04em; text-transform: uppercase; transition: color .5s cubic-bezier(.35, 0, 0, 1); }
@@ -347,18 +358,21 @@ PAGE = """<!DOCTYPE html>
   .events { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
   .events li { border-left: 2px solid var(--line); padding: 1px 0 1px 10px; font: 13px var(--mono); animation: rise .35s var(--ease-expo); }
   .events li.bug { border-color: var(--signal); } .events li.log { border-color: var(--warn); } .events li.slm { border-color: var(--accent); }
-  @media (max-width: 1100px) { nav.col, aside.col { position: static; max-height: none; } .layout { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--line); } .list { max-height: 320px; } }
+  @media (max-width: 1100px) { .top { flex-wrap: wrap; } .meta { flex: 1 1 60%; } .views { flex: 1 0 calc(100% - 56px); border-top: 1px solid var(--line); min-height: 44px; }
+    .views button { flex: 1; padding: 0 8px; } .views button:first-child { border-left: 0; } .theme { border-top: 1px solid var(--line); }
+    nav.col, aside.col { position: static; max-height: none; } .layout { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--line); } .list { max-height: 320px; } }
+  @media (max-width: 640px) { .stats, .tiles, .tiles.four { grid-template-columns: 1fr; } .stat + .stat { border-left: 0; border-top: 1px solid var(--line); } }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><i></i>FERRY</div>
   <div class="meta" id="meta"></div>
+  <div class="views" role="tablist" aria-label="Views" id="views"></div>
   <button class="theme" id="theme" aria-label="Switch theme">&#9680;</button>
 </header>
 <main class="layout">
   <nav class="col pad" aria-label="Drivers">
-    <div id="demo-pick"></div>
     <p class="label">Drivers</p>
     <div class="filters" id="filters"></div>
     <div class="list" id="list"></div>
@@ -380,7 +394,7 @@ const NAMES = { same: "identical", timing: "repeats only", undefined: "after UB,
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cellOf = (v) => v == null ? '<td class="none">(absent)</td>' : `<td>${esc(v.replace(/\\\\n$/, ""))}</td>`;
-let filter = "all", current = null, currentState = null;
+let filter = "all", current = null, last = null, currentState = null;
 
 const totals = { drivers: DATA.drivers.length, states: 0, same: 0, explained: 0, differ: 0 };
 for (const d of DATA.drivers) {
@@ -395,7 +409,6 @@ $("stats").innerHTML = [
   ["Unexplained", totals.differ, "states", totals.differ ? "marked red" : "none"],
 ].map(([l, v, u, s]) => `<div class="stat"><p class="label">${l}</p><div class="big">${v}<span class="unit">${u}</span></div><div class="small">${s}</div></div>`).join("");
 
-const worst = (d) => d.counts.differ ? "differ" : (d.counts.undefined || d.counts["zero-length"]) ? "undefined" : d.counts.timing ? "timing" : "same";
 const noted = (d) => d.ub.length || d.findings.length || DATA.findings.some((f) => f.driver === d.name);
 function drawFilters() {
   $("filters").innerHTML = [["all", "All"], ["notable", "Not identical"], ["bugs", "Findings"]]
@@ -404,10 +417,10 @@ function drawFilters() {
 function drawList() {
   const keep = (d) => filter === "all" || (filter === "notable" && d.counts.same < d.states) || (filter === "bugs" && noted(d));
   $("list").innerHTML = DATA.drivers.filter(keep).map((d) =>
-    `<button class="cell" aria-pressed="${current === d}" data-d="${esc(d.name)}"><span><i class="dot d-${worst(d)}"></i>${esc(d.name)}</span><small>${d.counts.same}/${d.states}</small></button>`).join("");
+    `<button class="row" aria-pressed="${current === d}" data-d="${esc(d.name)}" title="${d.counts.same} of ${d.states} states identical"><span>${esc(d.name)}</span><span class="strip" aria-hidden="true">${d.classes.map((c) => `<i class="s-${c}"></i>`).join("")}</span><small>${d.counts.same}/${d.states}</small></button>`).join("");
 }
 function select(name, wanted) {
-  current = DATA.drivers.find((d) => d.name === name);
+  current = last = DATA.drivers.find((d) => d.name === name);
   const pick = current.shown.find((s) => wanted && (s.cls === wanted || (wanted === "finding" && s.findings.length)))
     || current.shown.find((s) => s.cls !== "same") || current.shown[0];
   currentState = pick ? pick.state : null;
@@ -415,7 +428,7 @@ function select(name, wanted) {
 }
 function drawDetail() {
   const d = current;
-  const badges = Object.entries(d.counts).filter(([, n]) => n).map(([c, n]) => `<span class="badge c-${c}">${n} ${NAMES[c]}</span>`).join("");
+  const badges = Object.entries(d.counts).filter(([, n]) => n).map(([c, n]) => `<span class="badge"><i class="s-${c}"></i><b>${n}</b> ${NAMES[c]}</span>`).join("");
   const shown = new Map(d.shown.map((s) => [s.state, s]));
   const chips = d.classes.map((c, i) => `<button class="st c-${c}" data-s="${i}" aria-pressed="${i === currentState}" ${shown.has(i) ? "" : "disabled"} title="state ${i}: ${NAMES[c]}">${i}</button>`).join("");
   const s = shown.get(currentState);
@@ -434,7 +447,7 @@ function drawDetail() {
     <div class="small">${d.shown.length < d.states ? `Shown: every state that is not identical, then the first identical ones (${d.shown.length} of ${d.states}).` : ""}</div>${body}`;
 }
 $("findings").innerHTML = DATA.findings.map((f, k) => `<li class="log-item ${f.kind}"><span class="kind">${{ bug: "Linux bug, still upstream", fixed: "Linux v6.8 bug, fixed later", qnx: "QNX behaviour", ferry: "Ferry bug, found and fixed" }[f.kind]}</span>
-  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link" href="${esc(f.sent)}" target="_blank" rel="noopener">${esc(f.status || "fix sent upstream, 11 Dec 2026")}</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
+  <b>${esc(f.title)}</b><p>${esc(f.text)}</p>${f.sent ? `<a class="link up${/applied/.test(f.status || "") ? " applied" : ""}" href="${esc(f.sent)}" target="_blank" rel="noopener">${esc(f.status || "fix sent upstream, 11 Dec 2026")}</a><br>` : ""}${DATA.drivers.some((d) => d.name === f.driver) ? `<button class="link" data-k="${k}">show ${esc(f.driver)}</button>` : ""}</li>`).join("");
 
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
@@ -443,6 +456,7 @@ document.addEventListener("click", (e) => {
   else if (t.dataset.bench) { bench = true; demo = false; clearTimeout(timer); current = null; drawDemoPick(); drawList(); drawBench(); }
   else if (t.dataset.play) play();
   else if (t.dataset.d) { demo = false; bench = false; clearTimeout(timer); drawDemoPick(); select(t.dataset.d); }
+  else if (t.dataset.view) { demo = false; bench = false; clearTimeout(timer); drawDemoPick(); last ? select(last.name) : select(DATA.findings[0].driver, DATA.findings[0].cls); }
   else if (t.dataset.s) { currentState = +t.dataset.s; drawDetail(); }
   else if (t.dataset.k) { const f = DATA.findings[+t.dataset.k]; demo = false; bench = false; clearTimeout(timer); drawDemoPick();
     if (f.driver === "tsl2561" && DATA.crash.length) { demo = true; current = null; drawDemoPick(); drawList(); play(); } else select(f.driver, f.cls); }
@@ -452,8 +466,10 @@ const DEMO_TEXT = "Three drivers run as QNX SLM components, each in its own proc
   + "that Linux v6.8's IIO core serves through a NULL callback kills tsl2561's process; SLM restarts it, the other two keep serving.";
 let bench = false;
 function drawDemoPick() {
-  $("demo-pick").innerHTML = (DATA.bench ? `<button class="cell demo-pick" aria-pressed="${bench}" data-bench="1"><span>Can the judge be trusted?</span><small>bench</small></button>` : "")
-    + (DATA.crash.length ? `<button class="cell demo-pick" aria-pressed="${demo}" data-demo="1"><span>Fault isolation: replay</span><small>SLM</small></button>` : "");
+  const tab = (on, attr, label) => `<button role="tab" aria-selected="${on}" ${attr}>${label}</button>`;
+  $("views").innerHTML = tab(!bench && !demo, 'data-view="drivers"', "Drivers")
+    + (DATA.bench ? tab(bench, 'data-bench="1"', "Can the judge be trusted?") : "")
+    + (DATA.crash.length ? tab(demo, 'data-demo="1"', "Fault isolation") : "");
 }
 function drawBench() {
   const B = DATA.bench, s = B.self, a = B.absent, k = B.soak;
