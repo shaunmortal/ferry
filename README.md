@@ -78,6 +78,11 @@ changing a line:
 
 ## For judges
 
+**Entry:** QNX Global Hackathon 2026, **Low-level Software** category. For the bonus prizes: the
+[codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) (Best Codelab), and
+[where Ferry uses QNX](#where-it-uses-qnx): resource managers, the I2C DDK, SLM, secpol and more
+(Best use of QNX-specific Technologies).
+
 **In one sentence:** Ferry runs Linux v6.8 I2C sensor drivers on QNX 8.0 without changing a line,
 one restartable process each, and checks every file they serve and every byte they put on the bus
 against the same drivers on Linux. Across the judge and its write-back pass, 556,422 sysfs results and 1,859,585 I2C transactions compared, Linux against QNX, one by one.
