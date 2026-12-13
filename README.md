@@ -87,7 +87,8 @@ changing a line:
 ## For judges
 
 **Entry:** QNX Global Hackathon 2026, **Low-level Software** category. For the bonus prizes: the
-[codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) (Best Codelab), and
+codelab [Write a QNX 8.0 I2C bus driver with the DDK, and test it with no hardware](ferry/codelab/i2c-ddk-master/i2c-ddk-master.md)
+(Best Codelab; every output from a run of its steps, [run record](ferry/codelab/i2c-ddk-master/runs/2026-12-14.md)), and
 [where Ferry uses QNX](#where-it-uses-qnx): resource managers, the I2C DDK, SLM, secpol and more
 (Best use of QNX-specific Technologies).
 
