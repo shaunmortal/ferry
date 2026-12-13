@@ -8,6 +8,7 @@ which calls through a NULL pointer when the events/ files of a tsl2561 without a
 two keep answering, and a supervisor loop starts tsl2561 again.
 
     tools/crash_demo.py          after deploy.sh; uses chip states the judge has seen bind
+    tools/crash_demo.py --live   the same, for showing it: keeps the stored replay as it is
 """
 import json
 import subprocess
@@ -205,7 +206,7 @@ def main():
             print(text(ev))
             recorded.append(ev)
     status = proc.wait()
-    if status == 0:
+    if status == 0 and "--live" not in sys.argv:
         OUT.write_text(json.dumps(dict(events=recorded), indent=1))
         print(f"\nrecorded to {OUT}")
     sys.exit(status)
