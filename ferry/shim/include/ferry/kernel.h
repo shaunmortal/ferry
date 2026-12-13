@@ -302,12 +302,13 @@ const char *dev_name(const struct device *dev);
 #define KERN_WARNING ""
 #define KERN_INFO ""
 #define KERN_DEBUG ""
+static inline void ferry_no_printk(const char *fmt, ...) { (void)fmt; }   /* no_printk(): arguments used, nothing printed */
 #define printk(...) fprintf(stderr, __VA_ARGS__)
 #define pr_err(...) fprintf(stderr, __VA_ARGS__)
 #define pr_warn(...) fprintf(stderr, __VA_ARGS__)
 #define pr_info(...) fprintf(stderr, __VA_ARGS__)
 #define pr_notice(...) fprintf(stderr, __VA_ARGS__)
-#define pr_debug(...) do { } while (0)
+#define pr_debug(...) do { if (0) ferry_no_printk(__VA_ARGS__); } while (0)
 #define pr_err_once pr_err
 #define pr_warn_once pr_warn
 #define pr_err_ratelimited pr_err
@@ -316,7 +317,7 @@ const char *dev_name(const struct device *dev);
 #define dev_warn(dev, ...) ferry_dev_print(dev, __VA_ARGS__)
 #define dev_info(dev, ...) ferry_dev_print(dev, __VA_ARGS__)
 #define dev_notice(dev, ...) ferry_dev_print(dev, __VA_ARGS__)
-#define dev_dbg(dev, ...) do { (void)(dev); } while (0)
+#define dev_dbg(dev, ...) do { (void)(dev); if (0) ferry_no_printk(__VA_ARGS__); } while (0)
 #define dev_vdbg dev_dbg
 #define dev_err_once dev_err
 #define dev_dbg_once dev_dbg

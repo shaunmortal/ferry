@@ -10,10 +10,10 @@
 #include <linux/hwmon-sysfs.h>
 
 #define trace_hwmon_attr_show(...) do { } while (0)
-#define trace_hwmon_attr_show_string(...) do { } while (0)
+#define trace_hwmon_attr_show_string(index, attr_name, s) ((void)(index))
 #define trace_hwmon_attr_store(...) do { } while (0)
 #define sysfs_notify(...) do { } while (0)
-#define kobject_uevent_env(...) do { } while (0)
+#define kobject_uevent_env(kobj, action, envp) ((void)(envp))
 #define hwmon_thermal_notify(...) do { } while (0)
 
 /* ---- Linux v6.8 drivers/hwmon/hwmon.c -------------------------------------------------- */

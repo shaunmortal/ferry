@@ -11,7 +11,9 @@ LINUX   := ../third_party/linux/drivers
 SAN     := -fsanitize=bounds-strict,shift,bool,enum
 KFLAGS  := -fno-strict-overflow -fno-strict-aliasing -fno-delete-null-pointer-checks -funsigned-char \
            -ftrivial-auto-var-init=zero $(SAN)
-CFLAGS  := $(KFLAGS) -O2 -g -std=gnu11 -Wall -Wno-unused-function -Wno-pointer-sign -Wno-unused-const-variable -Werror=implicit-function-declaration -Iinclude
+# warnings: -Wall less the ones v6.8's default build turns off (scripts/Makefile.extrawarn, CC_NO_ARRAY_BOUNDS)
+CFLAGS  := $(KFLAGS) -O2 -g -std=gnu11 -Wall -Wno-unused-function -Wno-pointer-sign -Wno-unused-const-variable -Werror=implicit-function-declaration -Iinclude \
+           -Wno-unused-but-set-variable -Wno-maybe-uninitialized -Wno-array-bounds
 SHIM    := $(patsubst src/%.c,$(OUT)/shim/%.o,$(wildcard src/*.c))
 # a driver built from several files is one program, linked from all of them (Kbuild makes bmp280
 # two modules, the core with its regmap and the I2C glue; one process holds both here)
@@ -50,7 +52,10 @@ $(OUT)/ferry-%: $(OUT)/drv/%.o $(SHIM) $(OUT)/libferry-linux.a
 $(OUT)/ferry-bmp280: $(bmp280-objs:%=$(OUT)/drv/%.o) $(SHIM) $(OUT)/libferry-linux.a
 	$(QCC) -o $@ $^ -lubsan
 
-$(OUT)/ferry-kunit-% $(OUT)/ferry-selftest-%: $(OUT)/drv/%.o $(filter-out $(OUT)/shim/main.o,$(SHIM)) $(OUT)/libferry-linux.a
+$(OUT)/ferry-kunit-%: $(OUT)/drv/%.o $(filter-out $(OUT)/shim/main.o,$(SHIM)) $(OUT)/libferry-linux.a
+	$(QCC) -o $@ $^ -lubsan
+
+$(OUT)/ferry-selftest-%: $(OUT)/drv/%.o $(filter-out $(OUT)/shim/main.o,$(SHIM)) $(OUT)/libferry-linux.a
 	$(QCC) -o $@ $^ -lubsan
 
 $(SELFTEST:%=$(OUT)/drv/%.o): CFLAGS += -DFERRY_SELFTEST
