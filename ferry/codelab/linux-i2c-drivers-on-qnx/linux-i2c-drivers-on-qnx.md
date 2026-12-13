@@ -4,9 +4,9 @@ summary: Build a Linux v6.8 sensor driver, unchanged, into its own QNX resource 
 categories: Porting & Open Source, Camera & Sensors
 tags: advanced
 platforms: QEMU
-published: YYYY-MM-DD
+published: 2026-12-14
 featured: false
-status: draft
+status: published
 authors: Ayush Kumar
 feedback_link: https://github.com/qnx/codelabs/issues
 

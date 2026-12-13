@@ -44,7 +44,7 @@ FINDINGS = [
     dict(kind="bug", title="ads1100: unbalanced regulator disable at unbind",
          text="At unbind, turning autosuspend off suspends the device, which disables vdd, and the devm "
               "action then disables it again, on every unbind: Linux warns \"unbalanced disables\". Seen on Linux only: the "
-              "shim's regulators keep no count. Still in torvalds/master.", driver="ads1100", sent="https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/", cls="same"),
+              "shim's regulators keep no count. Still in torvalds/master.", driver="ads1100", sent="https://lore.kernel.org/all/20261213033613.14295-1-ayushkumar2.0ds@gmail.com/", status="v2 sent upstream, 13 Dec 2026", cls="same"),
     dict(kind="bug", title="isl29501, w83773g, lm25066: shifts by a chip value",
          text="isl29501 shifts by REG_PHASE_EXP, w83773g shifts 16000 by its conversion-rate register and lm25066 1 by SAMPLES_FOR_AVG, "
               "unchecked: a value of 32 or more (161, 189 in random states) is undefined. Only a chip "
