@@ -377,6 +377,16 @@ order drivers start in, the generated types allow their file names in any device
 `python3 ferry/tools/sensors_demo.py` starts its three drivers each in its own restricted type:
 bh1750 becomes `iio:device1`, the printout is the same as Linux's, and the policy refuses nothing.
 
+Abilities (13 Dec 2026, `pidin abilities` on QNX 8.0 in QEMU). In its type, ferry-tmp102 holds 13
+of the 88 abilities QNX lists (pathspace, spawn, fork, prot_exec, pgrp, map_fixed, rconstraint,
+public_channel, runstate_burst, prot_write_and_exec, channel_connect, untrusted_exec,
+sigev_thread); the other 75 are denied and locked. Five of the 13 are the ones its type grants
+(`pathspace`, `prot_exec`, `map_fixed`, `public_channel`, `channel_connect`). Started as root, the
+same driver, two seconds after probe, holds 86 and is denied 2, as a plain `sleep` started from the
+same shell is. The shim's `drop_abilities()` asks `procmgr_ability()` to deny and lock every
+ability once probe is done; it returns without error, but on this image it changes nothing `pidin`
+shows. What restricts a driver's abilities is its type.
+
 ## How it works
 
 ```

@@ -221,7 +221,7 @@ Tables, first differences and the reason for every failing check:
 | **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
 | **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running two drivers whose first run differed in timing only, adm1026 and lidar-lite-v2 ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
-| **procmgr abilities** | once probe is done, a driver process drops every ability it holds (`drop_abilities()` in `ferry/shim/src/main.c`) |
+| **procmgr abilities** | each driver's secpol type holds it to 13 of the 88 abilities QNX lists; the other 75 are denied and locked (`pidin -p ferry-tmp102 abilities`, in its type). The shim also asks `procmgr_ability()` to deny and lock every ability after probe (`drop_abilities()` in `ferry/shim/src/main.c`), but on this image that changes nothing `pidin` shows: started as root, a driver keeps the 86 a plain process has. The type is what restricts it ([details](EVIDENCE.md#secpol-enforced)) |
 
 secpol, enforced (`python3 ferry/tools/secpol_demo.py`): the same program binds in its own type
 and as root, and is refused in another driver's.
@@ -241,8 +241,8 @@ Linux.
 
 **Why QNX is the right place for them:** on Linux a driver runs inside the kernel, so the v6.8
 IIO bug above would be a kernel oops. On QNX the same code is one user process among many: it can crash
-without touching the rest of the system, SLM restarts it, its secpol type limits what it may
-reach, and it gives up its abilities after probe. A real-time control loop on the same system does
+without touching the rest of the system, SLM restarts it, and its secpol type limits what it may
+reach and holds it to 13 of QNX's 88 abilities. A real-time control loop on the same system does
 not share an address space with any sensor driver.
 
 ## How far it reaches
