@@ -1,6 +1,6 @@
 id: qnx-i2c-ddk-master-qemu
 title: Write a QNX 8.0 I2C bus driver with the DDK, and test it with no hardware
-summary: Write an I2C master driver on the QNX I2C DDK (libi2c-master) for a simulated temperature sensor, run it on QEMU, and watch what QNX does when a sensor is missing, a driver stops, and a driver dies.
+summary: Write an I2C master driver on the QNX I2C DDK (libi2c-master), first for a simulated sensor and then for the Raspberry Pi 4's I2C controller with its registers and interrupt, all on QEMU, and watch what QNX does when a sensor is missing, a driver stops, and a driver dies.
 categories: Drivers & Services, Camera & Sensors
 tags: intermediate
 platforms: QEMU, Ubuntu
@@ -15,9 +15,9 @@ feedback_link: https://github.com/qnx/codelabs/issues
 ## What you will build
 Duration: 2:00
 
-Every I2C sensor on a QNX board is reached through an **I2C master driver**: a process that owns the bus controller and serves `/dev/i2cN`. In this codelab you write one with the QNX I2C Driver Development Kit (DDK), run it on QNX 8.0 in QEMU, and read a temperature sensor through it. You need no I2C hardware: the driver's "controller" is a few lines of C that answer like a TMP102 temperature sensor at address `0x48`.
+Every I2C sensor on a QNX board is reached through an **I2C master driver**: a process that owns the bus controller and serves `/dev/i2cN`. In this codelab you write one with the QNX I2C Driver Development Kit (DDK), run it on QNX 8.0 in QEMU, and read a temperature sensor through it. You need no I2C hardware. Your first driver's "controller" is a few lines of C that answer like a TMP102 temperature sensor at address `0x48`. Your second drives a real controller design, the Raspberry Pi 4's, through its registers and its interrupt, on QEMU's model of the board.
 
-Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. Once you know what the DDK expects of a driver, and what applications see when the bus or the driver fails, you can write that driver for a real controller, and you can read QNX's own: the last steps compare yours with the I2C driver in QNX's Raspberry Pi 4 BSP.
+Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. This codelab takes you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, and then compares it with the one QNX ships in its Raspberry Pi 4 BSP.
 
 ```text
  tempread (your application)
@@ -27,7 +27,10 @@ Bringing up the I2C bus is one of the first jobs on a new board: temperature sen
      |  libi2c-master: main(), the resource manager for /dev/i2c5, every DCMD_I2C_* devctl
      |  your functions: set_slave_addr(), send(), recv(), xfer(), ...
      v
- a simulated TMP102 at 0x48      (on a board: the I2C controller's registers)
+ a simulated TMP102 at 0x48
+
+ and then, on QEMU's Raspberry Pi 4:
+ i2c-bsc (your second driver)  ->  the BSC's registers and interrupt  ->  QEMU's TMP105 at 0x48
 ```
 
 **What you will do:**
@@ -38,18 +41,20 @@ Bringing up the I2C bus is one of the first jobs on a new board: temperature sen
 * See which of your functions the DDK calls for each request, and what it does when nothing answers
 * Stop the driver while the application waits on it, then kill it and start it again
 * Change one capability bit and predict how the DDK drives your controller differently
+* Write a driver for the Raspberry Pi 4's I2C controller that programs its registers and waits for its interrupt, boot it on QEMU's Pi 4, and read a sensor model whose temperature you set
 
 **What you will learn about QNX:**
 
 * `libi2c-master` provides `main()`, the resource manager that serves `/dev/i2cN`, and the standard `DCMD_I2C_*` devctls. You provide only the controller, as a table of functions.
 * Everything an application does with `/dev/i2c5` is a QNX message to the driver's process: while the driver does not reply, the application is **REPLY blocked** on it.
 * A driver is an ordinary process: when it dies, its `/dev/i2c5` goes away, a waiting application gets an error, and the rest of the system keeps running.
+* A driver reaches its controller with `mmap_device_io()` and `InterruptAttachThread()`/`InterruptWait()`, and the thread that waits for the interrupt runs at the priority of the client it serves.
 
 <aside class="positive">
 You will meet <strong>Predict</strong> boxes along the way. Decide on an answer before you run the command: being wrong, then seeing why, is how it sticks.
 </aside>
 
-Every output in this codelab was captured from a run of its commands, in order, on 14 December 2026: the build steps on Ubuntu 24.04 (x86_64) with QNX SDP 8.0, the target an x86_64 QNX 8.0 image from `mkqnximage` in QEMU 11.1. Process ids, dates and free memory will differ on yours, and paths in your home directory are shown from `~`. The same steps were also run with an aarch64le target; see [the run record](https://github.com/shaunmortal/ferry/blob/main/ferry/codelab/i2c-ddk-master/runs/2026-12-14.md).
+Every output in this codelab was captured from a run of its commands, in order, on 14 December 2026: the build steps on Ubuntu 24.04 (x86_64) with QNX SDP 8.0, the target an x86_64 QNX 8.0 image from `mkqnximage` in QEMU 11.1. Process ids, dates and free memory will differ on yours, and paths in your home directory are shown from `~`. The Raspberry Pi 4 steps ran on QEMU 11.1's `raspi4b`, with the BSP package 0.4.0 (build 837); a script typed their console commands. The same steps were also run with an aarch64le target; see [the run record](https://github.com/shaunmortal/ferry/blob/main/ferry/codelab/i2c-ddk-master/runs/2026-12-14.md).
 
 ---
 
@@ -64,6 +69,7 @@ You need:
     * `com.qnx.qnx800.host.mkqnximage`: QNX's tool that builds an image for QEMU
     * `com.qnx.qnx800.target.qemuvirt`, `com.qnx.qnx800.target.driver.virtio` and `com.qnx.qnx800.target.net.devsvirtio`: drivers the QEMU image uses
 3. **QEMU and an SSH client**: on Ubuntu, `sudo apt install qemu-system-x86 openssh-client`.
+4. **For the Raspberry Pi 4 steps near the end**, also the Pi 4 BSP package, `unzip`, `dtc` and QEMU 9.0 or later; "A real controller" lists them. Everything before those steps works without them.
 
 Check that the DDK is where the build expects it:
 
@@ -164,7 +170,7 @@ on 'pidin info | head -1'
 
 ```text
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-CPU:X86_64 Release:8.0.0  FreeMem:859MB/1023MB BootTime:Dec 13 22:05:09 UTC 2026
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 13 22:45:03 UTC 2026
 ```
 
 <aside class="positive">
@@ -571,9 +577,9 @@ on 'waitfor /dev/i2c5 5 && ls -l /dev/i2c5 && pidin -p i2c-tempsim'
 ```
 
 ```text
-crw-rw----  1 root root 0,   1 2026-12-13 22:05 /dev/i2c5
+crw-rw----  1 root root 0,   1 2026-12-13 22:45 /dev/i2c5
      pid tid name                         prio STATE          Blocked                     
-  692245   1 tmp/i2c-tempsim               10r RECEIVE        1                           
+  696341   1 tmp/i2c-tempsim               10r RECEIVE        1                           
 ```
 
 `--u 5` is the library's option: the driver serves `/dev/i2c5`. `pidin` shows the driver's only thread in `RECEIVE` on channel 1: waiting for a message, like every idle resource manager.
@@ -678,9 +684,9 @@ on 'pidin -p tempread; pidin -p i2c-tempsim'
 
 ```text
      pid tid name                         prio STATE          Blocked                     
-  925718   1 tmp/tempread                  10r REPLY          692245                      
+  938006   1 tmp/tempread                  10r REPLY          696341                      
      pid tid name                         prio STATE          Blocked                     
-  692245   1 tmp/i2c-tempsim               10r STOPPED                                    
+  696341   1 tmp/i2c-tempsim               10r STOPPED                                    
 ```
 
 `tempread` is **REPLY blocked** on the driver's process id. Everything `tempread` does with `/dev/i2c5` (its `open()`, each `devctl()`, its `close()`) is a message to the driver's process, and REPLY means that process has the message but has not replied yet. `libi2c-master` receives these messages and replies for you; a stopped driver replies to nothing. Let it run again:
@@ -729,7 +735,7 @@ on 'pidin info | head -1'
 
 ```text
 PASS
-CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 13 22:05:09 UTC 2026
+CPU:X86_64 Release:8.0.0  FreeMem:859MB/1023MB BootTime:Dec 13 22:45:03 UTC 2026
 ```
 
 The boot time is the one you noted after logging in: a driver died and came back, and QNX never rebooted. On a product, QNX's System Launch and Monitor (SLM) can do this restart for you.
@@ -751,7 +757,7 @@ Some I2C controllers cannot keep the bus between two messages: they always end a
 
 1. Which of your functions tells the library what the controller can do? Find where it sets `caps`.
 2. Look at where `driver_info` appears in the trace from "Read the sensor": the library asks once, at start-up. A new binary needs a new driver process.
-3. `put` cannot replace the file of a program that is still running. Wait for the old driver to exit before you copy: its `/dev/i2c5` disappears when it does.
+3. `put` cannot write over the file of a program that is still running, even one that is still exiting after `slay`. Remove the old file on the target before you copy the new one.
 
 Try it yourself first. Then compare with one solution, and with what it printed here.
 
@@ -770,7 +776,7 @@ qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -o i2c-tempsim i2c-tempsim.c -l:libi2c
 
 ```bash
 cd ~/i2c-lab
-on 'slay i2c-tempsim; while [ -e /dev/i2c5 ]; do sleep 1; done'
+on 'slay i2c-tempsim; while [ -e /dev/i2c5 ]; do sleep 1; done; rm /tmp/i2c-tempsim'
 put i2c-tempsim
 on '/tmp/i2c-tempsim --u 5 </dev/null >/dev/null 2>/tmp/tempsim.log &'
 on 'waitfor /dev/i2c5 5 && /tmp/tempread | tail -1'
@@ -789,32 +795,563 @@ i2c-tempsim: send(1 bytes, stop 0)
 i2c-tempsim: recv(2 bytes, stop 1)
 ```
 
-The loop after `slay` waits until `/dev/i2c5` is gone, that is, until the old driver has exited: `put` cannot replace the file of a program that is still running. Each `DCMD_I2C_SENDRECV` now reaches your `xfer()`. The `send()` and `recv()` lines under it are this driver's own `xfer()` calling them; a real controller's `xfer()` would program one combined write-then-read instead. The three-byte write still goes to `send()`: there is nothing to combine.
+The first line waits until the old driver no longer serves `/dev/i2c5`, then removes its file. Without the `rm`, a run of this step failed with `scp: dest open "/tmp/i2c-tempsim": Failure`, and the old driver binary started again: a program that is still exiting holds its file, and `scp` cannot write over it, while `rm` only removes the name. Each `DCMD_I2C_SENDRECV` now reaches your `xfer()`. The `send()` and `recv()` lines under it are this driver's own `xfer()` calling them; a real controller's `xfer()` would program one combined write-then-read instead. The three-byte write still goes to `send()`: there is nothing to combine.
 
 Put the line back if you like: `sed -i 's/info->caps = I2C_CAPS_FORCE_STOP;/info->caps = 0;/' i2c-tempsim.c`.
 
 ---
 
-## Compare with a real controller driver
+## A real controller: the Raspberry Pi 4's, in QEMU
+Duration: 6:00
+
+So far the controller was a few lines of C. QEMU also models the Raspberry Pi 4 (the `raspi4b` machine), down to the registers of its I2C controllers and the interrupts they raise, and it can put chip models written by QEMU's developers on their buses. One of them is the TMP105, a sibling of the TMP102 with its registers at the same four addresses. In the next steps you write `i2c-bsc`, a driver for the Pi 4's I2C controller, boot QNX with it on QEMU's Pi 4, and read the TMP105 with the same `tempread`, unchanged.
+
+The Pi 4's I2C controller is the **BSC** (Broadcom Serial Controller), described in "BCM2711 ARM Peripherals", the SoC's public datasheet. Your driver uses six of its registers:
+
+| Offset | Register | What your driver does with it |
+|---|---|---|
+| 0x00 | `C`, control | `I2CEN` enables the controller, `ST` starts a transfer, `READ` makes it a read, `CLEAR` empties the FIFO. `INTT`, `INTR` and `INTD` choose what raises the interrupt: the FIFO needing writing, needing reading, or the transfer being done. |
+| 0x04 | `S`, status | `TXD`: the FIFO can take a byte to send. `RXD`: it holds a received byte. `DONE`: the transfer is over. `ERR`: the slave did not acknowledge its address. Writing 1 clears `DONE` and `ERR`. |
+| 0x08 | `DLEN` | How many bytes the transfer moves. |
+| 0x0c | `A` | The slave address. |
+| 0x10 | `FIFO` | One byte in or out per access. |
+| 0x14 | `DIV` | The clock divider: SCL is the 500 MHz core clock divided by `DIV`. |
+
+A transfer: write `A` and `DLEN`, then `C` with `I2CEN` and `ST` (and `READ` for a read). The controller then raises its interrupt while its FIFO needs writing or reading, and when the transfer is done.
+
+You need three more things:
+
+* **The Raspberry Pi 4 BSP**: install `com.qnx.qnx800.bsp.hw.raspberrypi_bcm2711_rpi4` with the QNX Software Center, with the same free license. It puts a zip in `~/qnx800/bsp` that holds the Pi 4's startup program and console driver.
+* **`unzip` and the device tree compiler**: on Ubuntu, `sudo apt install unzip device-tree-compiler`.
+* **QEMU 9.0 or later** for `aarch64`, which has the `raspi4b` machine: on Ubuntu the package is `qemu-system-arm`. Ubuntu 24.04's QEMU is 8.2 and does not have `raspi4b`; use a later Ubuntu release or a QEMU built from source.
+
+```bash
+ls ~/qnx800/bsp/BSP_raspberrypi-bcm2711-rpi4_*.zip
+```
+
+```text
+~/qnx800/bsp/BSP_raspberrypi-bcm2711-rpi4_be-800_SVN1032634_JBN837.zip
+```
+
+```bash
+qemu-system-aarch64 -machine help | grep raspi4b
+dtc --version
+```
+
+```text
+raspi4b              Raspberry Pi 4B (revision 1.5)
+Version: DTC 1.8.1
+```
+
+---
+
+## Write the BSC driver
 Duration: 8:00
 
-Your controller is simulated; a real one has registers, a FIFO and an interrupt. QNX publishes its Raspberry Pi 4 BSP on GitHub under the Apache 2.0 license, including the source of its I2C master driver, `i2c-bcm2711`, built on the same `libi2c-master`: [src/hardware/i2c/bcm2711](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/tree/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711). Open it next to your `i2c-tempsim.c`. The links below are to one commit, so the files stay as described.
+`i2c-bsc.c` keeps the shape of `i2c-tempsim.c`: the same table, and `send()` and `recv()` returning the same status bits. The simulated sensor goes; registers and an interrupt come in. Part 1: the registers, `init()` and `fini()`:
 
-| Your function | In `i2c-bcm2711` | What a real controller needs there |
-|---|---|---|
-| `i2c_master_getfuncs()` | [`lib.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/lib.c) | It fills eight entries: `init`, `fini`, `send`, `recv`, `set_slave_addr`, `set_bus_speed`, `version_info` and `driver_info`. It leaves out `xfer`, `abort`, `ctl` and `bus_reset`, so the library's defaults serve those. |
-| `init()` | [`init.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/init.c) | It parses the driver's own options, maps the controller's registers with `mmap_device_io()`, resets the controller and starts a thread for its interrupt. |
-| (no equivalent) | [`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c) | That thread attaches to the controller's interrupt with `InterruptAttachThread()` and loops in `InterruptWait()`. On each interrupt it reads the status register, moves data between the FIFOs and the transfer's buffer, and, when the transfer is over, wakes it with a condition variable. |
-| `send()` | [`send.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/send.c) | It writes the slave address and length registers, fills the transmit FIFO (the interrupt thread refills it), sets START, enables the interrupts, and waits (`bcm2711_wait_complete()`) with a timeout worked out from the length and the bus speed. It ignores `stop`. |
-| `recv()` | [`recv.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/recv.c) | It programs the address and length, starts a read and waits the same way; the interrupt thread empties the receive FIFO into the buffer. |
-| `set_bus_speed()` | [`bus_speed.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/bus_speed.c) | It turns the speed into the controller's clock divider. |
-| `driver_info()` | [`info.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/info.c) | Standard and fast speeds, 7-bit addresses. It does not set `caps`. |
+```bash
+cd ~/i2c-lab
+cat > i2c-bsc.c <<'EOF'
+/*
+ * i2c-bsc: an I2C master driver for QNX 8.0 on the Raspberry Pi 4's I2C controller, the BSC,
+ * written with the I2C DDK (libi2c-master). It is i2c-tempsim with the simulated sensor taken
+ * out: send() and recv() program the controller's registers and wait for its interrupt.
+ *
+ *   i2c-bsc --u 1 &          -> /dev/i2c1, served by BSC1
+ *
+ * Registers and bits: "BCM2711 ARM Peripherals", chapter 3 (BSC). Run here on QEMU's model of
+ * the Raspberry Pi 4 (-M raspi4b), not on a board.
+ */
+#include <errno.h>
+#include <hw/i2c.h>
+#include <hw/inout.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <sys/neutrino.h>
+#include <time.h>
+
+#define BSC1_BASE   0xfe804000u     /* BSC1's registers, as the BCM2711 maps them for the CPU */
+#define BSC1_IRQ    149             /* its interrupt: 96 + 53, as the BSP's bcm2711.h numbers it */
+#define REGS_LEN    0x20
+#define CORE_CLOCK  500000000u      /* the clock the BSC divides to make SCL */
+#define TIMEOUT_NS  100000000ull    /* give up on a transfer after 100 ms */
+
+#define C     0x00     /* control */
+#define S     0x04     /* status */
+#define DLEN  0x08     /* how many bytes to transfer */
+#define A     0x0c     /* the slave address */
+#define FIFO  0x10     /* data in and out, one byte per access */
+#define DIV   0x14     /* clock divider */
+
+#define C_I2CEN  0x8000     /* controller enabled */
+#define C_INTR   0x0400     /* interrupt while the receive FIFO needs reading */
+#define C_INTT   0x0200     /* interrupt while the transmit FIFO needs writing */
+#define C_INTD   0x0100     /* interrupt when the transfer is done */
+#define C_ST     0x0080     /* start a transfer */
+#define C_CLEAR  0x0030     /* empty the FIFO */
+#define C_READ   0x0001     /* the transfer is a read */
+#define S_CLKT   0x0200     /* the slave stretched the clock too long */
+#define S_ERR    0x0100     /* the slave did not acknowledge its address */
+#define S_RXD    0x0020     /* the FIFO holds received data */
+#define S_TXD    0x0010     /* the FIFO can take data to send */
+#define S_DONE   0x0002     /* the transfer is over */
+
+#define trace(...) fprintf(stderr, "i2c-bsc: " __VA_ARGS__)
+
+struct bsc {
+    uintptr_t regs;         /* the controller's registers, mapped into this process */
+    int iid;                /* this thread's attachment to the controller's interrupt */
+    unsigned addr;          /* the address the next transfer goes to (set_slave_addr) */
+};
+
+static const i2c_status_t ADDR_NACK = I2C_STATUS_DONE | I2C_STATUS_NACK | I2C_STATUS_ADDR_NACK;
+
+static uint32_t rd(struct bsc *d, unsigned reg)
+{
+    return in32(d->regs + reg);
+}
+
+static void wr(struct bsc *d, unsigned reg, uint32_t val)
+{
+    out32(d->regs + reg, val);
+}
+
+static void *bsc_init(int argc, char *argv[])
+{
+    struct bsc *d = calloc(1, sizeof *d);
+
+    (void)argc; (void)argv;
+    if (d == NULL) {
+        return NULL;
+    }
+    d->regs = mmap_device_io(REGS_LEN, BSC1_BASE);
+    if (d->regs == (uintptr_t)MAP_FAILED) {
+        perror("i2c-bsc: mmap_device_io");
+        free(d);
+        return NULL;
+    }
+    wr(d, C, C_CLEAR);                       /* disabled, interrupts off, FIFO empty */
+    wr(d, S, S_CLKT | S_ERR | S_DONE);       /* these three clear when you write 1 */
+
+    /* The library serves every request from this thread, so this thread waits for the interrupt */
+    d->iid = InterruptAttachThread(BSC1_IRQ, _NTO_INTR_FLAGS_NO_UNMASK);
+    if (d->iid == -1) {
+        perror("i2c-bsc: InterruptAttachThread");
+        munmap_device_io(d->regs, REGS_LEN);
+        free(d);
+        return NULL;
+    }
+    trace("init: BSC1 registers at 0x%x, interrupt %d\n", BSC1_BASE, BSC1_IRQ);
+    return d;
+}
+
+static void bsc_fini(void *hdl)
+{
+    struct bsc *d = hdl;
+
+    wr(d, C, C_CLEAR);
+    InterruptDetach(d->iid);
+    munmap_device_io(d->regs, REGS_LEN);
+    free(d);
+}
+
+EOF
+```
+
+* `mmap_device_io()` maps the controller's registers into the driver's address space, and `in32()` and `out32()` from `<hw/inout.h>` read and write them. BSC1's registers are at physical address `0xfe804000` and its interrupt is 149: the numbers QNX's own BSP uses for BSC1.
+* `InterruptAttachThread()` makes the calling thread the one that waits for the controller's interrupt. `init()` can do it for `send()` and `recv()` because `libi2c-master` calls all of them on one thread: `pidin` showed `i2c-tempsim` with only one. With `_NTO_INTR_FLAGS_NO_UNMASK` the interrupt stays masked until the driver first waits for it.
+
+Part 2: a transfer, and the table:
+
+```bash
+cd ~/i2c-lab
+cat >> i2c-bsc.c <<'EOF'
+/* Move what the FIFO can move now. Returns the bytes done so far. */
+static unsigned move_data(struct bsc *d, uint8_t *buf, unsigned len, unsigned done, int read)
+{
+    while (done < len && (rd(d, S) & (read ? S_RXD : S_TXD))) {
+        if (read) {
+            buf[done++] = (uint8_t)rd(d, FIFO);
+        } else {
+            wr(d, FIFO, buf[done++]);
+        }
+    }
+    return done;
+}
+
+/* One transfer: start it, then do what the status register asks at each interrupt */
+static i2c_status_t transfer(struct bsc *d, uint8_t *buf, unsigned len, int read)
+{
+    uint64_t timeout;
+    unsigned done = 0, irqs = 0;
+    uint32_t s;
+    i2c_status_t st;
+
+    wr(d, S, S_CLKT | S_ERR | S_DONE);
+    wr(d, A, d->addr);
+    wr(d, DLEN, len);
+    wr(d, C, C_I2CEN | C_ST | C_CLEAR | C_INTD | (read ? C_READ | C_INTR : C_INTT));
+    for (;;) {
+        timeout = TIMEOUT_NS;
+        TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_INTR, NULL, &timeout, NULL);
+        if (InterruptWait(_NTO_INTR_WAIT_FLAGS_UNMASK, NULL) == -1) {
+            break;                           /* ETIMEDOUT: no interrupt in 100 ms */
+        }
+        irqs++;
+        if (rd(d, S) & (S_ERR | S_CLKT)) {
+            break;
+        }
+        done = move_data(d, buf, len, done, read);
+        if (rd(d, S) & S_DONE) {
+            done = move_data(d, buf, len, done, read);   /* a read may leave bytes in the FIFO */
+            break;
+        }
+    }
+    s = rd(d, S);
+    wr(d, C, C_CLEAR);                       /* interrupts off, controller off until the next one */
+    wr(d, S, S_CLKT | S_ERR | S_DONE);
+
+    if (s & S_ERR) {
+        st = ADDR_NACK;
+    } else if ((s & S_DONE) && done == len) {
+        st = I2C_STATUS_DONE;
+    } else {
+        st = I2C_STATUS_DONE | I2C_STATUS_ERROR;
+    }
+    trace("%s %u bytes at 0x%02x: %u interrupt(s), S 0x%03x, %u bytes moved, status 0x%x\n",
+          read ? "read" : "write", len, d->addr, irqs, (unsigned)s, done, (unsigned)st);
+    return st;
+}
+
+static i2c_status_t bsc_send(void *hdl, void *buf, unsigned int len, unsigned int stop)
+{
+    (void)stop;                              /* the BSC ends every transfer with a STOP */
+    return transfer(hdl, buf, len, 0);
+}
+
+static i2c_status_t bsc_recv(void *hdl, void *buf, unsigned int len, unsigned int stop)
+{
+    (void)stop;
+    return transfer(hdl, buf, len, 1);
+}
+
+static int bsc_set_slave_addr(void *hdl, unsigned int addr, i2c_addrfmt_t fmt)
+{
+    struct bsc *d = hdl;
+
+    if (fmt != I2C_ADDRFMT_7BIT || addr > 0x7F) {
+        errno = EINVAL;
+        return -1;
+    }
+    d->addr = addr;
+    return 0;
+}
+
+static int bsc_set_bus_speed(void *hdl, unsigned int speed, unsigned int *ospeed)
+{
+    struct bsc *d = hdl;
+    unsigned div;
+
+    if (speed == 0 || speed > 400000) {
+        errno = EINVAL;
+        return -1;
+    }
+    div = (CORE_CLOCK + speed - 1) / speed;  /* round up: never faster than asked */
+    div += div & 1;                          /* the BSC uses an even divider */
+    wr(d, DIV, div);
+    trace("set_bus_speed(%u): DIV %u, SCL %u Hz\n", speed, div, CORE_CLOCK / div);
+    if (ospeed != NULL) {
+        *ospeed = CORE_CLOCK / div;
+    }
+    return 0;
+}
+
+static int bsc_driver_info(void *hdl, i2c_driver_info_t *info)
+{
+    (void)hdl;
+    info->speed_mode = I2C_SPEED_STANDARD | I2C_SPEED_FAST;
+    info->addr_mode = I2C_ADDRFMT_7BIT;
+    info->verbosity = 0;
+    info->caps = 0;
+    return 0;
+}
+
+static int bsc_version_info(i2c_libversion_t *version)
+{
+    version->major = I2CLIB_VERSION_MAJOR;
+    version->minor = I2CLIB_VERSION_MINOR;
+    version->revision = I2CLIB_REVISION;
+    return 0;
+}
+
+/* Eight entries, as in QNX's own i2c-bcm2711: the library's defaults serve the rest */
+int i2c_master_getfuncs(i2c_master_funcs_t *funcs, int tabsize)
+{
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, init, bsc_init, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, fini, bsc_fini, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, send, bsc_send, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, recv, bsc_recv, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, set_slave_addr, bsc_set_slave_addr, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, set_bus_speed, bsc_set_bus_speed, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, driver_info, bsc_driver_info, tabsize);
+    I2C_ADD_FUNC(i2c_master_funcs_t, funcs, version_info, bsc_version_info, tabsize);
+    return 0;
+}
+EOF
+```
+
+* `transfer()` starts the controller and waits in `InterruptWait()`. `_NTO_INTR_WAIT_FLAGS_UNMASK` unmasks the interrupt as the wait begins; when it fires, the kernel masks it again and wakes the thread. The thread reads `S` and does what it says: fill the FIFO, empty it, or stop at `DONE` or `ERR`. `TimerTimeout()` limits each wait to 100 ms.
+* At the end it writes `C` with `I2CEN` off, so the controller raises no interrupt until the next transfer. (QEMU's model also starts a transfer on any write to `C` that has `I2CEN` set.)
+* `ERR` becomes the same 0x211 that `i2c-tempsim` returned: the datasheet describes `ERR` as the slave not acknowledging its address.
+* `stop` is ignored, because the BSC ends every transfer with a STOP: it is a controller that cannot hold the bus. The TMP105 keeps its pointer across a STOP, so a write and then a read still read the register the write chose.
+* The table has eight entries. `xfer`, `abort`, `ctl` and `bus_reset` are left out, so the library's defaults serve them.
+
+---
+
+## Build a Raspberry Pi 4 image
+Duration: 6:00
+
+Build the driver and `tempread` for the Pi 4's 64-bit ARM cores, and unpack the BSP:
+
+```bash
+mkdir ~/i2c-lab/pi && cd ~/i2c-lab
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -Werror -o pi/i2c-bsc i2c-bsc.c -l:libi2c-master.a -lsecpol
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -Werror -o pi/tempread tempread.c
+unzip -q ~/qnx800/bsp/BSP_raspberrypi-bcm2711-rpi4_*.zip -d pi/bsp
+ls pi/i2c-bsc pi/tempread pi/bsp/prebuilt/aarch64le/boot/sys/startup-bcm2711-rpi4
+```
+
+```text
+pi/bsp/prebuilt/aarch64le/boot/sys/startup-bcm2711-rpi4
+pi/i2c-bsc
+pi/tempread
+```
+
+The image needs no network and no disk: `mkifs` packs the BSP's startup program, the kernel, a shell on the console and your two programs into one file. Write its build file and make the image:
+
+```bash
+cd ~/i2c-lab/pi
+cat > pi.build <<'EOF'
+[image=0x80000]
+[virtual=aarch64le,raw] boot = {
+    startup-bcm2711-rpi4 -v -D miniuart -u reg -r 0,4096,1
+    [module=gicv2] PATH=/proc/boot:/bin LD_LIBRARY_PATH=/proc/boot procnto-smp-instr
+}
+[+script] startup-script = {
+    procmgr_symlink ../../proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
+    slogger2
+    pipe
+    devc-serminiuart -b115200 -c500000000 -e -F -u1 0xfe215000,125
+    waitfor /dev/ser1
+    reopen /dev/ser1
+    [+session] ksh &
+}
+[uid=0 gid=0]
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /tmp=/dev/shmem
+[type=link] /dev/console=/dev/ser1
+ldqnx-64.so.2
+libc.so.6
+libgcc_s.so.1
+libsecpol.so.1
+libslog2.so.1
+libfsnotify.so.1
+libm.so.3
+libz.so.2
+slogger2
+pipe
+devc-serminiuart
+ksh
+pidin
+on
+slay
+waitfor
+toybox
+[type=link] /bin/cat=/proc/boot/toybox
+[type=link] /bin/ls=/proc/boot/toybox
+[type=link] /bin/sleep=/proc/boot/toybox
+[type=link] /bin/tail=/proc/boot/toybox
+i2c-bsc=./i2c-bsc
+tempread=./tempread
+EOF
+mkifs -r bsp/prebuilt pi.build pi.ifs
+ls pi.ifs
+```
+
+```text
+pi.ifs
+```
+
+* `-r bsp/prebuilt` lets `mkifs` find the BSP's `startup-bcm2711-rpi4` and `devc-serminiuart`; everything else comes from the SDP. The startup and console options are the ones in the BSP's own `images/rpi4.build`, but without `-W 2500`, which arms the watchdog: QEMU's Pi 4 resets as soon as the watchdog is armed.
+* `[+session] ksh` puts a shell on the console. `pipe` serves the shell's pipes, `on` runs a program at a priority you choose, and `toybox` provides `cat`, `ls`, `sleep` and `tail`.
+
+QEMU's Pi 4 also needs a device tree, which the startup program reads: without one it stops at once with `ERROR: No FDT data found`. One that gives the RAM below 1 GB is enough:
+
+```bash
+cd ~/i2c-lab/pi
+cat > pi.dts <<'EOF'
+/dts-v1/;
+/ {
+    compatible = "raspberrypi,4-model-b", "brcm,bcm2711";
+    #address-cells = <2>;
+    #size-cells = <1>;
+    memory@0 {
+        device_type = "memory";
+        reg = <0 0 0x3b400000>;
+    };
+    chosen { };
+};
+EOF
+dtc -q -I dts -O dtb -o pi.dtb pi.dts && ls pi.dtb
+```
+
+```text
+pi.dtb
+```
+
+---
+
+## Boot the Pi 4 and read a real controller
+Duration: 8:00
+
+Boot it in a new terminal, which becomes the Pi's console. `-device tmp105` puts QEMU's TMP105 model on BSC1's bus, at address `0x48`:
+
+```bash
+cd ~/i2c-lab/pi
+qemu-system-aarch64 -M raspi4b -kernel pi.ifs -dtb pi.dtb -display none \
+    -serial null -serial mon:stdio -device tmp105,id=tmp0,bus=i2c-bus.1,address=0x48
+```
+
+The startup program reports on the CPUs and the memory it found. Its last lines, and the shell's prompt:
+
+```text
+System page at phys:0000000000015000 user:ffffff8040208000 kern:ffffff8040204000
+Starting next program at vffffff80600724d0
+# 
+```
+
+The console is the Pi's second serial port, the mini UART. QEMU shares the terminal with its monitor: press Ctrl-A then C to switch between the two, and Ctrl-A then X to quit QEMU. At the `#` prompt, start your driver as unit 1 and read the sensor:
+
+```bash
+i2c-bsc --u 1 2>/tmp/bsc.log &
+waitfor /dev/i2c1 5 && tempread /dev/i2c1
+```
+
+```text
+# i2c-bsc --u 1 2>/tmp/bsc.log &
+[1] 6
+# waitfor /dev/i2c1 5 && tempread /dev/i2c1
+temperature  No error  raw 0x0000  0.00 C
+temperature  No error  raw 0x0000  0.00 C
+temperature  No error  raw 0x0000  0.00 C
+high limit   No error  raw 0x1e00  30.00 C
+address 0x49 Input/output error (devctl returned 5), DCMD_I2C_STATUS 0x211
+PASS
+[1] + Done                 i2c-bsc --u 1 2> /tmp/bsc.log 
+```
+
+`tempread` passed, unchanged: the same devctls, now through a controller with registers and an interrupt. QEMU's TMP105 starts at 0 °C, and address `0x49` failed with `EIO` and 0x211 as before. The shell reports the driver's job `Done` although the driver keeps running: `libi2c-master` makes the driver a daemon with `procmgr_daemon()`, and to the shell that looks like its child ending. Now the trace:
+
+```bash
+cat /tmp/bsc.log
+```
+
+```text
+# cat /tmp/bsc.log
+i2c-bsc: init: BSC1 registers at 0xfe804000, interrupt 149
+i2c-bsc: set_bus_speed(100000): DIV 5000, SCL 100000 Hz
+i2c-bsc: write 1 bytes at 0x48: 1 interrupt(s), S 0x052, 1 bytes moved, status 0x1
+i2c-bsc: read 2 bytes at 0x48: 1 interrupt(s), S 0x052, 2 bytes moved, status 0x1
+i2c-bsc: write 1 bytes at 0x48: 1 interrupt(s), S 0x052, 1 bytes moved, status 0x1
+i2c-bsc: read 2 bytes at 0x48: 1 interrupt(s), S 0x052, 2 bytes moved, status 0x1
+i2c-bsc: write 1 bytes at 0x48: 1 interrupt(s), S 0x052, 1 bytes moved, status 0x1
+i2c-bsc: read 2 bytes at 0x48: 1 interrupt(s), S 0x052, 2 bytes moved, status 0x1
+i2c-bsc: write 3 bytes at 0x48: 1 interrupt(s), S 0x052, 3 bytes moved, status 0x1
+i2c-bsc: write 1 bytes at 0x48: 1 interrupt(s), S 0x052, 1 bytes moved, status 0x1
+i2c-bsc: read 2 bytes at 0x48: 1 interrupt(s), S 0x052, 2 bytes moved, status 0x1
+i2c-bsc: write 1 bytes at 0x49: 1 interrupt(s), S 0x155, 0 bytes moved, status 0x211
+```
+
+* `set_bus_speed(100000)` set `DIV` to 5000: 500 MHz / 5000 is 100 kHz.
+* Each transfer took one interrupt and ended with `S` 0x052: `DONE` (0x002), with the FIFO empty (`TXE`, 0x040) and able to take data (`TXD`, 0x010). QEMU's model moves each byte the moment the driver touches the FIFO, so at the first interrupt the driver can finish the whole transfer. A real BSC at 100 kHz takes about 90 µs a byte, so on a board the driver would wait for more interrupts: that is what the loop is for.
+* At `0x49`, `S` was 0x155: `ERR` (0x100) with the transfer still active (`TA`, 0x001) and nothing moved. That is the address NACK, now reported by the controller.
 
 <aside class="positive">
-<strong>Find it in the source:</strong> when no device acknowledges the address, what status does <code>i2c-bcm2711</code>'s <code>send()</code> return, and which code sets it? Compare it with the status your <code>send()</code> returns.
+<strong>Predict:</strong> next you set the TMP105 to 31.25 °C. What temperature will <code>tempread</code> print?
 </aside>
 
-The answer is in [`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c): when the controller's status register has its ERR or CLKT bit set, the interrupt thread sets the transfer's status to `I2C_STATUS_NACK` and wakes the waiting `send()`, which returns it. Yours returns `I2C_STATUS_DONE | I2C_STATUS_NACK | I2C_STATUS_ADDR_NACK`, which also says that it was the address that was not acknowledged.
+Press Ctrl-A then C to reach QEMU's monitor, set the model's temperature (in thousandths of a degree), and press Ctrl-A then C again to go back to the console:
+
+```bash
+qom-set /machine/peripheral/tmp0 temperature 31250
+```
+
+```bash
+tempread /dev/i2c1
+```
+
+```text
+# tempread /dev/i2c1
+temperature  No error  raw 0x1f00  31.00 C
+temperature  No error  raw 0x1f00  31.00 C
+temperature  No error  raw 0x1f00  31.00 C
+high limit   No error  raw 0x1e00  30.00 C
+address 0x49 Input/output error (devctl returned 5), DCMD_I2C_STATUS 0x211
+PASS
+```
+
+31.00 °C, not 31.25 °C. Your driver is right: the TMP105 starts at 9-bit resolution, 0.5 °C a step, until its configuration register asks for more, and QEMU's model does the same. The TMP102 that `i2c-tempsim` simulated converts 12 bits from power-up. A real chip, or a faithful model of one, follows its datasheet and not your expectations.
+
+`i2c-bsc` has been run on QEMU's model only, not on a Raspberry Pi 4.
+
+---
+
+## Compare with QNX's own driver
+Duration: 5:00
+
+QNX publishes its Raspberry Pi 4 BSP on GitHub under the Apache 2.0 license, including the source of its I2C driver for the same controller, `i2c-bcm2711`, built on the same `libi2c-master`: [src/hardware/i2c/bcm2711](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/tree/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711). The links below are to one commit, so the files stay as described.
+
+| | `i2c-bsc`, yours | `i2c-bcm2711`, QNX's |
+|---|---|---|
+| The table | 8 entries | The same 8 ([`lib.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/lib.c)) |
+| Registers | `mmap_device_io()` in `init()`, at a fixed address | The same ([`init.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/init.c)), with the address and the interrupt from its `-p` and `-i` options |
+| The interrupt | The library's own thread waits in `InterruptWait()`, inside `send()` and `recv()` | A thread of its own, attached with `InterruptAttachThread()`, loops in `InterruptWait()`, moves the data and wakes `send()` and `recv()` with a condition variable ([`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c)) |
+| `send()` | Starts the transfer, then fills the FIFO at each interrupt | Fills the FIFO, then starts the transfer ([`send.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/send.c)) |
+| The timeout | 100 ms a wait | Worked out from the length and the bus speed ([`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c)) |
+| `set_bus_speed()` | `DIV` = 500 MHz / speed, rounded up to even | 500 MHz / speed ([`bus_speed.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/bus_speed.c)) |
+| No acknowledge | 0x211 | `I2C_STATUS_NACK` ([`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c)) |
+
+<aside class="positive">
+<strong>Find it in the source:</strong> <code>i2c-bcm2711</code>'s interrupt thread sets its own priority: find where. Then predict: when a client running at priority 40 asks your driver for a transfer, at what priority does your driver wait for the interrupt?
+</aside>
+
+Find out. Stop the driver, so that it holds the request, and send it one from a `tempread` started at priority 40 with `on -p 40`:
+
+```bash
+slay -s STOP i2c-bsc
+on -p 40 tempread /dev/i2c1 > /tmp/t.out & sleep 1; pidin -p i2c-bsc; pidin -p tempread
+slay -s CONT i2c-bsc; sleep 1; tail -1 /tmp/t.out
+```
+
+```text
+# slay -s STOP i2c-bsc
+# on -p 40 tempread /dev/i2c1 > /tmp/t.out & sleep 1; pidin -p i2c-bsc; pidin -p tempread
+[1] 45063
+     pid tid name                         prio STATE          Blocked                     
+       6   1 proc/boot/i2c-bsc             40r STOPPED                                    
+     pid tid name                         prio STATE          Blocked                     
+   45063   1 proc/boot/tempread            40r REPLY          6                           
+# slay -s CONT i2c-bsc; sleep 1; tail -1 /tmp/t.out
+PASS
+[1] + Done                 on -p 40 tempread /dev/i2c1 > /tmp/t.out 
+```
+
+The driver's thread now shows priority 40, the same as `tempread`: when a QNX server thread receives a message, it takes the sending thread's priority. Your driver waits for its interrupt in that thread, so it waits at the priority of the client it serves, and a low-priority client's transfer waits at low priority. [`wait.c`](https://github.com/qnx/bsp_raspberrypi-bcm2711-rpi4/blob/0e193945ce81c39845ebaec915d6b538bc5a8461/src/hardware/i2c/bcm2711/wait.c) instead calls `pthread_setschedprio()` to run QNX's interrupt thread at one fixed priority, 21, whoever asked.
+
+One more difference matters on QEMU: its model drops bytes written to the FIFO before a transfer starts, and QNX's driver fills the FIFO first. `i2c-bcm2711` as shipped needs changes to work on QEMU's Pi 4, while yours was written for the model and has not met the chip. A model is not the chip: what works on one still has to be tried on the other.
 
 ---
 
@@ -860,8 +1397,8 @@ on 'slay i2c-tempsim'
 ```text
 PASS
      pid tid name                         prio STATE          Blocked                     
- 1396757   1 tmp/i2c-tempsim               10r RECEIVE        1                           
- 1519638   1 tmp/i2c-tempsim               10r RECEIVE        1                           
+ 1425429   1 tmp/i2c-tempsim               10r RECEIVE        1                           
+ 1552406   1 tmp/i2c-tempsim               10r RECEIVE        1                           
 first: 6, second: 6
 ```
 
@@ -879,6 +1416,8 @@ Duration: 4:00
 3. `pidin` shows an application `REPLY` blocked on a process. What is that process, and what two events can free the application?
 4. Why does the driver's link line need `-lsecpol`?
 5. You change `driver_info()` and copy the new binary over the old one while the driver runs. When does the library see the change?
+6. Why can `i2c-bsc`'s `init()` attach the interrupt that `send()` and `recv()` wait for?
+7. You set QEMU's TMP105 to 31.25 °C and `tempread` prints 31.00 °C. Is the driver wrong?
 
 **Answers:**
 
@@ -887,23 +1426,26 @@ Duration: 4:00
 3. The driver serving the path the application used. The driver replying (as after `SIGCONT`), or the driver dying, which fails the call with `ESRCH`.
 4. `libi2c-master` attaches `/dev/i2cN` with `secpol_resmgr_attach()` and calls `secpol_transition_type()`.
 5. Only when the new binary is started: the library calls `driver_info()` once, at start-up.
+6. `libi2c-master` calls `init()` and every `send()` and `recv()` on the same, single thread, and `InterruptAttachThread()` makes the calling thread the one that waits.
+7. No. The TMP105 starts at 9-bit resolution, 0.5 °C a step, and QEMU's model follows the datasheet.
 
 ---
 
 ## Clean up, and where to go next
 Duration: 2:00
 
-Stop the target and delete the lab:
+In the Raspberry Pi 4's terminal press Ctrl-A, then X, to quit QEMU there. Then stop the x86_64 target and delete the lab:
 
 ```bash
 kill $(cat ~/i2c-lab/target/qemu.pid)
 rm -rf ~/i2c-lab
 ```
 
-**On a real board,** the shape stays the same and only the function bodies change, as `i2c-bcm2711` shows: `init()` maps the registers and starts the interrupt thread, `send()` and `recv()` program the controller and wait for it, and `set_bus_speed()` sets its clock divider. The library, `/dev/i2cN`, the devctls and every application stay as they are.
+**From one controller to another,** the shape stayed the same and only the function bodies changed: `init()` maps the registers and attaches the interrupt, `send()` and `recv()` program the controller and wait for it, and `set_bus_speed()` sets its clock divider. The library, `/dev/i2cN`, the devctls and `tempread` stayed as they were.
 
 **Next steps:**
 
+* Try `i2c-bsc` on a Raspberry Pi 4, in place of the BSP's `i2c-bcm2711`; it has not been run on a board.
 * Run the driver under SLM, so QNX restarts it when it dies.
 * Give it its own security policy type: the library already calls `secpol_transition_type()` for you.
 * See Linux I2C sensor drivers, unchanged, use a QNX I2C master driver like this one: [Ferry](https://github.com/shaunmortal/ferry).
