@@ -32,6 +32,19 @@
   <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--2.0-2b2e3a" alt="License: GPL-2.0"></a>
 </p>
 
+> [!IMPORTANT]
+> **The Linux maintainers have applied five fixes from Ferry.** Ferry's judge found the bugs; the fixes went to the kernel mailing lists, were reviewed there, and are now commits in the maintainers' own trees:
+>
+> | Driver | The bug | Applied by | The commit |
+> |---|---|---|---|
+> | adm1029 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [afdf8d6d8ff1](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=afdf8d6d8ff12603e1ae37f82d562f79a63136ba) · ["Applied."](https://lore.kernel.org/all/a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net/) |
+> | lm93 | `prochot_interval` reads past its table into sysfs | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [92d6a6017390](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=92d6a601739059bce38f5da463bcf9c6319264c4) · ["Applied."](https://lore.kernel.org/all/f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net/) |
+> | tmp006 | `sampling_frequency` reads past a 5-row table into sysfs (marked for stable) | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [3f935fb14a2b](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=3f935fb14a2b970076cb918d840d1f016f73771f) |
+> | tmp007 | the same bug, in its sister driver (marked for stable) | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [9bf459015f67](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=9bf459015f67f9b459538ed43d497e572d232c65) |
+> | tsl2583 | the chip is powered with zeroed settings before probe loads its defaults | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [f00cabd35f89](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=f00cabd35f895687f355682e3e7b7328b996adde) |
+>
+> Applied means in the maintainer's tree; from there it goes to Linus Torvalds's tree with the maintainer's next pull request. [All the findings](#what-the-judge-found)
+
 **Contents:** [For judges](#for-judges) · [Use it](#use-it-your-linux-driver-on-qnx) ·
 [What the judge found](#what-the-judge-found) · [Fault isolation](#fault-isolation) ·
 [Can the judge be trusted?](#can-the-judge-be-trusted) · [Where it uses QNX](#where-it-uses-qnx) ·
