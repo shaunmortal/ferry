@@ -27,6 +27,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shaunmortal/ferry/actions/workflows/ci.yml"><img src="https://github.com/shaunmortal/ferry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/QNX-8.0-1a2ffb" alt="QNX 8.0">
   <img src="https://img.shields.io/badge/Linux-v6.8_drivers,_unmodified-2b2e3a" alt="Linux v6.8 drivers, unmodified">
   <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--2.0-2b2e3a" alt="License: GPL-2.0"></a>
@@ -37,13 +38,13 @@
 >
 > | Driver | The bug | Applied by | The commit |
 > |---|---|---|---|
-> | adm1029 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [afdf8d6d8ff1](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=afdf8d6d8ff12603e1ae37f82d562f79a63136ba) · ["Applied."](https://lore.kernel.org/all/a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net/) |
-> | lm93 | `prochot_interval` reads past its table into sysfs | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [92d6a6017390](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=92d6a601739059bce38f5da463bcf9c6319264c4) · ["Applied."](https://lore.kernel.org/all/f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net/) |
+> | adm1029 | every read of `fan1_min` or `fan2_min` reads past the driver's data (since 2007) | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [2102d544dcd9](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=2102d544dcd9230f1423684bfddfa5211d91f6d2) · ["Applied."](https://lore.kernel.org/all/a2025198-e253-4c19-a218-ba0bafe28b9a@roeck-us.net/) |
+> | lm93 | `prochot_interval` reads past its table into sysfs | Guenter Roeck, hwmon maintainer, 12 Dec 2026 | [7d42b7c29216](https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h=hwmon&id=7d42b7c292169d5f0a8b92b0eac5cde3f860f5f9) · ["Applied."](https://lore.kernel.org/all/f25e1fe1-4d99-4788-86c3-90c8e49a1578@roeck-us.net/) |
 > | tmp006 | `sampling_frequency` reads past a 5-row table into sysfs (marked for stable) | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [3f935fb14a2b](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=3f935fb14a2b970076cb918d840d1f016f73771f) |
 > | tmp007 | the same bug, in its sister driver (marked for stable) | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [9bf459015f67](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=9bf459015f67f9b459538ed43d497e572d232c65) |
 > | tsl2583 | the chip is powered with zeroed settings before probe loads its defaults | Jonathan Cameron, IIO maintainer, 13 Dec 2026 | [f00cabd35f89](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=f00cabd35f895687f355682e3e7b7328b996adde) |
 >
-> Applied means in the maintainer's tree; from there it goes to Linus Torvalds's tree with the maintainer's next pull request. [All the findings](#what-the-judge-found)
+> Applied means in the maintainer's tree; from there it goes to Linus Torvalds's tree with the maintainer's next pull request. Each commit is the patch in `ferry/upstream/` as sent: `git patch-id --stable` gives both the same id. Full commit ids, and how to check them with git alone: [ferry/upstream](ferry/upstream/README.md#applied-and-how-to-check-it). [All the findings](#what-the-judge-found)
 
 **Contents:** [For judges](#for-judges) · [Use it](#use-it-your-linux-driver-on-qnx) ·
 [What the judge found](#what-the-judge-found) · [Fault isolation](#fault-isolation) ·
@@ -89,6 +90,29 @@ against the same drivers on Linux. Across the judge and its write-back pass, 556
 
 **See it without QNX (one file, works offline):** download `results/ferry-report.html` (on GitHub,
 "Download raw file") and open it in a browser.
+
+**Check it without QNX (a few seconds, Python 3 and git):** the checks [CI](.github/workflows/ci.yml)
+runs on every push, from the repository root. The QNX runs themselves need the licensed SDP
+([Run it](#run-it)); these check everything built from their stored results.
+
+```sh
+python3 ferry/tools/test_judge.py     # the judge's own logic
+python3 ferry/tools/summary.py        # the totals on this page and in EVIDENCE.md, from the stored results
+python3 ferry/tools/report.py && python3 ferry/tools/figures.py
+git diff --exit-code results/ferry-report.html ferry/docs   # the report and the charts rebuild byte for byte
+```
+
+**Where the code is** (the rest of `ferry/` is Linux's source, generated files and results):
+
+| Path | What it is |
+|---|---|
+| `ferry/shim/src/` (9 files) | Linux's driver APIs written for QNX: I2C, regmap, IIO, hwmon, runtime PM, workqueues. `serve.c` is the resource manager that serves sysfs; `main.c` is the process |
+| `ferry/shim/include/ferry/` | their declarations; the one-line `linux/*.h` headers only let a driver's `#include` lines compile unchanged |
+| `ferry/qnx/i2c-ferry.c` | the QNX bus: an I2C master driver on the DDK (`libi2c-master`) |
+| `ferry/linux/ferry_i2c.c` | the same bus on Linux, a kernel module |
+| `ferry/chip/fchip.c` | the simulated chip, one source built into both buses |
+| `ferry/tools/judge.py`, `bench.py`, `report.py` | the judge, the tests of the judge, the report |
+| `ferry/tools/secpol_gen.py`, `ferry/secpol/` | the secpol types (`ferry-judge.secpol` is generated) |
 
 ![Ferry's report: on the left, the drivers that are not identical in every state, each with its 50 states as a strip; in the middle, tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0. The findings column links each fix sent upstream and marks those the maintainers applied.](ferry/docs/report.png)
 
@@ -258,7 +282,9 @@ How to bring one over is under [Use it](#use-it-your-linux-driver-on-qnx).
 ## Limits, plainly
 
 - No real hardware. The chips are simulated (one chip model, the same code on both sides) and the
-  target is QEMU. Drivers use the standard QNX I2C devctls, so on a board only the bus process
+  target is QEMU. Because both sides share the model, a bug in it can hide a difference but cannot
+  cause one; two checks do not use it at all: six drivers on chip models written by QEMU's developers
+  (below), and Linux's own unit tests ([Can the judge be trusted?](#can-the-judge-be-trusted)). Drivers use the standard QNX I2C devctls, so on a board only the bus process
   should change. A second, separately written DDK bus driver carries bmp280 unchanged. The
   nearest to a board: QEMU's simulated Raspberry Pi 4 with QNX's RPi4 BSP, where six drivers
   bind to chip models written by QEMU's developers, through QNX's I2C driver with a small patch

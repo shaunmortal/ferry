@@ -132,3 +132,32 @@ case fails too: `pm_runtime_disable_action()` → `update_autosuspend()` → `rp
 `rpm_suspend()`. Turning autosuspend off suspends the device before runtime PM is disabled, so vdd is
 off before `ads1100_reg_disable()` runs on every unbind. `v2/0006-…` applies the last variant to
 torvalds/master's `ti-ads1100.c` (blob 9957c4d), the same lines as the tested change.
+
+## Applied, and how to check it
+
+Five of the fixes are commits in the maintainers' trees (checked 14 Dec 2026). Each is the patch
+here as it was sent, diff unchanged: `git patch-id --stable` gives the commit and the file the same id.
+
+| Fix | Tree, branch | Commit | Committed by | patch-id | The file here |
+|---|---|---|---|---|---|
+| adm1029 | groeck/linux-staging.git, `hwmon` | `2102d544dcd9230f1423684bfddfa5211d91f6d2` | Guenter Roeck, 13 Dec 2026, 18:26 UTC | `7db606d7483d` | `0001-hwmon-adm1029-…` |
+| lm93 | groeck/linux-staging.git, `hwmon` | `7d42b7c292169d5f0a8b92b0eac5cde3f860f5f9` | Guenter Roeck, 13 Dec 2026, 18:26 UTC | `5898ad02b79a` | `0005-hwmon-lm93-…` |
+| tmp006 | jic23/iio.git, `fixes-togreg` | `3f935fb14a2b970076cb918d840d1f016f73771f` | Jonathan Cameron, 12 Dec 2026, 22:36 UTC | `173881184bb6` | `v2/0001-iio-temperature-tmp006-…` |
+| tmp007 | jic23/iio.git, `fixes-togreg` | `9bf459015f67f9b459538ed43d497e572d232c65` | Jonathan Cameron, 12 Dec 2026, 22:36 UTC | `9031f0cc6170` | `v2/0002-iio-temperature-tmp007-…` |
+| tsl2583 | jic23/iio.git, `fixes-togreg` | `f00cabd35f895687f355682e3e7b7328b996adde` | Jonathan Cameron, 12 Dec 2026, 22:33 UTC | `8cef7ad6c455` | `v2/0005-iio-light-tsl2583-…` |
+
+Guenter Roeck first applied adm1029 and lm93 on 12 Dec 2026, 17:20 UTC, as `afdf8d6d8ff1` and
+`92d6a6017390`. On 13 Dec he rebased the `hwmon` branch, which gave the same two patches the ids
+above. (Times in UTC; the dates elsewhere in this repository are in IST, UTC+5:30.)
+
+kernel.org's web pages ask a browser to pass a bot check first; git does not. To check with git
+alone (a shallow fetch, about 1 GB for both trees):
+
+```sh
+git patch-id --stable < ferry/upstream/0001-hwmon-adm1029-fix-out-of-bounds-read-of-fan_div-in-f.patch   # 7db606d7483d…
+git init -q /tmp/kcheck && cd /tmp/kcheck
+git fetch -q --depth=50 https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon
+git fetch -q --depth=50 https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git fixes-togreg
+git log -1 --format='%H %cn %ci %s' 2102d544dcd9     # and the other four ids
+git show 2102d544dcd9 | git patch-id --stable         # the same id as the file's
+```

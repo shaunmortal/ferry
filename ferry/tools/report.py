@@ -179,7 +179,7 @@ def bench_view():
     soak = BENCH / "soak.json"
     write = [json.loads(f.read_text()) for f in sorted((RESULTS.parent / "judge-write").glob("*.json"))]
     wcls = [(j["driver"], "undefined" if r.get("undefined") else r.get("cls", "differ")) for j in write for r in j["results"]]
-    wcounts = {c: sum(x == c for _, x in wcls) for c in {x for _, x in wcls}}
+    wcounts = {c: sum(x == c for _, x in wcls) for c in sorted({x for _, x in wcls})}
     writes = sum(k.startswith("write/") for j in write for r in j["results"] for k in (r.get("linux") or {}))
     return dict(write=dict(drivers=len(write), counts=wcounts, writes=writes,
                            differ=sorted({d for d, x in wcls if x == "differ"})),self=dict(drivers=len(selfr), counts=counts,

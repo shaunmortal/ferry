@@ -24,10 +24,10 @@ jobs:
           checks="$(python3 ferry/tools/summary.py --checks)"
           echo "$checks"
           grep -qF "$checks" README.md
-      - name: The README's charts are drawn from the stored results
+      - name: The report and the README's charts rebuild byte for byte from the stored results
         run: |
           python3 ferry/tools/figures.py
-          git diff --exit-code -- ferry/docs
+          git diff --exit-code -- results/ferry-report.html ferry/docs
       - name: Linux-side tools build without warnings
         run: |
           for t in ferry-cat ferry-sensors; do
