@@ -1,9 +1,43 @@
-# Ferry
+<h1 align="center">
+  <a href="https://shaunmortal.github.io/ferry/results/ferry-report.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="ferry/docs/banner-dark.svg">
+      <img src="ferry/docs/banner-light.svg" alt="Ferry: unmodified Linux drivers on QNX, checked byte by byte against Linux. Open source under GPL-2.0." width="900">
+    </picture>
+  </a>
+</h1>
 
-**Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux
-byte for byte on simulated I2C chips.**
+<p align="center"><b>Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux byte for byte on simulated I2C chips.</b></p>
 
-![Ferry at a glance: 233 unmodified Linux v6.8 I2C drivers (230 bind; 3 fail probe on both sides); 11,650 random states of simulated chips, 11,280 bound, Linux against QNX in QEMU; 0 unexplained differences (11,291 identical, 359 explained); 2,416,007 results compared in the judge and write-back passes; 11 drivers with bugs still in Linux, 8 fixes sent upstream on 11 Dec 2026, 5 of them applied by the Linux hwmon and IIO maintainers on 12 and 13 Dec; 12 of 14 bugs planted in the shim caught.](ferry/docs/at-a-glance.svg)
+| | |
+|---|---|
+| **233** | unmodified Linux v6.8 I2C drivers on QNX 8.0, each its own process: 230 bind, 3 fail probe on both sides |
+| **0** | unexplained differences between QNX and Linux in 11,650 random chip states: 11,291 byte for byte identical, 359 explained |
+| **5** | fixes for Linux bugs the judge found, applied by the hwmon and IIO maintainers on 12 and 13 Dec 2026 (8 sent: 2 duplicated fixes already posted, 1 is in review) |
+| **12&nbsp;of&nbsp;14** | bugs planted in Ferry's own shim that the judge caught |
+
+**Try it:** [Open the report](https://shaunmortal.github.io/ferry/results/ferry-report.html) (in the browser, no QNX needed) ·
+[Watch a driver crash and come back](https://shaunmortal.github.io/ferry/results/ferry-report.html#demo) · [Can the judge be trusted?](https://shaunmortal.github.io/ferry/results/ferry-report.html#bench) ·
+[Bring your own driver](#use-it-your-linux-driver-on-qnx) · [Codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) · [Limits](#limits-plainly)
+
+<p align="center">
+  <a href="https://shaunmortal.github.io/ferry/results/ferry-report.html"><img src="https://img.shields.io/badge/Report-open_in_browser-1a2ffb?style=for-the-badge&amp;labelColor=2b2e3a" alt="Open Ferry's report in the browser" height="36"></a>&nbsp;&nbsp;
+  <a href="ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md"><img src="https://img.shields.io/badge/Codelab-your_driver_on_QNX-2b2e3a?style=for-the-badge&amp;labelColor=1a2ffb" alt="The codelab: run a Linux driver on QNX" height="36"></a>&nbsp;&nbsp;
+  <a href="#what-the-judge-found"><img src="https://img.shields.io/badge/Linux-5_fixes_applied-2b2e3a?style=for-the-badge&amp;labelColor=4b5060" alt="Linux: 5 fixes applied by the maintainers" height="36"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/QNX-8.0-1a2ffb" alt="QNX 8.0">
+  <img src="https://img.shields.io/badge/Linux-v6.8_drivers,_unmodified-2b2e3a" alt="Linux v6.8 drivers, unmodified">
+  <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--2.0-2b2e3a" alt="License: GPL-2.0"></a>
+</p>
+
+**Contents:** [For judges](#for-judges) · [Use it](#use-it-your-linux-driver-on-qnx) ·
+[What the judge found](#what-the-judge-found) · [Fault isolation](#fault-isolation) ·
+[Can the judge be trusted?](#can-the-judge-be-trusted) · [Where it uses QNX](#where-it-uses-qnx) ·
+[How far it reaches](#how-far-it-reaches) · [Limits](#limits-plainly) · [Run it](#run-it)
+
+---
 
 Every sensor on a QNX product needs a QNX driver, and Linux v6.8 already has 376 reviewed I2C
 drivers in IIO and hwmon. Ferry takes those drivers (temperature, humidity, light, pressure,
