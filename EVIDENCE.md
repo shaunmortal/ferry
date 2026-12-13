@@ -327,7 +327,7 @@ they agree. Everything is in `results/prio-demo.json`.
 ## secpol, enforced
 
 Each driver process has its own secpol type, and its policy (learned by `secpolgenerate` for the crash demo's three
-drivers, generated from the judge's results for the other 230) lets it attach its own sysfs file names and nothing else (in any IIO or hwmon device directory, as below). `ferry/secpol/enforce.sh` makes the type of
+drivers, generated from the judge's results for the other 230) lets it attach its own sysfs file names, in its own device directory, and nothing else (as below). `ferry/secpol/enforce.sh` makes the type of
 every judged driver restricted on the target. `python3 ferry/tools/secpol_demo.py` then
 starts tmp102's driver in its own type, in si7020's, and as root:
 
@@ -355,8 +355,11 @@ driver serve in its judge and write-back runs, connect only to the bus and the f
 hold the abilities the learned types hold. With all 233 restricted,
 `python3 ferry/tools/bench.py secpol --every --write` runs the bench's control again with each
 driver started in its own type (`on -T ferry_<driver>_t`): 232 drivers, 2,320 states with
-the write-back pass, each the same as Linux or explained as in the judge's run. The first full
-run had two drivers differ on the bus, both in timing: adm1026 (3 states), whose data cache
+the write-back pass, each the same as Linux or explained as in the judge's run. The latest full
+run, on 14 Dec 2026 with every type pinned to its exact device directory, had one state differ on
+the bus, in timing: ak8975's runtime-PM autosuspend fired between two reads (one more
+`w 0c 0a 00`, as in the planted-bugs control above). Run again in its own type, it was the same in
+10 of 10 states. The first full run had two drivers differ on the bus, both in timing: adm1026 (3 states), whose data cache
 expired during the pass and was read again, and lidar-lite-v2 (1 state), whose runtime-PM
 autosuspend fired between two reads (`w 62 65 0f`, `w 62 65 00`). Run again in their own types,
 both were the same in 10 of 10 states, and Linux's own, read with a pause before each file (40 ms,

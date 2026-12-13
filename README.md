@@ -9,6 +9,14 @@
 
 <p align="center"><b>Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux byte for byte on simulated I2C chips.</b></p>
 
+| On QNX 8.0, each Linux driver gets | |
+|---|---|
+| **Its own process** | the driver, compiled unchanged against Ferry's shim, is a QNX resource manager that serves its sysfs files at their Linux paths (`ferry/shim/src/serve.c`) |
+| **A DDK bus** | it talks to a standard QNX I2C master driver built on the DDK's `libi2c-master` (`ferry/qnx/i2c-ferry.c`), through the standard `DCMD_I2C_*` devctls |
+| **SLM** | in the fault-isolation demo, QNX's System Launch and Monitor restarts a driver that crashes, and the others keep serving |
+| **Its own secpol type** | it may attach only its own sysfs files, in its own device directory, and holds 13 of QNX's 88 abilities |
+| **QNX messages** | a sysfs read is a message to the driver's process, which runs at the reader's priority |
+
 | | |
 |---|---|
 | **233** | unmodified Linux v6.8 I2C drivers on QNX 8.0, each its own process: 230 bind, 3 fail probe on both sides |
@@ -27,7 +35,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shaunmortal/ferry/actions/workflows/ci.yml"><img src="https://github.com/shaunmortal/ferry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/QNX-8.0-1a2ffb" alt="QNX 8.0">
   <img src="https://img.shields.io/badge/Linux-v6.8_drivers,_unmodified-2b2e3a" alt="Linux v6.8 drivers, unmodified">
   <a href="COPYING"><img src="https://img.shields.io/badge/license-GPL--2.0-2b2e3a" alt="License: GPL-2.0"></a>
@@ -113,6 +120,17 @@ git diff --exit-code results/ferry-report.html ferry/docs   # the report and the
 | `ferry/chip/fchip.c` | the simulated chip, one source built into both buses |
 | `ferry/tools/judge.py`, `bench.py`, `report.py` | the judge, the tests of the judge, the report |
 | `ferry/tools/secpol_gen.py`, `ferry/secpol/` | the secpol types (`ferry-judge.secpol` is generated) |
+
+**Follow one driver, end to end** (tmp102, a temperature sensor):
+
+| Step | Where |
+|---|---|
+| Linux's source, not a line changed | `ferry/third_party/linux/drivers/hwmon/tmp102.c` |
+| Its QNX program, `ferry-tmp102`: that source compiled against the shim | `ferry/shim/Makefile` (`env/run.sh ferry/shim/build.sh`) |
+| Its secpol type, `ferry_tmp102_t`: its own files, in `/sys/class/hwmon/hwmon0` and `/sys/bus/i2c/devices/1-0048` | `ferry/secpol/ferry-drivers.secpol` |
+| Judged against Linux on 50 random chip states: all 50 the same, every file and every bus byte | `results/judge/tmp102.json`; again with `python3 ferry/tools/judge.py tmp102 -n 50` (needs the SDP) |
+| In the report | tmp102 in the Drivers list |
+| Running beside two other drivers under SLM, one of which crashes | the fault-isolation demo (`ferry/tools/crash_demo.py`) |
 
 ![Ferry's report: on the left, the drivers that are not identical in every state, each with its 50 states as a strip; in the middle, tmp006 on Linux and on QNX, state by state. Both UBSANs flag the same line; Linux's sysfs shows the memory read past the table, QNX shows 0. The findings column links each fix sent upstream and marks those the maintainers applied.](ferry/docs/report.png)
 
@@ -243,7 +261,7 @@ Tables, first differences and the reason for every failing check:
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
 | **I2C DDK** | the bus is a standard QNX I2C master driver (`libi2c-master`), so drivers use the standard `DCMD_I2C_*` devctls and on a board only the bus process should change (not tried yet). A second DDK bus driver, written by us on 9 Dec 2026 for Parole, an earlier prototype in this hackathon, carries bmp280 unchanged ([details](EVIDENCE.md#another-bus-the-same-driver)). On QEMU's simulated Raspberry Pi 4, QNX's own RPi4 BSP I2C driver carries six of the judged drivers to chip models written by QEMU's developers, all reading the values set there ([details](ferry/rpi4/README.md)) |
 | **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
-| **secpol** | each driver runs in its own type, which may attach only its own sysfs file names (in any IIO or hwmon device directory, see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running two drivers whose first run differed in timing only, adm1026 and lidar-lite-v2 ([details](EVIDENCE.md#secpol-enforced)) |
+| **secpol** | each driver runs in its own type, which may attach only its own sysfs file names, in its own device directory (see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running the drivers whose full run differed in timing only (ak8975 in the latest run; adm1026 and lidar-lite-v2 in the first) ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
 | **procmgr abilities** | each driver's secpol type holds it to 13 of the 88 abilities QNX lists; the other 75 are denied and locked (`pidin -p ferry-tmp102 abilities`, in its type). The shim also asks `procmgr_ability()` to deny and lock every ability after probe (`drop_abilities()` in `ferry/shim/src/main.c`), but on this image that changes nothing `pidin` shows: started as root, a driver keeps the 86 a plain process has. The type is what restricts it ([details](EVIDENCE.md#secpol-enforced)) |
 
@@ -304,9 +322,12 @@ How to bring one over is under [Use it](#use-it-your-linux-driver-on-qnx).
 - Two planted bugs escape the judge (see above). 24 drivers that build are not judged
   ([Notes](EVIDENCE.md#notes)).
 - secpol: the rules of the crash demo's three drivers were learned by `secpolgenerate`; those of
-  the other 230 are generated from the file names the judge saw each driver serve. A type may
-  attach those names in any IIO or hwmon device directory (secpol's `*`), so it could shadow the
-  same-named file of another driver. Two drivers that probe at the same instant can take the same
+  the other 230 are generated from the file names the judge saw each driver serve, in the
+  directory it gets when judged alone (`iio:device0`, `hwmon0`); a type may attach nothing else.
+  A board running several drivers numbers them in start order, so its rules must name each
+  driver's directory there, as the crash demo's three learned types do. One file two of those
+  three may both attach: `iio:device0/name`, si7020's on the demo board, because tsl2561 is also
+  judged alone, as `iio:device0`. Two drivers that probe at the same instant can take the same
   device number; SLM starts them one after another (`<SLM:depend>`).
 - Licence: the drivers are GPL-2.0, and so is each `ferry-<driver>` program, which links them with
   the shim. Other programs reach a driver only through its files and QNX messages, as with any

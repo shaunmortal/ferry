@@ -4,9 +4,11 @@ attach exactly the sysfs files the judge saw that driver serve (in every state o
 of its write-back run), connect only to the I2C bus and to the filesystem its libraries come from,
 and use only the abilities a resource manager needs, the ones secpolgenerate learned for the three
 drivers of ferry-drivers.secpol. Those three keep their learned rules and get the judge's paths too.
-The judge runs every driver alone, as iio:device0 or hwmon0; a board runs several, each numbered by
-the order they start in, so the instance directory is secpol's "*" (any name): a type may attach
-its own driver's file names in any IIO or hwmon device directory, and nothing else.
+The judge runs every driver alone, as iio:device0 or hwmon0, so a type may attach its own driver's
+file names in that directory and nothing else. The crash demo's three drivers run together, each
+numbered by the order SLM starts them (si7020 iio:device0, tsl2561 iio:device1, tmp102 hwmon0), and
+their learned rules name those directories. The one file two of them may both attach is
+iio:device0/name: tsl2561 is also judged alone, as iio:device0, where si7020 runs on the demo board.
 
     python3 ferry/tools/secpol_gen.py        then: ferry/secpol/enforce.sh
 """
@@ -21,8 +23,10 @@ from judge import DRIVERS, RESULTS  # noqa: E402
 SECPOL = Path(__file__).resolve().parent.parent / "secpol"
 LEARNED = SECPOL / "ferry-drivers.secpol"
 OUT = SECPOL / "ferry-judge.secpol"
-ROOTS = {"client": "/sys/bus/i2c/devices/1-{addr:04x}", "iio": "/sys/bus/iio/devices/*",
-         "hwmon": "/sys/class/hwmon/*"}
+ROOTS = {"client": "/sys/bus/i2c/devices/1-{addr:04x}", "iio": "/sys/bus/iio/devices/iio:device0",
+         "hwmon": "/sys/class/hwmon/hwmon0"}
+BOARD = ("si7020", "tsl2561", "tmp102")                 # the crash demo's drivers, which run together
+SHARED = {"/sys/bus/iio/devices/iio:device0/name"}       # see the docstring
 ABILITIES = "pathspace\n    prot_exec\n    map_fixed\n    public_channel\n    channel_connect:user_root_t,devb_t"
 
 
@@ -73,6 +77,9 @@ def main():
         allowed.setdefault(t, set()).update(re.findall(r"/sys/\S+", b))
     short = [n for n in names if not set(served(n)) <= allowed.get(secpol_type(n), set())]
     assert not short, f"a path the judge saw is not allowed for: {short}"
+    board = [allowed[secpol_type(n)] for n in BOARD]
+    shared = set().union(*(a & b for i, a in enumerate(board) for b in board[i + 1:]))
+    assert shared == SHARED, f"files two of the demo's drivers may both attach: {sorted(shared)}"
     print(f"{OUT}: {len(names)} types ({len(learned & set(types))} learned, given the judge's paths too)")
 
 
