@@ -106,7 +106,7 @@ against the same drivers on Linux. Across the judge and its write-back pass, 556
 **See it without QNX (one file, works offline):** download `results/ferry-report.html` (on GitHub,
 "Download raw file") and open it in a browser.
 
-**Check it without QNX (a few seconds, Python 3 and git):** the checks [CI](.github/workflows/ci.yml)
+**Check it without QNX (a few seconds, Python 3.12 or later and git):** the checks [CI](.github/workflows/ci.yml)
 runs on every push, from the repository root. The QNX runs themselves need the licensed SDP
 ([Run it](#run-it)); these check everything built from their stored results.
 
@@ -343,7 +343,17 @@ How to bring one over is under [Use it](#use-it-your-linux-driver-on-qnx).
 
 ## Run it
 
-- **QNX**: QNX 8.0 (QNX Software Development Platform 8.0, the free non-commercial licence).
+Tested on one host only: a Mac with Apple Silicon (M1, macOS 27). The QNX build runs in a Linux x86_64
+container, the QNX target in QEMU, and the judge's Linux reference in Colima's VM. Other hosts: not tried.
+
+| You need | The version we used | Where from |
+|---|---|---|
+| QNX SDP 8.0 | SDP 8.0, its gcc 12.2.0, and the packages `env/qsc-setup.sh` installs | a myQNX account with the free non-commercial licence, and the QNX Software Center installer for Linux hosts, `qnx-setup-*-linux.run`, from qnx.com |
+| QEMU | 11.1.4 (the target's `virt-7.2` machine needs 7.2 or later) | `brew install qemu` |
+| Colima and Docker | Colima 0.10.3 (VZ, with Rosetta), Docker 29.10.1 | `brew install colima docker` |
+| The Linux VM | Colima's Ubuntu 24.04.4, kernel 6.8.0-117-generic, gcc 13.3.0, and that kernel's headers | comes with Colima; the build tools: see below |
+| Python | 3.12 (CI) and 3.15 (the Mac); standard library only | `brew install python`, or the system's |
+
 - **Target**: QEMU, `aarch64le`: the `virt-7.2` machine with a Cortex-A57, booting an image made by
   `mkqnximage --type=qemu --arch=aarch64le --secpol=open` (`env/build-image.sh`, `env/boot-qemu.sh`).
   `env/` comes from Parole, our earlier prototype in this hackathon (not in this repository), hence
@@ -351,12 +361,17 @@ How to bring one over is under [Use it](#use-it-your-linux-driver-on-qnx).
 - **Toolchain**: `qcc -Vgcc_ntoaarch64le` (gcc 12.2.0) from SDP 8.0, run in a `linux/amd64` Docker
   container (`env/Dockerfile`), so it works on an Apple Silicon Mac too. The bus driver links
   `libi2c-master` from the I2C DDK (package `com.qnx.qnx800.target.bsp.i2c`).
-- **Linux side** (the judge's reference): a Linux VM with headers for its kernel. Here: Colima,
+- **Linux side** (the judge's reference): Colima's VM, which the tools reach with `colima ssh`:
   Ubuntu 24.04, kernel `6.8.0-117-generic`, which carries Ubuntu's backports; the drivers
-  themselves are built from the v6.8 sources in `ferry/third_party/linux`.
+  themselves are built from the v6.8 sources in `ferry/third_party/linux`, against that kernel's
+  headers. Only that kernel was tried.
 
 ```sh
+git clone https://github.com/shaunmortal/ferry ~/ferry && cd ~/ferry   # under your home folder: Colima shares only that
+colima start --vm-type vz --vz-rosetta --cpu 4 --memory 3   # Docker, and the Linux VM
+colima ssh -- sh -c 'sudo apt-get update && sudo apt-get install -y build-essential linux-headers-$(uname -r)'
 env/create-container.sh                             # the qnx-build container (Docker, linux/amd64)
+cp ~/Downloads/qnx-setup-*-linux.run ~/qnx-qsc/installer/   # the QNX Software Center installer, from qnx.com
 env/run.sh env/qsc-setup.sh                         # SDP 8.0 into ~/qnx800 (interactive: you accept QNX's licence)
 env/run.sh env/build-image.sh                       # the aarch64le QEMU image
 env/boot-qemu.sh                                    # boot it; env/qnx-ssh.sh reaches it on 127.0.0.1:2222
