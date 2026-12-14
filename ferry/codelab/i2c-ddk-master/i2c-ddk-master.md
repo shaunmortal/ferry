@@ -17,9 +17,9 @@ Duration: 2:00
 
 Every I2C sensor on a QNX board is reached through an **I2C master driver**: a process that owns the bus controller and serves `/dev/i2cN`. In this codelab you write one with the QNX I2C Driver Development Kit (DDK), run it on QNX 8.0 in QEMU, and read a temperature sensor through it. You need no I2C hardware. Your first driver's "controller" is a few lines of C that answer like a TMP102 temperature sensor at address `0x48`. Your second drives a real controller design, the Raspberry Pi 4's, through its registers and its interrupt, on QEMU's model of the board.
 
-Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. The codelab has two parts. Part 1, about 85 minutes, runs on an x86_64 QNX target in QEMU and needs only the SDP and the DDK. Part 2, about 35 minutes and optional, runs on QEMU's Raspberry Pi 4 and needs three more things, which its first step lists. Together they take you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, and then compares it with the one QNX ships in its Raspberry Pi 4 BSP.
+Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. The codelab has two parts. Part 1, about 85 minutes, runs on an x86_64 QNX target in QEMU and needs only the SDP and the DDK. Part 2, about 35 minutes and optional, runs on QEMU's Raspberry Pi 4 and needs three more things, which its first step lists. Together they take you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, which you then compare with the one QNX ships in its Raspberry Pi 4 BSP.
 
-![tempread, your application, opens /dev/i2c5 and calls devctl(DCMD_I2C_SENDRECV): a QNX message, so the application is REPLY blocked until the driver replies. Your driver is one ordinary process: libi2c-master, from the DDK, gives it main(), the resource manager for /dev/i2cN and every standard DCMD_I2C_* devctl, and calls your function table: init(), set_slave_addr(), send(), recv(), xfer(), set_bus_speed(). In Part 1 the driver, i2c-tempsim, simulates a TMP102 at 0x48 on an x86_64 QNX 8.0 target in QEMU. In the optional Part 2 the driver, i2c-bsc, programs the Raspberry Pi 4 BSC's registers at 0xfe804000 and waits for interrupt 149, on QEMU's Raspberry Pi 4, to read QEMU's TMP105 at 0x48.](how-it-works.png)
+![tempread, your application, opens /dev/i2cN and calls devctl(DCMD_I2C_SENDRECV): a QNX message, so the application is REPLY blocked until the driver replies. Your driver is one ordinary process: libi2c-master, from the DDK, gives it main(), the resource manager for /dev/i2cN and every standard DCMD_I2C_* devctl, and calls your function table: init(), set_slave_addr(), send(), recv(), xfer(), set_bus_speed(). You write two such drivers. In Part 1, i2c-tempsim serves /dev/i2c5 and simulates a TMP102 at 0x48 on an x86_64 QNX 8.0 target in QEMU. In the optional Part 2, i2c-bsc serves /dev/i2c1 and programs the Raspberry Pi 4 BSC's registers at 0xfe804000 and waits for interrupt 149, on QEMU's Raspberry Pi 4, to read QEMU's TMP105 at 0x48.](how-it-works.png)
 
 **What you will do:**
 
@@ -167,7 +167,7 @@ CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 13 22:45:03 UTC 2026
 
 ---
 
-## Write the driver, part 1: no main()
+## Write the driver: no main()
 Duration: 5:00
 
 A QNX resource manager usually starts in `main()`: it creates a channel, attaches a path name and loops receiving messages. An I2C master driver built on the DDK has no `main()` of its own. It links `libi2c-master`, which has `main()`, parses the options common to every I2C driver (such as `--u`, the unit number that names `/dev/i2cN`), attaches `/dev/i2cN`, and handles every `DCMD_I2C_*` devctl. It calls your code through a table of functions.
@@ -257,7 +257,7 @@ EOF
 
 ---
 
-## Write the driver, part 2: the bus
+## Write the driver: the bus
 Duration: 6:00
 
 These are the functions that move bytes. On a board, they would program the I2C controller's registers; here they talk to the simulated sensor.
@@ -327,7 +327,7 @@ EOF
 
 ---
 
-## Write the driver, part 3: the function table
+## Write the driver: the function table
 Duration: 4:00
 
 ```bash
@@ -838,7 +838,7 @@ Version: DTC 1.8.1
 ## Write the BSC driver
 Duration: 8:00
 
-`i2c-bsc.c` keeps the shape of `i2c-tempsim.c`: the same table, and `send()` and `recv()` returning the same status bits. The simulated sensor goes; registers and an interrupt come in. Part 1: the registers, `init()` and `fini()`:
+`i2c-bsc.c` keeps the shape of `i2c-tempsim.c`: the same table, and `send()` and `recv()` returning the same status bits. The simulated sensor goes; registers and an interrupt come in. First, the registers, `init()` and `fini()`:
 
 ```bash
 cd ~/i2c-lab
@@ -954,7 +954,7 @@ EOF
 * `mmap_device_io()` maps the controller's registers into the driver's address space, and `in32()` and `out32()` from `<hw/inout.h>` read and write them. BSC1's registers are at physical address `0xfe804000` and its interrupt is 149: the numbers QNX's own BSP uses for BSC1.
 * `InterruptAttachThread()` makes the calling thread the one that waits for the controller's interrupt. `init()` can do it for `send()` and `recv()` because `libi2c-master` calls all of them on one thread: `pidin` showed `i2c-tempsim` with only one. With `_NTO_INTR_FLAGS_NO_UNMASK` the interrupt stays masked until the driver first waits for it.
 
-Part 2: a transfer, and the table:
+Then a transfer, and the table:
 
 ```bash
 cd ~/i2c-lab
@@ -1406,8 +1406,8 @@ Duration: 4:00
 3. `pidin` shows an application `REPLY` blocked on a process. What is that process, and what two events can free the application?
 4. Why does the driver's link line need `-lsecpol`?
 5. You change `driver_info()` and copy the new binary over the old one while the driver runs. When does the library see the change?
-6. Why can `i2c-bsc`'s `init()` attach the interrupt that `send()` and `recv()` wait for?
-7. You set QEMU's TMP105 to 31.25 °C and `tempread` prints 31.00 °C. Is the driver wrong?
+6. (Part 2) Why can `i2c-bsc`'s `init()` attach the interrupt that `send()` and `recv()` wait for?
+7. (Part 2) You set QEMU's TMP105 to 31.25 °C and `tempread` prints 31.00 °C. Is the driver wrong?
 
 **Answers:**
 
@@ -1424,7 +1424,7 @@ Duration: 4:00
 ## Clean up, and where to go next
 Duration: 2:00
 
-In the Raspberry Pi 4's terminal press Ctrl-A, then X, to quit QEMU there. Then stop the x86_64 target and delete the lab:
+If you did Part 2, press Ctrl-A, then X, in the Raspberry Pi 4's terminal to quit QEMU there. Then stop the x86_64 target and delete the lab:
 
 ```bash
 kill $(cat ~/i2c-lab/target/qemu.pid)
