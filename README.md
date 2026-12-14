@@ -26,11 +26,11 @@
 
 **Try it:** [Open the report](https://shaunmortal.github.io/ferry/results/ferry-report.html) (in the browser, no QNX needed) ·
 [Watch a driver crash and come back](https://shaunmortal.github.io/ferry/results/ferry-report.html#demo) · [Can the judge be trusted?](https://shaunmortal.github.io/ferry/results/ferry-report.html#bench) ·
-[Bring your own driver](#use-it-your-linux-driver-on-qnx) · [Codelab](ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md) · [Limits](#limits-plainly)
+[Bring your own driver](#use-it-your-linux-driver-on-qnx) · [Codelab](ferry/codelab/i2c-ddk-master/i2c-ddk-master.md) · [Limits](#limits-plainly)
 
 <p align="center">
   <a href="https://shaunmortal.github.io/ferry/results/ferry-report.html"><img src="https://img.shields.io/badge/Report-open_in_browser-1a2ffb?style=for-the-badge&amp;labelColor=2b2e3a" alt="Open Ferry's report in the browser" height="36"></a>&nbsp;&nbsp;
-  <a href="ferry/codelab/linux-i2c-drivers-on-qnx/linux-i2c-drivers-on-qnx.md"><img src="https://img.shields.io/badge/Codelab-your_driver_on_QNX-2b2e3a?style=for-the-badge&amp;labelColor=1a2ffb" alt="The codelab: run a Linux driver on QNX" height="36"></a>&nbsp;&nbsp;
+  <a href="ferry/codelab/i2c-ddk-master/i2c-ddk-master.md"><img src="https://img.shields.io/badge/Codelab-a_QNX_I2C_driver_with_the_DDK-2b2e3a?style=for-the-badge&amp;labelColor=1a2ffb" alt="The codelab: write a QNX I2C bus driver with the DDK" height="36"></a>&nbsp;&nbsp;
   <a href="#what-the-judge-found"><img src="https://img.shields.io/badge/Linux-5_fixes_applied-2b2e3a?style=for-the-badge&amp;labelColor=4b5060" alt="Linux: 5 fixes applied by the maintainers" height="36"></a>
 </p>
 
