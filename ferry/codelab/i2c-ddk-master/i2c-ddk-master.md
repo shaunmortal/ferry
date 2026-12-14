@@ -19,19 +19,7 @@ Every I2C sensor on a QNX board is reached through an **I2C master driver**: a p
 
 Bringing up the I2C bus is one of the first jobs on a new board: temperature sensors, power-management chips, EEPROMs, touch controllers and camera and display links are all configured over I2C. The codelab has two parts. Part 1, about 85 minutes, runs on an x86_64 QNX target in QEMU and needs only the SDP and the DDK. Part 2, about 35 minutes and optional, runs on QEMU's Raspberry Pi 4 and needs three more things, which its first step lists. Together they take you from what the DDK expects of a driver, and what applications see when the bus or the driver fails, to a driver for a real controller, and then compares it with the one QNX ships in its Raspberry Pi 4 BSP.
 
-```text
- tempread (your application)
-     |  open("/dev/i2c5"), devctl(DCMD_I2C_SENDRECV, ...)      each one a QNX message
-     v
- i2c-tempsim (your driver, a process)
-     |  libi2c-master: main(), the resource manager for /dev/i2c5, every DCMD_I2C_* devctl
-     |  your functions: set_slave_addr(), send(), recv(), xfer(), ...
-     v
- a simulated TMP102 at 0x48
-
- and then, on QEMU's Raspberry Pi 4:
- i2c-bsc (your second driver)  ->  the BSC's registers and interrupt  ->  QEMU's TMP105 at 0x48
-```
+![tempread, your application, opens /dev/i2c5 and calls devctl(DCMD_I2C_SENDRECV): a QNX message, so the application is REPLY blocked until the driver replies. Your driver is one ordinary process: libi2c-master, from the DDK, gives it main(), the resource manager for /dev/i2cN and every standard DCMD_I2C_* devctl, and calls your function table: init(), set_slave_addr(), send(), recv(), xfer(), set_bus_speed(). In Part 1 the driver, i2c-tempsim, simulates a TMP102 at 0x48 on an x86_64 QNX 8.0 target in QEMU. In the optional Part 2 the driver, i2c-bsc, programs the Raspberry Pi 4 BSC's registers at 0xfe804000 and waits for interrupt 149, on QEMU's Raspberry Pi 4, to read QEMU's TMP105 at 0x48.](how-it-works.png)
 
 **What you will do:**
 
