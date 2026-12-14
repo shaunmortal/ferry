@@ -140,15 +140,16 @@ here as it was sent, diff unchanged: `git patch-id --stable` gives the commit an
 
 | Fix | Tree, branch | Commit | Committed by | patch-id | The file here |
 |---|---|---|---|---|---|
-| adm1029 | groeck/linux-staging.git, `hwmon` | `2102d544dcd9230f1423684bfddfa5211d91f6d2` | Guenter Roeck, 13 Dec 2026, 18:26 UTC | `7db606d7483d` | `0001-hwmon-adm1029-…` |
-| lm93 | groeck/linux-staging.git, `hwmon` | `7d42b7c292169d5f0a8b92b0eac5cde3f860f5f9` | Guenter Roeck, 13 Dec 2026, 18:26 UTC | `5898ad02b79a` | `0005-hwmon-lm93-…` |
+| adm1029 | groeck/linux-staging.git, `hwmon` | `da769950efffad05ea688190a8c9ac920067bb53` | Guenter Roeck, 14 Dec 2026, 03:23 UTC | `7db606d7483d` | `0001-hwmon-adm1029-…` |
+| lm93 | groeck/linux-staging.git, `hwmon` | `06a514a3a8002195be545e99c5b9e9208a955e3e` | Guenter Roeck, 14 Dec 2026, 03:23 UTC | `5898ad02b79a` | `0005-hwmon-lm93-…` |
 | tmp006 | jic23/iio.git, `fixes-togreg` | `3f935fb14a2b970076cb918d840d1f016f73771f` | Jonathan Cameron, 12 Dec 2026, 22:36 UTC | `173881184bb6` | `v2/0001-iio-temperature-tmp006-…` |
 | tmp007 | jic23/iio.git, `fixes-togreg` | `9bf459015f67f9b459538ed43d497e572d232c65` | Jonathan Cameron, 12 Dec 2026, 22:36 UTC | `9031f0cc6170` | `v2/0002-iio-temperature-tmp007-…` |
 | tsl2583 | jic23/iio.git, `fixes-togreg` | `f00cabd35f895687f355682e3e7b7328b996adde` | Jonathan Cameron, 12 Dec 2026, 22:33 UTC | `8cef7ad6c455` | `v2/0005-iio-light-tsl2583-…` |
 
 Guenter Roeck first applied adm1029 and lm93 on 12 Dec 2026, 17:20 UTC, as `afdf8d6d8ff1` and
-`92d6a6017390`. On 13 Dec he rebased the `hwmon` branch, which gave the same two patches the ids
-above. (Times in UTC; the dates elsewhere in this repository are in IST, UTC+5:30.)
+`92d6a6017390`. He has since rebased the `hwmon` branch twice: on 13 Dec, 18:26 UTC (`2102d544dcd9`
+and `7d42b7c29216`), and on 14 Dec, 03:23 UTC, which gave the ids above. Each rebase gives the same
+two patches new commit ids and the same patch-ids, so the check below finds them by subject. (Times in UTC; the dates elsewhere in this repository are in IST, UTC+5:30.)
 
 kernel.org's web pages ask a browser to pass a bot check first; git does not. To check with git
 alone (a shallow fetch, about 1 GB for both trees):
@@ -156,8 +157,9 @@ alone (a shallow fetch, about 1 GB for both trees):
 ```sh
 git patch-id --stable < ferry/upstream/0001-hwmon-adm1029-fix-out-of-bounds-read-of-fan_div-in-f.patch   # 7db606d7483d…
 git init -q /tmp/kcheck && cd /tmp/kcheck
-git fetch -q --depth=50 https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon
-git fetch -q --depth=50 https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git fixes-togreg
-git log -1 --format='%H %cn %ci %s' 2102d544dcd9     # and the other four ids
-git show 2102d544dcd9 | git patch-id --stable         # the same id as the file's
+git fetch -q --depth=60 https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon
+git log --format='%h %cn %ci %s' FETCH_HEAD | grep -E 'adm1029|lm93'   # by subject: a rebase changes the ids
+git show da769950efff | git patch-id --stable         # the same id as the file's
+git fetch -q --depth=60 https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git fixes-togreg
+git log -1 --format='%H %cn %ci %s' 3f935fb14a2b     # and the other two ids
 ```
