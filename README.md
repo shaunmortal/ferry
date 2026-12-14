@@ -9,6 +9,11 @@
 
 <p align="center"><b>Unmodified Linux sensor drivers on QNX 8.0, each in its own process, checked against Linux byte for byte on simulated I2C chips.</b></p>
 
+<p align="center">
+  <a href="https://youtu.be/mzWoYQmPygo"><img src="ferry/docs/demo.gif" alt="16 seconds of the demo video: on QNX 8.0, a Linux driver crashes, QNX's System Launch and Monitor restarts it and the other two drivers keep serving; then the result: 233 drivers, 11,650 random chip states, 0 unexplained differences" width="800"></a><br>
+  <a href="https://youtu.be/mzWoYQmPygo"><b>▶ Watch the demo on YouTube</b></a> (2:58, with captions; the GIF above is 16 seconds of it)
+</p>
+
 | On QNX 8.0, each Linux driver gets | |
 |---|---|
 | **Its own process** | the driver, compiled unchanged against Ferry's shim, is a QNX resource manager that serves its sysfs files at their Linux paths (`ferry/shim/src/serve.c`) |
@@ -24,7 +29,7 @@
 | **5** | fixes for Linux bugs the judge found, applied by the hwmon and IIO maintainers on 12 and 13 Dec 2026 (8 sent: 2 duplicated fixes already posted, 1 is in review) |
 | **12&nbsp;of&nbsp;14** | bugs planted in Ferry's own shim that the judge caught |
 
-**Try it:** [Open the report](https://shaunmortal.github.io/ferry/results/ferry-report.html) (in the browser, no QNX needed) ·
+**Try it:** [Watch the demo](https://youtu.be/mzWoYQmPygo) · [Open the report](https://shaunmortal.github.io/ferry/results/ferry-report.html) (in the browser, no QNX needed) ·
 [Watch a driver crash and come back](https://shaunmortal.github.io/ferry/results/ferry-report.html#demo) · [Can the judge be trusted?](https://shaunmortal.github.io/ferry/results/ferry-report.html#bench) ·
 [Bring your own driver](#use-it-your-linux-driver-on-qnx) · [Codelab](ferry/codelab/i2c-ddk-master/i2c-ddk-master.md) · [Limits](#limits-plainly)
 
