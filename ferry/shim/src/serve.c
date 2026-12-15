@@ -18,6 +18,7 @@ struct ferry_file;
 #define RESMGR_HANDLE_T struct ferry_file
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
+#include <sys/neutrino.h>
 
 #define FERRY_PATH_MAX 256
 
@@ -125,11 +126,24 @@ static int ferry_write(resmgr_context_t *ctp, io_write_t *msg, struct ferry_ocb 
     return EOK;
 }
 
+/* FERRY_FIXED_PRIORITY=1, for tools/inversion_demo.py only: the driver's channel is made with
+ * _NTO_CHF_FIXED_PRIORITY, so QNX does not run the driver at its client's priority */
+static dispatch_t *ferry_dispatch(void)
+{
+    const char *fixed = getenv("FERRY_FIXED_PRIORITY");
+    int chid;
+
+    if (!fixed || strcmp(fixed, "1") != 0)
+        return dispatch_create();
+    chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_UNBLOCK | _NTO_CHF_FIXED_PRIORITY);
+    return chid == -1 ? NULL : dispatch_create_channel(chid, DISPATCH_FLAG_NOLOCK);
+}
+
 static int ferry_serve_init(void)
 {
     if (dpp)
         return 0;
-    dpp = dispatch_create();
+    dpp = ferry_dispatch();
     if (!dpp)
         return -errno;
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs, _RESMGR_IO_NFUNCS, &io_funcs);

@@ -1,0 +1,228 @@
+{
+ "driver": "bh1750",
+ "file": "/sys/bus/iio/devices/iio:device0/in_illuminance_raw",
+ "priorities": {
+  "driver": 10,
+  "hog": 30,
+  "reader": 50,
+  "timer": 60
+ },
+ "cpu": 0,
+ "results": {
+  "inherit": {
+   "probe": "bound",
+   "trials": 20,
+   "read_first": 20,
+   "hog_first": 0
+  },
+  "fixed": {
+   "probe": "bound",
+   "trials": 20,
+   "read_first": 0,
+   "hog_first": 20
+  }
+ },
+ "orders": [
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "inherit",
+   "read",
+   "hog"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ],
+  [
+   "fixed",
+   "hog",
+   "read"
+  ]
+ ],
+ "ok": true
+}

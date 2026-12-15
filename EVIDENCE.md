@@ -324,6 +324,20 @@ No sample showed the driver at any other priority. Only priorities are recorded,
 `pidin` does not list all threads at one instant, so each sample is two listings, used only when
 they agree. Everything is in `results/prio-demo.json`.
 
+Switched off, the same driver is a priority inversion. `python3 ferry/tools/inversion_demo.py`
+runs ferry-bh1750 (priority 10) and the bus driver on CPU 0, with a CPU hog at priority 30 on CPU 0
+and a reader at priority 50, also on CPU 0, that reads `in_illuminance_raw` once; a timer at
+priority 60 ends the hog 2 s later. Then it does the same with the driver's channel made with
+`_NTO_CHF_FIXED_PRIORITY` (the shim does so only when `FERRY_FIXED_PRIORITY=1`, for this demo), so
+that QNX does not give the driver its reader's priority:
+
+```
+inherit  the priority-50 read ended before the priority-30 hog in 20 of 20
+fixed    the priority-50 read ended before the priority-30 hog in 0 of 20
+```
+
+Only the order is recorded, not how long anything took (`results/inversion-demo.json`, 15 Dec 2026).
+
 ## secpol, enforced
 
 Each driver process has its own secpol type, and its policy (learned by `secpolgenerate` for the crash demo's three
