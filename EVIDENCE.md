@@ -386,9 +386,19 @@ public_channel, runstate_burst, prot_write_and_exec, channel_connect, untrusted_
 sigev_thread); the other 75 are denied and locked. Five of the 13 are the ones its type grants
 (`pathspace`, `prot_exec`, `map_fixed`, `public_channel`, `channel_connect`). Started as root, the
 same driver, two seconds after probe, holds 86 and is denied 2, as a plain `sleep` started from the
-same shell is. The shim's `drop_abilities()` asks `procmgr_ability()` to deny and lock every
-ability once probe is done; it returns without error, but on this image it changes nothing `pidin`
-shows. What restricts a driver's abilities is its type.
+same shell is.
+
+Once probe is done, the shim's `drop_abilities()` (`ferry/shim/src/main.c`) asks
+`procmgr_ability()` to deny and lock every ability, for root and non-root. On this image that
+changes nothing, and the reason is the image: it runs `secpolgenerate`, and every process started
+after it (the ssh session's shell included) already has all its abilities locked, 86 allowed and 2
+denied (`pidin` flags `RNLI`, `--LI`). A locked ability cannot be changed, so the call returns
+without error and leaves them. On a plain QNX 8.0 image from the same SDP
+(`mkqnximage --secpol=no`), the same `ferry-tmp102`, started as root, binds, and after probe holds
+none of the 88 abilities, each denied for root and non-root and locked, while it goes on serving
+`temp1_input`; the bus driver and a `sleep` from the same shell still hold 86
+([results/abilities-demo.txt](results/abilities-demo.txt), 15 Dec 2026). So a driver gives up its
+abilities itself on a plain image, and its secpol type limits them on a policy-learning one.
 
 ## How it works
 

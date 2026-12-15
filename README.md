@@ -20,6 +20,7 @@
 | **A DDK bus** | it talks to a standard QNX I2C master driver built on the DDK's `libi2c-master` (`ferry/qnx/i2c-ferry.c`), through the standard `DCMD_I2C_*` devctls |
 | **SLM** | in the fault-isolation demo, QNX's System Launch and Monitor restarts a driver that crashes, and the others keep serving |
 | **Its own secpol type** | it may attach only its own sysfs files, in its own device directory, and holds 13 of QNX's 88 abilities |
+| **No abilities after probe** | once bound, it denies and locks all 88 of its abilities itself: started as root on a plain QNX 8.0 image, it then holds none and keeps serving ([output](results/abilities-demo.txt)) |
 | **QNX messages** | a sysfs read is a message to the driver's process, which runs at the reader's priority |
 
 | | |
@@ -264,6 +265,20 @@ Tables, first differences and the reason for every failing check:
 
 ## Where it uses QNX
 
+**Why QNX is the right place for Linux drivers:** on Linux a driver runs inside the kernel, so the v6.8
+IIO bug above would be a kernel oops. On QNX the same code is one user process among many: it can crash
+without touching the rest of the system, SLM restarts it, its secpol type limits what it may
+reach, and once probe is done it gives up its abilities. A real-time control loop on the same system does
+not share an address space with any sensor driver.
+
+Ferry's shim is where a Linux driver meets QNX: each kernel interface the driver calls is answered
+by a QNX mechanism. A sysfs file is a pathname that the driver's resource manager serves;
+`i2c_transfer()` is a `DCMD_I2C_SEND` or `DCMD_I2C_RECV` devctl to a DDK bus driver
+(`ferry/shim/src/i2c.c`); the kernel's one address space is one process per driver; an oops is a
+crashed process that SLM restarts; a read in the reader's context is a message served at the
+reader's priority; and the kernel's privilege is a secpol type and the abilities the driver gives up
+after probe.
+
 | QNX technology | What Ferry does with it |
 |---|---|
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
@@ -271,7 +286,8 @@ Tables, first differences and the reason for every failing check:
 | **SLM** | in the fault-isolation demo, runs each of three drivers as a component with `<SLM:repair>restart</SLM:repair>` and restarts the one that crashes (`ferry/tools/crash_demo.py`); the judge and bench start drivers with `on` |
 | **secpol** | each driver runs in its own type, which may attach only its own sysfs file names, in its own device directory (see [Limits](#limits-plainly)). All 233 types enforced; 232 drivers judged again, each in its own restricted type, with the write-back pass (lm63 left out: its write-back differs on Linux too): the same as Linux or explained, as before, after re-running the drivers whose full run differed in timing only (ak8975 in the latest run; adm1026 and lidar-lite-v2 in the first) ([details](EVIDENCE.md#secpol-enforced)) |
 | **Message passing, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's; so does the bus driver behind it ([details](EVIDENCE.md#priorities-kept-through-the-driver)) |
-| **procmgr abilities** | each driver's secpol type holds it to 13 of the 88 abilities QNX lists; the other 75 are denied and locked (`pidin -p ferry-tmp102 abilities`, in its type). The shim also asks `procmgr_ability()` to deny and lock every ability after probe (`drop_abilities()` in `ferry/shim/src/main.c`), but on this image that changes nothing `pidin` shows: started as root, a driver keeps the 86 a plain process has. The type is what restricts it ([details](EVIDENCE.md#secpol-enforced)) |
+| **procmgr abilities** | once probe is done, the shim denies and locks every ability, for root and non-root (`drop_abilities()` in `ferry/shim/src/main.c`): on a plain QNX 8.0 image, `ferry-tmp102` started as root then holds none of the 88 abilities QNX lists and keeps serving, while a `sleep` from the same shell holds 86 ([output](results/abilities-demo.txt)). The demos' image runs `secpolgenerate`, which has already locked every process's abilities, so there the driver's secpol type is what limits it: 13 of the 88, the other 75 denied and locked (`pidin -p ferry-tmp102 abilities`; [details](EVIDENCE.md#secpol-enforced)) |
+| **Interrupts, device registers** | the codelab's second DDK bus driver, `ferry/codelab/i2c-ddk-master/i2c-bsc.c`, drives the Raspberry Pi 4's BSC I2C controller: its registers through `mmap_device_io()`, its interrupt through `InterruptAttachThread()` and `InterruptWait()` with a `TimerTimeout()`, on QEMU's model of the Pi 4 (`-M raspi4b`), not on a board |
 
 secpol, enforced (`python3 ferry/tools/secpol_demo.py`): the same program binds in its own type
 and as root, and is refused in another driver's.
@@ -289,11 +305,6 @@ already exist, reviewed, in Linux: v6.8 has 376 I2C drivers in IIO and hwmon alo
 Linux driver as it is, and gives evidence, state by state, that it does on QNX what it does on
 Linux.
 
-**Why QNX is the right place for them:** on Linux a driver runs inside the kernel, so the v6.8
-IIO bug above would be a kernel oops. On QNX the same code is one user process among many: it can crash
-without touching the rest of the system, SLM restarts it, and its secpol type limits what it may
-reach and holds it to 13 of QNX's 88 abilities. A real-time control loop on the same system does
-not share an address space with any sensor driver.
 
 ## How far it reaches
 

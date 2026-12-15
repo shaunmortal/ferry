@@ -1,0 +1,53 @@
+Abilities after probe, 15 Dec 2026, QNX 8.0.0 (2026/10/30) on QEMU virt-7.2, aarch64le.
+
+Two images, from the same SDP:
+  learning: mkqnximage --type=qemu --arch=aarch64le --secpol=open (env/build-image.sh), which runs secpolgenerate
+  plain:    mkqnximage --type=qemu --arch=aarch64le --secpol=no
+
+pidin abilities prints four flags per ability: R allowed for root, N allowed for non-root,
+L locked, I inherited by children; D in the first two places is "denied".
+
+== plain image: ferry-tmp102 started as root, nothing else between
+export LD_LIBRARY_PATH=/tmp/ferry
+/tmp/ferry/i2c-ferry -c 0x48:word &
+dd if=tmp102-25C.bin of=/dev/ferry/chip-0x48 bs=512 count=1
+/tmp/ferry/ferry-tmp102 -b /dev/i2c9 -a 0x48 -n tmp102 -o /tmp/p48 &
+
+probe: bound
+./ferry-tmp102: tmp102 bound to /dev/i2c9 at 0x48
+cat /sys/class/hwmon/hwmon0/temp1_input -> 50000
+pidin -p <ferry-tmp102> abilities, counted by flags:
+     88 --L-
+cat /sys/class/hwmon/hwmon0/temp1_input (after the drop) -> 50000
+
+For comparison, from the same shell:
+i2c-ferry, the bus driver (it does not drop its abilities):
+      1 ----
+      1 DD--
+     74 R---
+     12 RN--
+sleep 30:
+      1 ----
+      1 DD--
+     74 R---
+     12 RN--
+
+So after probe the driver holds none of the 88 abilities, for root or non-root, locked, and
+still serves its sysfs file. The call is drop_abilities() in ferry/shim/src/main.c:
+procmgr_ability(0, PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY |
+                   PROCMGR_AOP_LOCK | PROCMGR_AID_EOL)
+
+== learning image (the one the judge and the demos use): the same call changes nothing
+The shell sshd gives a session there already has every ability locked, 86 allowed and 2 denied:
+pidin -p $$ abilities, counted by flags:
+      2 --LI
+     86 RNLI
+procnto itself (pid 1) is not locked:
+      1 ----
+      1 DD--
+     74 R---
+     12 RN--
+A locked ability cannot be changed, so procmgr_ability() returns EOK and pidin shows the same 86
+RNLI before and after. A small test program (deny every ability, then ThreadCtl(_NTO_TCTL_IO) as
+root) gave on the learning image "allowed" after the drop, and on the plain image
+"Operation not permitted". On the learning image, a driver's abilities are set by its secpol type.
