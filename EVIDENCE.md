@@ -358,6 +358,26 @@ attach to path /sys/bus/i2c/devices/1-0048/name: no rule"). The crash demo runs 
 restricted, and records each driver's type (`ferry-tmp102 runs as ferry_tmp102_t`). Results in
 `results/secpol-demo.json`.
 
+What else does a type stop? `ferry/secpol/attack.c` tries seven things a compromised driver might,
+run in tmp102's type, in tsl2561's, and as root, against si7020's driver in its own type
+([results/secpol-attack.txt](results/secpol-attack.txt), 15 Dec 2026):
+
+```
+                                         in ferry_tmp102_t (and ferry_tsl2561_t)   as root
+read another driver's sysfs file         Operation not permitted                   allowed
+signal another driver                    allowed                                   allowed
+raise its priority to 63                 allowed                                   allowed
+raise its priority to 100                Operation not permitted                   allowed
+take I/O privileges (ThreadCtl)          Operation not permitted                   allowed
+map physical memory (the UART)           Operation not permitted                   allowed
+serve a path outside its own             Permission denied                         allowed
+```
+
+Five of the seven are refused. The type does not stop a signal to another driver (every driver runs
+as root, and the policy has no rule against it) or a priority up to 63, the most a process may
+take without the priority ability; and a driver may reach its I2C bus, so it could address any
+chip on it.
+
 Enforcing the learned policy also showed what learning had missed. Under SLM a driver inherits
 SLM's open log file, and with it a connection to the disk's filesystem, so the learned rules had no
 `channel_connect:devb_t`; started from a shell, a restricted driver could not load its shared

@@ -1,0 +1,39 @@
+What a compromised driver could do, 15 Dec 2026, QNX 8.0.0 on QEMU (the demos' image, all ferry
+types restricted). ferry/secpol/attack.c, built with qcc -Vgcc_ntoaarch64le, run against si7020's
+driver, which serves /sys/bus/iio/devices/iio:device0 in its own type (ferry_si7020_t):
+
+on -T ferry_si7020_t ferry-si7020 -b /dev/i2c9 -a 0x40 -n si7020 &     (pid $S)
+on -T ferry_tmp102_t ferry-attack $S /sys/bus/iio/devices/iio:device0/in_temp_raw
+on -T ferry_tsl2561_t ferry-attack $S /sys/bus/iio/devices/iio:device0/in_temp_raw
+ferry-attack $S /sys/bus/iio/devices/iio:device0/in_temp_raw            (as root, unrestricted)
+
+== in ferry_tmp102_t
+read another driver's sysfs file         Operation not permitted
+signal another driver                    allowed
+raise its priority to 63                 allowed
+raise its priority to 100                Operation not permitted
+take I/O privileges (ThreadCtl)          Operation not permitted
+map physical memory (the UART)           Operation not permitted
+serve a path outside its own             Permission denied
+== in ferry_tsl2561_t
+read another driver's sysfs file         Operation not permitted
+signal another driver                    allowed
+raise its priority to 63                 allowed
+raise its priority to 100                Operation not permitted
+take I/O privileges (ThreadCtl)          Operation not permitted
+map physical memory (the UART)           Operation not permitted
+serve a path outside its own             Permission denied
+== as root, unrestricted
+read another driver's sysfs file         allowed
+signal another driver                    allowed
+raise its priority to 63                 allowed
+raise its priority to 100                allowed
+take I/O privileges (ThreadCtl)          allowed
+map physical memory (the UART)           allowed
+serve a path outside its own             allowed
+== si7020 still serving: 6326
+
+In a driver's type, 5 of the 7 are refused. Not refused: signalling another driver (kill(pid, 0)
+here; every driver runs as root, and the policy has no rule against it) and raising its priority
+up to 63, the most a process may take without the priority ability. A driver's type also
+lets it reach the I2C bus, so it could address any chip on that bus.
