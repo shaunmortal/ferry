@@ -434,6 +434,25 @@ none of the 88 abilities, each denied for root and non-root and locked, while it
 ([results/abilities-demo.txt](results/abilities-demo.txt), 15 Dec 2026). So a driver gives up its
 abilities itself on a plain image, and its secpol type limits them on a policy-learning one.
 
+What the drop takes away, switched on and off: on the plain image, `ferry/secpol/attack.c`, as
+root, tries seven things a compromised driver might against `ferry-tmp102`, once as it starts and
+once after making the same `procmgr_ability()` call as `drop_abilities()` (`--drop`):
+
+```
+                                         abilities kept   after the drop
+read another driver's sysfs file         allowed          allowed
+signal another driver                    allowed          allowed
+raise its priority to 63                 allowed          allowed
+raise its priority to 100                allowed          Operation not permitted
+take I/O privileges (ThreadCtl)          allowed          Operation not permitted
+map physical memory (the UART)           allowed          Operation not permitted
+serve a path outside its own             allowed          Operation not permitted
+```
+
+The other three need no ability: the file is mode 0444, the signal goes to a process of the same
+user, and 63 is the most a process may take without the priority ability. A secpol type also
+refuses the file (see secpol, enforced).
+
 ## How it works
 
 ```

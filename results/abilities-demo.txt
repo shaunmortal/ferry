@@ -51,3 +51,33 @@ A locked ability cannot be changed, so procmgr_ability() returns EOK and pidin s
 RNLI before and after. A small test program (deny every ability, then ThreadCtl(_NTO_TCTL_IO) as
 root) gave on the learning image "allowed" after the drop, and on the plain image
 "Operation not permitted". On the learning image, a driver's abilities are set by its secpol type.
+
+== plain image, switched on and off: what the drop takes away
+ferry/secpol/attack.c tries seven things a compromised driver might, as root, against
+ferry-tmp102 (bound, pid 725013, 88 abilities --L- after its own drop). With --drop it first makes
+the procmgr_ability() call drop_abilities() in ferry/shim/src/main.c makes.
+
+./ferry-attack 725013 /sys/class/hwmon/hwmon0/temp1_input
+read another driver's sysfs file         allowed
+signal another driver                    allowed
+raise its priority to 63                 allowed
+raise its priority to 100                allowed
+take I/O privileges (ThreadCtl)          allowed
+map physical memory (the UART)           allowed
+serve a path outside its own             allowed
+
+./ferry-attack 725013 /sys/class/hwmon/hwmon0/temp1_input --drop
+give up all abilities, as each driver does allowed
+read another driver's sysfs file         allowed
+signal another driver                    allowed
+raise its priority to 63                 allowed
+raise its priority to 100                Operation not permitted
+take I/O privileges (ThreadCtl)          Operation not permitted
+map physical memory (the UART)           Operation not permitted
+serve a path outside its own             Operation not permitted
+
+ferry-tmp102 still serving: 50000
+
+The drop takes away 4 of the 7. The other three need no ability: the file is mode 0444, the
+signal goes to a process of the same user (root), and 63 is the most a process may take without
+the priority ability. A secpol type stops the file read as well (results/secpol-attack.txt).

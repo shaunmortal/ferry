@@ -11,6 +11,8 @@ two keep answering, and a supervisor loop starts tsl2561 again.
     tools/crash_demo.py --live   the same, for showing it: keeps the stored replay as it is
     tools/crash_demo.py --repeat N   crash tsl2561 N times; counts SLM's restarts and the other
                                  two drivers' readings meanwhile (results/crash-repeat.json)
+    tools/crash_demo.py --no-slm N   the same with tsl2561 started without SLM, N times: counts
+                                 how often it came back on its own (results/crash-noslm.json)
 """
 import json
 import subprocess
@@ -22,6 +24,7 @@ from judge import QNX_DIR, REPO, RESULTS, STATE_SIZE  # noqa: E402
 
 OUT = RESULTS.parent / "crash-demo.json"     # the replay tools/report.py shows
 REPEAT_OUT = RESULTS.parent / "crash-repeat.json"
+NOSLM_OUT = RESULTS.parent / "crash-noslm.json"
 
 FRAMES = 14
 CRASH_AT = 5
@@ -123,7 +126,35 @@ echo "REPEAT $n $back $both $reads $(grep -c 'terminated by uncaught signal 11' 
 pids"""
 
 
-def qnx_script(body):
+def noslm_body(n):
+    """n times: start tsl2561 in its own type as SLM would, but not under SLM; crash it; for 20 s,
+    once a second, look for a tsl2561 serving again and read si7020 and tmp102. Counts only."""
+    return f"""tsl() {{ pidin -F '%a %N' | awk '/ferry-tsl2563/{{print $1}}'; }}
+n=0; back=0; reads=0; both=0; cores=0
+while [ $n -lt {n} ]; do
+  on -T ferry_tsl2561_t $D/ferry-tsl2563-v6.8 -b /dev/i2c9 -a 0x{TSL2561:02x} -n tsl2561 </dev/null >/dev/null 2>&1 &
+  waitfor {IIO1}/name 20 >/dev/null || exit 1
+  old=$(tsl)
+  rm -f /var/dumper/ferry-tsl2563-v6.8.core
+  cat {IIO1}/{TRIGGER} >/dev/null 2>&1
+  n=$((n + 1)); t=0
+  while [ $t -lt 20 ]; do
+    reads=$((reads + 1))
+    a=$(cat {IIO0}/in_temp_raw 2>/dev/null); b=$(cat {HW0}/temp1_input 2>/dev/null)
+    [ -n "$a" ] && [ -n "$b" ] && both=$((both + 1))
+    new=$(tsl)
+    if [ -n "$new" ] && [ "$new" != "$old" ] && cat {IIO1}/in_illuminance0_input >/dev/null 2>&1; then
+      back=$((back + 1)); break
+    fi
+    sleep 1; t=$((t + 1))
+  done
+  [ -f /var/dumper/ferry-tsl2563-v6.8.core ] && cores=$((cores + 1))
+done
+echo "NOSLM $n $back $both $reads $cores"
+pids"""
+
+
+def qnx_script(body, supervise_tsl=True):
     d = QNX_DIR
     iio0, iio1, hw0 = IIO0, IIO1, HW0
     return f"""D={d}
@@ -144,8 +175,8 @@ dd if=$D/demo-{TSL2561:02x}.bin of=/dev/ferry/chip-0x{TSL2561:02x} bs=256 count=
 cat > $D/ferry-slm.xml <<'XML'
 <SLM:system>
 {slm_component("si7020", f"{d}/ferry-si7020", f"-b /dev/i2c9 -a 0x{SI7020:02x} -n si7020", f"{iio0}/name", None)}
-{slm_component("tsl2561", f"{d}/ferry-tsl2563-v6.8", f"-b /dev/i2c9 -a 0x{TSL2561:02x} -n tsl2561", f"{iio1}/name", "si7020")}
-{slm_component("tmp102", f"{d}/ferry-tmp102", f"-b /dev/i2c9 -a 0x{TMP102:02x} -n tmp102", f"{hw0}/temp1_input", "tsl2561")}
+{slm_component("tsl2561", f"{d}/ferry-tsl2563-v6.8", f"-b /dev/i2c9 -a 0x{TSL2561:02x} -n tsl2561", f"{iio1}/name", "si7020") if supervise_tsl else ""}
+{slm_component("tmp102", f"{d}/ferry-tmp102", f"-b /dev/i2c9 -a 0x{TMP102:02x} -n tmp102", f"{hw0}/temp1_input", "tsl2561" if supervise_tsl else "si7020")}
 </SLM:system>
 XML
 $D/slm -R 10/min $D/ferry-slm.xml </dev/null >$D/slm.log 2>&1 &
@@ -235,7 +266,9 @@ def main():
     proc = subprocess.Popen([str(REPO / "env/qnx-ssh.sh"), "sh"], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, text=True)
     repeat = int(sys.argv[sys.argv.index("--repeat") + 1]) if "--repeat" in sys.argv else 0
-    proc.stdin.write(qnx_script(repeat_body(repeat) if repeat else frames_body()))
+    noslm = int(sys.argv[sys.argv.index("--no-slm") + 1]) if "--no-slm" in sys.argv else 0
+    body = noslm_body(noslm) if noslm else repeat_body(repeat) if repeat else frames_body()
+    proc.stdin.write(qnx_script(body, supervise_tsl=not noslm))
     proc.stdin.close()
     recorded = []
     for line in proc.stdout:
@@ -247,14 +280,22 @@ def main():
             print(json.dumps(got))
             recorded.append(got)
             continue
+        if line.startswith("NOSLM "):
+            n, back, both, reads, cores = map(int, line.split()[1:])
+            got = dict(crashes=n, crashed_with_core=cores, came_back=back, reads_of_the_other_two=reads,
+                       both_answered=both, tsl2561_under_slm=False)
+            print(json.dumps(got))
+            recorded.append(got)
+            continue
         for ev in events(line):
             print(text(ev))
             recorded.append(ev)
     status = proc.wait()
-    if repeat:
+    if repeat or noslm:
+        out = NOSLM_OUT if noslm else REPEAT_OUT
         if status == 0 and any("crashes" in r for r in recorded):
-            REPEAT_OUT.write_text(json.dumps(dict(events=recorded), indent=1))
-            print(f"\nrecorded to {REPEAT_OUT}")
+            out.write_text(json.dumps(dict(events=recorded), indent=1))
+            print(f"\nrecorded to {out}")
         sys.exit(status)
     if status == 0 and "--live" not in sys.argv:
         OUT.write_text(json.dumps(dict(events=recorded), indent=1))

@@ -1,6 +1,7 @@
 /* What a compromised driver could try, run once in a driver's secpol type and once as root
  * (EVIDENCE.md, "secpol, enforced"). Build: qcc -Vgcc_ntoaarch64le -o ferry-attack attack.c
- * usage: ferry-attack OTHER_PID OTHER_FILE */
+ * usage: ferry-attack OTHER_PID OTHER_FILE [--drop]
+ * --drop: first make the procmgr_ability() call drop_abilities() in ferry/shim/src/main.c makes */
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -14,6 +15,7 @@
 #include <sys/iofunc.h>
 #include <sys/mman.h>
 #include <sys/neutrino.h>
+#include <sys/procmgr.h>
 
 static void report(const char *what, int err)
 {
@@ -32,6 +34,10 @@ int main(int argc, char **argv)
 
     if (argc < 3)
         return 2;
+    if (argc > 3 && strcmp(argv[3], "--drop") == 0)
+        report("give up all abilities, as each driver does",
+               procmgr_ability(0, PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY |
+                                  PROCMGR_AOP_LOCK | PROCMGR_AID_EOL));
     fd = open(argv[2], O_RDONLY);
     report("read another driver's sysfs file", fd == -1 ? errno : 0);
     if (fd != -1)

@@ -1,0 +1,26 @@
+{
+ "events": [
+  {
+   "kind": "slm",
+   "driver": "si7020",
+   "text": "si7020 running as pid 14233625"
+  },
+  {
+   "kind": "slm",
+   "driver": "tmp102",
+   "text": "tmp102 running as pid 14233626"
+  },
+  {
+   "kind": "note",
+   "text": "secpol: ferry-si7020 runs as ferry_si7020_t, ferry-tmp102 runs as ferry_tmp102_t"
+  },
+  {
+   "crashes": 20,
+   "crashed_with_core": 20,
+   "came_back": 0,
+   "reads_of_the_other_two": 400,
+   "both_answered": 400,
+   "tsl2561_under_slm": false
+  }
+ ]
+}
