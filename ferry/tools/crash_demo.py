@@ -9,6 +9,8 @@ two keep answering, and a supervisor loop starts tsl2561 again.
 
     tools/crash_demo.py          after deploy.sh; uses chip states the judge has seen bind
     tools/crash_demo.py --live   the same, for showing it: keeps the stored replay as it is
+    tools/crash_demo.py --repeat N   crash tsl2561 N times; counts SLM's restarts and the other
+                                 two drivers' readings meanwhile (results/crash-repeat.json)
 """
 import json
 import subprocess
@@ -19,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from judge import QNX_DIR, REPO, RESULTS, STATE_SIZE  # noqa: E402
 
 OUT = RESULTS.parent / "crash-demo.json"     # the replay tools/report.py shows
+REPEAT_OUT = RESULTS.parent / "crash-repeat.json"
 
 FRAMES = 14
 CRASH_AT = 5
@@ -74,10 +77,55 @@ def slm_component(name, command, args, ready, after):
   </SLM:component>"""
 
 
-def qnx_script():
+IIO0, IIO1 = "/sys/bus/iio/devices/iio:device0", "/sys/bus/iio/devices/iio:device1"
+HW0 = "/sys/class/hwmon/hwmon0"
+
+
+def frames_body():
+    return f"""k=0
+while [ $k -lt {FRAMES} ]; do
+  frame $k
+  echo "VAL $k $(cat {IIO0}/in_temp_raw 2>&1) | $(cat {HW0}/temp1_input 2>&1) | $(cat {IIO1}/in_illuminance0_input 2>&1)"
+  if [ $k -eq {CRASH_AT} ]; then
+    echo "BUG cat {IIO1}/{TRIGGER}"
+    cat {IIO1}/{TRIGGER} >/dev/null 2>&1
+    echo "BUG cat ended with $?"
+  fi
+  pids
+  sleep 1
+  k=$((k + 1))
+done"""
+
+
+def repeat_body(n):
+    """crash tsl2561 n times, 7 s apart (SLM may restart a component 10 times a minute). After each
+    crash, once a second until tsl2561 serves again from a new process (at most 20 s), read
+    si7020 and tmp102. Counts only, no timing."""
+    return f"""tsl() {{ pidin -F '%a %N' | awk '/ferry-tsl2563/{{print $1}}'; }}
+old=$(tsl); n=0; back=0; reads=0; both=0
+while [ $n -lt {n} ]; do
+  rm -f /var/dumper/ferry-tsl2563-v6.8.core
+  cat {IIO1}/{TRIGGER} >/dev/null 2>&1
+  n=$((n + 1)); t=0
+  while [ $t -lt 20 ]; do
+    reads=$((reads + 1))
+    a=$(cat {IIO0}/in_temp_raw 2>/dev/null); b=$(cat {HW0}/temp1_input 2>/dev/null)
+    [ -n "$a" ] && [ -n "$b" ] && both=$((both + 1))
+    new=$(tsl)
+    if [ -n "$new" ] && [ "$new" != "$old" ] && cat {IIO1}/in_illuminance0_input >/dev/null 2>&1; then
+      back=$((back + 1)); old=$new; break
+    fi
+    sleep 1; t=$((t + 1))
+  done
+  sleep 7
+done
+echo "REPEAT $n $back $both $reads $(grep -c 'terminated by uncaught signal 11' $D/slm.log)"
+pids"""
+
+
+def qnx_script(body):
     d = QNX_DIR
-    iio0, iio1 = "/sys/bus/iio/devices/iio:device0", "/sys/bus/iio/devices/iio:device1"
-    hw0 = "/sys/class/hwmon/hwmon0"
+    iio0, iio1, hw0 = IIO0, IIO1, HW0
     return f"""D={d}
 export LD_LIBRARY_PATH=$D
 slay -f slm i2c-ferry ferry-si7020 ferry-tmp102 ferry-tsl2563-v6.8 >/dev/null 2>&1
@@ -112,19 +160,7 @@ pids() {{
 pids
 echo "TYPES $(pidin -F '%N %_' | grep ferry- | tr '\\n' ';')"
 
-k=0
-while [ $k -lt {FRAMES} ]; do
-  frame $k
-  echo "VAL $k $(cat {iio0}/in_temp_raw 2>&1) | $(cat {hw0}/temp1_input 2>&1) | $(cat {iio1}/in_illuminance0_input 2>&1)"
-  if [ $k -eq {CRASH_AT} ]; then
-    echo "BUG cat {iio1}/{TRIGGER}"
-    cat {iio1}/{TRIGGER} >/dev/null 2>&1
-    echo "BUG cat ended with $?"
-  fi
-  pids
-  sleep 1
-  k=$((k + 1))
-done
+{body}
 kill $S 2>/dev/null
 slay -f slm ferry-si7020 ferry-tmp102 ferry-tsl2563-v6.8 i2c-ferry >/dev/null 2>&1
 # dumper keeps the crash's core (about 11 MB); the demo needs only SLM's log, and /data is small
@@ -198,14 +234,28 @@ def main():
                     *paths, f"root@127.0.0.1:{QNX_DIR}/"], check=True)
     proc = subprocess.Popen([str(REPO / "env/qnx-ssh.sh"), "sh"], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, text=True)
-    proc.stdin.write(qnx_script())
+    repeat = int(sys.argv[sys.argv.index("--repeat") + 1]) if "--repeat" in sys.argv else 0
+    proc.stdin.write(qnx_script(repeat_body(repeat) if repeat else frames_body()))
     proc.stdin.close()
     recorded = []
     for line in proc.stdout:
-        for ev in events(line.rstrip("\n")):
+        line = line.rstrip("\n")
+        if line.startswith("REPEAT "):
+            n, back, both, reads, logged = map(int, line.split()[1:])
+            got = dict(crashes=n, restarted_and_serving=back, slm_logged_signal_11=logged,
+                       reads_of_the_other_two=reads, both_answered=both, slm_rate="-R 10/min")
+            print(json.dumps(got))
+            recorded.append(got)
+            continue
+        for ev in events(line):
             print(text(ev))
             recorded.append(ev)
     status = proc.wait()
+    if repeat:
+        if status == 0 and any("crashes" in r for r in recorded):
+            REPEAT_OUT.write_text(json.dumps(dict(events=recorded), indent=1))
+            print(f"\nrecorded to {REPEAT_OUT}")
+        sys.exit(status)
     if status == 0 and "--live" not in sys.argv:
         OUT.write_text(json.dumps(dict(events=recorded), indent=1))
         print(f"\nrecorded to {OUT}")

@@ -14,14 +14,14 @@
   <a href="https://youtu.be/mzWoYQmPygo"><b>▶ Watch the demo on YouTube</b></a> (2:58, with captions; the GIF above is 16 seconds of it)
 </p>
 
-| On QNX 8.0, each Linux driver gets | |
-|---|---|
-| **Its own process** | the driver, compiled unchanged against Ferry's shim, is a QNX resource manager that serves its sysfs files at their Linux paths (`ferry/shim/src/serve.c`) |
-| **A DDK bus** | it talks to a standard QNX I2C master driver built on the DDK's `libi2c-master` (`ferry/qnx/i2c-ferry.c`), through the standard `DCMD_I2C_*` devctls |
-| **SLM** | in the fault-isolation demo, QNX's System Launch and Monitor restarts a driver that crashes, and the others keep serving |
-| **Its own secpol type** | it may attach only its own sysfs files, in its own device directory, and holds 13 of QNX's 88 abilities |
-| **No abilities after probe** | once bound, it denies and locks all 88 of its abilities itself: started as root on a plain QNX 8.0 image, it then holds none and keeps serving ([output](results/abilities-demo.txt)) |
-| **QNX messages** | a sysfs read is a message to the driver's process, which runs at the reader's priority |
+| On QNX 8.0, each Linux driver gets | How | Shown on QNX 8.0 (QEMU), recorded output |
+|---|---|---|
+| **Its own process** | the driver, compiled unchanged against Ferry's shim, is a QNX resource manager that serves its sysfs files at their Linux paths (`ferry/shim/src/serve.c`) | `si7020 running as pid 917528`, `tsl2561 ... 917530`, `tmp102 ... 917531`: three drivers, three processes ([crash-demo.json](results/crash-demo.json)) |
+| **A DDK bus** | it talks to a standard QNX I2C master driver built on the DDK's `libi2c-master` (`ferry/qnx/i2c-ferry.c`), through the standard `DCMD_I2C_*` devctls | every judged driver, over this bus; and bmp280, unchanged, on a second DDK bus driver: `probe bound`, 26.33 °C and 999.76 hPa, the chip model's values ([ddk-demo.json](results/ddk-demo.json)) |
+| **SLM** | QNX's System Launch and Monitor runs the demo's drivers as components with `<SLM:repair>restart</SLM:repair>` (`ferry/tools/crash_demo.py`) | `Component 'tsl2561' (pid 917530) terminated by uncaught signal 11`, then `tsl2561 restarted: pid 917530 -> 1392665`; si7020 and tmp102 give a reading in every frame throughout ([crash-demo.json](results/crash-demo.json)). Repeated (`crash_demo.py --repeat 20`): 20 crashes, 20 `signal 11` lines in SLM's log, 20 restarts each serving again from a new process; si7020 and tmp102 answered 20 of 20 reads in between and kept their processes ([crash-repeat.json](results/crash-repeat.json)) |
+| **Its own secpol type** | it may attach only its own sysfs files, in its own device directory; 3 types learned by `secpolgenerate`, 230 generated from the judge's runs (`ferry/tools/secpol_gen.py`) | `tmp102 in its own type: probe bound`; `tmp102 in si7020's type: probe failed ... Permission denied`; as root, unrestricted: bound ([secpol-demo](EVIDENCE.md#secpol-enforced)) |
+| **No abilities after probe** | once bound, it denies and locks every ability itself (`drop_abilities()`, `ferry/shim/src/main.c`) | started as root on a plain QNX 8.0 image: `88 --L-` (all 88 denied for root and non-root, locked), still serving; a `sleep` from the same shell holds 86 ([abilities-demo.txt](results/abilities-demo.txt)) |
+| **QNX messages, priority inheritance** | a sysfs read is a message to the driver's process, which runs at the reader's priority, raised to a waiting higher-priority reader's | `readers at 5 50: 9 samples of ferry-bh1750 serving the priority-5 reader, at 50`; the bus driver behind it at 5 and 50 too ([prio-demo.json](results/prio-demo.json)) |
 
 | | |
 |---|---|
@@ -232,7 +232,10 @@ The demo's tsl2561 process (`ferry-tsl2563-v6.8`) is built with the IIO core as 
 the shim otherwise carries the later fix, c4ec8dedca96. In a v6.8 kernel that call through NULL
 would be a kernel oops (reasoned from the fix, not run here). Under Ferry it ends one process: SLM
 logs the signal and restarts the driver, and the other two keep serving. `python3 ferry/tools/crash_demo.py`
-records it on QNX; the report replays the recording.
+records it on QNX; the report replays the recording. `crash_demo.py --repeat 20` crashes it 20
+times, pausing 7 s after each restart: SLM logged signal 11 and restarted it 20 times, it served again from a new process
+each time, and si7020 and tmp102, read once after each crash, answered all 20 times from the same
+processes they had at the start ([results/crash-repeat.json](results/crash-repeat.json); counts only, no timing).
 
 ## Can the judge be trusted?
 
@@ -278,6 +281,15 @@ by a QNX mechanism. A sysfs file is a pathname that the driver's resource manage
 crashed process that SLM restarts; a read in the reader's context is a message served at the
 reader's priority; and the kernel's privilege is a secpol type and the abilities the driver gives up
 after probe.
+
+What is QNX's and what is not, plainly: three of the shim's nine files include QNX headers.
+`serve.c` (302 lines) is the resource manager, `main.c` (153) starts the driver and drops its
+abilities, and `i2c.c` (719) turns each Linux I2C transfer into a `DCMD_I2C_*` devctl; the bus,
+`ferry/qnx/i2c-ferry.c` (482), is built on the DDK. The other six (`base`, `hwmon`, `iio`, `pm`,
+`regmap`, `work`: 4,043 lines) rebuild Linux kernel interfaces on POSIX threads and the C library
+and include no QNX header. The judge, its chip models and the Linux side do not depend on QNX
+either. What QNX alone gives Ferry is in the table at the top: each driver a process that can crash
+and be restarted, with its own policy, no abilities after probe, and the priority of its reader.
 
 | QNX technology | What Ferry does with it |
 |---|---|
