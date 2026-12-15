@@ -282,15 +282,6 @@ crashed process that SLM restarts; a read in the reader's context is a message s
 reader's priority; and the kernel's privilege is a secpol type and the abilities the driver gives up
 after probe.
 
-What is QNX's and what is not, plainly: three of the shim's nine files include QNX headers.
-`serve.c` (302 lines) is the resource manager, `main.c` (153) starts the driver and drops its
-abilities, and `i2c.c` (719) turns each Linux I2C transfer into a `DCMD_I2C_*` devctl; the bus,
-`ferry/qnx/i2c-ferry.c` (482), is built on the DDK. The other six (`base`, `hwmon`, `iio`, `pm`,
-`regmap`, `work`: 4,043 lines) rebuild Linux kernel interfaces on POSIX threads and the C library
-and include no QNX header. The judge, its chip models and the Linux side do not depend on QNX
-either. What QNX alone gives Ferry is in the table at the top: each driver a process that can crash
-and be restarted, with its own policy, no abilities after probe, and the priority of its reader.
-
 | QNX technology | What Ferry does with it |
 |---|---|
 | **Resource managers** | every sysfs file of every driver is served by that driver's own process, at its Linux path (`ferry/shim/src/serve.c`) |
