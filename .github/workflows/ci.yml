@@ -42,5 +42,8 @@ jobs:
           done
           # no kernel history here to resolve Fixes: ids; quoted kernel log lines keep their length;
           # the submitter adds Signed-off-by when sending (an AI assistant must not: coding-assistants.rst)
+          # run outside the git checkout: inside one, checkpatch checks a tracked .patch as a source file
+          mkdir -p "$RUNNER_TEMP/patches" && cp ferry/upstream/*.patch "$RUNNER_TEMP/patches/"
+          cd "$RUNNER_TEMP/patches"
           perl "$RUNNER_TEMP/scripts/checkpatch.pl" --no-tree \
-            --ignore UNKNOWN_COMMIT_ID,COMMIT_LOG_LONG_LINE,MISSING_SIGN_OFF ferry/upstream/*.patch
+            --ignore UNKNOWN_COMMIT_ID,COMMIT_LOG_LONG_LINE,MISSING_SIGN_OFF *.patch
